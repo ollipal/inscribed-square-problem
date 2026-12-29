@@ -1,0 +1,782 @@
+% Build: tectonic winding.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{enumitem}\setlist{topsep=3pt,itemsep=2pt,parsep=0pt}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,microtype}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{sqC}{HTML}{D1342F}\definecolor{famC}{HTML}{7A3DB8}\colorlet{outC}{sqC}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\msckeywords}[3]{\par\medskip\noindent{\small\textbf{MSC 2020:} #1 (primary); #2
+  (secondary).\quad\textbf{Keywords:} #3.\par}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\file}[1]{\texttt{\small\hspace{0pt}#1}}
+\newcommand{\repourl}{\url{https://github.com/ollipal/inscribed-square-problem}}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdftitle={How winding forces an inscribed square},pdfauthor={Olli Paloviita}}
+\title{\vspace{-1.8cm}How winding forces an inscribed square}
+\author{Olli Paloviita}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a plane arc of arbitrary shape contains the four vertices of a square if it winds often enough about the centre of a round annulus that is not too wide, inside the annulus, and leaves it at both ends without winding much more. No regularity is assumed: the arc may turn back,
+it may cross itself, and its ends may leave the annulus on the same side or on different sides. The number of turns needed grows linearly with the number of turns made at the ends; this is the right order. The net change of the argument counts, not its
+oscillation. The proof uses the theorem of Poincar\'e and Miranda and has been checked in Lean. Along an arc without inscribed squares the number of turns grows by a fixed factor from an annulus to a larger one, or else the arc turns back by a fixed share of its turns.
+For closed curves without inscribed squares we bound the number of turns in one of two thin annuli about the same point by a logarithm. Four different arcs can wind around a point as often as one likes without a square that has a vertex on each.
+\msckeywords{51M04}{54H25, 55M20, 68V20}{inscribed square problem, square peg problem, winding, change of argument, annulus, spiral,
+Poincar\'e--Miranda theorem}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The main theorem}
+
+Toeplitz asked in 1911 whether every simple closed curve in the plane contains the four vertices of a square \cite{toeplitz}. This is known for many classes of curves \cite{schnirelman,stromquist,matschke-survey}, and open in general. One difficulty is that a curve without regularity can wind around a point
+again and again at smaller and smaller scales. This paper is about the other side of the difficulty: winding also helps, because an arc that winds enough contains a square.
+
+We say that a set \emph{contains a square} if it contains the four vertices of a square. Let $c$ be a point of the plane. Along a path that avoids $c$ the argument about $c$ changes continuously. Its \emph{net change} is the value at the end minus the value at the start. We measure arguments in turns.
+
+\begin{mainthm}\label{thm:A}
+There is an absolute constant $K$ with the following property. Let $A=\{r_1\le|z-c|\le r_2\}$ be an annulus whose area is less than the area of the disc $|z-c|<r_1$. Let $r_0<r_1$ and $r_3>r_2$ be the radii for which
+the annuli $\{r_0\le|z-c|\le r_1\}$ and $\{r_2\le|z-c|\le r_3\}$ have the same area as $A$. Let a path that avoids $c$ consist of three consecutive parts:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item a first part, from a point of one of the two circles $|z-c|=r_0$ and $|z-c|=r_3$ to a point of $A$;
+\item a middle part in $A$;
+\item a last part, from a point of $A$ to a point of one of the same two circles.
+\end{enumerate}
+Let $\tau\ge0$, and suppose that at every point of the first and of the last part the argument about $c$ differs by at most $\tau$ turns from its value at the common point of this part and the middle part. If the net change of the argument along the middle part is at
+least $K(1+\tau)$ turns in absolute value, then the path contains a square.
+
+The side of this square is greater than $r_1$, and $c$ lies inside its circumscribed circle.
+\end{mainthm}
+
+Nothing else is assumed about the path (Figure~\ref{fig:main}). It need not be rectifiable, it may turn back as often as it likes, the distance from $c$ need not be monotone, and the path may cross itself. The number $K=8$ is enough (Remark~\ref{rem:const}). The theorem has been checked in Lean (Section~\ref{sec:lean}). It does not solve the problem of Toeplitz: a curve may wind in such a way that in every annulus one of the ends is long.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line join=round,line cap=round]
+\fill[discC!13,even odd rule] (0,0) circle (3.287) (0,0) circle (2.450);
+\draw[discC] (0,0) circle (3.287) (0,0) circle (2.450);
+\draw[gray,densely dashed] (0,0) circle (1.096) (0,0) circle (3.951);
+\fill[sqC,opacity=.10] (2.5893,0.2005)--(-0.2974,3.0808)--(-3.1777,0.1942)--(-0.2911,-2.6861)--cycle;
+\draw[line width=.8pt] (3.773,1.166)--(3.592,1.468)--(3.508,1.475)--(3.334,1.673)--(3.322,1.526)--(3.222,1.556)
+--(3.036,1.742)--(2.920,1.776)--(2.847,1.737)--(2.671,1.847)--(2.399,2.222)--(2.046,2.501)
+--(1.642,2.724)--(1.384,2.933)--(0.821,3.072)--(0.439,3.202)--(0.120,3.232)--(-0.451,3.161)
+--(-1.068,3.060)--(-1.333,2.918)--(-1.779,2.658)--(-1.999,2.555)--(-2.301,2.269)--(-2.570,2.004)
+--(-2.778,1.570)--(-3.040,0.958)--(-3.148,0.686)--(-3.170,0.355)--(-3.200,-0.287)--(-3.116,-0.752)
+--(-2.871,-1.259)--(-2.781,-1.517)--(-2.639,-1.847)--(-2.421,-2.097)--(-2.083,-2.399)--(-1.632,-2.702)
+--(-1.392,-2.881)--(-0.845,-3.014)--(-0.451,-3.126)--(-0.083,-3.197)--(0.363,-3.175)--(0.865,-3.026)
+--(1.252,-2.930)--(1.588,-2.675)--(1.872,-2.577)--(2.244,-2.232)--(2.595,-1.759)--(2.795,-1.507)
+--(2.920,-1.122)--(3.126,-0.627)--(3.148,-0.108)--(3.136,0.169)--(3.058,0.693)--(2.930,1.178)
+--(2.685,1.539)--(2.519,1.889)--(2.308,2.070)--(1.970,2.379)--(1.553,2.702)--(1.090,2.903)
+--(0.664,3.048)--(0.510,3.072)--(0.140,3.109)--(-0.505,3.067)--(-0.809,3.016)--(-1.107,2.854)
+--(-1.806,2.538)--(-1.994,2.354)--(-2.325,2.068)--(-2.418,1.958)--(-2.761,1.335)--(-2.928,1.019)
+--(-2.977,0.816)--(-3.067,0.093)--(-3.089,-0.176)--(-3.033,-0.468)--(-2.825,-1.208)--(-2.825,-1.240)
+--(-2.482,-1.769)--(-2.090,-2.225)--(-2.046,-2.261)--(-1.563,-2.612)--(-1.213,-2.776)--(-0.921,-2.867)
+--(-0.211,-3.028)--(0.078,-2.974)--(-0.519,-2.930)--(-0.757,-2.852)--(-1.321,-2.683)--(-1.590,-2.516)
+--(-1.811,-2.359)--(-2.168,-1.967)--(-2.467,-1.639)--(-2.634,-1.377)--(-2.776,-0.992)--(-2.871,-0.662)
+--(-2.891,-0.292)--(-2.893,0.277)--(-2.867,0.549)--(-2.805,0.924)--(-2.644,1.232)--(-2.438,1.575)
+--(-2.009,2.134)--(-1.776,2.345)--(-1.605,2.430)--(-0.990,2.759)--(-0.524,2.835)--(-0.149,2.901)
+--(0.216,2.884)--(0.630,2.805)--(0.782,2.724)--(0.615,2.724)--(0.039,2.849)--(-0.074,2.791)
+--(-0.811,2.773)--(-0.875,2.675)--(-1.227,2.511)--(-1.710,2.239)--(-2.043,1.967)--(-2.313,1.548)
+--(-2.362,1.539)--(-2.634,0.953)--(-2.724,0.588)--(-2.805,0.260)--(-2.793,-0.225)--(-2.781,-0.284)
+--(-2.636,-0.823)--(-2.511,-1.149)--(-2.352,-1.465)--(-2.132,-1.793)--(-1.781,-2.073)--(-1.401,-2.364)
+--(-1.325,-2.462)--(-0.799,-2.639)--(-0.377,-2.661)--(0.005,-2.773)--(0.154,-2.766)--(0.784,-2.641)
+--(1.080,-2.501)--(1.433,-2.315)--(1.757,-2.070)--(1.786,-2.095)--(2.176,-1.639)--(2.445,-1.262)
+--(2.501,-1.029)--(2.592,-0.715)--(2.671,-0.480)--(2.744,-0.051)--(2.693,0.537)--(2.624,0.615)
+--(2.448,1.085)--(2.298,1.362)--(1.962,1.825)--(1.948,1.896)--(1.558,2.188)--(1.321,2.362)
+--(0.990,2.509)--(0.608,2.582)--(0.265,2.624)--(-0.186,2.631)--(-0.502,2.585)--(-0.933,2.465)
+--(-1.159,2.379)--(-1.556,2.109)--(-1.884,1.830)--(-2.217,1.573)--(-2.337,1.311)--(-2.330,1.056)
+--(-2.565,0.605)--(-2.619,0.198)--(-2.648,0.056)--(-2.612,-0.434)--(-2.538,-0.630)--(-2.342,-1.254)
+--(-2.234,-1.355)--(-1.864,-1.779)--(-1.642,-2.078)--(-1.468,-2.195)--(-1.002,-2.428)--(-0.669,-2.565)
+--(-0.576,-2.501)--(-0.179,-2.563)--(0.051,-2.609)--(0.402,-2.548)--(0.880,-2.477)--(1.370,-2.217)
+--(1.639,-1.997)--(1.678,-1.953)--(2.016,-1.544)--(2.146,-1.404)--(2.337,-1.041)--(2.479,-0.510)
+--(2.558,-0.441)--(2.634,0.083)--(2.460,0.541)--(2.460,0.622)--(2.244,1.029)--(2.090,1.448)
+--(1.926,1.617)--(1.693,1.936)--(1.409,2.114)--(1.054,2.271)--(0.980,2.377)--(0.573,2.426)
+--(0.282,2.460)--(-0.091,2.511)--(-0.608,2.435)--(-0.850,2.315)--(-1.054,2.318)--(-1.406,2.065)
+--(-1.487,1.845)--(-1.357,1.771)--(-1.401,1.546)--(-1.377,1.350)--(-1.306,1.178)--(-1.176,1.039)
+--(-1.061,0.838)--(-0.887,0.644);
+\draw[sqC,line width=1.1pt] (2.5893,0.2005)--(-0.2974,3.0808)--(-3.1777,0.1942)--(-0.2911,-2.6861)--cycle;
+\fill[sqC] (2.5893,0.2005) circle (2pt);
+\node[sqC] at (3.608,0.279) {$z_0$};
+\fill[sqC] (-0.2974,3.0808) circle (2pt);
+\node[sqC] at (-0.348,3.602) {$z_1$};
+\fill[sqC] (-3.1777,0.1942) circle (2pt);
+\node[sqC] at (-3.612,0.221) {$z_2$};
+\fill[sqC] (-0.2911,-2.6861) circle (2pt);
+\node[sqC] at (-0.390,-3.598) {$z_3$};
+\fill (0,0) circle (1.4pt) node[below right] {$c$};
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:A}. A rough arc without self-crossings comes from outside, makes about $3\frac14$ net turns around $c$ in the annulus $A$ (blue), turns back by half a turn on the way, and leaves $A$ on the inner side. The four vertices of the red square lie on the arc; they were computed exactly for this polygon. The dashed circles have the radii $r_0$ and $r_3$.
+For legibility the arc makes fewer turns than the theorem asks for.}\label{fig:main}
+\end{figure}
+
+\paragraph{Idea of the proof.} In a square the sums of the squared distances of opposite vertices from $c$ are equal (the British flag theorem):
+\begin{equation}\label{eq:flag}
+|z_0-c|^2+|z_2-c|^2=|z_1-c|^2+|z_3-c|^2 .
+\end{equation}
+Conversely, four squared distances with this relation that do not differ too much determine a square up to a rotation about $c$ (Lemma~\ref{lem:sq}). Thus we need four points on the path whose arguments are those of the vertices of a square, roughly $\psi$, $\psi+\frac14$, $\psi+\frac12$, $\psi+\frac34$,
+up to integers, and whose squared distances satisfy \eqref{eq:flag}. We are free to choose the integers. We choose them such that the four points are more than $2\tau$ turns apart along the path, in the order $z_2,z_1,z_3,z_0$. Now we let $\psi$ increase, so that the four points move along the path (Figure~\ref{fig:lift}). At the beginning
+only the first of them, $z_2$, has left $A$, at the end only the last one, $z_0$, and the vertex outside $A$ decides the sign of $|z_0-c|^2-|z_1-c|^2+|z_2-c|^2-|z_3-c|^2$. If the path leaves $A$ on different sides, the two signs are different. So the sum vanishes somewhere in between, and there is the square. If the path
+leaves $A$ on the same side, the order $z_2,z_3,z_0,z_1$ does it. The four points do not in general depend continuously on $\psi$, since the argument need not be monotone along the path; the theorem of Poincar\'e and Miranda takes care of this.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line join=round,line cap=round]
+\fill[discC!13] (-0.173,-0.800) rectangle (11.550,0.800);
+\draw[discC] (-0.173,-0.800)--(11.550,-0.800) (-0.173,0.800)--(11.550,0.800);
+\draw[gray,densely dashed] (-0.173,-2.400)--(11.550,-2.400) (-0.173,2.400)--(11.550,2.400);
+\draw[line width=.7pt] (0.157,2.396)--(0.180,2.296)--(0.204,2.216)--(0.206,2.120)--(0.209,2.026)--(0.226,1.926)
+--(0.244,1.838)--(0.235,1.744)--(0.226,1.654)--(0.231,1.558)--(0.236,1.465)--(0.255,1.367)
+--(0.274,1.281)--(0.280,1.186)--(0.287,1.093)--(0.287,0.999)--(0.288,0.906)--(0.303,0.806)
+--(0.318,0.713)--(0.355,0.720)--(0.392,0.762)--(0.428,0.704)--(0.465,0.679)--(0.502,0.607)
+--(0.540,0.571)--(0.567,0.628)--(0.593,0.704)--(0.640,0.609)--(0.688,0.569)--(0.721,0.611)
+--(0.754,0.681)--(0.780,0.674)--(0.805,0.684)--(0.852,0.613)--(0.899,0.596)--(0.951,0.615)
+--(1.001,0.700)--(1.026,0.657)--(1.050,0.629)--(1.092,0.597)--(1.135,0.609)--(1.154,0.653)
+--(1.174,0.707)--(1.207,0.678)--(1.241,0.678)--(1.272,0.697)--(1.302,0.739)--(1.341,0.647)
+--(1.380,0.594)--(1.435,0.553)--(1.490,0.586)--(1.514,0.615)--(1.537,0.659)--(1.564,0.616)
+--(1.591,0.591)--(1.644,0.580)--(1.697,0.639)--(1.736,0.613)--(1.774,0.624)--(1.820,0.524)
+--(1.867,0.476)--(1.890,0.503)--(1.912,0.543)--(1.942,0.589)--(1.971,0.657)--(1.998,0.628)
+--(2.025,0.618)--(2.062,0.573)--(2.099,0.562)--(2.144,0.516)--(2.190,0.520)--(2.214,0.558)
+--(2.239,0.611)--(2.285,0.511)--(2.331,0.464)--(2.366,0.480)--(2.400,0.524)--(2.431,0.555)
+--(2.461,0.608)--(2.498,0.589)--(2.535,0.603)--(2.578,0.528)--(2.621,0.500)--(2.654,0.528)
+--(2.687,0.583)--(2.721,0.489)--(2.756,0.425)--(2.781,0.495)--(2.805,0.581)--(2.847,0.538)
+--(2.889,0.538)--(2.938,0.477)--(2.987,0.474)--(3.014,0.508)--(3.040,0.560)--(3.074,0.497)
+--(3.107,0.461)--(3.152,0.500)--(3.196,0.587)--(3.239,0.524)--(3.282,0.506)--(3.305,0.490)
+--(3.328,0.486)--(3.373,0.457)--(3.417,0.475)--(3.459,0.478)--(3.501,0.524)--(3.537,0.442)
+--(3.573,0.391)--(3.606,0.434)--(3.638,0.502)--(3.661,0.446)--(3.684,0.403)--(3.723,0.373)
+--(3.762,0.379)--(3.807,0.385)--(3.851,0.437)--(3.894,0.400)--(3.936,0.404)--(3.974,0.406)
+--(4.012,0.442)--(4.025,0.435)--(4.039,0.432)--(4.070,0.418)--(4.101,0.427)--(4.156,0.389)
+--(4.211,0.420)--(4.237,0.426)--(4.263,0.449)--(4.291,0.376)--(4.319,0.323)--(4.385,0.329)
+--(4.450,0.433)--(4.472,0.397)--(4.494,0.372)--(4.531,0.383)--(4.568,0.426)--(4.580,0.424)
+--(4.593,0.425)--(4.653,0.338)--(4.713,0.334)--(4.744,0.358)--(4.774,0.402)--(4.792,0.385)
+--(4.810,0.374)--(4.872,0.312)--(4.934,0.338)--(4.957,0.358)--(4.980,0.391)--(5.005,0.357)
+--(5.030,0.338)--(5.096,0.292)--(5.162,0.345)--(5.165,0.358)--(5.167,0.371)--(5.221,0.300)
+--(5.275,0.295)--(5.327,0.269)--(5.379,0.304)--(5.384,0.301)--(5.389,0.298)--(5.440,0.263)
+--(5.492,0.287)--(5.525,0.260)--(5.559,0.257)--(5.585,0.231)--(5.612,0.221)--(5.675,0.201)
+--(5.739,0.270)--(5.763,0.203)--(5.789,0.150)--(5.736,0.120)--(5.683,0.151)--(5.661,0.121)
+--(5.639,0.101)--(5.586,0.111)--(5.535,0.179)--(5.507,0.157)--(5.479,0.152)--(5.455,0.143)
+--(5.431,0.147)--(5.384,0.078)--(5.337,0.056)--(5.297,0.073)--(5.258,0.123)--(5.230,0.125)
+--(5.203,0.143)--(5.167,0.105)--(5.130,0.095)--(5.100,0.084)--(5.069,0.093)--(5.036,0.042)
+--(5.003,0.013)--(4.951,-0.013)--(4.900,0.015)--(4.875,0.020)--(4.851,0.038)--(4.817,0.060)
+--(4.783,0.106)--(4.752,0.060)--(4.721,0.034)--(4.685,0.007)--(4.649,0.007)--(4.585,-0.007)
+--(4.522,0.062)--(4.494,0.064)--(4.466,0.083)--(4.449,0.052)--(4.431,0.026)--(4.369,0.004)
+--(4.306,0.062)--(4.264,-0.003)--(4.221,-0.031)--(4.186,-0.022)--(4.152,0.011)--(4.119,-0.012)
+--(4.086,-0.014)--(4.048,-0.045)--(4.009,-0.046)--(3.994,-0.087)--(3.978,-0.123)--(3.993,-0.164)
+--(4.008,-0.201)--(4.064,-0.177)--(4.118,-0.094)--(4.128,-0.150)--(4.139,-0.204)--(4.208,-0.156)
+--(4.274,-0.018)--(4.283,-0.090)--(4.291,-0.160)--(4.327,-0.191)--(4.364,-0.197)--(4.416,-0.201)
+--(4.468,-0.155)--(4.508,-0.152)--(4.547,-0.119)--(4.593,-0.190)--(4.640,-0.219)--(4.643,-0.186)
+--(4.647,-0.153)--(4.707,-0.204)--(4.768,-0.186)--(4.803,-0.211)--(4.838,-0.212)--(4.870,-0.193)
+--(4.902,-0.155)--(4.947,-0.189)--(4.992,-0.184)--(4.998,-0.191)--(5.003,-0.197)--(5.056,-0.254)
+--(5.109,-0.259)--(5.142,-0.269)--(5.175,-0.259)--(5.209,-0.261)--(5.243,-0.242)--(5.280,-0.241)
+--(5.317,-0.215)--(5.359,-0.280)--(5.402,-0.312)--(5.448,-0.316)--(5.494,-0.283)--(5.505,-0.240)
+--(5.516,-0.195)--(5.568,-0.257)--(5.621,-0.268)--(5.660,-0.346)--(5.701,-0.394)--(5.739,-0.329)
+--(5.776,-0.237)--(5.790,-0.242)--(5.804,-0.243)--(5.865,-0.291)--(5.927,-0.271)--(5.958,-0.308)
+--(5.989,-0.326)--(6.028,-0.341)--(6.066,-0.330)--(6.105,-0.350)--(6.145,-0.344)--(6.145,-0.310)
+--(6.146,-0.275)--(6.203,-0.331)--(6.261,-0.328)--(6.306,-0.321)--(6.350,-0.278)--(6.372,-0.325)
+--(6.395,-0.362)--(6.427,-0.385)--(6.459,-0.391)--(6.483,-0.374)--(6.507,-0.347)--(6.549,-0.334)
+--(6.590,-0.290)--(6.647,-0.318)--(6.703,-0.288)--(6.712,-0.335)--(6.721,-0.380)--(6.770,-0.417)
+--(6.819,-0.411)--(6.850,-0.425)--(6.881,-0.422)--(6.937,-0.442)--(6.993,-0.407)--(7.000,-0.373)
+--(7.005,-0.338)--(7.052,-0.387)--(7.100,-0.396)--(7.129,-0.385)--(7.157,-0.360)--(7.192,-0.379)
+--(7.228,-0.376)--(7.265,-0.428)--(7.304,-0.455)--(7.338,-0.479)--(7.372,-0.483)--(7.417,-0.499)
+--(7.462,-0.481)--(7.494,-0.494)--(7.526,-0.490)--(7.570,-0.504)--(7.615,-0.486)--(7.639,-0.481)
+--(7.663,-0.467)--(7.711,-0.508)--(7.759,-0.511)--(7.802,-0.522)--(7.845,-0.501)--(7.886,-0.434)
+--(7.926,-0.338)--(7.954,-0.379)--(7.982,-0.407)--(8.004,-0.519)--(8.027,-0.620)--(8.078,-0.574)
+--(8.128,-0.486)--(8.169,-0.507)--(8.210,-0.501)--(8.225,-0.483)--(8.239,-0.462)--(8.288,-0.483)
+--(8.336,-0.465)--(8.357,-0.497)--(8.378,-0.521)--(8.443,-0.520)--(8.508,-0.448)--(8.522,-0.488)
+--(8.536,-0.525)--(8.593,-0.583)--(8.650,-0.588)--(8.687,-0.537)--(8.724,-0.464)--(8.745,-0.474)
+--(8.765,-0.477)--(8.817,-0.512)--(8.869,-0.501)--(8.905,-0.491)--(8.941,-0.459)--(8.948,-0.533)
+--(8.956,-0.605)--(8.997,-0.616)--(9.038,-0.601)--(9.062,-0.570)--(9.085,-0.531)--(9.121,-0.567)
+--(9.157,-0.583)--(9.206,-0.560)--(9.254,-0.498)--(9.310,-0.543)--(9.366,-0.537)--(9.401,-0.567)
+--(9.436,-0.576)--(9.442,-0.584)--(9.448,-0.591)--(9.502,-0.645)--(9.557,-0.652)--(9.576,-0.633)
+--(9.596,-0.609)--(9.638,-0.628)--(9.680,-0.619)--(9.736,-0.667)--(9.794,-0.665)--(9.802,-0.611)
+--(9.810,-0.555)--(9.864,-0.544)--(9.917,-0.486)--(9.964,-0.606)--(10.014,-0.686)--(10.022,-0.671)
+--(10.030,-0.655)--(10.077,-0.730)--(10.126,-0.769)--(10.173,-0.724)--(10.218,-0.646)--(10.242,-0.674)
+--(10.267,-0.693)--(10.308,-0.658)--(10.348,-0.597)--(10.382,-0.632)--(10.416,-0.649)--(10.456,-0.693)
+--(10.497,-0.712)--(10.508,-0.656)--(10.520,-0.598)--(10.561,-0.678)--(10.603,-0.730)--(10.634,-0.751)
+--(10.665,-0.758)--(10.705,-0.739)--(10.744,-0.696)--(10.799,-0.721)--(10.853,-0.701)--(10.881,-0.743)
+--(10.910,-0.773)--(10.930,-0.710)--(10.949,-0.640)--(10.994,-0.696)--(11.039,-0.720)--(11.060,-0.829)
+--(11.081,-0.929)--(11.075,-1.037)--(11.068,-1.141)--(11.089,-1.249)--(11.112,-1.349)--(11.127,-1.458)
+--(11.143,-1.561)--(11.153,-1.668)--(11.164,-1.769)--(11.167,-1.877)--(11.170,-1.980)--(11.183,-2.090)
+--(11.199,-2.191)--(11.208,-2.301)--(11.220,-2.400);
+\draw[sqC,thin] (9.941,-0.553)--(9.941,-2.520) node[below] {$z_0$};
+\fill[sqC] (9.941,-0.553) circle (2pt);
+\draw[sqC,thin] (4.176,0.392)--(4.176,-2.520) node[below] {$z_1$};
+\fill[sqC] (4.176,0.392) circle (2pt);
+\draw[sqC,thin] (1.618,0.577)--(1.618,-2.520) node[below] {$z_2$};
+\fill[sqC] (1.618,0.577) circle (2pt);
+\draw[sqC,thin] (5.718,-0.368)--(5.718,-2.520) node[below] {$z_3$};
+\fill[sqC] (5.718,-0.368) circle (2pt);
+\node[left] at (-0.173,2.400) {\small $|z-c|=r_3$};
+\node[left] at (-0.173,-2.400) {\small $|z-c|=r_0$};
+\node[left,discC] at (-0.173,0) {\small $A$};
+\draw[<->,gray] (6.765,2.600)--(10.065,2.600) node[midway,above,black] {\small one turn};
+\end{tikzpicture}
+\caption{The arc of Figure~\ref{fig:main} in other coordinates: the argument about $c$ (horizontal, in turns) and $|z-c|^2$ (vertical). The strip is $A$. The vertices of the square come in the order $z_2,z_1,z_3,z_0$, and the heights of $z_0$ and $z_2$ have the same sum as those of $z_1$ and $z_3$. If the four points move to the left, $z_2$ is the first one to leave the strip,
+upwards; if they move to the right, $z_0$ is the first one, downwards.}\label{fig:lift}
+\end{figure}
+
+\subsection{What cannot be left out}
+
+The first and the last part of the path must be short in comparison with the middle part. The curve $r^2=\alpha-\beta\theta$ contains no square, however often it winds (Proposition~\ref{prop:linear}; Figure~\ref{fig:lin}). It makes the same number of turns in every annulus of the same area. So $K(1+\tau)$
+cannot be replaced by a function that grows more slowly than $\tau$. Moreover, it is the net change of the argument that counts, and not its oscillation. By an example of Z.~Yu \cite{yu-annulus}, an arc that winds as often as we like in $A$ and then unwinds need not contain a square (Proposition~\ref{prop:yu}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.65]
+\fill[discC!13,even odd rule] (0,0) circle ({sqrt(1.6)}) (0,0) circle (1);
+\draw[discC] (0,0) circle ({sqrt(1.6)}) (0,0) circle (1);
+\draw[gray,densely dashed] (0,0) circle ({sqrt(0.4)}) (0,0) circle ({sqrt(2.2)});
+\draw[line width=.8pt] plot[domain=0:9,samples=700,smooth] ({sqrt(2.2-0.2*\x)*cos(360*\x)},{sqrt(2.2-0.2*\x)*sin(360*\x)});
+\fill (0,0) circle (.7pt) node[below right] {$c$};
+\end{tikzpicture}
+\caption{The curve $r^2=\alpha-\beta\theta$ contains no square (Proposition~\ref{prop:linear}). It makes the same number of turns, here three, in $A$ (blue) and in each of the two neighbouring annuli of the same area.}\label{fig:lin}
+\end{figure}
+
+\subsection{Three further results}
+
+If an arc contains no square, then Theorem~\ref{thm:A} shows that its winding in a thin annulus continues outside. For $t>0$ let
+\[
+A(t)=\bigl\{z:\bigl||z-c|^2-r^2\bigr|\le t\bigr\}.
+\]
+A \emph{component of $\gamma$ in $A(t)$} is the restriction of the path $\gamma$ to a component of the set of times at which it is in $A(t)$.
+
+\begin{mainthm}\label{thm:B}
+There are absolute constants $\kappa>0$ and $n_0$ with the following property. Let $\gamma$ be a path that avoids $c$ and contains no square. Let $0<3\varepsilon<r^2$, and let the end points of $\gamma$ lie outside $A(3\varepsilon)$. Let $C$ be a component of $\gamma$ in $A(\varepsilon)$, and let $C'\supset C$ be the component of $\gamma$ in $A(3\varepsilon)$ that contains it.
+Suppose that the net change of the argument along $C$ is $n$ turns, with $|n|\ge n_0$. Then at least one of the following holds:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item the net change along $C'$ has the same sign and is at least $(1+\kappa)|n|$ turns in absolute value;
+\item the argument turns back by $\kappa|n|$ turns: there are three successive points of $C'$ such that the argument at the second one is greater than at the two others by at least $\kappa|n|$ turns, or smaller than at the two others by at least $\kappa|n|$ turns.
+\end{enumerate}
+\end{mainthm}
+
+So if an arc contains no square and does not turn back by a fixed share of its turns, then the number of its turns grows at least like a power of the width of the annulus. For arcs with a monotone argument this gives an upper bound for the number of turns in a thin annulus (Corollary~\ref{cor:monotone}).
+
+The next theorem is about closed curves. The \emph{oscillation} of the argument along an arc is its maximum minus its minimum. No condition on the ends is needed here.
+
+\begin{mainthm}\label{thm:C}
+Let $J$ be a closed curve that contains no square; it may cross itself. For every $R>0$ there is a number $M$, which depends only on $J$ and $R$, with the following property. Let $0<r_2<r_1<R$. Then there is an $\eta>0$, which depends only on $r_1$, $r_2$ and $R$, such that for every point $c$ for which $J$ does not lie in the open
+disc of radius $R$ about $c$, the two annuli
+\[
+\bigl||z-c|-r_1\bigr|\le\eta\qquad\text{and}\qquad\bigl||z-c|-r_2\bigr|\le\eta
+\]
+do not both contain a sub-arc of $J$ along which the argument about $c$ has an oscillation of
+\[
+2\log_2\frac{R^2}{r_1^2-r_2^2}+M
+\]
+turns or more.
+\end{mainthm}
+
+The point is the size of the bound. For fixed radii every closed curve has some bound of this kind, because it is uniformly continuous. But in annuli whose radii tend to $0$ a general curve can wind as often as one likes. If it contains no square and $r_1=2r_2$, say, then the oscillation is less than $4\log_2\frac1{r_2}+M'$ turns along every sub-arc in one of the two annuli, where $M'$ depends only on $J$ and $R$.
+
+In these theorems the four vertices lie on one curve. For four different arcs it depends on whether they wind at comparable distances from $c$. If they wind in the same annulus by nearly the same number of turns, and their ends are short, the proof of Theorem~\ref{thm:A} gives a square with one vertex on each arc (Proposition~\ref{prop:fourgood}). If they wind at very different distances, there need not be such a square.
+
+\begin{mainthm}\label{thm:D}
+Let $N_{j,n}$ be arbitrary integers, for $j=0,1,2,3$ and $n=0,1,2,\dots$ There are four simple arcs $\gamma_0,\gamma_1,\gamma_2,\gamma_3$ that start at $0$, and radii $\rho_{j,n}$ with $\rho_{j,n}\to0$ for $n\to\infty$, such that
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item the distance from $0$ is strictly increasing along each arc, and in the annulus $\rho_{j,n}\le|z|\le2\rho_{j,n}$ the arc $\gamma_j$ makes exactly $N_{j,n}$ turns about $0$, counted with sign;
+\item there is no square that has one vertex on each of the four arcs, in any order.
+\end{enumerate}
+\end{mainthm}
+
+\subsection{Relation to earlier work}\label{sec:related}
+
+\paragraph{Method.} The method is not new. Identity \eqref{eq:flag} was used for squares on spirals by K.~Fabian \cite{fabian}. Its combination with a degree argument in a box of parameters, in which the arguments of the four vertices are prescribed, is in the notes of zzstoatzz \cite[Lemma~1, Proposition~2]{zz}, in the paper of Lin \cite{lin} and
+in the Lean files of Yu \cite{yu-lean}. We did not find the statements of Theorems \ref{thm:A}--\ref{thm:D} in the literature, but the search was limited and the field moves fast.
+
+\paragraph{Arcs near one annulus.} C.~Lin (26 December 2026) and Z.~Yu (26--27 December 2026) found, at the same time as this paper was written, other conditions under which an arc that winds near a thin annulus contains a square. Both have proofs in Lean. Neither their theorems nor Theorem~\ref{thm:A} contain each other.
+
+Lin \cite[Theorem~1.2]{lin} considers a path that crosses a thin annulus such that at \emph{every} point the argument is a non-decreasing function $f(|z-c|^2)$ up to an error that is a fixed share of the change of $f$ in the annulus. Call an annulus good if this change is large there, and smaller by a fixed factor in the next larger annulus.
+If the largest one of sufficiently many successive annuli is good, and if such a path, with the same $f$, is given in each good one among them, then one of these paths contains a square. Here the turns may be spread over the whole width of the annulus, and over its neighbours. An example is a path along which the argument is $-|z|^{-2}$. Theorem~\ref{thm:A} says nothing about it, since each annulus contains at least as many turns as the next larger one of the same area. On the other hand, in
+Theorem~\ref{thm:A} the argument need not be close to a function of the distance.
+
+Yu has two theorems \cite{yu-lean}. In \texttt{radial\_winding} the arc is a graph $\sqrt x\,e^{if(x)}$, $0<x\le2+2h$, with $0<h\le\frac1{100}$, $|f(1)|\ge70$ and $|f|\le\frac14$ on $[1+h,2+2h]$. In \texttt{passages\_square} the set contains two pairs of paths, one pair in each of two neighbouring thin annuli. Each of these paths turns by more than one turn, and of the two paths of a pair one
+is closer to the centre than the other at all its points; moreover there is a path from the outer circle of the outer annulus to twice the squared radius that stays in the sector $|\arg z|\le45^\circ$ and satisfies a condition on its slope, and a path from the centre to the circle $|z|^2=2t-q$, where $t\le|z|^2\le q$ is the outer annulus. The squared radii of the annuli differ by at most $1\%$. In both theorems only the outer end must be short, and the inner one is arbitrary. In this respect they cover arcs that Theorem~\ref{thm:A} does not cover. An example is
+the graph with $f(x)=70\max(0,1+h-x)/h$: for every annulus about $0$ the next smaller one of the same area contains at least as many turns, so the last part is never short enough. (Lemma~\ref{lem:fourth} with $n=2$ gives a square on this arc too: with $b=4\pi h/70$ take $\gamma_1$ where $0\le1+h-|z|^2\le b$, $\gamma_2$ where $2b\le1+h-|z|^2\le3b$, and $\gamma_0$ in the radial part.) In exchange Theorem~\ref{thm:A} needs neither a graph nor parts that are ordered by their distance from $c$, and nothing outside the two neighbouring annuli.
+
+The following arc is covered by Theorem~\ref{thm:A} and not by the theorems of Lin and Yu, if we use them with the same centre. Along the middle part let the argument $\theta$ increase from $0$ to $n$ turns, with
+\begin{equation}\label{eq:wave}
+|z|^2=1+\tfrac b2+\tfrac b4\cos(6\pi\theta)-\tfrac{b}{8n}\theta ,
+\end{equation}
+where $n\ge8$ is an integer and $0<b<1$, and let the first and the last part be radial, outwards at the beginning and inwards at the end. This is a simple arc, since after each full turn it runs a little closer to $0$. Two parts that make more than one turn each are never ordered by their distance from $0$, because their ranges of $|z|$ overlap.
+And points of the arc with the same distance from $0$ have arguments that are spread over almost $n$ turns, so the argument is not close to a function of the distance.
+
+\paragraph{Monotone spirals.} If the distance from $c$ decreases monotonically along a spiral that winds infinitely often, and if the spiral sweeps an infinite area, then it contains squares near its end. This was first proved, as far as we know, by zzstoatzz \cite[Theorem~5]{zz} (10 October 2026). Our paper \cite{p-spirals} (3 December 2026) has the same result and a first one for rectangles.
+V.~Jandhyala \cite[Theorem~1.5]{jandhyala} (13 December 2026) proved more: rectangles of every shape, unless the distance decreases exponentially. For monotone spirals the present paper adds nothing.
+
+\paragraph{Closed curves.} Matschke proved that a closed curve in the annulus $1\le|z|\le1+\sqrt2$ that winds once around it contains a square \cite[Theorem~1.3]{matschke}. There the curve closes up after one turn. Here the arc need not close up, and the square is found from the number of turns. If a Jordan curve is so close to a
+$C^2$ curve that the distance is small in comparison with the radii of curvature, then it contains a square by a theorem of Chambers \cite{chambers}. So if a $C^2$ Jordan curve is changed in a very small part only, there is a square, whatever the new part looks like. The theorems above are not a way to find some square on such a curve. They find one on a given arc, at the place where it winds.
+
+\paragraph{Organisation.} Section~\ref{sec:lemmas} contains two lemmas, and Section~\ref{sec:A} the proof of Theorem~\ref{thm:A}. Section~\ref{sec:limits} contains the examples without squares. Theorems \ref{thm:B}, \ref{thm:C} and \ref{thm:D} are proved in Sections \ref{sec:next}, \ref{sec:two} and \ref{sec:four}. Section~\ref{sec:lean} says which statements have been checked
+in Lean.
+
+\section{Two lemmas}\label{sec:lemmas}
+
+A \emph{box} is a product $Q=\prod_{i=1}^n[a_i,b_i]$ with $a_i<b_i$. The theorem of Poincar\'e and Miranda \cite{miranda,kulpa} says: if
+$f_1,\dots,f_n$ are continuous on $Q$ and, for each $i$, $f_i\le0$ on the face $\{x_i=a_i\}$ and $f_i\ge0$ on the face $\{x_i=b_i\}$, then the $f_i$ have a common
+zero. We need a version in which the last function has the right signs only where the others vanish. The device in its proof is also in \cite[Lemma~14.1]{jandhyala}.
+
+\begin{lemma}\label{lem:pm}
+Let $f_1,\dots,f_n$ be continuous on $Q$. For $i<n$ let $f_i\le0$ on $\{x_i=a_i\}$ and $f_i\ge0$ on $\{x_i=b_i\}$. Let $Z$ be the set of common zeros of $f_1,\dots,f_{n-1}$, and let
+$f_n<0$ on $Z\cap\{x_n=a_n\}$ and $f_n>0$ on $Z\cap\{x_n=b_n\}$. Then $f_1,\dots,f_n$ have a common zero.
+\end{lemma}
+
+\begin{proof}
+Put $\sigma=|f_1|+\dots+|f_{n-1}|$, and let $\lambda$ be the affine function of $x_n$ that is $-1$ for $x_n=a_n$ and $1$ for $x_n=b_n$. On the face $\{x_n=a_n\}$ the set $\{f_n\ge0\}$ is compact and
+does not meet $Z$, so $\sigma$ has a positive lower bound on it. Hence $f_n-N\sigma\le0$ on the whole face if $N$ is large. In the same way $f_n+N\sigma\ge0$ on
+$\{x_n=b_n\}$ if $N$ is large. So the theorem of Poincar\'e and Miranda applies to $f_1,\dots,f_{n-1}$ and $f_n+N\lambda\sigma$. At a common zero $\sigma=0$, and so $f_n=0$.
+\end{proof}
+
+We write the vertices of a square in the form
+\[
+z_k=m+i^kd\qquad(k=0,1,2,3),\qquad m,d\in\C,\ d\ne0 .
+\]
+So $m$ is the centre, $|d|$ is the radius of the circumscribed circle, and the side is $\sqrt2\,|d|$. From now on all angles are measured in turns: the point $re^{2\pi it}$, $r>0$, has the
+argument $t$, and $t$ is determined up to an integer.
+
+For every square $|z_0|^2+|z_2|^2=|z_1|^2+|z_3|^2$, since both sides are $2|m|^2+2|d|^2$. The next lemma is a converse. It says which squares have prescribed distances from
+the point $0$, and in which directions their vertices are seen from there. It is \cite[Lemma~1]{zz}; we give the proof for completeness.
+
+\begin{lemma}\label{lem:sq}
+Let $x=(x_0,x_1,x_2,x_3)$ be positive numbers with
+\begin{equation}\label{eq:cond}
+x_0+x_2=x_1+x_3\qquad\text{and}\qquad(x_1-x_3)^2<4x_0x_2 .
+\end{equation}
+Then for every $\psi\in\R$ there is a square $z_k=m+i^kd$ with $|m|<|d|$ such that
+\[
+|z_k|^2=x_k,\qquad z_k\text{ has the argument }\ \psi+\tfrac k4+\omega_k(x)\qquad(k=0,1,2,3).
+\]
+Here $\omega_k$ is a continuous function on the set of all $x$ with \eqref{eq:cond}, it does not depend on $\psi$, and $|\omega_k|<\frac14$. Moreover $|m|^2+|d|^2=\frac12(x_1+x_3)$.
+\end{lemma}
+
+\begin{proof}
+Let $s=\frac12(x_1+x_3)=\frac12(x_0+x_2)$ and $p=\frac14\bigl((x_0-x_2)+i(x_1-x_3)\bigr)$. Then
+\[
+4s^2-16|p|^2=(x_0+x_2)^2-(x_0-x_2)^2-(x_1-x_3)^2=4x_0x_2-(x_1-x_3)^2>0,
+\]
+so $s>2|p|$. Let $D>D'\ge0$ be the roots of $X^2-sX+|p|^2$. They depend continuously on $x$; $D+D'=s$ and $DD'=|p|^2$. Put $q=p/D$; then $|q|^2=D'/D<1$. Let
+$d=\sqrt D\,e^{2\pi i\psi}$ and $m=qd$. Then $|m|<|d|$, $|m|^2+|d|^2=D(|q|^2+1)=s$, and
+\[
+z_k=i^kd\,u_k,\qquad u_k=1+(-i)^kq .
+\]
+We have $|z_k|^2=D|u_k|^2=D(1+|q|^2)+2D\re\bigl((-i)^kq\bigr)=s+2\re\bigl((-i)^kp\bigr)$. For $k=0,2$ this is $s\pm\frac12(x_0-x_2)$, and for $k=1,3$ it is $s\pm\frac12(x_1-x_3)$, that is, $x_k$ in all four
+cases. As $|q|<1$, we have $\re u_k>0$. So $u_k$ has an argument $\omega_k\in(-\frac14,\frac14)$, which depends continuously on $x$.
+\end{proof}
+
+By the first equation the inequality in \eqref{eq:cond} is the same as $(x_0-x_2)^2+(x_1-x_3)^2<(x_0+x_2)^2$. So \eqref{eq:cond} does not change if $x_0,x_1,x_2,x_3$ are permuted cyclically.
+
+\section{Proof of Theorem~\ref{thm:A}}\label{sec:A}
+
+We prove the theorem with $K=8$.
+
+\paragraph{Normalisation.} Let $c=0$ and $r_1=1$, and let $r_2^2=1+b$. By the hypothesis on the areas $0<b<1$, and
+\[
+r_0^2=1-b,\qquad r_3^2=1+2b .
+\]
+For a point $z$ let $y=\frac2b\bigl(|z|^2-1-\frac b2\bigr)$. Then $A$ is the annulus $|y|\le1$, and the circles $|z|=r_0$ and $|z|=r_3$ are given by $y=-3$ and $y=3$. We write
+\[
+X(y)=1+\tfrac b2(1+y)
+\]
+for the value of $|z|^2$ that belongs to $y$. Let $\gamma\colon[0,1]\to\C\setminus\{0\}$ be the path, $\Theta\colon[0,1]\to\R$ a continuous argument along $\gamma$ (in turns), and $y(s)$ the value of $y$ at $\gamma(s)$. Let the middle part
+of $\gamma$ begin at the argument $a$ and end at the argument $a'$. After a reflection, if necessary,
+\[
+a'-a\ge8(1+\tau)>8\tau+5 .
+\]
+Here is all that we shall use about $\gamma$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $|y(0)|=|y(1)|=3$, and $|\Theta(0)-a|\le\tau$, $|\Theta(1)-a'|\le\tau$;
+\item if $|y(s)|>1$, then $|\Theta(s)-a|\le\tau$ or $|\Theta(s)-a'|\le\tau$.
+\end{enumerate}
+
+\paragraph{Step 1: levels.} Let $W\subset\R^4$ be the set of all $x$ with $x_0+x_2=x_1+x_3$ of which at least three coordinates lie in $[1,1+b]$. The remaining one then lies in $[1-b,1+2b]$, so $W$ is
+compact. We claim that \eqref{eq:cond} holds on $W$. As it is invariant under cyclic permutations, let $x_0$ be the remaining coordinate, and let $x_1=1+u$, $x_3=1+v$. Then $x_2\ge1$ and
+\[
+x_0=1+u+v-(x_2-1)\ge1-b+u+v>u+v\ge|u-v|\ge(u-v)^2,
+\]
+the last step because $|u-v|\le b<1$. Hence $4x_0x_2>(u-v)^2=(x_1-x_3)^2$. This proves the claim.
+
+So the functions $\omega_k$ of Lemma~\ref{lem:sq} are defined on $W$, and by compactness $|\omega_k|\le\omega^*$ there for some $\omega^*<\frac14$. By Tietze's theorem we can extend them from $W$ to continuous functions
+$\hat\omega_k$ on $\R^4$ with $|\hat\omega_k|\le\omega^*$. Put
+\[
+\delta=\tfrac12-2\omega^*>0 .
+\]
+
+\paragraph{Step 2: made-up ends.} We extend the two functions $\Theta$ and $y$ from $[0,1]$ to $\R$ by
+\begin{align*}
+\Theta(s)&=\Theta(0)+s,&y(s)&=y(0)\,M^{-s}&&(s<0),\\
+\Theta(s)&=\Theta(1)+s-1,&y(s)&=y(1)\,M^{s-1}&&(s>1).
+\end{align*}
+Here $M$ is a constant with $M^\delta>3$ and $M^\delta>\max_{[0,1]}|y|$. These ends are not part of the path; we only need them for the signs on the boundary of a box. On them $|y|>3$, and $|y|$ grows by at least the factor $M^\delta$ whenever the argument moves outwards by
+$\delta$.
+
+\paragraph{Step 3: the equations.} We choose integers $n_0,\dots,n_3$ and put $\tau_k(\psi)=\psi+\frac k4+n_k$, such that the numbers $\tau_k(\psi)$, in increasing order, are
+\begin{equation}\label{eq:order}
+\begin{aligned}
+&\tau_2<\tau_1<\tau_3<\tau_0&&\text{if }y(0)\text{ and }y(1)\text{ have different signs},\\
+&\tau_2<\tau_3<\tau_0<\tau_1&&\text{if they have the same sign},
+\end{aligned}
+\end{equation}
+and the three gaps between neighbours lie in $[2\tau+\frac12,2\tau+\frac32)$. This is possible for every order, because each gap is prescribed modulo $1$ and nothing else. For
+$(\psi,s_0,s_1,s_2,s_3)\in\R^5$ let
+\[
+y_k=y(s_k),\qquad x=\bigl(X(y_0),X(y_1),X(y_2),X(y_3)\bigr),
+\]
+\[
+f_k=\Theta(s_k)-\tau_k(\psi)-\hat\omega_k(x)\quad(k=0,1,2,3),\qquad S=y_0-y_1+y_2-y_3 .
+\]
+Suppose for a moment that all $s_k\in[0,1]$, that $x\in W$, and that all five functions vanish. Then $x_k=|\gamma(s_k)|^2$, and by Lemma~\ref{lem:sq} the points $\gamma(s_k)$ are the vertices of a square. We shall find such a point.
+
+At a common zero of $f_0,\dots,f_3$ the arguments of two vertices satisfy, for $k\ne l$,
+\begin{equation}\label{eq:gaps}
+2\tau+\delta\le|\Theta(s_k)-\Theta(s_l)|<6\tau+5 .
+\end{equation}
+Indeed, the numbers $\tau_k(\psi)$ differ by at least $2\tau+\frac12$ and by less than $6\tau+\frac92$, and the terms $\hat\omega_k$ change this by at most $2\omega^*=\frac12-\delta$.
+
+\paragraph{Step 4: no vertex on a made-up end.} \emph{Let $f_0=\dots=f_3=0$ at a point for which some $s_k$ lies outside $[0,1]$. Among these $k$ choose one with the largest $|y_k|$. Then $|y_l|<\frac13|y_k|$ for all $l\ne k$. So $S\neq0$, and $S$ has the
+sign of $(-1)^ky_k$.}
+
+We may assume that $s_k<0$; the case $s_k>1$ is the mirror image. Let $\Theta(s_k)=\Theta(0)-u$ with $u>0$, so that $|y_k|=3M^u>3$. Let $l\ne k$.
+\begin{itemize}
+\item \emph{$s_l<0$.} By the choice of $k$ and by \eqref{eq:gaps}, $\Theta(s_l)\ge\Theta(s_k)+\delta$. So $|y_l|\le M^{-\delta}|y_k|<\frac13|y_k|$.
+\item \emph{$s_l>1$, or $s_l\in[0,1]$, $|y_l|>1$ and $|\Theta(s_l)-a'|\le\tau$.} Then $\Theta(s_l)\ge a'-\tau$ by (i), while $\Theta(s_k)<\Theta(0)\le a+\tau$. The difference is more than $a'-a-2\tau>6\tau+5$, which contradicts \eqref{eq:gaps}.
+\item \emph{$s_l\in[0,1]$, $|y_l|>1$ and $|\Theta(s_l)-a|\le\tau$.} If $\Theta(s_l)<\Theta(s_k)$, then $\Theta(s_l)\le\Theta(s_k)-2\tau-\delta<a+\tau-2\tau-\delta<a-\tau$, a contradiction. So
+$\Theta(s_l)\ge\Theta(0)-u+2\tau+\delta$. As $\Theta(s_l)\le a+\tau$ and $\Theta(0)\ge a-\tau$, we get $u\ge\delta$. Hence $|y_k|\ge3M^\delta>3|y_l|$.
+\item \emph{$s_l\in[0,1]$ and $|y_l|\le1$.} Then $|y_l|\le1<\frac13|y_k|$.
+\end{itemize}
+By (ii) there are no other cases. This proves Step~4.
+
+\paragraph{Step 5: a common zero.} The functions $\tau_k(\psi)+\hat\omega_k$ tend to $-\infty$ with $\psi$, uniformly in $s_0,\dots,s_3$. So there is a $\psi_-$ such that at every zero of $f_0,\dots,f_3$ with $\psi=\psi_-$ all $\Theta(s_k)$ are less than
+$\min_{[0,1]}\Theta$. Then all $s_k<0$. The vertex $z_2$ comes first in both orders \eqref{eq:order}, so by \eqref{eq:gaps} it has the smallest argument and the largest $|y_k|$. By Step~4, $S$ has the sign of $y_2$, which is the sign of $y(0)$. In the same way there is a $\psi_+>\psi_-$ such that
+at every zero with $\psi=\psi_+$ all $s_k>1$. Now the last vertex in the order decides. If $y(1)$ has another sign than $y(0)$, this is $z_0$, and $S$ has the sign of $y(1)$. If the signs of $y(0)$ and $y(1)$ are equal, it is
+$z_1$, and $S$ has the sign of $-y(1)$. In both cases \emph{the sign of $S$ at the zeros with $\psi=\psi_+$ is opposite to the sign at the zeros with $\psi=\psi_-$}.
+
+For $\psi_-\le\psi\le\psi_+$ the numbers $\tau_k(\psi)+\hat\omega_k$ are bounded, and $\Theta(s)\to\pm\infty$ for $s\to\pm\infty$. So there is an $L>1$ such that $f_k<0$ for $s_k=-L$ and $f_k>0$ for $s_k=L$. We apply Lemma~\ref{lem:pm} to
+$f_0,\dots,f_3$ and to $S$ or $-S$ on the box $[-L,L]^4\times[\psi_-,\psi_+]$, with $\psi$ as the last coordinate. There is a point at which $f_0=f_1=f_2=f_3=S=0$.
+
+\paragraph{Step 6: the square.} By Step~4 all $s_k$ of this point lie in $[0,1]$. At most one of the points $\gamma(s_k)$ is outside $A$: by (ii) two such points would have arguments that differ by at most $2\tau$, or by at least
+$a'-a-2\tau>6\tau+5$, and both contradict \eqref{eq:gaps}. As $S=0$ means $x_0+x_2=x_1+x_3$, we have $x\in W$. So $\hat\omega_k(x)=\omega_k(x)$, and the four points $\gamma(s_k)$ are the vertices of a square with $|m|<|d|$; that is, $c$ lies inside the circumscribed
+circle. At least three vertices lie in $A$, so one of the pairs $x_0,x_2$ and $x_1,x_3$ consists of numbers $\ge1$. Hence $|m|^2+|d|^2\ge1$, and with $|m|<|d|$ we get $2|d|^2>1$: the side is greater than
+$1=r_1$.\qed
+
+\begin{remark}[Constants]\label{rem:const}
+The proof uses only $a'-a\ge8\tau+5$. So $8\tau+5$ turns are enough, and we did not try to optimise this number. Moreover, the parts need not be separated exactly: the proof uses (i) and (ii) only. So the middle part may leave $A$ near its ends, as long as
+the argument stays there within $\tau$ turns of its value at one of the two ends.
+\end{remark}
+
+\begin{remark}[The same circle or different circles]\label{rem:sides}
+The two ends of the path may lie on the same circle, say on $|z-c|=r_3$. This is a statement on paths that cross themselves. An example is a path that comes in radially from the outer circle, then
+winds $n$ times around $c$ in $A$ on a spiral with decreasing radius, and goes out radially, across its own turns. For simple paths the case is not needed. To see this, start the
+path at its last point on one of the two circles before the middle part, and end it at the first such point after the middle part. This only shortens the first and the last part. Now the path runs between the two circles. If
+both ends lie on the same circle, then together with each of the two arcs of this circle between them it forms a Jordan curve. The winding numbers of the two Jordan curves about $c$ differ by $1$ and belong to $\{-1,0,1\}$. So the net change of the
+argument along the path is less than one turn, and along the middle part it is less than $1+2\tau$ turns, too few for Theorem~\ref{thm:A}. If the ends lie on different circles after the shortening, then we are in the other case of the theorem, even if they were on the same circle before. So for simple paths the case of the same circle can be left out of Theorem~\ref{thm:A} without loss.
+We keep the general form because it costs nothing in the proof, and because Theorem~\ref{thm:B} then holds for all paths.
+\end{remark}
+
+\section{What cannot be left out}\label{sec:limits}
+
+\subsection{The ends must be short}
+
+The following fact is known; see \cite[Theorem~C\,(b)]{p-nosquare} and \cite{zz}. It shows that the number of turns in Theorem~\ref{thm:A} must grow at least linearly with $\tau$.
+
+\begin{proposition}\label{prop:linear}
+Let $\alpha,\beta\in\R$, $\beta\ne0$. The curve $r^2=\alpha-\beta\theta$, that is, the set of all $\sqrt{\alpha-\beta\theta}\,e^{2\pi i\theta}$ with $\alpha-\beta\theta>0$, does not contain the four vertices of a square.
+\end{proposition}
+
+\begin{proof}
+Let $z_k=m+i^kd$ be the vertices of a square, and let $\theta_k$ be the parameter of $z_k$. From $|z_0|^2+|z_2|^2=|z_1|^2+|z_3|^2$ we get $\theta_0+\theta_2=\theta_1+\theta_3$. So $z_0z_2\,\overline{z_1z_3}$ is real. But
+$z_0z_2=m^2-d^2$ and $z_1z_3=m^2+d^2$, and so
+\[
+0=\im\bigl((m^2-d^2)\,\overline{(m^2+d^2)}\bigr)=2\im(m^2\bar d^2)=4\re(m\bar d)\im(m\bar d).
+\]
+Now $|z_0|^2-|z_2|^2=4\re(m\bar d)$ and $|z_1|^2-|z_3|^2=4\im(m\bar d)$. Hence two opposite vertices have the same distance from $0$, so the same parameter, and they coincide. This is a contradiction.
+\end{proof}
+
+On this curve $|z|^2$ is a linear function of the argument. If $A$ and its two neighbours in Theorem~\ref{thm:A} have the area $\pi\beta n$ each, then the curve makes exactly $n$ turns in each of the three annuli. So there are paths without a square whose middle part makes
+$n$ turns and whose first and last parts have $\tau=n$, for every $n$. The number $K(1+\tau)$ cannot be replaced by any function $g(\tau)\le\tau$.
+
+\subsection{It is the net change that counts}
+
+The next example is due to Z.~Yu \cite{yu-annulus}. An arc that winds many times in a very thin annulus and then unwinds need not contain a square. So in Theorem~\ref{thm:A} the net change of the argument cannot be replaced by its oscillation (maximum minus minimum), and even less by its
+total variation. The proof given here has the same structure as Yu's and differs from it in the details.
+
+\begin{proposition}[Yu]\label{prop:yu}
+Let $h,\eta>0$ and $h+\eta\le e^{-100}$. For $0\le q\le h$ let $L(q)=\log\frac1{q+\eta}$ and $F(q)=\log L(q)-\log L(h)$. The arc
+\[
+z(u)=\sqrt{1+u}\;e^{iF(|u|)}\qquad(-h\le u\le h)
+\]
+does not contain the four vertices of a square.
+\end{proposition}
+
+Here the argument is $F(|u|)$ \emph{radians}. It grows from $0$ to $F(0)$ and then falls back to $0$, and for fixed $h$ the number $F(0)$ tends to infinity as $\eta\to0$. Let $A$ be the annulus $\bigl||z|^2-1\bigr|\le\frac h3$. The circles of
+Theorem~\ref{thm:A} are then $|z|^2=1\pm h$, and the end points of the arc lie on them. Along the first and the last part the argument changes only by $F(\frac h3)\le\frac1{100}\log3$, so we can take $\tau=1$. Thus the arc satisfies all hypotheses of Theorem~\ref{thm:A}, except that along the middle part
+not the net change but the oscillation of the argument is large. The net change is $0$.
+
+\begin{proof}
+The function $F$ is strictly decreasing, and $|F'(q)|=1/\bigl((q+\eta)L(q)\bigr)$. As $t\log\frac1t$ is increasing for $t<\frac1e$, also $|F'|$ is decreasing. If $q'\le q\le3q'$, then $L(q')\le L(q)+\log3$ and
+\begin{equation}\label{eq:slow}
+0\le F(q')-F(q)\le\tfrac1{100}\log3<\tfrac1{50}.
+\end{equation}
+
+Suppose that the points $z_k=z(u_k)=m+i^kd$ are the vertices of a square. Then the $u_k$ are distinct, $u_0+u_2=u_1+u_3$, and
+\begin{equation}\label{eq:md}
+4|m||d|=\sqrt{(u_0-u_2)^2+(u_1-u_3)^2}\le2\sqrt2\,U,\qquad U=\max_k|u_k|\le h .
+\end{equation}
+Since $|m|^2+|d|^2\ge1-h$, one of the numbers $|m|,|d|$ is at most $2h$ times the other.
+
+\emph{First case: $|m|<|d|$.} Then the arguments of $z_k$ and $i^kd$ differ by at most $4h$ radians, so the arguments of two different vertices differ modulo $2\pi$ by at least $1$. But the largest of the numbers $|u_k|$ is at most the sum of the three others. So it is at most
+three times the second largest, and by \eqref{eq:slow} the arguments $F(|u_k|)$ of these two vertices differ by less than $\frac1{50}$. This is a contradiction.
+
+\emph{Second case: $|m|>|d|$.} Put $\zeta=d/m$. Then $0.9\le|m|^2\le1.1$, and $|\zeta|\le U$ by \eqref{eq:md}. We have $z_k=m(1+i^k\zeta)$ and
+\begin{equation}\label{eq:diffs}
+u_0-u_2=4|m|^2\re\zeta,\qquad u_1-u_3=-4|m|^2\im\zeta .
+\end{equation}
+Both numbers are different from $0$. Let $\alpha_k\in(-\frac\pi2,\frac\pi2)$ be the argument of $1+i^k\zeta$. Then $|\alpha_k|\le2|\zeta|\le2U$ and $F(|u_k|)=\arg m+\alpha_k+2\pi n_k$ with integers $n_k$.
+
+(a) \emph{Let $n_0=n_2$ and $n_1=n_3$.} Put $\sigma=u_0+u_2=u_1+u_3$. As $F$ is decreasing, $\alpha_0-\alpha_2=F(|u_0|)-F(|u_2|)$ has the sign of $u_2^2-u_0^2=-\sigma(u_0-u_2)$. So $(\alpha_0-\alpha_2)(u_0-u_2)$ has the sign of $-\sigma$, and
+$(\alpha_1-\alpha_3)(u_1-u_3)$ has the same sign. On the other hand $\alpha_0-\alpha_2$ has the sign of $\im\zeta$, and $\alpha_1-\alpha_3$ has the sign of $\im(i\zeta)=\re\zeta$. By \eqref{eq:diffs} the two products have the signs of $\re\zeta\im\zeta$ and $-\re\zeta\im\zeta$. This is a contradiction, since $\re\zeta\im\zeta\ne0$.
+
+(b) \emph{Two estimates.} Let $n_k\ne n_l$. Then $|u_k|\ne|u_l|$, since $|\alpha_k-\alpha_l|<2\pi$. If $|u_l|<|u_k|$, then $F(|u_l|)-F(|u_k|)\ge2\pi-4U>6$. So $L(|u_l|)>400\,L(|u_k|)$, that is, $|u_l|+\eta<(|u_k|+\eta)^{400}$. This gives first $\eta<|u_k|$ and then $|u_l|<(2|u_k|)^{400}<|u_k|^{10}$.
+If $n_k=n_l$ and $|u_l|\le|u_k|=U$, then $F(|u_l|)-F(U)\le4U$, and hence $U-|u_l|\le4U(U+\eta)L(U)<\frac1{10}U$.
+
+(c) \emph{Not all $n_k$ are equal.} Let $T$ be the set of all $k$ for which $n_k$ is the same as for a vertex with $|u_k|=U$. By (b), $\eta<U$; moreover $\frac9{10}U\le|u_k|\le U$ for $k\in T$ and $|u_k|<U^{10}$ for $k\notin T$. As $u_0-u_1+u_2-u_3=0$, the set $T$ has two elements: a sum of one or three terms $\pm u_k$ with $k\in T$ has a modulus
+of at least $\frac8{10}U>3U^{10}$.
+
+(d) \emph{$T$ consists of two neighbours,} say $T=\{0,1\}$. Then $|u_0-u_1|=|u_3-u_2|\le2U^{10}$. As $|F'|\le1/q$ and $|u_0|,|u_1|\ge\frac9{10}U$, we get $|\alpha_0-\alpha_1|\le3U^9$. Put $w=(1-i)\zeta/(1+i\zeta)$. Then $1+w=(1+\zeta)/(1+i\zeta)$ has the
+argument $\alpha_0-\alpha_1$, so $|\im w|\le6U^9$. Moreover $|w-(1-i)\zeta|\le2|\zeta|^2$ and $\re\bigl((1-i)\zeta\bigr)=(u_0-u_1)/(2|m|^2)$. Together $|\zeta|\le|(1-i)\zeta|\le U^8+2|\zeta|^2$, so $|\zeta|\le2U^8$. But $4.4\,|\zeta|\ge|u_0-u_2|\ge\frac12U$, a contradiction.
+
+(e) \emph{$T$ consists of two opposite vertices,} say $T=\{1,3\}$. By (a), $n_0\ne n_2$, and we may assume that $|u_0|>|u_2|$. By (b), $|u_2|<\frac12|u_0|$. So $u_1+u_3=u_0+u_2$ has a modulus between $\frac12|u_0|$ and $2U^{10}$. In particular $u_1$ and $u_3$ have different signs, and
+$\bigl||u_1|-|u_3|\bigr|\ge\frac12|u_0|$. On $[0,U]$ we have $|F'|\ge1/\bigl((U+\eta)L(U)\bigr)\ge20$, and hence $|\alpha_1-\alpha_3|\ge10|u_0|$. On the other hand,
+\[
+|\tan(\alpha_1-\alpha_3)|=\left|\frac{2\re\zeta}{1-|\zeta|^2}\right|\le3|\re\zeta|\le|u_0-u_2|\le2|u_0| .
+\]
+This is a contradiction.
+\end{proof}
+
+\section{From one annulus to the next larger one}\label{sec:next}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+We prove the theorem with $\kappa=\frac1{32}$ and $n_0=32$. Let $K=8$, as in Section~\ref{sec:A}, and let $c=0$. The annulus $A(\varepsilon)$ has the area $2\pi\varepsilon$, the disc inside it has the area $\pi(r^2-\varepsilon)$, and $3\varepsilon<r^2$. So $A(\varepsilon)$ satisfies
+the condition on the area in Theorem~\ref{thm:A}. The two neighbouring annuli of the same area fill $A(3\varepsilon)$.
+
+Since the end points of $\gamma$ are outside $A(3\varepsilon)$, the part $C'$ begins and ends on the boundary circles of $A(3\varepsilon)$. Let $p,p'$ be the first and the last point of $C'$, and $e,e'$ those of $C$. By a reflection we may assume that the argument $\theta$ along $C'$ satisfies
+$\theta(e')=\theta(e)+n$; we also assume $\theta(p)=0$.
+
+Let $\tau=3\kappa n$. Then $K(1+\tau)=8+\frac34n\le n$. As $\gamma$ contains no square, Theorem~\ref{thm:A} shows that there is a point $q$ of $C'$ before $e$ with $|\theta(q)-\theta(e)|>3\kappa n$, or a point after $e'$ with
+$|\theta(q)-\theta(e')|>3\kappa n$. If we reverse the direction of $\gamma$ and then reflect, the net change along $C$ remains $n$, and the two cases are interchanged. So we may assume that $q$ comes before $e$.
+\begin{itemize}
+\item If $\theta(q)>\theta(e)+3\kappa n$, then the points $q,e,e'$ show that the argument turns back by $\kappa n$ turns: the value at $e$ is smaller than the two others by at least $3\kappa n$.
+\item If $\theta(q)<\theta(e)-3\kappa n$ and $\theta(q)\le-\kappa n$, then $p,q,e$ are three such points, since $\theta(p)=0$.
+\item Let $-\kappa n<\theta(q)<\theta(e)-3\kappa n$. Then $\theta(e)>2\kappa n$ and $\theta(e')>n+2\kappa n$. If $\theta(p')\le\theta(e')-\kappa n$, then $e,e',p'$ are three such points. Otherwise $\theta(p')-\theta(p)>n+2\kappa n-\kappa n=(1+\kappa)n$.\qedhere
+\end{itemize}
+\end{proof}
+
+Neither of the two possibilities in Theorem~\ref{thm:B} can be left out. On the curve $r^2=\alpha-\beta\theta$ of Proposition~\ref{prop:linear} the argument is monotone. The number of turns grows there by the factor $3$. For the other possibility take Yu's arc of Proposition~\ref{prop:yu}, and let
+$A(t)$ be the annulus $\bigl||z|^2-1-\varepsilon\bigr|\le t$, where $\varepsilon=\frac h5$. In $A(\varepsilon)$ we see the part $0\le u\le2\varepsilon$ of the arc, along which the net change of the argument is as large as one likes. In $A(3\varepsilon)$ we see the part $-2\varepsilon\le u\le4\varepsilon$, with a net
+change of less than one turn.
+
+\begin{corollary}\label{cor:monotone}
+There are absolute constants $C$ and $\alpha>0$ with the following property. Let $\gamma$ be a path that avoids $c$, does not contain the four vertices of a square, and along which the argument about $c$ is monotone (not necessarily strictly). Let $0<R<r^2$, and let the end points of
+$\gamma$ lie outside the annulus $A(R)$. For $0<\varepsilon\le R$ let $N(\varepsilon)$ be the greatest net change of the argument, in turns, along a component of $\gamma$ in $A(\varepsilon)$. Then
+\[
+N(\varepsilon)\le C\Bigl(1+\bigl(\tfrac\varepsilon R\bigr)^\alpha N(R)\Bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+Let $\kappa$ and $n_0$ be the constants of Theorem~\ref{thm:B}. A monotone argument does not turn back. So if $3\varepsilon\le R$ and $N(\varepsilon)\ge n_0$, then $N(3\varepsilon)\ge(1+\kappa)N(\varepsilon)$. Let $j\ge0$ be the integer with $3^j\varepsilon\le R<3^{j+1}\varepsilon$. If $N(\varepsilon)\ge n_0$, then $N(R)\ge N(3^j\varepsilon)\ge(1+\kappa)^jN(\varepsilon)$.
+Let $\alpha$ be such that $3^\alpha=1+\kappa$. Then $(1+\kappa)^{j+1}=3^{(j+1)\alpha}>(R/\varepsilon)^\alpha$, and so $N(\varepsilon)\le(1+\kappa)(\varepsilon/R)^\alpha N(R)$.
+\end{proof}
+
+The curve $r^2=\alpha-\beta\theta$ satisfies $N(\varepsilon)=\frac\varepsilon RN(R)$. So the exponent in the corollary cannot be greater than $1$. C.~Lin \cite[Lemma~3.3]{lin} has a similar inequality for arcs whose argument is close to a non-decreasing function of the radius. The factor there is $\frac32$.
+
+\section{Two annuli: proof of Theorem~\ref{thm:C}}\label{sec:two}
+
+The same method gives a statement in which the four vertices lie on given pieces of arcs. Three of them run on two arcs that wind often in two thin annuli. The fourth is then confined to a third annulus.
+The \emph{oscillation} of the argument along a path is its maximum minus its minimum.
+
+\begin{lemma}\label{lem:fourth}
+Let $I_1=[a_1,b_1]$ and $I_2=[a_2,b_2]$ be intervals of positive numbers. Let $a_0=2a_1-b_2$ and $b_0=2b_1-a_2$, and assume that $a_0>0$ and $(b_1-a_1)^2<4a_0a_2$. Let $n\ge2$, and let $\gamma_0,\gamma_1,\gamma_2$ be paths that avoid $0$, such that
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $|z|^2\in I_1$ on $\gamma_1$ and $|z|^2\in I_2$ on $\gamma_2$, and on each of the two paths the argument has an oscillation of at least $n$ turns;
+\item $|z|^2=a_0$ at the first point of $\gamma_0$ and $|z|^2=b_0$ at the last one, and on $\gamma_0$ the argument has an oscillation of at most $n-2$ turns.
+\end{enumerate}
+Then there is a square with successive vertices $z_0,z_1,z_2,z_3$ such that $z_0\in\gamma_0$, $z_1,z_3\in\gamma_1$ and $z_2\in\gamma_2$.
+\end{lemma}
+
+\begin{proof}
+For $x_1,x_3\in I_1$ and $x_2\in I_2$ put $x_0=x_1+x_3-x_2$. Then $a_0\le x_0\le b_0$, and $(x_1-x_3)^2\le(b_1-a_1)^2<4a_0a_2\le4x_0x_2$. So \eqref{eq:cond} holds, and the functions $\omega_k(x)$ of Lemma~\ref{lem:sq} are defined.
+
+Let $\theta_0\colon[0,1]\to\R$ be an argument along $\gamma_0$, with minimum $B$ and maximum $B'\le B+n-2$. For $k=1,2,3$ let $\beta_k\colon[0,1]\to\C$ be a part of $\gamma_1$ (for $k=1,3$) or of $\gamma_2$ (for $k=2$), and let $\theta_k$ be an argument along $\beta_k$ such that
+\[
+\theta_k(0)\le B-\tfrac12+\tfrac k4,\qquad\theta_k(1)\ge B'+\tfrac12+\tfrac k4 .
+\]
+There are such parts. For we can take the part between a minimum and a maximum of the argument, in a suitable direction. The values at its ends differ by at least $n$, the two numbers on the right differ by at most $n-1$, and we may add an integer to the argument.
+
+Consider the box of all $(s_0,s_1,s_2,s_3,\psi)$ with $s_k\in[0,1]$ and $B-\frac14\le\psi\le B'+\frac14$. Let $x_1,x_2,x_3$ be the values of $|z|^2$ at $\beta_1(s_1),\beta_2(s_2),\beta_3(s_3)$, let $x_0=x_1+x_3-x_2$ as above, and
+\begin{align*}
+g_0&=|\gamma_0(s_0)|^2-x_0,\\
+g_k&=\theta_k(s_k)-\psi-\tfrac k4-\omega_k(x)\qquad(k=1,2,3),\\
+g_4&=\psi+\omega_0(x)-\theta_0(s_0).
+\end{align*}
+Since $a_0\le x_0\le b_0$, we have $g_0\le0$ for $s_0=0$ and $g_0\ge0$ for $s_0=1$. Since $|\omega_k|<\frac14$, we have $g_k<0$ for $s_k=0$ and $g_k>0$ for $s_k=1$, and $g_4<0$ for $\psi=B-\frac14$ and $g_4>0$ for $\psi=B'+\frac14$. By the theorem of Poincar\'e and Miranda
+the five functions have a common zero. There the points $\gamma_0(s_0),\beta_1(s_1),\beta_2(s_2),\beta_3(s_3)$ have the squared distances $x_k$ from $0$ and the arguments $\psi+\frac k4+\omega_k(x)$, modulo $1$. By Lemma~\ref{lem:sq} they are the vertices of a square.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Let $t_i=r_i^2$ and $h=t_1-t_2$. For $j\ge0$ let
+\[
+u_j=t_2+2^jh,\qquad h_j=(2^{j+1}-1)h_0,
+\]
+where $h_0>0$ is so small that $h_0\le\frac h4$, $h_0\le\frac{ht_2}{4R^2}$ and $t_1+h_0\le R^2$. Let $\eta>0$ be so small that $\bigl||z-c|-r_i\bigr|\le\eta$ implies $\bigl||z-c|^2-t_i\bigr|\le h_0$ for $i=1,2$. The numbers $h_0$ and $\eta$ depend only on $r_1$, $r_2$ and $R$. Let $c=0$ be a point as in the theorem, and let $N\ge0$ be a real number. Assume that $J$ has a sub-arc $\gamma_2$ with
+$\bigl||z|^2-t_2\bigr|\le h_0$ and one with $\bigl||z|^2-t_1\bigr|\le h_0$, and that along both the oscillation of the argument is at least $N$ turns. We have to bound $N$.
+
+\emph{Claim.} If $u_j+h_j\le R^2$ and $2j\le N-2$, then $J$ has a sub-arc with $\bigl||z|^2-u_j\bigr|\le h_j$ along which the argument has an oscillation of at least $N-2j$ turns. For $j=0$ this is the assumption, as $u_0=t_1$. Let it hold for $j$, and let $u_{j+1}+h_{j+1}\le R^2$. We take for $\gamma_1$ the sub-arc that belongs to $j$ and apply Lemma~\ref{lem:fourth}
+with $I_1=[u_j-h_j,u_j+h_j]$ and $I_2=[t_2-h_0,t_2+h_0]$. Since $2u_j-t_2=u_{j+1}$ and $2h_j+h_0=h_{j+1}$, we have
+\[
+a_0=u_{j+1}-h_{j+1},\qquad b_0=u_{j+1}+h_{j+1}.
+\]
+From $h_{j+1}<2^{j+2}h_0\le2^{j+1}h$ we get $a_0>t_2$. From $2^jh\le R^2$ we get $h_j<2^{j+1}h_0\le\frac12t_2$, so $(2h_j)^2\le t_2^2<4a_0a_2$, because $a_2=t_2-h_0\ge\frac34t_2$. So the condition of the lemma is satisfied. The curve $J$ has points with $|z|^2\ge R^2\ge b_0$. It also has points with $|z|^2\le a_0$, namely those of $\gamma_2$, since
+$a_0-t_2-h_0=2^{j+1}h-2^{j+2}h_0\ge0$. So $J$ has a sub-arc $\gamma_0$ from $|z|^2=a_0$ to $|z|^2=b_0$ that stays in $a_0\le|z|^2\le b_0$. If the argument had an oscillation of at most $N-2j-2$ turns along $\gamma_0$, then Lemma~\ref{lem:fourth} with $n=N-2j$ would give a square with its vertices on $J$. So it has a larger oscillation, and the claim holds for $j+1$.
+
+\emph{End of the proof.} Let $j$ be the largest index with $u_j+h_j\le R^2$. Then $2^jh\le R^2$, so $j\le\log_2(R^2/h)$. As $h_{j+1}<2^{j+1}h$, we have $R^2<t_2+2^{j+2}h$. Hence $u_j-h_j\ge t_2+2^jh-2^{j+1}h_0\ge t_2+2^{j-1}h\ge\frac18R^2$. So by the claim, $J$ has a sub-arc at a distance of more than $\frac13R$ from $0$ along which the argument has an oscillation of
+at least $N-2j$ turns, if $2j\le N-2$. Divide $J$ into $m$ sub-arcs of diameter less than $\frac13R$. This number $m$ depends only on $J$ and $R$. A set of diameter less than $\frac13R$ all of whose points have a distance of more than $\frac13R$ from $0$ lies in a half-plane that does not contain $0$, so along each piece the
+oscillation is less than half a turn. Hence $N-2j\le\frac12(m+1)$. In both cases, $2j\le N-2$ or not,
+\[
+N\le2\log_2\frac{R^2}{r_1^2-r_2^2}+\frac{m+5}2 .
+\]
+So the oscillation cannot be $2\log_2\frac{R^2}{r_1^2-r_2^2}+M$ turns or more along both, and the theorem holds with $M=\frac12(m+6)$.
+\end{proof}
+
+
+\section{Four arcs: proof of Theorem~\ref{thm:D}}\label{sec:four}
+
+\begin{lemma}\label{lem:three}
+Let $z_0,z_1,z_2,z_3$ be the vertices of a square, not necessarily in this order.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $z_0$ and $z_1$ are real, then $|z_0|+|z_1|\le\sqrt5\,|z_2|$ and $|z_3|\le(1+\sqrt5)|z_2|$.
+\item It is not possible that $|z_0|\ge4|z_1|$ and $|z_0|\ge4|z_2|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Three vertices of a square form a triangle with a right angle and two equal sides.
+
+(a) If the right angle is at $z_2$, then $z_2=\frac12(z_0+z_1)\pm\frac i2(z_0-z_1)$. So $|z_2|^2=\frac12(z_0^2+z_1^2)$, and $|z_0|+|z_1|\le2|z_2|$. If it is at $z_0$, then $z_2=z_0\pm i(z_1-z_0)$. So $|z_2|^2=z_0^2+(z_1-z_0)^2$, and
+$|z_0|+|z_1|\le2|z_0|+|z_1-z_0|\le\sqrt5\,|z_2|$. The case of a right angle at $z_1$ is the same. The sums of opposite vertices are equal. So $z_3$ is one of the numbers $z_0+z_1-z_2$, $z_0+z_2-z_1$ and $z_1+z_2-z_0$, and $|z_3|\le|z_0|+|z_1|+|z_2|$.
+
+(b) Let $M=|z_0|$. Then $M>0$, since otherwise all three points are $0$. If the right angle is at $z_0$, then $(1\mp i)z_0=z_1\mp iz_2$, and $\sqrt2M\le\frac M2$. If it is at $z_1$, then $z_0=(1\mp i)z_1\pm iz_2$, and $M\le(\sqrt2+1)\frac M4$. The case of a right angle at $z_2$ is the same. All this is impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Let $\rho_{j,n}=8^{-(4n+j+1)}$, and let $R_j$ be the union of the intervals $[\rho_{j,n},2\rho_{j,n}]$, $n\ge0$. If $r\in R_j$ and $r'\in R_k$ with $j\ne k$, then $r\ge4r'$ or $r'\ge4r$, because of two different numbers $\rho_{j,n}$ one is at least $8$ times the other. Let $\theta_j\colon(0,1]\to\R$ be a continuous function that
+grows by $N_{j,n}$, linearly, on $[\rho_{j,n},2\rho_{j,n}]$ for each $n$, and has an integer constant value on every interval outside $R_j$. Put $\sigma_0=\sigma_1=1$, $\sigma_2=\sigma_3=-1$, and
+\[
+\gamma_j(0)=0,\qquad\gamma_j(r)=\sigma_j\,r\,e^{2\pi i\theta_j(r)}\quad(0<r\le1).
+\]
+These are simple arcs, because $|\gamma_j(r)|=r$, and (1) holds. If a point $z$ of $\gamma_j$ is not real, then $|z|\in R_j$.
+
+Suppose that there is a square with vertices $z_0,\dots,z_3$, in any order, such that $z_j\in\gamma_j$. As no three vertices of a square lie on a line, at least two of the $z_j$ are not real. If at least three are not real, then the
+modulus of one of them is at least four times each of the two others, which contradicts Lemma~\ref{lem:three}(b). So exactly two are not real, and the modulus of one of them is at least four times the modulus of the other. This contradicts Lemma~\ref{lem:three}(a), since $1+\sqrt5<4$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.70]
+\foreach \k in {0,...,3}{
+ \pgfmathsetmacro\ra{0.8*(3.9-\k)}\pgfmathsetmacro\rb{0.8*(3.9-\k+1/3)}
+ \ifodd\k \fill[discC!14,even odd rule] (0,0) circle (\ra) (0,0) circle (\rb);\else\fill[gray!16,even odd rule] (0,0) circle (\ra) (0,0) circle (\rb);\fi}
+\foreach \k/\c/\p/\s/\n in {0/black/0/.05/1, 1/discC/0/-.05/-1, 2/famC/180/.05/1, 3/outC/180/-.05/-1}{
+ \pgfmathsetmacro\ra{0.8*(3.9-\k)}\pgfmathsetmacro\rb{0.8*(3.9-\k+1/3)}
+ \draw[\c,line width=1pt,shift={(0,\s)}] (0,0) -- (\p:\ra) plot[domain=0:0.33333,samples=120] ({0.8*(3.9-\k+\x)*cos(\p+\n*360*(8^\x-1))},{0.8*(3.9-\k+\x)*sin(\p+\n*360*(8^\x-1))}) -- (\p:3.95);}
+\fill (0,0) circle (1.6pt) node[below=3pt] {$0$};
+\node[right] at (4.0,.2) {$\gamma_0$};\node[right,discC] at (4.0,-.2) {$\gamma_1$};
+\node[left,famC] at (-4.0,.2) {$\gamma_2$};\node[left,outC] at (-4.0,-.2) {$\gamma_3$};
+\end{tikzpicture}
+\caption{The four arcs of Theorem~\ref{thm:D}, with one annulus each and one turn in it, near $0$ (schematic: the distance from $0$ is drawn on a logarithmic scale). Outside its own annuli each arc runs on the real axis, two arcs to the right and two to the left. There the arcs
+have common parts; in the picture they are drawn a little apart.}\label{fig:four}
+\end{figure}
+
+The arcs of the proof have common parts on the real axis. This is not essential. One can let them run on four different rays that are close to the axis, two to the right and two to the left, if the ratio of the radii is large enough. The square is excluded in the same way.
+
+In Theorem~\ref{thm:D} no two of the arcs wind at comparable distances from $0$. This is the reason why the number of turns does not help. If four arcs with short ends wind in the same annulus by nearly the same number of turns, then the proof of Theorem~\ref{thm:A} works for them. For squares on spirals, that the method also works for four curves was noted in \cite[Section~5.4]{zz}.
+
+\begin{proposition}\label{prop:fourgood}
+There is an absolute constant $K'$ with the following property. Let $c$, $A$ and $\tau$ be as in Theorem~\ref{thm:A}, and let $\gamma_0,\dots,\gamma_3$ be four paths, each of which consists of three parts as in that theorem. Let $n\ge K'(1+\tau)$. If for each of the four paths the net change of the argument along the middle part lies in $[n,n+1]$, then there is a square with one vertex on each of the four paths.
+\end{proposition}
+
+\begin{proof}
+We take $K'=12$ and use the notation of Section~\ref{sec:A}. Let $\Theta_j$ and $y_j$ be the two functions for $\gamma_j$, and add integers to the arguments such that the middle part of $\gamma_j$ begins at an argument in $[0,1)$. It ends at one in $[n,n+2)$. Let $a=0$, $a'=n+1$ and $\tau'=\tau+1$. Then (i) and (ii) hold for each path with $\tau'$ in place of $\tau$, and
+$a'-a\ge8\tau'+5$. We extend $\Theta_j$ and $y_j$ at each of the two ends in two steps: first $|y_j|$ grows from $3$ to $4$ while $\Theta_j$ is constant, then $\Theta_j$ goes to $a$ or to $a'$, respectively, while $y_j$ is constant. The extended functions satisfy (ii) with $\tau'$, and now they begin with $\Theta_j=a$, $|y_j|=4$ and end with $\Theta_j=a'$, $|y_j|=4$.
+
+The vertex $z_2$ shall belong to $\gamma_2$ and come first. If $\gamma_2$ begins and $\gamma_0$ ends on different circles, then we let $z_0$ belong to $\gamma_0$ and choose the order $z_2,z_1,z_3,z_0$. Otherwise we let $z_1$ belong to $\gamma_0$ and choose the order $z_2,z_3,z_0,z_1$. The two other vertices belong to $\gamma_1$ and $\gamma_3$. Now Steps 1 to 5 of Section~\ref{sec:A} hold without change, except
+that $|y|$ is $4M^{u}$ instead of $3M^u$ on the made-up ends. Indeed, these ends are given by the same functions for all four paths, up to the sign of $y$, and in Step 5 only the first vertex at $\psi_-$ and the last vertex at $\psi_+$ matter. So $f_0=\dots=f_3=S=0$ at some point, and there no vertex lies on a made-up end. As in Step 6, at most one vertex lies outside $A$.
+If a vertex were on one of the two extensions, then for it $|y|>3$, while $|y|\le1$ for the three others, and $S\ne0$. So the four vertices lie on the four given paths, and they form a square as in Step 6.
+\end{proof}
+
+In Theorems \ref{thm:A} and \ref{thm:B} the vertices lie on one path, and then these conditions cause no difficulty: one winding part serves for all four vertices. In Theorem~\ref{thm:C} the sub-arcs lie in different annuli, but the radii of these annuli are chosen such that a square is possible.
+
+\section{Formalisation}\label{sec:lean}
+
+Parts of this paper are formalised in Lean~4 \cite{lean4} with the library Mathlib \cite{mathlib}. The proofs are complete (without \texttt{sorry}) and use only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Besides Mathlib the files use the formal proofs of Brouwer's fixed point theorem by Lyu and Li \cite{lyu-li} and of the Jordan curve theorem by Kirov \cite{kirov}. The files are in the directory \file{code/lean/Gap/} of the repository \repourl{} (branch \file{main}).
+\begin{itemize}
+\item \texttt{Gap.ParW640.theoremA\_paper} is Theorem~\ref{thm:A} as stated above, for all positions of the two ends, with $8\tau+5$ turns in place of $K(1+\tau)$; \texttt{theoremA\_K} is the version with a constant $K$. The path and a continuous argument along it are given as data; that a path which avoids $c$ has a continuous argument is not
+part of the file. \texttt{theoremA\_ends} is the version of Remark~\ref{rem:const}, in which the three parts need not be separated.
+\item \texttt{Gap.ParW640.no\_square\_spiral} is the example after Proposition~\ref{prop:linear}: for every real $N\ge0$ an arc of a curve $r^2=\alpha-\beta\theta$ (for $N=0$ a segment) that satisfies all other hypotheses of Theorem~\ref{thm:A} with $\tau=N$, makes $N$ turns in its middle part, and contains no square. Proposition~\ref{prop:linear} itself is \texttt{Gap.FermatW8.fermat\_no\_square}.
+\item \texttt{Gap.ParW303.ring\_step\_four} contains Lemma~\ref{lem:fourth}; it has compact connected sets in place of the paths. \texttt{Gap.ParW303.two\_rings\_sharp} is a version of Theorem~\ref{thm:C} with an explicit condition on the widths of the two annuli and an explicit bound.
+\item \texttt{Gap.ParW306.four\_heavy\_arcs} is a variant of Theorem~\ref{thm:D}. There the arcs run in four different directions outside their annuli, and the vertices are assumed to lie on the arcs in a prescribed cyclic order.
+\end{itemize}
+The proof of Theorem~\ref{thm:A} in Lean follows Section~\ref{sec:A}, with two differences: the made-up ends are bounded, so that the constants $\omega^*$, $\delta$ and $M$ do not occur, and a path with negative net change is run backwards instead of being reflected.
+Theorem~\ref{thm:B}, Corollary~\ref{cor:monotone}, Proposition~\ref{prop:yu}, Proposition~\ref{prop:fourgood} and Theorem~\ref{thm:D} as it is stated here are not formalised.
+
+\par\bigskip\noindent\textbf{How this paper was produced.}
+This paper was written with AI assistance: its statements and proofs were developed with AI systems, and the proofs were checked by AI referees. No theorem of this paper depends on a computation. Corrections are welcome.\par
+
+{\footnotesize\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{0pt plus 1pt}
+\bibitem{chambers} G.~R.~Chambers, On the square peg problem, preprint, 2022, \href{https://arxiv.org/abs/2203.02613}{arXiv:2203.02613}.
+\bibitem{fabian} K.~Fabian, answer to \emph{Is there a square with all corner points on the spiral $r=k\theta$, $0\le\theta\le\infty$?}, MathOverflow, 24 July 2021, \url{https://mathoverflow.net/a/398235}.
+\bibitem{jandhyala} V.~Jandhyala, \emph{Inscribed rectangles at the quadratic variation threshold and on distorted spirals}, preprint, version~2, 13 December 2026,
+\href{https://doi.org/10.5281/zenodo.25166552}{doi:10.5281/zenodo.25166552}.
+\bibitem{kirov} R.~Kirov, \emph{jordan\_pick}, 2026, Lean files: \href{https://github.com/rkirov/jordan_pick}{github.com/rkirov/jordan\_pick}, commit \texttt{7905cd4c7}.
+\bibitem{kulpa} W.~Kulpa, The Poincar\'e--Miranda theorem, Amer.\ Math.\ Monthly 104 (1997), no.~6, 545--550.
+\bibitem{lean4} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in: Automated Deduction -- CADE 28,
+Lecture Notes in Comput.\ Sci.\ 12699, Springer, 2021, pp.~625--635, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{lin} C.~Lin, \emph{Inscribed squares from annular crossings with relative angular error}, preprint, 26 December 2026, Hexagon 2612.08629; Lean files at \url{https://github.com/ChendiDotLin/annular-square-pegs}.
+\bibitem{lyu-li} Y.~Lyu and K.~Li, \emph{Formalizing Scarf, Brouwer, and Nash in Lean}, preprint, 2026, \href{https://arxiv.org/abs/2607.05987}{arXiv:2607.05987}; Lean files: \href{https://github.com/math-xmum/Brouwer}{github.com/math-xmum/Brouwer}, commit \texttt{7ad618b}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020),
+ACM, 2020, \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
+Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352,
+\href{https://doi.org/10.1090/noti1100}{doi:10.1090/noti1100}.
+\bibitem{matschke} B.~Matschke, On the square peg problem and its relatives, Trans.\ Amer.\ Math.\ Soc.\ 375 (2022), 6255--6280,
+\href{https://arxiv.org/abs/1001.0186}{arXiv:1001.0186} (theorem numbers are those of version~2).
+\bibitem{miranda} C.~Miranda, Un'osservazione su un teorema di Brouwer, Boll.\ Un.\ Mat.\ Ital.\ (2) 3 (1940), 5--7.
+\bibitem{p-nosquare} O.~Paloviita, \emph{Arcs and spirals without inscribed squares}, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.24785004}{doi:10.5281/zenodo.24785004}.
+\bibitem{p-spirals} O.~Paloviita, \emph{Inscribed squares on monotone spirals}, preprint, version~1 of 3 December 2026,
+\href{https://doi.org/10.5281/zenodo.24784988}{doi:10.5281/zenodo.24784988}.
+\bibitem{schnirelman} L.~G.~Schnirelman (Shnirel'man), On certain geometrical
+properties of closed curves (in Russian), Uspekhi Mat.\ Nauk 10 (1944),
+34--44.
+\bibitem{stromquist} W.~Stromquist, Inscribed squares and square-like
+quadrilaterals in closed curves, Mathematika 36 (1989), no.~2, 187--197.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs, in:
+Verhandlungen der Schweizerischen Naturforschenden Gesellschaft,
+94.~Jahresversammlung vom 30.~Juli bis 2.~August 1911 in Solothurn, I.~Teil:
+Vortr\"age und Sitzungsprotokolle, H.~R.~Sauerl\"ander, Aarau, 1911, p.~197.
+\bibitem{yu-annulus} Z.~Yu, note \file{ALETHEIA\_V193\_ANNULUS.md} (in Chinese), 26--27 December 2026, in the repository
+\url{https://github.com/ergou-yu/inscribed-square-bounds}, commit \file{3ec5be55160f}.
+\bibitem{yu-lean} Z.~Yu, Lean files \file{Radial.lean} and \file{Passages.lean}, 26--27 December 2026, same repository and commit.
+\bibitem{zz} zzstoatzz, \emph{Inscribed squares at a spiral point}, research notes, 10 October 2026,
+\url{https://tangled.org/zzstoatzz.io/notes/blob/bd1daa7761bbe44c52cf2f8f7cc8791106227dbd/math/geometry/squares-at-a-spiral-point.md}.
+\end{thebibliography}}
+\end{document}

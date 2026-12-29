@@ -2,6 +2,10 @@ import Gap.Annulus
 import Gap.AnnulusEq
 import Gap.CloverQ
 import Gap.GridJ214
+import Gap.ParW640
+import Gap.FermatW8
+import Gap.ParW303
+import Gap.ParW306
 import Gap.Mid
 import Gap.MidMore
 import Gap.MidSemicont

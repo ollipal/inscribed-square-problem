@@ -45,6 +45,16 @@ open Gap.Grid
 #print axioms J214_squares_le
 end
 
+-- "How winding forces an inscribed square"
+#print axioms Gap.ParW640.theoremA_paper
+#print axioms Gap.ParW640.theoremA_K
+#print axioms Gap.ParW640.theoremA_ends
+#print axioms Gap.ParW640.no_square_spiral
+#print axioms Gap.FermatW8.fermat_no_square
+#print axioms Gap.ParW303.ring_step_four
+#print axioms Gap.ParW303.two_rings_sharp
+#print axioms Gap.ParW306.four_heavy_arcs
+
 -- "The midpoint gap and the size of inscribed squares"
 #print axioms Gap.gapMid_pos_le_of_le_inradius
 #print axioms Gap.exists_isMidPair_eq_gapMid_of_le_inradius

@@ -13,3 +13,7 @@ name = "Gap"
 # Brouwer's fixed point theorem in every dimension, the work of others (MIT licence), see BrouwerExt/VENDORED.md
 [[lean_lib]]
 name = "BrouwerExt"
+
+# The Jordan curve theorem and Brouwer's theorem in the plane, the work of others (Apache-2.0), see JordanExt/SOURCE.md
+[[lean_lib]]
+name = "JordanExt"

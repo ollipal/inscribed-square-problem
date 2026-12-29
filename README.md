@@ -12,6 +12,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 |---|---|
 | [Jordan curves of finite 2-variation are Liouville regular](papers/variation/variation.pdf) | Every Jordan curve of finite 2-variation is Liouville regular, so it has an inscribed rectangle of every shape. |
 | [Inscribed squares can be small](papers/small/small.pdf) | There are polygons around a disc of radius 1 all of whose inscribed squares are as small as one likes. |
+| [How winding forces an inscribed square](papers/winding/winding.pdf) | An arc of any shape that winds often enough inside a thin ring, and enters and leaves it with few turns, contains the corners of a square. |
 | [The midpoint gap and the size of inscribed squares](papers/gap/gap.pdf) | If a curve does not come close to itself, measured by its midpoint gap g ≥ (2/√5)ρ, it has an inscribed square of side at least min(√2 ρ, g). |
 | [Inscribed squares of curves with sharp hull corners](papers/hull/hull.pdf) | A Jordan curve whose convex hull has three corners of at most 90° has an inscribed square; nothing else is assumed. |
 | [Arcs and spirals without inscribed squares](papers/nosquare/nosquare.pdf) | There is a Jordan arc with no inscribed square that is not Liouville regular at an end point; steep logarithmic spirals and Fermat's spiral have no inscribed squares. |
@@ -60,6 +61,19 @@ describes them.
 Lean: [the polygons with small squares](code/lean/Gap/CloverQ.lean),
 [the annulus](code/lean/Gap/Annulus.lean), [equality](code/lean/Gap/AnnulusEq.lean),
 [a curve in the integer grid](code/lean/Gap/GridJ214.lean)
+
+## How winding forces an inscribed square
+
+<img src="papers/winding/readme-figure.svg" alt="A rough arc that winds inside a thin ring, and a square with its corners on the arc" width="420">
+
+An arc without any regularity can wind around a point again and again. **Theorem.** There is a constant K such that an arc contains the four corners of a square if it makes at least K(1 + τ)
+turns inside a round ring that is not too wide, and makes at most τ turns on its way in and out of the ring; K = 8 is enough.
+The arc may turn back and may cross itself.
+
+*Before:* the method is that of K. Fabian and of zzstoatzz. C. Lin and Z. Yu found, at the same time, other conditions under which an arc near a thin ring contains a square; none of these theorems contains another.
+
+[PDF](papers/winding/winding.pdf) · doi: to be assigned ·
+Lean: [the theorem](code/lean/Gap/ParW640.lean), [two rings](code/lean/Gap/ParW303.lean), [four arcs](code/lean/Gap/ParW306.lean)
 
 ## The midpoint gap and the size of inscribed squares
 
@@ -214,3 +228,4 @@ Papers and figures: [CC BY-NC 4.0](papers/LICENSE). Programs and Lean files: [MI
 The Lean files use the work of others, included here under its own licence; only the names of the modules are changed:
 
 * `code/lean/BrouwerExt`: Brouwer's fixed point theorem, by Lyu and Li ([arXiv:2607.05987](https://arxiv.org/abs/2607.05987), [source](https://github.com/math-xmum/Brouwer)); [MIT licence](code/lean/BrouwerExt/LICENSE).
+* `code/lean/JordanExt`: the Jordan curve theorem and Brouwer's theorem in the plane, by the GitHub user rkirov ([source](https://github.com/rkirov/jordan_pick)); [Apache licence 2.0](code/lean/JordanExt/LICENSE).

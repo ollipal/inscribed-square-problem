@@ -34,6 +34,21 @@ There is no `sorry` and no `native_decide`. Every theorem below uses at most the
 Not formalised: that `Q(m)` is a Jordan curve and that the disc lies in its interior; the passage to the limit in
 Section 2; Theorem 3 (a), which rests on the program `ringnice` (see [`../REPRODUCE.md`](../REPRODUCE.md)).
 
+## How winding forces an inscribed square
+
+| Statement in the paper | Theorem | File | Compared with the paper |
+|---|---|---|---|
+| Theorem A | `theoremA_paper`, `theoremA_K` | `Gap/ParW640.lean` | `8τ + 5` turns are enough, so `K = 8`; the argument along the path is given together with the path |
+| Remark 3 | `theoremA_ends` | `Gap/ParW640.lean` | the parts need not be separated |
+| the example after Proposition 5 | `no_square_spiral` | `Gap/ParW640.lean` | for every real `N ≥ 0` |
+| Proposition 5 | `fermat_no_square` | `Gap/FermatW8.lean` | the set contains both arms and the centre |
+| Lemma 8 | `ring_step_four` | `Gap/ParW303.lean` | compact connected sets in place of the paths; four curves and four centres |
+| Theorem C | `two_rings_sharp` | `Gap/ParW303.lean` | explicit condition on the widths of the two annuli and explicit bound for the turns |
+| Theorem D, a variant | `four_heavy_arcs` | `Gap/ParW306.lean` | the arcs run in four different directions outside their annuli; the vertices lie on the arcs in a prescribed cyclic order |
+
+Not formalised: Theorem B, Corollary 7, Propositions 6 and 10, and Theorem D as it is stated in the paper.
+`Gap/Round40.lean` to `Gap/Round42.lean` hold the theorem of Poincaré and Miranda. It rests on Brouwer's fixed point theorem, proved in `BrouwerExt/`; one plane case uses `JordanExt/`. Both are the work of others.
+
 ## The midpoint gap and the size of inscribed squares
 
 Only the preliminaries of the paper are formalised, not the main theorem. In the files a closed curve is a continuous function of period 1.
@@ -120,3 +135,4 @@ turning number ±1. `Gap/TurnsBasic.lean` holds the auxiliary results that these
 ## Libraries by others
 
 * `BrouwerExt`: Brouwer's fixed point theorem, by Lyu and Li ([arXiv:2607.05987](https://arxiv.org/abs/2607.05987), [source](https://github.com/math-xmum/Brouwer)); [MIT licence](BrouwerExt/LICENSE).
+* `JordanExt`: the Jordan curve theorem and Brouwer's theorem in the plane, by the GitHub user rkirov ([source](https://github.com/rkirov/jordan_pick)); [Apache licence 2.0](JordanExt/LICENSE).
