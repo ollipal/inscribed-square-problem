@@ -24,7 +24,7 @@
 \hypersetup{pdftitle={Arcs and spirals without inscribed squares},pdfauthor={Olli Paloviita}}
 \title{\vspace{-2.3cm}Arcs and spirals without inscribed squares}
 \author{Olli Paloviita}
-\date{December 2026}
+\date{December 2026\\[2pt]\docdoi{24785004}}
 \setlength{\emergencystretch}{1.5em}
 \begin{document}
 \maketitle\vspace{-0.6cm}
@@ -355,7 +355,8 @@ arbitrarily close to $x$. This is proved in the notes of \emph{zzstoatzz} \cite[
 in \cite[Theorem~21]{spirals-v2}. Jandhyala \cite[Theorem~1.5]{jandhyala} (December 2026) proves more: the hypothesis can be
 weakened to ``$g$ has no exponential upper bound'', and the arc contains rectangles of every shape. By
 \cite[Theorem~1.13]{jandhyala} the same is true for an arc that crosses every small circle about $x$ exactly once, is not Liouville
-regular, and satisfies a power bound for the diameters of its sub-arcs; the winding may change its sense. The arc of
+regular, and satisfies a power bound for the diameters of its sub-arcs; the winding may change its sense. For squares Davis \cite[\texttt{return.md}]{davis} (27~December 2026) shows more: it is enough that the
+arc is not Liouville regular at $x$ and that almost every small circle about $x$, of radius $r$, meets it in at most $Cr^{-\alpha}$ points, where $\alpha<2$. The arc of
 Theorem~\ref{mainA} is not of these kinds: it winds, more and more often, about points that converge to $x$.
 
 \paragraph{Spirals.} The simplest arcs that wind infinitely often are Liouville regular, and it is a question of its own whether they contain
@@ -392,13 +393,16 @@ rectifiable, hence Liouville regular. The arc $\gamma$ of Theorem~\ref{mainA} ha
 that point}, in fact none at all; the curves $\Gamma$ and $J_*$ of Theorem~\ref{mainC} are closed curves with the same two properties near $x$. We know of no other example. Its
 form is that of the arc of Asano and Ike; new is the speed at which the turns approach their circles, which keeps all squares away. The arc in \cite[ANNULUS]{yu}, which is later
 than \cite{arc-v1}, approaches its circle at a comparable speed.
+The arc in version~2 of \cite{arc-v1}, built like $\gamma$ with other radii and numbers of turns, does contain thin rectangles: Davis \cite[\texttt{beads.md}]{davis} shows that there is $q_*>0$ such that rectangles with every
+ratio $q\le q_*$ of the sides occur on it arbitrarily close to its end point. This answers a question asked there.
 
 First versions of Theorem~\ref{mainA} and of Theorems~\ref{mainC}(a) and~\ref{mainB}(a), (c), with other constants, were published in early December 2026
 \cite{arc-v1,nospiral-v1}; Theorems~\ref{mainC}(b) and~\ref{mainB}(b) were found later.
 
 For one logarithmic spiral Schulz \cite{schulz} has earlier results, and with a computer sharper ones. Notes dated 19~November 2026 prove
 without a computer that $\{e^{(i-\kappa)\theta}:\theta\ge0\}\cup\{0\}$ has no inscribed square for $\kappa\ge17/20$, and with a computer that for
-$\kappa\ge3/50$ it has one for exactly one pitch, $\kappa^*=0.100274656\ldots$. That one arm with $r^2$ linear in the angle has no
+$\kappa\ge3/50$ it has one for exactly one pitch, $\kappa^*=0.100274656\ldots$. Davis \cite[\texttt{resonance.md}]{davis} (27~December 2026) shows without a computer that the pitches $\kappa>0$ for which
+$\cS_\kappa$ has an inscribed square form a countably infinite set whose only accumulation point is $0$, and describes them by triples of integers; this answers a question in version~2 of \cite{nospiral-v1}. That one arm with $r^2$ linear in the angle has no
 inscribed square was found before us by \emph{zzstoatzz}: it is stated in \cite{zz-spiral} and \cite{zz-phase} (October 2026), with a proof in
 Lean. The same notes show that linear and exponential $r^2$ are the only profiles that a certain degree argument for squares
 does not reach. Part (c) of Theorem~\ref{mainB} says that no number of turns in a thin annulus forces a square. Conditions on arcs in thin
@@ -1968,10 +1972,12 @@ rotation the condition (\ref{pair}) becomes weaker, and the proof does not apply
 
 \begin{enumerate}
 \item Does every Jordan curve that is $C^1$ with non-zero velocity off one point have an inscribed square? Hugelmeyer \cite[Theorem~3]{hugelmeyer} deduces this for curves that are smooth except at finitely many points from the spiral conjecture, a statement on paths in
-complex vector spaces. By Theorem~\ref{mainC} one cannot look for it near the point.
+complex vector spaces. In \cite{davis} the answer is yes if almost every small circle about the point meets the curve in at most $Cr^{-\alpha}$ points, $\alpha<2$, where $r$ is the radius. By Theorem~\ref{mainC} one cannot look for the square near the point in general.
 \item For which functions $h$ that decrease to $0$ does the pair of strands $\pm\sqrt{1+h(p)}\,e^{ip}$ contain squares arbitrarily close to the unit circle? The proof of
-Lemma~\ref{small} needs that $h(p+\pi)$ is much smaller than $h(p)^2$. What happens for $h(p)=\exp(-e^{cp})$ with a small $c>0$? (In \cite[ANNULUS]{yu} the absolute value of the power is about $\exp(-e^p)$, up to a shift of $p$, along one arc that winds towards the circle, crosses it and unwinds on the other side; that arc contains no square.)
-\item What is the smallest $\kappa_0$ in Theorem~\ref{mainB}(a)?
+Lemma~\ref{small} needs that $h(p+\pi)$ is much smaller than $h(p)^2$. Davis \cite[\texttt{coils.md}]{davis} shows that something of this kind is necessary: if there are no such squares, then
+$h(p+m\pi)\le C\,h(p)^2$ for an integer $m\ge1$, a constant $C$ and all large $p$. It is also shown there that there are none for $h(p)=\exp(-ae^{cp})$ and for $h(p)=\exp(-2a\sinh(cp))$, for all $a,c>0$; in version~2 of
+\cite{arc-v1} we had this only for large $c$. Is there a simple condition on $h$ that is necessary and sufficient? (In \cite[ANNULUS]{yu} the absolute value of the power is about $\exp(-e^p)$, up to a shift of $p$, along one arc that winds towards the circle, crosses it and unwinds on the other side; that arc contains no square.)
+\item What is the infimum of the numbers $\kappa_0$ in Theorem~\ref{mainB}(a)? For $\cS_\kappa$ alone, without $-\cS_\kappa$, it is $\kappa^*$ by \cite{schulz}.
 \end{enumerate}
 
 \appendix
@@ -2077,6 +2083,8 @@ depend on the computation of Lemma~\ref{outer}, which was done with two independ
 \href{https://arxiv.org/abs/2412.21057}{arXiv:2412.21057} (2024; version~5, December 2026).
 \bibitem{ai-liouville} T.~Asano and Y.~Ike, \emph{Liouville regular Jordan curves}, preprint,
 \href{https://arxiv.org/abs/2609.11598}{arXiv:2609.11598} (2026; theorem numbers are those of version~3).
+\bibitem{davis} C.~Davis (with an AI system, named as first author there), \emph{Inscribed squares on arms and spirals}, software repository with notes, 27~December 2026,
+\url{https://github.com/1337isnot1337/solved-conjectures/tree/main/results/square-peg-arms}.
 \bibitem{fabian} K.~Fabian, answer to the question ``Is there a square with all corner points on the spiral $r=k\theta$, $0\le\theta\le\infty$?'', MathOverflow, 24~July 2021,
 \url{https://mathoverflow.net/a/398235}.
 \bibitem{hugelmeyer} C.~Hugelmeyer, \emph{Inscribed squares and relation avoiding paths}, preprint, \href{https://arxiv.org/abs/2301.01340}{arXiv:2301.01340} (2023).

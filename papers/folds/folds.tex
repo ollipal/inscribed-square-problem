@@ -25,7 +25,8 @@
 \hypersetup{pdftitle={Folded arcs in thin strips contain small squares},pdfauthor={Olli Paloviita}}
 \title{Folded arcs in thin strips contain small squares}
 \author{Olli Paloviita}
-\date{December 2026}
+\newcommand{\docdoi}[1]{{\small\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}}
+\date{December 2026\\[2pt]\docdoi{25757831}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -617,7 +618,7 @@ So two opposite corners lie on one segment, and the centre of the square lies on
 \section{What is formalised}\label{sec:lean}
 
 Theorem~\ref{thm:A} with $\kappa=6$ is contained in the theorem \texttt{rough\_three} of the file \file{ParW372.lean}, and a large part of the other results is formalised too, in Lean~4 \cite{lean4} with the library Mathlib \cite{mathlib}, without \texttt{sorry} and with the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only. Besides Mathlib the proofs use the formal proof of Brouwer's fixed point theorem by Lyu and Li \cite{lyu-li}.
-The files are \file{ParW366.lean} to \file{ParW372.lean} in the directory \file{code/lean/Gap/} of the repository that accompanies this paper. They are checked with \texttt{lake build Gap.ParW372}, which includes the other six. In Table~\ref{tab:lean}, $366$ stands for \file{ParW366.lean}, and so on; file 367 contains only auxiliary results.
+The files are \file{ParW366.lean} to \file{ParW372.lean} in the directory \file{code/lean/Gap/} of the repository \url{https://github.com/ollipal/inscribed-square-problem}. They are checked with \texttt{lake build Gap.ParW372}, which includes the other six. In Table~\ref{tab:lean}, $366$ stands for \file{ParW366.lean}, and so on; file 367 contains only auxiliary results.
 
 \begin{table}[!htb]
 \centering\small

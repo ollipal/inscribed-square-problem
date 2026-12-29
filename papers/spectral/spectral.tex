@@ -30,7 +30,8 @@
 \hypersetup{pdftitle={The spectral invariants of Greene and Lobb: construction and bounds},pdfauthor={Olli Paloviita}}
 \title{\vspace{-1.6cm}The spectral invariants of Greene and Lobb:\\ construction and bounds}
 \author{Olli Paloviita}
-\date{December 2026}
+\newcommand{\docdoi}[1]{{\small\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}}
+\date{December 2026\\[2pt]\docdoi{25757777}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -208,7 +209,9 @@ The strict bounds (7) are proved with the same picture. Let the angle of $L'$ go
 \emph{Differences in the construction.} That strips which avoid the diagonal do not run into it in the limit is proved in \cite[Sections~2.6, 2.7]{gl-floer} and \cite[Section~2.1]{gl-graphs}, by a study of the limit near a point where it meets the diagonal. We give another proof, which starts from the relation between area and angle. We also treat limits that contain a disc or a strip inside the diagonal, that is, a pair $(g,g)$, where $g$ is a
 holomorphic map with boundary values on $J$, and we let the curve, the angle and the Hamiltonian move during the time of the strip. This generality is used in the proofs of (7) and in Part~3. For the homology Greene and Lobb let the angle tend to $0$ and use Morse theory; we use a circle and two half-moons.
 
-\emph{New,} as far as we know, are (7) for both numbers and all Jordan curves, (8), and the two theorems of Part~3.
+\emph{Davis} \cite[\texttt{spectral.md}]{davis} showed on 27~December 2026, before this paper appeared, that $c\,\theta\le\ell_i(J,\theta)\le A-c\,(\pi-\theta)$ for curves $J$ of measure zero, with a number $c>0$ that depends on $J$. This answered a question that we had asked in the version of 3~December 2026 of \cite{p-singular}. The proof uses the continuation maps of Greene and Lobb and a comparison with a circle, as we do in the proof of Theorem~\ref{thm:round}. Our proof of (7) is a different one; it does not need measure zero.
+
+\emph{New,} as far as we know, are (7) for curves of positive measure and, for all Jordan curves, the quantities on which the bound depends; (8); and the two theorems of Part~3.
 
 \subsection{What is assumed}
 
@@ -1635,6 +1638,8 @@ This paper was written with AI assistance: its statements, proofs and computatio
 \bibitem{akopyan-avvakumov} A.~Akopyan and S.~Avvakumov, Any cyclic quadrilateral can be inscribed in any closed convex smooth curve, Forum Math.\ Sigma 6 (2018), e7, 9~pp., \href{https://doi.org/10.1017/fms.2018.7}{doi:10.1017/fms.2018.7}.
 \bibitem{ai-rect} T.~Asano and Y.~Ike, \emph{The rectifiable rectangular peg problem}, preprint, \href{https://arxiv.org/abs/2412.21057}{arXiv:2412.21057} (2024; statement numbers are those of version~5, 2026).
 \bibitem{audin-damian} M.~Audin and M.~Damian, \emph{Morse theory and Floer homology}, Universitext, Springer, 2014.
+\bibitem{davis} C.~Davis (with an AI system, named as first author there), \emph{Inscribed squares on arms and spirals}, software repository with notes, 27~December 2026,
+\url{https://github.com/1337isnot1337/solved-conjectures/tree/main/results/square-peg-arms}.
 \bibitem{desilva-robbin-salamon} V.~de~Silva, J.~W.~Robbin and D.~A.~Salamon, \emph{Combinatorial Floer homology}, Mem.\ Amer.\ Math.\ Soc.\ 230 (2014), no.~1080, \href{https://arxiv.org/abs/1205.0533}{arXiv:1205.0533}.
 \bibitem{emch} A.~Emch, Some properties of closed convex curves in a plane, Amer.\ J.\ Math.\ 35 (1913), 407--412.
 \bibitem{floer-lagrangian} A.~Floer, Morse theory for Lagrangian intersections, J.\ Differential Geom.\ 28 (1988), 513--547.
@@ -1646,6 +1651,7 @@ This paper was written with AI assistance: its statements, proofs and computatio
 \bibitem{mcduff-salamon} D.~McDuff and D.~Salamon, \emph{$J$-holomorphic curves and symplectic topology}, Amer.\ Math.\ Soc.\ Colloquium Publications~52, 2004.
 \bibitem{moser-vol} J.~Moser, On the volume elements on a manifold, Trans.\ Amer.\ Math.\ Soc.\ 120 (1965), 286--294.
 \bibitem{oh93} Y.-G.~Oh, Floer cohomology of Lagrangian intersections and pseudo-holomorphic disks~I, Comm.\ Pure Appl.\ Math.\ 46 (1993), 949--993.
+\bibitem{p-singular} O.~Paloviita, \emph{Inscribed squares on Jordan curves with singular points}, Zenodo, December 2026, \href{https://doi.org/10.5281/zenodo.24785010}{doi:10.5281/zenodo.24785010}; version of 3~December 2026 with the title \emph{Inscribed squares on curves with one singular point}: \href{https://doi.org/10.5281/zenodo.24790573}{doi:10.5281/zenodo.24790573}, Problem~1.
 \bibitem{pommerenke} Ch.~Pommerenke, \emph{Boundary behaviour of conformal maps}, Grundlehren der mathematischen Wissenschaften~299, Springer, 1992.
 \bibitem{robbin-salamon-index} J.~Robbin and D.~Salamon, The spectral flow and the Maslov index, Bull.\ London Math.\ Soc.\ 27 (1995), 1--33.
 \bibitem{robbin-salamon-strips} J.~W.~Robbin and D.~A.~Salamon, Asymptotic behaviour of holomorphic strips, Ann.\ Inst.\ H.\ Poincar\'e Anal.\ Non Lin\'eaire 18 (2001), no.~5, 573--612.

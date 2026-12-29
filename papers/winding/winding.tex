@@ -25,7 +25,8 @@
 \hypersetup{pdftitle={How winding forces an inscribed square},pdfauthor={Olli Paloviita}}
 \title{\vspace{-1.8cm}How winding forces an inscribed square}
 \author{Olli Paloviita}
-\date{December 2026}
+\newcommand{\docdoi}[1]{{\small\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}}
+\date{December 2026\\[2pt]\docdoi{25757699}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -311,8 +312,8 @@ The following arc is covered by Theorem~\ref{thm:A} and not by the theorems of L
 where $n\ge8$ is an integer and $0<b<1$, and let the first and the last part be radial, outwards at the beginning and inwards at the end. This is a simple arc, since after each full turn it runs a little closer to $0$. Two parts that make more than one turn each are never ordered by their distance from $0$, because their ranges of $|z|$ overlap.
 And points of the arc with the same distance from $0$ have arguments that are spread over almost $n$ turns, so the argument is not close to a function of the distance.
 
-\paragraph{Monotone spirals.} If the distance from $c$ decreases monotonically along a spiral that winds infinitely often, and if the spiral sweeps an infinite area, then it contains squares near its end. This was first proved, as far as we know, by zzstoatzz \cite[Theorem~5]{zz} (10 October 2026). Our paper \cite{p-spirals} (3 December 2026) has the same result and a first one for rectangles.
-V.~Jandhyala \cite[Theorem~1.5]{jandhyala} (13 December 2026) proved more: rectangles of every shape, unless the distance decreases exponentially. For monotone spirals the present paper adds nothing.
+\paragraph{Spirals.} If the distance from $c$ decreases monotonically along a spiral that winds infinitely often, and if the spiral sweeps an infinite area, then it contains squares near its end. This was first proved, as far as we know, by zzstoatzz \cite[Theorem~5]{zz} (10 October 2026). Our paper \cite{p-spirals} (3 December 2026) has the same result and a first one for rectangles.
+V.~Jandhyala \cite[Theorem~1.5]{jandhyala} (13 December 2026) proved more: rectangles of every shape, unless the distance decreases exponentially. For squares, \cite{davis} (27 December 2026) treats arcs whose argument may turn back in any way: a simple arc that ends at $c$, meets almost every small circle $|z-c|=r$ in at most $Cr^{-\alpha}$ points for some $\alpha<2$, and contains no square, is Liouville regular near $c$, so the area that it sweeps out near $c$ tends to $0$. That theorem uses the whole arc down to its end point $c$; Theorem~\ref{thm:A} uses one annulus and its two neighbours, and the path need not come near $c$. For monotone spirals the present paper adds nothing.
 
 \paragraph{Closed curves.} Matschke proved that a closed curve in the annulus $1\le|z|\le1+\sqrt2$ that winds once around it contains a square \cite[Theorem~1.3]{matschke}. There the curve closes up after one turn. Here the arc need not close up, and the square is found from the number of turns. If a Jordan curve is so close to a
 $C^2$ curve that the distance is small in comparison with the radii of curvature, then it contains a square by a theorem of Chambers \cite{chambers}. So if a $C^2$ Jordan curve is changed in a very small part only, there is a square, whatever the new part looks like. The theorems above are not a way to find some square on such a curve. They find one on a given arc, at the place where it winds.
@@ -741,8 +742,10 @@ Theorem~\ref{thm:B}, Corollary~\ref{cor:monotone}, Proposition~\ref{prop:yu}, Pr
 \par\bigskip\noindent\textbf{How this paper was produced.}
 This paper was written with AI assistance: its statements and proofs were developed with AI systems, and the proofs were checked by AI referees. No theorem of this paper depends on a computation. Corrections are welcome.\par
 
-{\footnotesize\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{0pt plus 1pt}
+{\footnotesize\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{0pt plus 1pt}\setlength{\parskip}{0.2pt}\enlargethispage{9pt}
 \bibitem{chambers} G.~R.~Chambers, On the square peg problem, preprint, 2022, \href{https://arxiv.org/abs/2203.02613}{arXiv:2203.02613}.
+\bibitem{davis} C.~Davis (with an AI system, named as first author there), \emph{Inscribed squares on arms and spirals}, software repository with notes, 27~December 2026,
+\url{https://github.com/1337isnot1337/solved-conjectures/tree/main/results/square-peg-arms}.
 \bibitem{fabian} K.~Fabian, answer to \emph{Is there a square with all corner points on the spiral $r=k\theta$, $0\le\theta\le\infty$?}, MathOverflow, 24 July 2021, \url{https://mathoverflow.net/a/398235}.
 \bibitem{jandhyala} V.~Jandhyala, \emph{Inscribed rectangles at the quadratic variation threshold and on distorted spirals}, preprint, version~2, 13 December 2026,
 \href{https://doi.org/10.5281/zenodo.25166552}{doi:10.5281/zenodo.25166552}.

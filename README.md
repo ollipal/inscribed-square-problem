@@ -73,7 +73,7 @@ In the same way, vertical translates of a graph carry one unless the graph is a 
 
 *Before:* for curves with continuous tangents, a note of October 2026 by zzstoatzz and a manuscript of Salikhzyanov; for Lipschitz curves and all scales, V. Jandhyala.
 
-[PDF](papers/rigidity/rigidity.pdf) · doi: to be assigned ·
+[PDF](papers/rigidity/rigidity.pdf) · doi: [10.5281/zenodo.25757652](https://doi.org/10.5281/zenodo.25757652) ·
 Lean: [scaled copies](code/lean/Gap/ParW506.lean), [translates](code/lean/Gap/ParW478.lean)
 
 ## How winding forces an inscribed square
@@ -86,7 +86,7 @@ The arc may turn back and may cross itself.
 
 *Before:* the method is that of K. Fabian and of zzstoatzz. C. Lin and Z. Yu found, at the same time, other conditions under which an arc near a thin ring contains a square; none of these theorems contains another.
 
-[PDF](papers/winding/winding.pdf) · doi: to be assigned ·
+[PDF](papers/winding/winding.pdf) · doi: [10.5281/zenodo.25757699](https://doi.org/10.5281/zenodo.25757699) ·
 Lean: [the theorem](code/lean/Gap/ParW640.lean), [two rings](code/lean/Gap/ParW303.lean), [four arcs](code/lean/Gap/ParW306.lean)
 
 ## The midpoint gap and the size of inscribed squares
@@ -113,7 +113,7 @@ least three inscribed squares, as in an acute triangle. Nothing else is assumed 
 
 *Before:* that there is at least one square also follows from a theorem of Matschke, as the paper explains.
 
-[PDF](papers/hull/hull.pdf) · doi: to be assigned ·
+[PDF](papers/hull/hull.pdf) · doi: [10.5281/zenodo.25757736](https://doi.org/10.5281/zenodo.25757736) ·
 Lean: [some of the lemmas](code/lean/Gap/Round85.lean), not the theorem
 
 ## Arcs and spirals without inscribed squares
@@ -127,6 +127,7 @@ The proof uses a computation in interval arithmetic, done with two independent p
 squares either; this is proved by hand.
 
 *Before:* for one logarithmic spiral, B. J. Schulz; for one arm of a spiral whose squared radius is linear in the angle, zzstoatzz.
+C. Davis (with an AI system, 27 December 2026) classified the logarithmic spirals that contain a square and answered two further questions of the earlier versions of this paper.
 
 [PDF](papers/nosquare/nosquare.pdf) · doi: [10.5281/zenodo.24785004](https://doi.org/10.5281/zenodo.24785004) ·
 programs: [first](code/rust/src/bin/beads_cert.rs) and [second](code/rust/src/bin/refbeads.rs) for Theorem A,
@@ -154,7 +155,7 @@ On a rough curve the squares of smooth approximations may shrink to a point p. W
 If ω(p) < (2/3)(A − πR²/2) at every point p, then the curve has an inscribed square. A second theorem has no condition on areas: finitely many singular points are allowed, if the curve has a tangent line there and crosses certain
 thin rings around them only twice.
 
-*Before:* the case ω = 0 is the theorem of Asano and Ike on Liouville regular curves; for curves of finite length, Greene and Lobb.
+*Before:* the case ω = 0 is the theorem of Asano and Ike on Liouville regular curves; for curves of finite length, Greene and Lobb. C. Davis (with an AI system, 27 December 2026) has a different condition, on the number of points in which small circles meet the curve; neither theorem contains the other.
 
 [PDF](papers/singular/singular.pdf) · doi: [10.5281/zenodo.24785010](https://doi.org/10.5281/zenodo.24785010) · no computation, no Lean
 
@@ -166,9 +167,9 @@ Greene and Lobb attach to a smooth Jordan curve and an angle θ two numbers ℓ�
 We give a construction with complete proofs, which quotes only standard facts, and extend the numbers to every Jordan curve. **Theorem.** For every Jordan curve of area A and every θ between 0 and π, both numbers lie strictly between 0 and A.
 For convex curves they are the smallest and the largest area that belongs to an inscribed rectangle.
 
-*Before:* the numbers, their definition and most of their properties are due to Greene and Lobb; new are the strict bounds, the limit for small angles, and the results on images of a circle and on convex curves.
+*Before:* the numbers, their definition and most of their properties are due to Greene and Lobb; new are the strict bounds for all Jordan curves, the limit for small angles, and the results on images of a circle and on convex curves. For curves of measure zero, strict bounds were first published, as far as we know, by C. Davis (with an AI system) on 27 December 2026.
 
-[PDF](papers/spectral/spectral.pdf) · doi: to be assigned · no computation, no Lean
+[PDF](papers/spectral/spectral.pdf) · doi: [10.5281/zenodo.25757777](https://doi.org/10.5281/zenodo.25757777) · no computation, no Lean
 
 ## Inscribed rhombi of a Jordan curve
 
@@ -179,7 +180,7 @@ The family contains an inscribed square or a point of the curve; if it contains 
 
 *Before:* families of rhombi go back to Emch and Schnirelman; connected families that reach every point of the curve are in a manuscript of Hakimi (December 2026). New are the interior points, the sizes, and the integer degree of each circle.
 
-[PDF](papers/rhombi/rhombi.pdf) · doi: to be assigned · [program of the figures](code/rust/src/bin/rhombi_figs.rs), no Lean
+[PDF](papers/rhombi/rhombi.pdf) · doi: [10.5281/zenodo.25757799](https://doi.org/10.5281/zenodo.25757799) · [program of the figures](code/rust/src/bin/rhombi_figs.rs), no Lean
 
 ## What a Jordan curve without inscribed squares must look like
 
@@ -189,6 +190,7 @@ Nobody knows whether there is a Jordan curve without an inscribed square. If the
 at every small scale it comes close to itself; every point inside it lies on a side of an inscribed rhombus; and it has no centre and no axis of symmetry.
 
 *Before:* most of these properties come from the other papers here and from the work of Asano and Ike, Greene and Lobb, Matschke, Nielsen and Wright. New are the winding in both senses, and that several properties occur at the same point.
+A bound for the winding of arcs that we had only conjectured was proved by C. Davis (with an AI system, 27 December 2026); with it, one of our theorems holds without a condition on the dimension.
 The properties do not exclude squares: a curve of the paper has the local ones at every point, and every point is a corner of an inscribed square.
 
 [PDF](papers/profile/profile.pdf) · doi: [10.5281/zenodo.24785018](https://doi.org/10.5281/zenodo.24785018) · no computation, no Lean
@@ -202,7 +204,7 @@ the letter S. **Theorem.** There is a constant κ such that the arc contains the
 H if each of the two regions between its three branches has area more than κH² and its ends go on a little beyond
 the turns. The branches are graphs of continuous functions, and the turns may be arbitrary arcs.
 
-[PDF](papers/folds/folds.pdf) · doi: to be assigned ·
+[PDF](papers/folds/folds.pdf) · doi: [10.5281/zenodo.25757831](https://doi.org/10.5281/zenodo.25757831) ·
 Lean: [the theorem with κ = 6](code/lean/Gap/ParW372.lean), [all files](code/lean/README.md#folds)
 
 ## The turning of a curve along a moving square
@@ -214,7 +216,7 @@ by (k − 1)·45°. **Theorem.** If at no time three of these four lines are par
 turn by the same angle, up to less than 180°, however long the motion lasts and however often the curves wind; the bound
 180° is sharp.
 
-[PDF](papers/turns/turns.pdf) · doi: to be assigned ·
+[PDF](papers/turns/turns.pdf) · doi: [10.5281/zenodo.25757861](https://doi.org/10.5281/zenodo.25757861) ·
 Lean: [the theorem](code/lean/Gap/ParW341.lean), [all files](code/lean/README.md#turns)
 
 ## How to check
@@ -230,10 +232,10 @@ welcome: please open an issue.
 ## Earlier versions
 
 The papers here replace part of an earlier collection of December 2026. That collection, with all of its documents, programs and
-result files, is unchanged on the branch
+result files, is unchanged under the tag
 [`revision-2`](https://github.com/ollipal/inscribed-square-problem/tree/revision-2); the first manuscript is at the commit
-[`1850c980a`](https://github.com/ollipal/inscribed-square-problem/tree/1850c980ac60f8f108b08517f4d08f6e90dc125c). A file that a paper of that collection names "in the repository" is on the
-branch `revision-2`, not here. All published versions stay available on Zenodo.
+[`1850c980a`](https://github.com/ollipal/inscribed-square-problem/tree/1850c980ac60f8f108b08517f4d08f6e90dc125c). A file that a paper of that collection names "in the repository" is under the
+tag `revision-2`, not here. All published versions stay available on Zenodo.
 
 ## Licence and citation
 

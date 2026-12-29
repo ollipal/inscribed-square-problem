@@ -33,6 +33,7 @@ references:
         given-names: "Olli"
     year: 2026
     license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.25757652"
   - type: article
     title: "How winding forces an inscribed square"
     authors:
@@ -40,6 +41,7 @@ references:
         given-names: "Olli"
     year: 2026
     license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.25757699"
   - type: article
     title: "The midpoint gap and the size of inscribed squares"
     authors:
@@ -55,6 +57,7 @@ references:
         given-names: "Olli"
     year: 2026
     license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.25757736"
   - type: article
     title: "Arcs and spirals without inscribed squares"
     authors:
@@ -86,6 +89,7 @@ references:
         given-names: "Olli"
     year: 2026
     license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.25757777"
   - type: article
     title: "Inscribed rhombi of a Jordan curve"
     authors:
@@ -93,6 +97,7 @@ references:
         given-names: "Olli"
     year: 2026
     license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.25757799"
   - type: article
     title: "What a Jordan curve without inscribed squares must look like"
     authors:
@@ -108,6 +113,7 @@ references:
         given-names: "Olli"
     year: 2026
     license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.25757831"
   - type: article
     title: "The turning of a curve along a moving square"
     authors:
@@ -115,3 +121,4 @@ references:
         given-names: "Olli"
     year: 2026
     license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.25757861"

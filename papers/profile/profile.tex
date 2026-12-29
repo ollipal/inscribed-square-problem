@@ -22,7 +22,8 @@
 \hypersetup{pdftitle={What a Jordan curve without inscribed squares must look like},pdfauthor={Olli Paloviita}}
 \title{\vspace{-1.6cm}What a Jordan curve without inscribed squares\\ must look like}
 \author{Olli Paloviita}
-\date{December 2026}
+\newcommand{\docdoi}[1]{{\small\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}}
+\date{December 2026\\[2pt]\docdoi{24785018}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -252,6 +253,8 @@ In particular, if $J$ has no inscribed square and has upper box dimension less t
 The theorem says that a curve whose box dimension near $p$ is less than $2$ cannot be singular at $p$ if there it only goes to and fro, like the graph of a function, or only winds like a steep logarithmic spiral. The reason is a bound for winding numbers. \emph{If an arc of diameter $D$ has no wide sub-arc, then the closed curve that consists of the arc and the segment between its ends has winding number at most
 $2+\log_{1+\sqrt2}\frac D{2\delta}$ about a point at distance $\delta\le\frac12D$ from the arc, and winding number $0$ about a point at a greater distance} (Proposition~\ref{prop:log}). The logarithm is integrable in the plane near a set of box dimension less than $2$, so the areas swept by short sub-arcs are small.
 
+The condition on the dimension can now be replaced by measure zero. This follows from a stronger bound for winding numbers, which we had stated as a conjecture, together with this consequence, in our preprint \cite[Conjecture~1 and Proposition~43]{p-profile1}, and which is proved in \cite{davis} (27~December 2026); see the remark after the proof of Theorem~\ref{thm:B}. So \emph{on every Jordan curve without inscribed squares narrow pairs accumulate at the point $p$ of \textup{(2)} and \textup{(3)}}.
+
 A related theorem of Jandhyala \cite[Theorem~1.2]{jandhyala} has no condition on the dimension. Together with \cite[Proposition~6]{p-singular} it says: if a Jordan curve has a singular point, then for all $C>0$ and $\alpha>\frac13$ there are two points of the curve such that both arcs between them have diameter greater than $Cd^\alpha$, where $d$ is the distance of the two points. For $\alpha<1$ and small $d$ this says more about the diameter than Theorem~\ref{thm:B}. What Theorem~\ref{thm:B} adds is the width of the arcs, since an arc of large diameter can be narrow, and the place: the pairs accumulate at $p$.
 
 \paragraph{Nearby curves.} By (1) the squares on nearby curves are small. The next theorem says how near a curve must be, and it is a condition on every construction of a curve without squares. For a closed curve $\gamma\colon\T=\R/\mathbb Z\to\C$ and $t=(t_1,t_2,t_3,t_4)\in\T^4$ put $P_i=\gamma(t_i)$ and
@@ -286,7 +289,7 @@ Hugelmeyer \cite[Theorem~1]{hugelmeyer} proved that every Jordan curve $J$ witho
 one runs once around any given point inside $J$. This property is not in our list, because it is of another kind: it does not describe the curve itself. Hugelmeyer also reduced the case of curves that are smooth except at finitely many points to a conjecture on paths in complex vector spaces, his \emph{spiral conjecture} \cite[Theorem~3]{hugelmeyer}. A manuscript of Hakimi \cite{hakimi} states further consequences of the absence of squares: rectangles and rhombi of every small diameter with corners on a short sub-arc (Part~XII, Theorem~A), one connected family of rectangles that are not squares (Part~XIV, Theorem~A),
 and one connected family of four points with three equal successive distances, in which these distances take all small values (Part~XV, Theorems~B and~D). It also contains the measure zero of (2) (Part~I, Corollary~27.3).
 
-Squares near the centres of spirals were found in \cite{zzstoatzz,jandhyala,p-spirals}, and squares on arcs that wind in annuli in \cite{lin,yu,p-winding}. The logarithmic bound of Proposition~\ref{prop:log}, property (3), Theorem~\ref{thm:B} and Proposition~\ref{prop:everywhere} are, as far as we know, new. This paper is the successor of our preprint \cite{p-profile1}, public since 3~December 2026. That preprint contains the bound of Proposition~\ref{prop:log} (Proposition~32 there) and the first part of Theorem~\ref{thm:B}, with ``no sub-arc around $p$ is Liouville regular'' in place of ``$p$ is singular'' (Theorem~34), both with longer proofs. It also contains Theorem~\ref{thm:C} (Theorem~13) and a curve that is invariant under a rotation of $90^\circ$, has no Liouville regular sub-arc and has narrow pairs near every point (Theorems~8 and~10, Example~29).
+Squares near the centres of spirals were found in \cite{zzstoatzz,jandhyala,p-spirals,davis}, and squares on arcs that wind in annuli in \cite{lin,yu,p-winding}. By \cite{davis} a Jordan curve without inscribed squares has a point $p$ such that for every $\alpha<2$ there are arbitrarily small $r$ for which the circle $|z-p|=r$ meets the curve in more than $r^{-\alpha}$ points. The logarithmic bound of Proposition~\ref{prop:log}, property (3), Theorem~\ref{thm:B} and Proposition~\ref{prop:everywhere} were, as far as we know, new when we found them; the later bound of \cite{davis} contains that of Proposition~\ref{prop:log} up to the constants. This paper is the successor of our preprint \cite{p-profile1}, public since 3~December 2026. That preprint contains the bound of Proposition~\ref{prop:log} (Proposition~32 there) and the first part of Theorem~\ref{thm:B}, with ``no sub-arc around $p$ is Liouville regular'' in place of ``$p$ is singular'' (Theorem~34), both with longer proofs. It also contains Theorem~\ref{thm:C} (Theorem~13) and a curve that is invariant under a rotation of $90^\circ$, has no Liouville regular sub-arc and has narrow pairs near every point (Theorems~8 and~10, Example~29).
 Property (3) and, in Proposition~\ref{prop:everywhere}, part (a) and the statement $\omega_J(p)=\infty$ are not in that preprint. Theorem~\ref{thm:C} is a standard argument with the degree; what we add is the explicit size and the remark that only the arcs near the four corners matter.
 
 \paragraph{Contents.} Section~\ref{sec:list} goes through the seven properties and proves Theorem~\ref{thm:A} except for (3). Section~\ref{sec:winding} proves (3). Section~\ref{sec:pairs} proves Theorem~\ref{thm:B}, and Section~\ref{sec:near} Theorem~\ref{thm:C}. Section~\ref{sec:not} contains the examples.
@@ -518,7 +521,7 @@ So $p$ is not singular.
 The second part of Theorem~\ref{thm:B} follows from the first and from (2) and (3) of Theorem~\ref{thm:A}. \qed
 
 \begin{remark}
-The dimension enters only through the integral of $\log^+(1/\dist(x,J))$ near $p$, and it is enough that this is finite. Some condition of this kind is needed for the proof: a graph can fill the plane so densely that the integral is infinite, without any winding. We do not know whether it is needed for the theorem.
+The dimension enters only through the integral of $\log^+(1/\dist(x,J))$ near $p$, and it is enough that this is finite. Some condition of this kind is needed for this proof: a graph can fill the plane so densely that the integral is infinite, without any winding. It is not needed for the theorem. We had conjectured in \cite[Conjecture~1]{p-profile1}, and it is now proved in \cite[\texttt{endpoint.md}]{davis}, that there are absolute constants $C$ and $q<1$ such that for every arc $\beta$ without wide sub-arcs, of diameter $D$, and every $k\ge1$ the points $x$ with $|w_\beta(x)|\ge k$ lie in the two discs of radius $Cq^kD$ about the ends of $\beta$. If $\beta$ has measure zero, it follows that $\int|w_\beta|\,dx\le2\pi C^2D^2\sum_{k\ge1}q^{2k}$, and this tends to $0$ if $\beta$ shrinks. With this estimate in place of the one above, the proof works for every Jordan curve that has measure zero near $p$.
 \end{remark}
 
 \begin{remark}
@@ -783,6 +786,8 @@ This paper was written with AI assistance: its statements and proofs were develo
 \bibitem{ai-liouville} T.~Asano and Y.~Ike, \emph{Liouville regular Jordan curves}, preprint, \href{https://arxiv.org/abs/2609.11598}{arXiv:2609.11598} (2026; version~3).
 \bibitem{aips} K.~Astala, T.~Iwaniec, I.~Prause and E.~Saksman, Bilipschitz and quasiconformal rotation, stretching and multifractal spectra, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ 121 (2015), 113--154, \href{https://arxiv.org/abs/1303.2325}{arXiv:1303.2325}.
 \bibitem{chambers} G.~R.~Chambers, \emph{On the square peg problem}, preprint, \href{https://arxiv.org/abs/2203.02613}{arXiv:2203.02613} (2022).
+\bibitem{davis} C.~Davis (with an AI system, named as first author there), \emph{Inscribed squares on arms and spirals}, software repository with notes, 27~December 2026,
+\url{https://github.com/1337isnot1337/solved-conjectures/tree/main/results/square-peg-arms}.
 \bibitem{emch} A.~Emch, Some properties of closed convex curves in a plane, Amer.\ J.\ Math.\ 35 (1913), 407--412.
 \bibitem{gl-floer} J.~E.~Greene and A.~Lobb, \emph{Floer homology and square pegs}, preprint, \href{https://arxiv.org/abs/2404.05179}{arXiv:2404.05179} (2024; version~3, 2026).
 \bibitem{gl-graphs} J.~E.~Greene and A.~Lobb, Square pegs between two graphs, Comment.\ Math.\ Helv.\ (2026), \href{https://doi.org/10.4171/CMH/619}{doi:10.4171/CMH/619}, \href{https://arxiv.org/abs/2407.07798}{arXiv:2407.07798}.
@@ -799,17 +804,17 @@ This paper was written with AI assistance: its statements and proofs were develo
 \bibitem{pak-peg} I.~Pak, \emph{The discrete square peg problem}, preprint, \href{https://arxiv.org/abs/0804.0657}{arXiv:0804.0657} (2008).
 \bibitem{p-twovar} O.~Paloviita, \emph{Jordan curves of finite $2$-variation are Liouville regular}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.24784981}{doi:10.5281/zenodo.24784981}.
 \bibitem{p-small} O.~Paloviita, \emph{Inscribed squares can be small}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.24784937}{doi:10.5281/zenodo.24784937}.
-\bibitem{p-rigidity} O.~Paloviita, \emph{Homothets and translates of a H\"older curve without stable squares}, preprint, December 2026.
-\bibitem{p-winding} O.~Paloviita, \emph{How winding forces an inscribed square}, preprint, December 2026.
+\bibitem{p-rigidity} O.~Paloviita, \emph{Homothets and translates of a H\"older curve without stable squares}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25757652}{doi:10.5281/zenodo.25757652}.
+\bibitem{p-winding} O.~Paloviita, \emph{How winding forces an inscribed square}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25757699}{doi:10.5281/zenodo.25757699}.
 \bibitem{p-spirals} O.~Paloviita, \emph{Inscribed squares on monotone spirals}, preprint, version~1 of 3~December 2026, \href{https://doi.org/10.5281/zenodo.24784988}{doi:10.5281/zenodo.24784988}.
 \bibitem{p-gap} O.~Paloviita, \emph{The midpoint gap and the size of inscribed squares}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.24784965}{doi:10.5281/zenodo.24784965}.
-\bibitem{p-hull} O.~Paloviita, \emph{Inscribed squares of curves with sharp hull corners}, preprint, December 2026.
+\bibitem{p-hull} O.~Paloviita, \emph{Inscribed squares of curves with sharp hull corners}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25757736}{doi:10.5281/zenodo.25757736}.
 \bibitem{p-nosquare} O.~Paloviita, \emph{Arcs and spirals without inscribed squares}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.24785004}{doi:10.5281/zenodo.24785004}.
 \bibitem{p-index} O.~Paloviita, \emph{A local degree for arcs of Jordan curves, and an odd number of inscribed squares}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.24784976}{doi:10.5281/zenodo.24784976}.
 \bibitem{p-singular} O.~Paloviita, \emph{Inscribed squares on Jordan curves with singular points}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.24785010}{doi:10.5281/zenodo.24785010}.
-\bibitem{p-spectral} O.~Paloviita, \emph{The spectral invariants of Greene and Lobb: construction and bounds}, preprint, December 2026.
-\bibitem{p-rhombi} O.~Paloviita, \emph{Inscribed rhombi of a Jordan curve}, preprint, December 2026.
-\bibitem{p-folds} O.~Paloviita, \emph{Folded arcs in thin strips contain small squares}, preprint, December 2026.
+\bibitem{p-spectral} O.~Paloviita, \emph{The spectral invariants of Greene and Lobb: construction and bounds}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25757777}{doi:10.5281/zenodo.25757777}.
+\bibitem{p-rhombi} O.~Paloviita, \emph{Inscribed rhombi of a Jordan curve}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25757799}{doi:10.5281/zenodo.25757799}.
+\bibitem{p-folds} O.~Paloviita, \emph{Folded arcs in thin strips contain small squares}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25757831}{doi:10.5281/zenodo.25757831}.
 \bibitem{p-profile1} O.~Paloviita, \emph{What a counterexample to the inscribed square problem must look like}, preprint, 3~December 2026, \href{https://doi.org/10.5281/zenodo.24785019}{doi:10.5281/zenodo.24785019}.
 \bibitem{schnirelman} L.~G.~Schnirelman (Shnirel'man), On certain geometrical properties of closed curves (in Russian), Uspekhi Mat.\ Nauk 10 (1944), 34--44.
 \bibitem{stromquist} W.~Stromquist, Inscribed squares and square-like quadrilaterals in closed curves, Mathematika 36 (1989), no.~2, 187--197.

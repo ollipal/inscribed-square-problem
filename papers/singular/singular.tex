@@ -343,7 +343,7 @@ result has no hypothesis on $J$, but does not say which angles occur. Among the 
 graphs with Lipschitz constants less than $1$. Chambers \cite{chambers} proved that all Jordan curves close to a $C^2$ curve inscribe squares, with an explicit distance; the consequence above is weaker in that $\omega_J$ has to be small, and stronger in that $J_0$ is arbitrary. For curves that are smooth except at finitely many points Hugelmeyer \cite[Theorem~3]{hugelmeyer-paths}
 proved the existence of an inscribed square if a conjecture on spirals holds.
 
-Another line of work looks for squares near a singular point. Squares near the centre of monotone spirals were found in \cite{zzstoatzz,p-spirals,jandhyala}, and near arcs that wind in annuli in \cite{jandhyala,lin,yu}; Schulz \cite{schulz} had earlier examples. Such results are used in Corollary~\ref{cor:spiral}. Our theorems are of a different kind. They
+Another line of work looks for squares near a singular point. Squares near the centre of monotone spirals were found in \cite{zzstoatzz,p-spirals,jandhyala}, and near arcs that wind in annuli in \cite{jandhyala,lin,yu}; Schulz \cite{schulz} had earlier examples. Such results are used in Corollary~\ref{cor:spiral}. Closest to our theorems is one of \cite{davis} (27~December 2026): a Jordan curve inscribes a square if each of its points $p$ is an interior point of a Liouville regular sub-arc, or has numbers $C$ and $\alpha<2$ such that almost every small circle $|z-p|=r$ meets the curve in at most $Cr^{-\alpha}$ points. There is no condition on areas or tangents. It is a theorem about squares only, and it does not apply to the curves of Example~\ref{ex:string}, which meet some circles of radius $r\to0$ in at least a constant multiple of $r^{-2}$ points. So neither that theorem nor ours contains the other. Our theorems differ from the results near a singular point. They
 give a rectangle somewhere on the curve and do not say where. A local statement in the same generality is false, as the arc $\gamma$ above shows; there is even a Jordan curve through its end point $p$, continuously differentiable except at $p$, on which no inscribed square comes near $p$ \cite[Theorem~B(b)]{p-nosquare}.
 We are not aware of an earlier theorem with a condition on areas at singular points, or of one like Theorem~\ref{thm:C}.
 
@@ -1426,7 +1426,7 @@ to $z$, of the largest value of $\frac14|z-w|^2$. It is at least $r^2$, where $r
 \end{enumerate}
 \end{theorem}
 
-The numbers for smooth curves, with 1, 4, 5, 6 and the passage to limits, are due to Greene and Lobb \cite{gl-floer,gl-measure}; 7 for all Jordan curves is proved in \cite{p-spectral}. We use only 1, 2, 5 and 7.
+The numbers for smooth curves, with 1, 4, 5, 6 and the passage to limits, are due to Greene and Lobb \cite{gl-floer,gl-measure}; 7 for all Jordan curves is proved in \cite{p-spectral}. In the version of 3~December 2026 of this paper we asked whether $\ell_2(J,\frac\pi2)<A$ for every Jordan curve $J$ of measure zero. The first public answer that we know, yes, is due to Davis \cite[\texttt{spectral.md}]{davis}, who showed that $c\,\theta\le\ell_i(J,\theta)\le A-c\,(\pi-\theta)$ for such curves, with a number $c>0$ that depends on $J$. We use only 1, 2, 5 and 7.
 
 \begin{theorem}\label{thm:mu}
 For every Jordan curve $J$ and every $0<\theta<\pi$ we have $\mu(J,\theta)>0$. If $A$ is the area of $J$ and $R$ is half of its diameter,
@@ -2187,6 +2187,8 @@ inequality, J.\ Differential Geom.\ 6 (1971), 175--192,
 \href{https://arxiv.org/abs/2203.02613}{arXiv:2203.02613} (2022).
 \bibitem{cufi-verdera} J.~Cuf\'{\i} and J.~Verdera, A general form of Green's formula and the
 Cauchy integral theorem, Proc.\ Amer.\ Math.\ Soc.\ 143 (2015), no.~5, 2091--2102.
+\bibitem{davis} C.~Davis (with an AI system, named as first author there), \emph{Inscribed squares on arms and spirals}, software repository with notes, 27~December 2026,
+\url{https://github.com/1337isnot1337/solved-conjectures/tree/main/results/square-peg-arms}.
 \bibitem{gl-rect} J.~E.~Greene and A.~Lobb, The rectangular peg problem,
 Ann.\ of Math.\ (2) 194 (2021), no.~2, 509--517,
 \href{https://arxiv.org/abs/2005.09193}{arXiv:2005.09193}.
@@ -2212,12 +2214,12 @@ Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352,
 Trans.\ Amer.\ Math.\ Soc.\ 375 (2022), 6255--6280,
 \href{https://arxiv.org/abs/1001.0186}{arXiv:1001.0186}.
 \bibitem{twovar} O.~Paloviita, \emph{Jordan curves of finite $2$-variation are Liouville regular}, Zenodo, December 2026,
-\href{https://doi.org/10.5281/zenodo.24784981}{doi:10.5281/zenodo.24784981}. % DOI of the new version; first version public since 3 December 2026
+\href{https://doi.org/10.5281/zenodo.24784981}{doi:10.5281/zenodo.24784981}.
 \bibitem{p-spirals} O.~Paloviita, \emph{Inscribed squares on monotone spirals}, Zenodo, 3~December 2026,
 \href{https://doi.org/10.5281/zenodo.24784987}{doi:10.5281/zenodo.24784987}.
 \bibitem{p-nosquare} O.~Paloviita, \emph{Arcs and spirals without inscribed squares}, Zenodo, December 2026,
-\href{https://doi.org/10.5281/zenodo.24785004}{doi:10.5281/zenodo.24785004}. % DOI of the new version (new title)
-\bibitem{p-spectral} O.~Paloviita, \emph{The spectral invariants of Greene and Lobb: construction and bounds}, preprint, December 2026. % DOI
+\href{https://doi.org/10.5281/zenodo.24785004}{doi:10.5281/zenodo.24785004}.
+\bibitem{p-spectral} O.~Paloviita, \emph{The spectral invariants of Greene and Lobb: construction and bounds}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25757777}{doi:10.5281/zenodo.25757777}.
 \bibitem{pommerenke} Ch.~Pommerenke, \emph{Boundary Behaviour of Conformal Maps}, Grundlehren der
 mathematischen Wissenschaften 299, Springer, Berlin, 1992,
 \href{https://doi.org/10.1007/978-3-662-02770-7}{doi:10.1007/978-3-662-02770-7}.
