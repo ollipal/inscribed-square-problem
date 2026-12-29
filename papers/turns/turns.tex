@@ -1,0 +1,625 @@
+% Build: tectonic turns.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumitem}\setlist{topsep=3pt,itemsep=1pt,parsep=0pt}
+\usepackage{amsmath,amssymb,amsthm,tikz,microtype}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{outC}{HTML}{D1342F}
+\definecolor{famC}{HTML}{7A3DB8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\msckeywords}[3]{\par\medskip\noindent{\small\textbf{MSC 2020:} #1 (primary); #2
+  (secondary). \textbf{Keywords:} #3.\par}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\file}[1]{\texttt{#1}}
+\hypersetup{pdftitle={The turning of a curve along a moving square},pdfauthor={Olli Paloviita}}
+\title{The turning of a curve along a moving square}
+\author{Olli Paloviita}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A square moves, and each of its corners runs along a smooth curve. Number the corners counterclockwise, and turn the tangent line at the $k$-th corner clockwise by
+$(k-1)\cdot45^\circ$. We show: if at no time three of these four lines are parallel, then the tangents at the four corners turn by the same angle, up to less
+than $180^\circ$, however long the motion lasts and however often the curves wind. The bound $180^\circ$ is sharp. The same holds for four points that are only close to the corners of a square of any size,
+if at no time three of the lines are nearly parallel; we find the best exponent for ``nearly''. We also bound the angle by which the tangent of a simple arc with radius of curvature at least $1$ turns: it is at most an absolute constant times the sum of $1$, the distance of the two ends, and the area around which the arc winds, counted with the winding number.
+The proofs are elementary. The main theorems are proved in the proof assistant Lean. The question comes from the inscribed square problem, which this paper does not solve.
+\msckeywords{51M04}{53A04, 53A17, 68V20}{moving square, tangent, turning angle, instantaneous centre, winding number, inscribed square, formalisation}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let a square move in the plane such that each corner follows its own curve. The square may turn, slide and change its size, and the four curves may be very different. When the first corner has gone along its curve, the tangent there has turned
+by some angle, perhaps by many full turns. Must the tangents at the other corners have turned by the same angle? In general not: one corner may even rest while the square turns around it. We show that the answer is yes, up to less than a half-turn, unless the four tangents
+come into a special position (Figure~\ref{fig:main}). The question comes from the inscribed square problem: a Jordan curve without an inscribed square, if there is one, might wind infinitely often around one of its points, and then one has to follow quadruples of its points that are almost squares through all these turns (Section~\ref{sec:squares}).
+
+The plane is $\C$. The corners $z_1,z_2,z_3,z_4$ of a square are always numbered counterclockwise, so
+\begin{equation}\label{eq:square}
+z_k=m+i^{\,k-1}v,\qquad k=1,2,3,4,
+\end{equation}
+with the centre $m$ and a vector $v$ of length half the diagonal. For $v=0$ the square is a point.
+
+\paragraph{A moving square.} Let $\gamma_1,\dots,\gamma_4\colon\R\to\C$ be $C^1$ curves whose derivative is nowhere $0$. They may cross themselves and each other, they may be
+closed (then $\gamma_k$ is periodic), and some or all of them may be the same curve. Let $I$ be an interval of time and $p_1,\dots,p_4\colon I\to\R$ continuous
+functions such that at each time $t\in I$ the four points $z_k(t)=\gamma_k(p_k(t))$ are the corners of a square, in this order; at some times the square may be a point. The square may rest, one corner may rest
+while the others move, and the square may change its size.
+
+Let $\theta_k(t)$ be the angle of the tangent vector $\gamma_k'(p_k(t))$, chosen continuously in $t$. The \emph{turning angle} at corner $k$ from time $t$ to time $t'$ is
+$\theta_k(t')-\theta_k(t)$. It is a real number, and whole turns count.
+
+\begin{definition}\label{def:rot}
+The \emph{rotated tangent} at corner $k$ is the tangent line turned back, that is clockwise, by $(k-1)\cdot45^\circ$ (Figure~\ref{fig:rot}). It has the angle
+\[
+\varphi_k=\theta_k-(k-1)\tfrac{\pi}{4},
+\]
+and two rotated tangents are parallel if $\varphi_j-\varphi_k$ is a multiple of $\pi$. For $\sigma\ge0$ we call several rotated tangents \emph{parallel up to $\sigma$} if $|\sin(\varphi_j-\varphi_k)|\le\sigma$ for any two of them.
+\end{definition}
+
+\begin{mainthm}\label{thm:A}
+If at no time three of the four rotated tangents are parallel, then the tangents at the four corners turn by the same angle, up to less than $180^\circ$:
+\[
+\bigl|\,(\theta_j(t')-\theta_j(t))-(\theta_k(t')-\theta_k(t))\,\bigr|<\pi\qquad\text{for all corners $j,k$ and all times $t,t'\in I$.}
+\]
+\end{mainthm}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=1.12]
+\foreach \k in {0,90,180,270}{
+  \draw[line width=1.2pt] plot[domain=0:2.5,samples=140,variable=\t] ({0.5*\t+(1+0.5*\t)*cos((\t-0.3) r+\k)},{(1+0.5*\t)*sin((\t-0.3) r+\k)});}
+\foreach \t/\s in {0/dashed,2.5/solid}{
+  \draw[outC,line width=1.1pt,\s] ({0.5*\t+(1+0.5*\t)*cos((\t-0.3) r)},{(1+0.5*\t)*sin((\t-0.3) r)})
+   \foreach \k in {90,180,270}{--({0.5*\t+(1+0.5*\t)*cos((\t-0.3) r+\k)},{(1+0.5*\t)*sin((\t-0.3) r+\k)})}--cycle;
+  \foreach \k/\n in {0/1,90/2,180/3,270/4}{
+    \pgfmathsetmacro{\x}{0.5*\t+(1+0.5*\t)*cos((\t-0.3) r+\k)}\pgfmathsetmacro{\y}{(1+0.5*\t)*sin((\t-0.3) r+\k)}
+    \pgfmathsetmacro{\u}{0.5+0.5*cos((\t-0.3) r+\k)-(1+0.5*\t)*sin((\t-0.3) r+\k)}\pgfmathsetmacro{\w}{0.5*sin((\t-0.3) r+\k)+(1+0.5*\t)*cos((\t-0.3) r+\k)}
+    \pgfmathsetmacro{\l}{0.85/sqrt(\u*\u+\w*\w)}
+    \draw[discC,line width=1.3pt,->] (\x,\y)--++({\l*\u},{\l*\w});
+    \fill[outC] (\x,\y) circle (0.055);
+    \pgfmathsetmacro{\o}{\t>1 ? 0.25 : -0.25}
+    \node[outC] at ({\x+\o*cos((\t-0.3) r+\k)},{\y+\o*sin((\t-0.3) r+\k)}) {\footnotesize$z_{\n}$};}}
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:A}. A square moves from the dashed to the solid position; it turns, grows and slides to the right, and its corners run on four curves. The arrows are the tangents at the four corners. Three rotated tangents are never parallel here, so the four arrows turn by the same angle, up to less than $180^\circ$.}\label{fig:main}
+\end{figure}
+
+The bound does not depend on the length of the motion. The number $180^\circ$ cannot be lowered (Example~\ref{ex:stop}). While the square moves, three rotated tangents are parallel only in two
+situations (Proposition~\ref{prop:when}): all four are parallel, or the fourth corner comes to rest for a moment while the others go on.
+
+The reason is the theorem on inscribed angles. Let the square move smoothly. At each moment it turns, grows or shrinks about an instantaneous centre $P$ (or is translated), and the tangents at all corners make the same angle with the lines from $P$ to the corners. So the rotated tangents at two corners are parallel only if $P$ sees these corners under the angle, up to $180^\circ$, under which a point of the circumcircle sees them;
+then $P$ is on the circumcircle, and all rotated tangents are parallel, or $P$ is a corner and those at the three others are parallel. Hence, if three are never parallel, then two are never parallel, and the angle between two of them stays between two neighbouring multiples of $180^\circ$. So Theorem~\ref{thm:A} is elementary.
+The hypothesis is a real restriction: in a motion the centre $P$ may cross the circumcircle, and a small change of the motion does not remove such a crossing. For closed curves Remark~\ref{rem:closed} counts the moments at which this must happen.
+
+\paragraph{Approximate squares.} Theorem~\ref{thm:A} is stable: it remains true for four points that are only close to the corners of a square, if three rotated tangents are never nearly parallel.
+
+\begin{mainthm}\label{thm:B}
+There are absolute constants $c,C>0$ with the following property. Let $\gamma_1,\dots,\gamma_4$ be $C^1$ curves $\R\to\C$ of unit speed with radius of curvature at least $R>0$, in the sense that
+$|\gamma_k'(x)-\gamma_k'(y)|\le|x-y|/R$. Let $0<\delta\le cR$, let $p_1,\dots,p_4$ be continuous on an interval $I$, and suppose for each $t\in I$:
+\begin{enumerate}[label=(\roman*)]
+\item the points $\gamma_k(p_k(t))$ are within $\delta$ of the corners $q_k$ of some square; it may have any size, and it may be a point;
+\item no three of the rotated tangents at the points $\gamma_k(p_k(t))$ are parallel up to $C\sqrt{\delta/R}$.
+\end{enumerate}
+Then the tangents at the four points turn by the same angle, up to less than $180^\circ$, as in Theorem~\ref{thm:A}.
+\end{mainthm}
+
+\begin{remark}[Constants]\label{rem:const}
+The proof gives Theorem~\ref{thm:B} with $c=1/160\,000$ and $C=80$; with these values it is the Lean theorem \texttt{theorem\_B'} in the file \file{ParW344.lean} (Section~\ref{sec:lean}). We did not try to optimise them.
+\end{remark}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=1.25]
+\draw[outC,line width=1.1pt] ({1.15*cos(0.7 r)},{1.15*sin(0.7 r)}) \foreach \k in {90,180,270}{--({1.15*cos(0.7 r+\k)},{1.15*sin(0.7 r+\k)})}--cycle;
+\foreach \k/\n in {0/1,90/2,180/3,270/4}{
+  \pgfmathsetmacro{\u}{0.5+0.5*cos(0.7 r+\k)-1.5*sin(0.7 r+\k)}\pgfmathsetmacro{\w}{0.5*sin(0.7 r+\k)+1.5*cos(0.7 r+\k)}
+  \pgfmathsetmacro{\a}{atan2(\w,\u)}
+  \draw[discC,line width=1.2pt] ({1.15*cos(0.7 r+\k)},{1.15*sin(0.7 r+\k)}) +(\a:-0.75)--+(\a:0.75);
+  \fill[outC] ({1.15*cos(0.7 r+\k)},{1.15*sin(0.7 r+\k)}) circle (0.05);
+  \node[outC] at ({0.87*cos(0.7 r+\k)},{0.87*sin(0.7 r+\k)}) {\footnotesize$z_{\n}$};
+  \begin{scope}[xshift=4.6cm]
+    \pgfmathsetmacro{\b}{\a-(\n-1)*45}
+    \draw[famC,line width=1.2pt] (\b:-1.25)--(\b:1.25);
+    \node[famC] at (\b:1.42) {\footnotesize$\n$};
+  \end{scope}}
+\end{tikzpicture}
+\caption{Definition~\ref{def:rot}. Left: the square of Figure~\ref{fig:main} at an intermediate time, with the four tangent lines. Right: the rotated tangents, drawn through one point; line $k$ is the tangent at $z_k$, turned clockwise by $(k-1)\cdot45^\circ$. No two of them are parallel.}\label{fig:rot}
+\end{figure}
+
+The square in (i) need not depend continuously on $t$, and there may be exact squares nearby. The exponent $\frac12$ in (ii) cannot be raised. If the unit tangents of the curves are locally Lipschitz functions of the arc length, Theorem~\ref{thm:A} follows from Theorem~\ref{thm:B}. Both facts are shown in
+Section~\ref{sec:almost}. Theorem~\ref{thm:jump} is a version for points that jump from time to time. It has the additional hypothesis that no exact square is near.
+
+\paragraph{Turning angle and winding number.} If the points jump, one has to know how much the tangent can turn along an arc whose ends are close. The answer is an area.
+
+\begin{mainthm}\label{thm:C}
+There is an absolute constant $C$ with the following property. Let $\beta$ be a simple arc from $A$ to $B$, of class $C^1$ and with radius of curvature at least $R$ (as in Theorem~\ref{thm:B}).
+Let $\ell=|A-B|$, and let $w(x)$ be the winding number about $x$ of the loop that runs along $\beta$ and then along the segment from $B$ back to $A$. Then
+\[
+|\text{turning angle of the tangent along }\beta|\ \le\ C\Bigl(1+\frac{\ell}{R}+\frac1{R^2}\int_{\C}|w|\,dA\Bigr).
+\]
+\end{mainthm}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=1.15]
+\draw[line width=1.2pt] plot[domain=0:1170,samples=300,variable=\t] ({(0.35+0.0009*\t)*cos(\t)},{(0.35+0.0009*\t)*sin(\t)});
+\draw[discC,line width=1.2pt,->] (0.35,0)--++({atan2(0.35,0.0516)}:0.6);
+\draw[discC,line width=1.2pt,->] (0,1.403)--++({90+atan2(1.403,0.0516)}:0.6);
+\fill (0.35,0) circle (0.04) (0,1.403) circle (0.04);
+\draw[gray,dashed,line width=0.8pt] (0.35,0)--(0,1.403);
+\begin{scope}[xshift=5cm]
+\draw[line width=1.2pt] plot[domain=-1.45:1.45,samples=300,variable=\u] ({\u*cos(500*\u*\u)},{\u*sin(500*\u*\u)});
+\foreach \s in {1,-1}{\fill ({\s*1.45*cos(1051.25)},{\s*1.45*sin(1051.25)}) circle (0.04);
+\draw[discC,line width=1.2pt,->] ({\s*1.45*cos(1051.25)},{\s*1.45*sin(1051.25)})--++({-28.75+88.44}:0.6);}
+\end{scope}
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:C}. Left: the tangent turns by more than three full turns along this arc, and the arc, closed by the dashed segment, winds around a large area. Right: a long arc that is symmetric about its midpoint. It turns first to one side, then by the same angle to the other side, so the turning angle is $0$.}\label{fig:arcs}
+\end{figure}
+
+The area term has the right order: an arc that winds $n$ times closely around a circle of radius $R$ turns by about $2\pi n$, and $\int|w|\,dA$ is about $n\pi R^2$. The arc may be very long and still turn little: along a
+double spiral the turns on the way in and on the way out cancel (Figure~\ref{fig:arcs}). We do not know whether the term $\ell/R$ is needed. The theorem says that the turning angle can be large only if the area, counted with the winding number, is large or the ends are far apart.
+
+\paragraph{What is known.} That a plane figure which stays similar to itself has an instantaneous centre is classical. Abramesco
+\cite[Introduction]{abramesco} shows that three guided points determine this centre, as the common point of three circles, and gives a bibliography that goes back to 1857. The relation between the four tangents
+of a moving square, which we use, is elementary; we prove all that we need in Section~\ref{sec:algebra}. Tao \cite[Lemma~3.5]{tao} found a conserved integral for a square that moves
+with its corners on four curves; it concerns areas and not tangents. Bracho, Montejano and Oliveros \cite{bmo-class,bmo-carousels} study equilateral polygons that move with their corners on curves, under the name of carousels; there the length of the sides is fixed, the
+angles may change, and the midpoint of each side moves along the side. For squares the centre is then a fixed point \cite[proof of the theorem on perimetral densities $\frac13$ and $\frac14$]{bmo-carousels}, so all tangents turn at the same rate.
+
+The turning angle of an embedded arc is the sum of the angles through which the arc turns as seen from its two ends; this is a step in Hopf's proof that the tangent of a simple closed curve turns once, and is stated for arcs by Sobnack and Topping \cite[Lemma~4.4]{sobnack-topping}. They also bound a turning angle by an area \cite[(1.9)]{sobnack-topping}: for an embedded curve
+that has straight radial ends at the start and has moved by the curve shortening flow for the time $t$, the turning angle lies between $-A/t$ and $\pi-\beta+A/t$, where $\beta$ is the angle between the ends and $A$ is the difference of an upper and a lower bound for the signed area that parts of the initial curve sweep out, seen from the origin. Theorem~\ref{thm:C} has a similar form, with $R^2$ in the place of $t$, but it concerns one fixed arc with bounded curvature, has no condition on the ends and uses the winding number.
+We found no earlier statement on the turning angles at the corners of a moving square, and no other estimate like Theorem~\ref{thm:C}. We searched zbMATH Open, arXiv and the web; MathSciNet was not searched.
+
+\section{Four directions}\label{sec:algebra}
+
+\paragraph{Motions of a square.} By \eqref{eq:square} the squares and points form a complex vector space of dimension $2$. So the difference of two squares, corner by corner, has the form
+\begin{equation}\label{eq:motion}
+w_k=M+i^{\,k-1}N,\qquad M,N\in\C .
+\end{equation}
+Put $\omega=e^{i\pi/4}$. The rule ``turn back by $(k-1)\cdot45^\circ$'' is multiplication by $\omega^{-(k-1)}$, and it makes the four displacements symmetric in $M$ and $N$:
+\begin{equation}\label{eq:x}
+x_k:=\omega^{-(k-1)}w_k=\omega^{-(k-1)}M+\omega^{k-1}N .
+\end{equation}
+
+\begin{lemma}\label{lem:key}
+Let $(M,N)\ne(0,0)$.
+\begin{enumerate}[label=(\alph*)]
+\item If $|M|\ne|N|$, then the four numbers $x_k$ are not $0$, and no two of them are parallel (as vectors in $\R^2$).
+\item If $|M|=|N|$, then all four $x_k$ lie on one line through $0$, and at most one of them is $0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Multiply out $x_j\overline{x_k}$. The two mixed terms $M\overline N\,\omega^{-(j-1)-(k-1)}$ and $\overline MN\,\omega^{(j-1)+(k-1)}$ are conjugate to each other, so their sum is real, and
+\begin{equation}\label{eq:im}
+\im\bigl(x_j\overline{x_k}\bigr)=\bigl(|N|^2-|M|^2\bigr)\sin\bigl((j-k)\tfrac\pi4\bigr).
+\end{equation}
+For $j\ne k$ in $\{1,2,3,4\}$ the sine is not $0$. (b) Let $M=re^{ia}$, $N=re^{ib}$, $r>0$. Then $x_k=2re^{i(a+b)/2}\cos\bigl(\tfrac{b-a}2+(k-1)\tfrac\pi4\bigr)$.
+The four arguments of the cosine lie in an interval of length $\frac{3\pi}4<\pi$, so the cosine vanishes for at most one $k$.
+\end{proof}
+
+\paragraph{What it means.} If $N\ne0$ and $v\ne0$, then $w_k$ is a fixed complex multiple of $z_k-P$, where $P$ is the point that does not move, the \emph{instantaneous centre}. For the square \eqref{eq:square} it is $P=m-Mv/N$.
+So $|M|=|N|$ says that $|P-m|=|v|$: \emph{the instantaneous centre lies on the circumcircle of the square}. Then \eqref{eq:im} is the theorem on inscribed angles: seen from a point of this circle two neighbouring
+corners appear under $45^\circ$ or $135^\circ$, opposite ones under $90^\circ$. The case that one $x_k$ is $0$ is the case $P=z_k$. If $N=0$, the square is translated, and $P=\infty$.
+
+\paragraph{Lines instead of vectors.} Now let four lines through $0$ be given, with the angles $\varphi_1,\dots,\varphi_4$, and write $[jk]=\sin(\varphi_j-\varphi_k)$. Let
+\begin{equation}\label{eq:D}
+D=[12][34]+[23][41].
+\end{equation}
+
+\begin{lemma}\label{lem:D}
+For $s\in\R^4$ let $\Lambda s=\bigl(x_1+x_3-\sqrt2\,x_2,\;x_3-x_1-\sqrt2\,x_4\bigr)\in\C^2$ with $x_k=s_ke^{i\varphi_k}$. Then $\det\Lambda=2D$ and $|\Lambda s|\ge\frac14|D|\,|s|$.
+A quadruple $x\in\C^4$ has the form \eqref{eq:x} if and only if $x_1+x_3=\sqrt2\,x_2$ and $x_3-x_1=\sqrt2\,x_4$. So $D=0$ if and only if some motion \eqref{eq:motion}, not $0$, has each $x_k$ on the line with angle $\varphi_k$.
+\end{lemma}
+
+\begin{proof}
+With $e_k=e^{i\varphi_k}\in\R^2$ the columns of $\Lambda$ are $(e_1,-e_1)$, $(-\sqrt2e_2,0)$, $(e_3,e_3)$, $(0,-\sqrt2e_4)$. We expand along the first two rows. Only the pairs of columns $1,2$ and $2,3$ contribute, both with the sign $+$, and give
+\[
+\det\Lambda=2\det(e_1,e_2)\det(e_3,e_4)-2\det(e_2,e_3)\det(e_1,e_4)=2[12][34]+2[23][41].
+\]
+The map $x\mapsto(x_1+x_3-\sqrt2x_2,\,x_3-x_1-\sqrt2x_4)$ from $\C^4$ to $\C^2$ has orthogonal rows of length $2$. So its norm is $2$, and the singular values of $\Lambda$ are at most $2$. Their product is $2|D|$, so the smallest
+is at least $2|D|/8$. The two equations follow from \eqref{eq:x}, since $1+\omega^{\pm2}=\sqrt2\,\omega^{\pm1}$ and $\omega^{\pm2}-1=\sqrt2\,\omega^{\pm3}$; as both sides are complex subspaces of $\C^4$ of dimension $2$, they characterise
+the quadruples \eqref{eq:x}.
+\end{proof}
+
+By the product formulas $D=\cos(\varphi_1-\varphi_3)\cos(\varphi_2-\varphi_4)-\cos(\varphi_1-\varphi_2+\varphi_3-\varphi_4)$. So $D=0$ is the condition that a square with corners on four curves can be moved to first order. In words: the four rotated tangents are in harmonic position. The next lemma says what follows if two of them are nearly parallel.
+
+\begin{lemma}[If two are parallel, three are]\label{lem:three}
+Let $|D|\le\varepsilon$, and let $|[jk]|\le s$ for one pair $j\ne k$. Then $j$ and $k$ belong to a triple of indices such that $|\sin(\varphi_a-\varphi_b)|\le s+\sqrt{\varepsilon+s}$ for any two indices $a,b$ of the triple.
+\end{lemma}
+
+\begin{proof}
+Put $q=\sqrt{\varepsilon+s}$. If $\{j,k\}$ is $\{1,2\}$ or $\{3,4\}$, then $|[23][41]|\le|D|+s\le q^2$ by \eqref{eq:D}, so $|[23]|\le q$ or $|[41]|\le q$. Each of these pairs has one index in common with $\{j,k\}$. As
+$|\sin(\alpha+\beta)|\le|\sin\alpha|+|\sin\beta|$, the third pair of the triple is at most $s+q$. The pairs $\{2,3\}$, $\{4,1\}$ are treated in the same way with $[12][34]$. If $\{j,k\}$ is $\{1,3\}$ or $\{2,4\}$, we use the identity
+$[13][24]=[12][34]-[23][41]$. It gives $2[12][34]=D+[13][24]$, so $|[12][34]|\le q^2$, and $|[12]|\le q$ or $|[34]|\le q$. Again such a pair has one index in common with $\{j,k\}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:A}}\label{sec:proofA}
+
+If the square rests during all of $I$, no tangent turns, because the $\gamma_k$ are locally injective and so all $p_k$ are constant. From now on let the square move at some time.
+
+\paragraph{Limits of displacements.} Let $t\in I$ be such that there are times $t_n\to t$ with $z(t_n)\ne z(t)$, where $z=(z_1,\dots,z_4)$. Put $\varrho_n=\max_k|z_k(t_n)-z_k(t)|>0$. After passing to a subsequence, the quadruples
+$(z_k(t_n)-z_k(t))/\varrho_n$ converge to a quadruple $w$ with $\max_k|w_k|=1$. It has the form \eqref{eq:motion}, as a limit of such quadruples. We call $w$ an \emph{infinitesimal motion at $t$}. Since $p_k$ is continuous, $\gamma_k$ is $C^1$ and $\gamma_k'\ne0$, the
+direction of $z_k(t_n)-z_k(t)$, where this is not $0$, tends to the direction of the tangent line. So
+\begin{equation}\label{eq:tangent}
+w_k\ \text{is a real multiple of}\ e^{i\theta_k(t)},\qquad\text{that is,}\quad x_k=\omega^{-(k-1)}w_k\in\R e^{i\varphi_k(t)} .
+\end{equation}
+
+\begin{lemma}\label{lem:two}
+If the rotated tangents at two corners $j\ne k$ are parallel at some time $t\in I$, then a third one is parallel to both.
+\end{lemma}
+
+\begin{proof}
+First let $t$ have an infinitesimal motion $w$, and let the rotated tangents at $j$ and $k$ be parallel. By \eqref{eq:tangent} $x_j$ and $x_k$ lie on one line. So Lemma~\ref{lem:key}(a) does not apply, and by (b) all four $x_k$ lie on one line, and at least three of them are not $0$.
+The rotated tangents at these corners are equal to this line. If $x_j$ and $x_k$ are not $0$, this is the claim. If one of them is $0$, say $x_j$, the three others are not, and the rotated tangent at $j$ is parallel to the one at $k$ by assumption; so all four are parallel.
+
+If $t$ has no infinitesimal motion, the square rests in a neighbourhood of $t$ in $I$. Let $I_0\ni t$ be the largest interval of rest. It is closed in $I$ and it is not $I$, so it has an end point $t_0\in I$ that is a limit of times in $I\setminus I_0$. As $I_0$ is the largest interval of rest, there is an infinitesimal motion at
+$t_0$. The numbers $p_k$ are constant on $I_0$, so the tangents at $t$ and $t_0$ are the same.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+At no time three rotated tangents are parallel. By Lemma~\ref{lem:two} no two are, at any time. So for $j\ne k$ the continuous function $\varphi_j-\varphi_k$ on the interval $I$ has no value in $\pi\Z$. It stays between two neighbouring multiples of $\pi$, and
+changes by less than $\pi$. It differs from $\theta_j-\theta_k$ by a constant.
+\end{proof}
+
+\begin{proposition}[When three are parallel]\label{prop:when}
+Let $t$ be a time that has an infinitesimal motion.
+\begin{enumerate}[label=(\alph*)]
+\item If exactly three rotated tangents are parallel at $t$, then the fourth corner $l$ is momentarily at rest:
+\[
+\frac{|z_l(t')-z_l(t)|}{\max_k|z_k(t')-z_k(t)|}\to0\qquad\text{as }t'\to t,\ z(t')\ne z(t).
+\]
+\item If a corner is momentarily at rest at $t$ in this sense, then the rotated tangents at the three others are parallel.
+\end{enumerate}
+So under the hypothesis of Theorem~\ref{thm:A} no corner comes to rest while the others move.
+\end{proposition}
+
+\begin{proof}
+(a) Let $w$ be any infinitesimal motion at $t$. By the proof of Lemma~\ref{lem:two} all $x_k$ lie on one line, and at least three are not $0$. At least two of the three parallel rotated tangents belong to corners with $x_k\ne0$, so all three are parallel to this line. If $x_l\ne0$, the fourth would be too. So $x_l=0$ for every infinitesimal motion, and this is the claim.
+(b) Now $x_l=0$ for an infinitesimal motion. By Lemma~\ref{lem:key} the other three $x_k$ are not $0$ and lie on one line.
+\end{proof}
+
+\begin{remark}[Four closed curves]\label{rem:closed}
+Let each $\gamma_k$ be a closed curve, and let its tangent turn by $2\pi\tau_k$ along one period; for a simple closed curve $\tau_k=\pm1$. Let the square return to its place after corner $k$ has gone $n_k$ times round $\gamma_k$, counted with sign. Then $\theta_k$ has changed by
+$2\pi\tau_kn_k$. \emph{If at no time three rotated tangents are parallel, then $\tau_1n_1=\tau_2n_2=\tau_3n_3=\tau_4n_4$}, by Theorem~\ref{thm:A}. \emph{In general there are at least $2|\tau_jn_j-\tau_kn_k|$ moments in one period of the motion at which the rotated tangents
+at $j$ and $k$ are parallel, and at each of them a third one is parallel to both}: the function $\varphi_j-\varphi_k$ changes by $2\pi(\tau_jn_j-\tau_kn_k)$, so it takes at least $2|\tau_jn_j-\tau_kn_k|$ values in $\pi\Z$; then use Lemma~\ref{lem:two}. The number is sharp: let corner $1$ rest at a point
+of a circle, and let the square turn $n$ times about it, so that the other corners run on circles. Here $(n_k)=(0,n,n,n)$, and the rotated tangents at $1$ and $2$ are parallel exactly $2n$ times.
+
+This is a statement about \emph{different} curves. If a square of positive size moves with all its corners on one closed curve, then the corners are four different points at each time, so none can overtake another, and $n_1=n_2=n_3=n_4$ whatever the tangents do.
+\end{remark}
+
+\section{Examples}\label{sec:examples}
+
+\begin{example}[Rotation: one circle, four circles]\label{ex:circles}
+Let the square with corners $i^{\,k-1}$ turn about a fixed point $P$, so $z_k(t)=P+(i^{\,k-1}-P)e^{it}$. The corners run on circles about $P$ with the radii $|i^{\,k-1}-P|$, in general four different ones (Figure~\ref{fig:ex}, left).
+All tangents turn at the same rate, so the conclusion of Theorem~\ref{thm:A} is trivial. The example shows what the hypothesis means. For $|P|\ne1$ no two rotated tangents are ever parallel. For $P=0$ the four circles are one circle, and the rotated tangents
+follow each other at $45^\circ$. For $|P|=1$ all four rotated tangents are parallel at each time, or, if $P$ is a corner, this corner rests (let $\gamma_k$ be any curve through it), and the rotated tangents at the three others are parallel.
+\end{example}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=0.75]
+\begin{scope}[scale=1.35]
+\coordinate (P) at (0.45,0.2);
+\foreach \x/\y in {1/0,0/1,-1/0,0/-1}{
+  \pgfmathsetmacro{\r}{sqrt((\x-0.45)^2+(\y-0.2)^2)}
+  \draw[line width=1.2pt] (P) circle (\r);}
+\draw[outC,line width=1.1pt] (1,0)--(0,1)--(-1,0)--(0,-1)--cycle;
+\foreach \x/\y in {1/0,0/1,-1/0,0/-1}{
+  \pgfmathsetmacro{\r}{sqrt((\x-0.45)^2+(\y-0.2)^2)}
+  \pgfmathsetmacro{\ux}{-(\y-0.2)/\r}\pgfmathsetmacro{\uy}{(\x-0.45)/\r}
+  \draw[discC,line width=1.3pt,->] (\x,\y)--({\x+0.5*\ux},{\y+0.5*\uy});
+  \fill[outC] (\x,\y) circle (0.05);}
+\fill (P) circle (0.035) node[below left=-2pt] {\footnotesize$P$};
+\node[outC,fill=white,inner sep=0.6pt,right=3pt] at (1,0) {\footnotesize$z_1$};
+\node[outC,fill=white,inner sep=0.6pt,above right=1.5pt] at (0,1) {\footnotesize$z_2$};
+\node[outC,left=-1pt] at (-1,0) {\footnotesize$z_3$};
+\node[outC,fill=white,inner sep=0.6pt,below left=1.5pt] at (0,-1) {\footnotesize$z_4$};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+
+\draw[line width=1.2pt] (0.7,1.6) circle (0.9);
+\draw[line width=1.2pt] (0.7,-1.6) circle (0.9);
+\draw[line width=1.2pt] ({0.7+1.6-0.9*sqrt(2)},0)--({0.7+1.6+0.9*sqrt(2)},0);
+\draw[line width=1.2pt] ({0.7-1.6-0.9*sqrt(2)},0)--({0.7-1.6+0.9*sqrt(2)},0);
+\pgfmathsetmacro{\m}{0.7+0.9*cos(45)}\pgfmathsetmacro{\h}{1.6+0.9*sin(45)}
+\draw[outC,line width=1.1pt] ({\m+\h},0)--(\m,\h)--({\m-\h},0)--(\m,-\h)--cycle;
+\draw[discC,line width=1.3pt,->] (\m,\h)--++(135:0.8);
+\draw[discC,line width=1.3pt,->] (\m,-\h)--++(-135:0.8);
+\draw[discC,line width=1.3pt,->] ({\m-\h},0.0)--++(180:0.8);
+\foreach \p in {({\m+\h},0),(\m,\h),({\m-\h},0),(\m,-\h)} \fill[outC] \p circle (0.07);
+\node[outC,above right] at ({\m+\h-0.05},0) {\footnotesize$z_1$};
+\node[outC,above right=-1pt] at (\m,\h) {\footnotesize$z_2$};
+\node[outC,below] at ({\m-\h},-0.05) {\footnotesize$z_3$};
+\node[outC,below right=-1pt] at (\m,-\h) {\footnotesize$z_4$};
+\end{scope}
+\begin{scope}[xshift=14.3cm,scale=1.15]
+\foreach \k in {0,90,180,270}{
+  \draw[line width=1.2pt,rotate=\k] plot[domain=0:720,samples=240,variable=\t] ({(0.5+0.12*\t*pi/180)*cos(\t)},{(0.5+0.12*\t*pi/180)*sin(\t)});}
+\foreach \k in {0,180}{
+  \draw[famC,line width=1.2pt,rotate=\k] (0,0.5) .. controls (0.45,0.392) and (0.38,-0.5) .. (0.5,0);
+  \draw[famC,line width=1.2pt,rotate=\k] (0,-2.008) .. controls (3.3,-2.205) and (2.13,2.0) .. (2.008,0);}
+\foreach \t/\s in {80/dashed,515/solid}{
+  \pgfmathsetmacro{\r}{0.5+0.12*\t*pi/180}
+  \draw[outC,line width=1.1pt,\s] (\t:\r)--(\t+90:\r)--(\t+180:\r)--(\t+270:\r)--cycle;
+  \foreach \a in {0,90,180,270} \fill[outC] (\t+\a:\r) circle (0.055);}
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a square turns about $P$ (Example~\ref{ex:circles}). Middle: corner $2$ runs round a circle, corner $4$ round the mirror image, corners $1$ and $3$ move to and fro on the axis (Example~\ref{ex:stop}). The picture shows
+a moment at which corner $1$ stops. The directions at $z_2$, $z_3$, $z_4$ are $135^\circ$, $180^\circ$, $225^\circ$: turned back by $45^\circ$, $90^\circ$, $135^\circ$, they are parallel. Right: a square turns and grows, with its corners on four spiral arms, which are parts of one simple closed curve (Example~\ref{ex:coil}). Between the two positions the square turns by $435^\circ$, and all four tangents turn by about $441^\circ$.}\label{fig:ex}
+\end{figure}
+
+\begin{example}[A square on four spiral arms]\label{ex:coil}
+Let $r(t)=r_0+ct$ with $r_0,c>0$, and let corner $k$ run along the spiral arm $z_k(t)=i^{\,k-1}r(t)e^{it}$ for $0\le t\le2\pi n$ (Figure~\ref{fig:ex}, right). The four arms are disjoint. In the disc $|z|<r_0$ one can join the inner ends of the arms $1$ and $2$, and of $3$ and $4$, and outside
+the outer ends of $2$ and $3$, and of $4$ and $1$, such that the arms become parts of one simple closed $C^1$ curve. The square turns and grows, and each tangent turns by $2\pi n$ plus the small change of $\arg(c+ir(t))$. The rotated tangents
+follow each other at $45^\circ$, so Theorem~\ref{thm:A} applies. If the curve and the motion are deformed, the four turning angles stay equal up to less than half a turn, as long as three rotated tangents are never parallel.
+\end{example}
+
+
+\begin{example}[One corner stops]\label{ex:stop}
+Let $m(t)$ and $h(t)>0$ be real, and let the square have the corners $z_1=m+h$, $z_2=m+ih$, $z_3=m-h$, $z_4=m-ih$. So corners $1$ and $3$ move on the real axis, corner $2$ runs on any curve in the upper half plane, and corner $4$ on its mirror image. Let corner $2$ run round a circle:
+$m+ih=a+ib+\varrho e^{it}$ with $b>\varrho>0$
+(Figure~\ref{fig:ex}, middle). In each round the tangent at corner $2$ turns by $+360^\circ$, the one at corner $4$ by $-360^\circ$, and those at corners $1$ and $3$ do not turn. The hypothesis of Theorem~\ref{thm:A} fails at just four moments of each round. For the rotated tangents at $1$ and $3$ are never parallel, so not all four are, and it can fail only where a corner stops. Now
+\[
+z_1=a+b+\sqrt2\,\varrho\cos(t-45^\circ),\qquad z_3=a-b+\sqrt2\,\varrho\cos(t+45^\circ),
+\]
+so corner $1$ stops at $t=45^\circ$ and $225^\circ$, corner $3$ at $t=135^\circ$ and $315^\circ$, and by Proposition~\ref{prop:when} the three others are then parallel. This shows two things.
+
+\emph{One stop is enough to separate the turns.} In the interval $-45^\circ<t<135^\circ$ only corner $1$ stops, once. On a slightly shorter interval its two neighbours turn by nearly half a turn each, in opposite directions.
+
+\emph{The bound $180^\circ$ is sharp.} In the interval $-45^\circ<t<45^\circ$ no corner stops, and Theorem~\ref{thm:A} applies. The turning angles at corners $2$ and $4$ differ by $2(t'-t)$, which comes as close to $180^\circ$ as we like.
+\end{example}
+
+\section{Approximate squares: proof of Theorem~\ref{thm:B}}\label{sec:almost}
+
+We prove the theorem with $c=1/160\,000$ and $C=80$. Let $\mu=\sqrt{\delta/R}\le\frac1{400}$ and $\varrho=\sqrt{\delta R}$, so that $\varrho/R=\delta/\varrho=\mu$ and $\varrho^2/R=\delta$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+If no two rotated tangents are parallel at any time, the proof ends as that of Theorem~\ref{thm:A}. So let the rotated tangents at two corners $j\ne k$ be parallel at some time $t$. We write $p_l,\theta_l,\varphi_l$ for the values at this time.
+
+\emph{Claim: $|p_l(t')-p_l|<\varrho$ for all $l$ and all $t'\in I$.} This is enough. For then $\theta_l(t')$ differs from $\theta_l$ by at most $\varrho/R=\mu$ at all times $t'$, because the angle of the tangent, as a function of arc length, is $1/R$-Lipschitz.
+So the turning angle at each corner between any two times is at most $2\mu$, and two such turning angles differ by at most $4\mu<\pi$.
+
+Suppose that the claim is false. The $p_l$ are continuous, so there is a time $t'\in I$ with $\max_l|p_l(t')-p_l|=\varrho$. We compare the points at the times $t$ and $t'$ and show that three rotated tangents at the time $t$ are parallel up to $40\mu$. This contradicts (ii).
+
+\emph{Step 1: the displacement is almost that of a square.} Put $s_l=(p_l(t')-p_l)/\varrho$. So $|s_l|\le1$, and $|s_c|=1$ for some corner $c$. The tangent is $1/R$-Lipschitz, so
+$\gamma_l(p_l(t'))-\gamma_l(p_l)=\varrho s_le^{i\theta_l}+r_l$ with $|r_l|\le\varrho^2/(2R)=\frac12\delta$.
+Let $q$ and $q'$ be squares as in (i) for the times $t$ and $t'$. Then $q'_l-q_l$ differs from $\varrho s_le^{i\theta_l}$ by at most $\frac\delta2+\delta+\delta=\frac52\delta$. The difference $q'-q$ of two squares has the form \eqref{eq:motion}, whatever their size is. We divide by $\varrho$ and
+turn back by $(l-1)\cdot45^\circ$, as in \eqref{eq:x}: there are $M,N\in\C$ such that
+\begin{equation}\label{eq:uy}
+u_l:=s_le^{i\varphi_l}\quad\text{and}\quad y_l:=\omega^{-(l-1)}M+\omega^{l-1}N\qquad\text{satisfy}\qquad|u_l-y_l|\le\kappa:=\tfrac52\mu\le\tfrac1{160}.
+\end{equation}
+
+\emph{Step 2: $|M|$ and $|N|$ are almost equal.} As $|u_l|\le1$ and $|y_l|\le1+\kappa$, we have for any two corners $a\ne b$
+\begin{equation}\label{eq:pair}
+\bigl|\im(u_a\overline{u_b})-\im(y_a\overline{y_b})\bigr|\le|u_a-y_a|\,|u_b|+|y_a|\,|u_b-y_b|\le\kappa(2+\kappa)\le5.1\,\mu .
+\end{equation}
+By \eqref{eq:im} $\im(y_a\overline{y_b})=(|N|^2-|M|^2)\sin((a-b)\frac\pi4)$, and here the sine is at least $1/\sqrt2$ in absolute value. For the corners $j,k$ the vectors $u_j,u_k$ are parallel, so $\im(u_j\overline{u_k})=0$. This gives $\bigl||M|^2-|N|^2\bigr|\le5.1\sqrt2\,\mu\le7.3\,\mu$. We insert this in \eqref{eq:pair} and get
+\begin{equation}\label{eq:small}
+|\im(u_a\overline{u_b})|\le7.3\,\mu+5.1\,\mu=12.4\,\mu\qquad\text{for all }a\ne b.
+\end{equation}
+
+\emph{Step 3: at least three of the $u_l$ are not small.} We have $|M|+|N|\ge|y_c|\ge1-\kappa$ and $(|M|-|N|)^2\le\bigl||M|^2-|N|^2\bigr|\le7.3\,\mu$. So
+\[
+4|M||N|=(|M|+|N|)^2-(|M|-|N|)^2\ge1-5\mu-7.3\,\mu\ge0.96 .
+\]
+Let $2\beta$ be the angle of $M\overline N$, and $\beta_l=\beta-(l-1)\frac\pi4$. Then
+\[
+|y_l|^2=|M|^2+|N|^2+2|M||N|\cos2\beta_l\ \ge\ 2|M||N|(1+\cos2\beta_l)=4|M||N|\cos^2\beta_l .
+\]
+The four lines with the angles $\beta_l$ follow each other at $45^\circ$. Leave out the one that is closest to the vertical, at an angle $d\le22.5^\circ$ from it. For the three others $|\cos\beta_l|$ is $\sin(45^\circ-d)$, $\sin(45^\circ+d)$ and $\cos d$, and the product of any two of these numbers is at least $\frac12\sin45^\circ>0.353$.
+So $|y_a||y_b|\ge0.96\cdot0.353>0.338$ for any two of these three corners. On the other hand $|y_a||y_b|\le(|u_a|+\kappa)(|u_b|+\kappa)\le|u_a||u_b|+5.1\,\mu$. Hence $|u_a||u_b|\ge0.338-0.013=0.325$.
+
+\emph{Step 4: these three are nearly parallel.} For any two of the three corners $|\im(u_a\overline{u_b})|=|u_a||u_b|\,|\sin(\varphi_a-\varphi_b)|$, so \eqref{eq:small} gives $|\sin(\varphi_a-\varphi_b)|\le12.4\,\mu/0.325<40\,\mu$.
+\end{proof}
+
+\paragraph{Theorem~\ref{thm:A} as a special case.} Let the unit tangents of the curves be locally Lipschitz functions of the arc length, which we take as parameter. Let the hypothesis of Theorem~\ref{thm:A} hold, and let $t,t'\in I$. Between these times the $p_k$ stay in a bounded set. There the tangents are $1/R$-Lipschitz for
+some $R>0$, and outside we may replace the curves by straight rays. By compactness there is a $\sigma_0>0$ such that between $t$ and $t'$ no three rotated tangents are parallel up to $\sigma_0$. The four points are the corners of a square, so (i) holds for every $\delta>0$.
+Choose $\delta\le R/160\,000$ with $80\sqrt{\delta/R}\le\sigma_0$. Then (ii) holds too, and Theorem~\ref{thm:B} gives the claim of Theorem~\ref{thm:A} for $t,t'$.
+
+\paragraph{The exponent is best possible.} Take Example~\ref{ex:stop} with $a=0$, $b=2$, $\varrho=1$, put $t=45^\circ+\tau$, and let $|\tau|\le80^\circ$. Up to multiples of $180^\circ$ the rotated tangents have the angles
+\[
+\varphi_1=0,\qquad\varphi_2=90^\circ+\tau,\qquad\varphi_3=90^\circ,\qquad\varphi_4=90^\circ-\tau,
+\]
+and corner $3$ is at $z_3=-2-\sqrt2\sin\tau$. Three rotated tangents are parallel only at $\tau=0$. We now bend the line on which corner $3$ runs, so that this moment disappears. Let $G\colon\R\to\R$ be a smooth function with compact support, with $|G''|\le1$ everywhere and $G'=3$ on $[-3,3]$. For small $\varepsilon>0$ (angles are in radians from here on) let the third point run on the graph
+$y=\varepsilon^2G((x+2)/\varepsilon)$, straight above or below $z_3$. All curves have radius of curvature at least $1$, and the four points are within $\delta:=\varepsilon^2\max|G|$ of the corners of the old squares.
+
+The angle $\varphi_1$ stays away from the other three. So only the rotated tangents at the corners $2,3,4$ can be nearly parallel to each other. For $|\tau|\le2\varepsilon$ the third point is where the graph has the slope $3\varepsilon$, so $\varphi_3=\frac\pi2+\arctan3\varepsilon$, while $\varphi_2$ and $\varphi_4$ differ from $\frac\pi2$ by at most $2\varepsilon$. For $|\tau|\ge2\varepsilon$ the difference $\varphi_2-\varphi_4=2\tau$ has
+at least the distance $4\varepsilon$ from all multiples of $\pi$. So at no time three rotated tangents are parallel up to $\frac12\varepsilon=c_1\sqrt\delta$, with $c_1=\frac12(\max|G|)^{-1/2}$. But from $\tau=-80^\circ$ to $\tau=80^\circ$ the turning angles at the corners $2$ and $4$ differ by $320^\circ$. Hence Theorem~\ref{thm:B} becomes false if the bound in (ii) is
+replaced by $c_1\sqrt{\delta/R}$, and so also with $C(\delta/R)^\alpha$ for any $C$ and any $\alpha>\frac12$.
+
+\section{Turning angle and winding number: proof of Theorem~\ref{thm:C}}\label{sec:price}
+
+An arc or closed curve \emph{has radius of curvature at least $R$} if its unit tangent, as a function of arc length, is $1/R$-Lipschitz. We first need that nearby pieces of a simple curve are nearly parallel. Tangents are compared as lines, so their orientation does not matter.
+
+\begin{lemma}\label{lem:strands}
+Let $\gamma$ be a simple arc or a simple closed curve with radius of curvature at least $R$, and $\varrho>0$. Let $y,y'\in\gamma$ be the midpoints of sub-arcs $S,S'$ of $\gamma$ of length $2\varrho$. Then the tangent lines at $y$ and $y'$ make an angle $\alpha\in[0,\frac\pi2]$ with
+\[
+\sin\alpha\le\frac{2\varrho}R+\frac{|y-y'|}{\varrho}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $S$ and $S'$ have a common point, then $y$ and $y'$ are joined in $S\cup S'$ by an arc of $\gamma$ of length at most $2\varrho$, and $\alpha\le2\varrho/R$. Now suppose that the inequality is false. Let $e,e'$ be the unit tangents at $y,y'$. For $a,b\in[-\varrho,\varrho]$ let $y_a\in S$ and $y'_b\in S'$ be the points at the arc length $a$ from $y$ and $b$ from $y'$. Then
+\[
+y_a-y'_b=(ae-be')+E(a,b),\qquad|E(a,b)|\le|y-y'|+\frac{a^2+b^2}{2R}\le|y-y'|+\frac{\varrho^2}R<\varrho\sin\alpha .
+\]
+On the boundary of the square $[-\varrho,\varrho]^2$ we have $|ae-be'|\ge\max(|a|,|b|)\sin\alpha=\varrho\sin\alpha$. So $y_a-y'_b$ has on this square the same degree over $0$ as the invertible linear map $(a,b)\mapsto ae-be'$, which is $\pm1$. Hence $y_a=y'_b$ for some $a,b$, and $S$, $S'$ have a common point. This is the first case, in which the inequality holds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+We may assume $R=1$. Let $s=\frac1{320}$, $\varepsilon=8s=\frac1{40}$ and $\sigma=\frac14s^2$. (This $\sigma$ has nothing to do with the bounds for rotated tangents.) If $\beta$ has length at most $2s$, it turns by at most $2s$. Otherwise let $\beta'$ be the part of $\beta$ without the two end pieces of length $s$.
+For $y\in\beta'$ let $v(y)$ be the \emph{square} of the unit tangent at $y$; it depends only on the tangent line. Lines at an angle $\alpha$ have $v$-values at distance $2\sin\alpha$. If $|y-y'|\le\sigma$, then Lemma~\ref{lem:strands} with $\gamma=\beta$ and $\varrho=s$ gives $2\sin\alpha\le2(2s+\frac14s)<\varepsilon$. So
+\begin{equation}\label{eq:V}
+|v(y)-v(y')|\le\varepsilon\qquad\text{for all }y,y'\in\beta'\text{ with }|y-y'|\le\sigma .
+\end{equation}
+
+\emph{Step 1: a map of the plane.} Let $Y$ be a maximal subset of $\beta'$ in which any two points have distance at least $\frac12\varepsilon\sigma$. It is finite. For $y,y'\in Y$ we have $|v(y)-v(y')|\le\frac2\sigma|y-y'|$: if $|y-y'|\le\sigma$ by \eqref{eq:V}, because $\varepsilon\le\frac2\sigma\cdot\frac12\varepsilon\sigma$, and otherwise
+because $|v(y)-v(y')|\le2$. So the real and the imaginary part of $v$ are $\frac2\sigma$-Lipschitz on $Y$. Each extends to a $\frac2\sigma$-Lipschitz function on $\C$ by McShane's formula $x\mapsto\min_{y\in Y}\bigl(v_j(y)+\frac2\sigma|x-y|\bigr)$, $j=1,2$. Together they give a map $\Phi\colon\C\to\C$, $\Phi=v$ on $Y$, which is
+$\frac3\sigma$-Lipschitz. Each $x\in\beta'$ has a point $y\in Y$ at distance less than $\frac12\varepsilon\sigma$, so
+\begin{equation}\label{eq:close}
+|\Phi(x)-v(x)|\le\tfrac32\varepsilon+\varepsilon=\tfrac1{16}\qquad(x\in\beta').
+\end{equation}
+
+\emph{Step 2: Stokes.} Let $\psi\colon[0,\infty)\to[0,1]$ be smooth, $\psi=0$ near $0$, $\psi(r)=1$ for $r\ge\frac45$, and $0\le\psi'(r)\le4r$. This is possible, since $\int_0^{4/5}4r\,dr>1$. The form $\eta=\psi(r)\,d\vartheta$, in polar coordinates, is smooth on $\C$. We have $\psi\le2r^2$ for $r\le\frac45$, so $|\eta|=\psi/r\le\frac85$ everywhere, and
+$d\eta=\frac{\psi'}r\,dA$ has density at most $4$ and is $0$ for $r>\frac45$.
+
+Let $\Gamma$ be the loop ``$\beta$, then the segment from $B$ to $A$''. For a smooth map $\Phi$ the theorem of Stokes gives
+\begin{equation}\label{eq:stokes}
+\int_\Gamma\Phi^*\eta=\int_{\C}w\;\Phi^*d\eta .
+\end{equation}
+Our $\Phi$ is only Lipschitz. We replace it by smooth maps $\Phi_h=\Phi*\chi_h$, with a smoothing kernel $\chi_h$. They converge to $\Phi$ uniformly as $h\to0$, and their components are still $\frac2\sigma$-Lipschitz. So the Jacobian of $\Phi_h$ is at most $4/\sigma^2$ in absolute value, and
+\[
+\Bigl|\int_\Gamma\Phi_h^*\eta\Bigr|\le4\cdot\frac4{\sigma^2}\int_{\C}|w|\,dA .
+\]
+On $\beta'$ we have $|\Phi_h|\ge\frac{15}{16}-o(1)>\frac45$, so $\eta=d\vartheta$ there, and $\int_{\beta'}\Phi_h^*\eta$ is the change of $\arg\Phi_h$ along $\beta'$. The rest of $\Gamma$, that is the two end pieces and the segment, has length $2s+\ell$ and contributes at most
+$\frac85\cdot\frac3\sigma(2s+\ell)$. With $h\to0$ we get
+\[
+\bigl|\text{change of }\arg\Phi\text{ along }\beta'\bigr|\le\frac5\sigma(2s+\ell)+\frac{16}{\sigma^2}\int_{\C}|w|\,dA .
+\]
+
+\emph{Step 3: back to the tangent.} By \eqref{eq:close} $\arg\Phi$ and $\arg v$ differ along $\beta'$ by a constant multiple of $2\pi$ and an error of at most $\arcsin\frac1{16}$. So their changes differ by less than $\frac17$. The change of $\arg v$ is twice the turning angle. The two end pieces turn by at most $s$ each. Hence
+\[
+2\,|\text{turning angle along }\beta|\le4s+\tfrac17+\frac5\sigma(2s+\ell)+\frac{16}{\sigma^2}\int_{\C}|w|\,dA .\qedhere
+\]
+\end{proof}
+
+\begin{remark}
+The proof gives a constant of about $10^{12}$; the formal proof, which is different, gives $C=471\,859\,200$. We did not try to optimise it. The arc is simple, and Lemma~\ref{lem:strands} needs this: where a curve crosses itself, the tangent line is not a function of the place. The set $Y$ is needed because the tangent line of a simple curve is not a Lipschitz function of the place. For
+two circles of radius $R$ side by side at distance $\delta$ the tangents at close points can differ by about $2\sqrt{\delta/R}$.
+\end{remark}
+
+\section{Discrete sequences of quadruples}\label{sec:jump}
+
+If the points may jump, the proof of Theorem~\ref{thm:B} breaks down: after a jump to a parallel piece of the curve the displacement need not have the direction of the tangents. In this case we assume that no exact square is near, and bound the form $D$ of \eqref{eq:D} at each single time.
+
+\begin{lemma}\label{lem:Dsmall}
+Let $\gamma_1,\dots,\gamma_4$ be curves as in Theorem~\ref{thm:B}, $0<\delta<R$ and $f>2\sqrt{\delta R}$. Let the points $\gamma_k(p_k)$ be within $\delta$ of the corners $q_k$ of a square with half-diagonal at least $f$. Suppose that no square of positive size has its $k$-th corner on $\gamma_k$, within arc length $\sqrt{\delta R}$ of $\gamma_k(p_k)$,
+for $k=1,\dots,4$. Then $|D|\le24\sqrt{\delta/R}$ for the rotated tangents at these points.
+\end{lemma}
+
+\begin{proof}
+Let $\varrho=\sqrt{\delta R}$, so that $\varrho^2/R=\delta$ and $\delta<\varrho$. Let $F\colon\C^4\to\C^2$ be the complex linear map $F(z)=(x_1+x_3-\sqrt2x_2,\ x_3-x_1-\sqrt2x_4)$ with $x_k=\omega^{-(k-1)}z_k$. By Lemma~\ref{lem:D} and \eqref{eq:square} $F(z)=0$ if and only if $z$ consists of the corners of a square, counterclockwise and in this order, or of one point four times;
+and $|F(z)|\le2|z|$.
+
+For $s$ in the cube $Q=[-\varrho,\varrho]^4$ let $G(s)=F\bigl(\gamma_1(p_1+s_1),\dots,\gamma_4(p_4+s_4)\bigr)$. The tangent is $1/R$-Lipschitz, so
+$\gamma_k(p_k+s_k)=\gamma_k(p_k)+s_ke^{i\theta_k}+r_k(s_k)$ with $|r_k(s_k)|\le s_k^2/(2R)\le\frac12\delta$.
+As $F(q)=0$ and $|\gamma_k(p_k)-q_k|\le\delta$, we get $G(s)=\Lambda s+E(s)$ with $\Lambda$ from Lemma~\ref{lem:D}, $E$ continuous and
+$|E(s)|\le2\cdot\sqrt4\cdot\frac32\delta=6\delta$. On the boundary of $Q$ we have $|\Lambda s|\ge\frac14|D|\varrho$. Suppose that $|D|>24\delta/\varrho$. Then $\Lambda s+\lambda E(s)\ne0$ on the boundary for $0\le\lambda\le1$. So $G$ has on $Q$ the same
+degree over $0$ as the invertible linear map $\Lambda$, which is $\pm1$, and there is an $s\in Q$ with $G(s)=0$. The points $\gamma_k(p_k+s_k)$ are the corners of a square, in this order, or one point. They are not one point, since
+$|\gamma_1(p_1+s_1)-\gamma_3(p_3+s_3)|\ge|q_1-q_3|-2\delta-2\varrho\ge2f-4\varrho>0$.
+This contradicts the assumption on exact squares.
+\end{proof}
+
+Now let $\gamma$ be one simple closed curve with radius of curvature at least $R$, and let $z^0,z^1,\dots,z^n$ be a finite sequence of quadruples of points of $\gamma$. For each step $i$ and each $k$ choose one of the arcs of $\gamma$ from $z^i_k$ to $z^{i+1}_k$, and call it
+$\beta=\beta^i_k$. The \emph{turning angle} at $k$ is now the sum of the turning angles along the arcs $\beta^0_k,\beta^1_k,\dots$ With it $\theta_k$ is defined at each time $i$, and so is $\varphi_k$. Let $w$ be the winding number of the loop ``$\beta$, then the segment back'', as in Theorem~\ref{thm:C}. If $z^i_k=z^{i+1}_k$, the arc may be this one point. The turning angle along $\beta$ is the change of the angle of the tangent of $\gamma$, also if $\beta$ runs against the orientation of $\gamma$.
+
+\begin{theorem}\label{thm:jump}
+There are absolute constants $c,C>0$ such that the following holds for $0<\delta\le cR$. Suppose:
+\begin{enumerate}[label=(\roman*)]
+\item each $z^i$ is within $\delta$ of the corners of a square with half-diagonal at least $C\sqrt{\delta R}$, and no square of positive size has its $k$-th corner on $\gamma$ within arc length $\sqrt{\delta R}$ of $z^i_k$ for $k=1,\dots,4$;
+\item for each $i$ and $k$ the step $|z^i_k-z^{i+1}_k|$ is at most $\delta$, and $\int_{\C}|w|\,dA<\pi\delta^2$ for the arc $\beta^i_k$;
+\item at no time $i$ are three of the rotated tangents parallel up to $C(\delta/R)^{1/4}$.
+\end{enumerate}
+Then the turning angles at the four points, over any part of the sequence, are equal up to less than $180^\circ$.
+\end{theorem}
+
+The theorem is meant for families of approximate squares that are not known to move continuously: a point may jump to a neighbouring piece of the curve. The arcs $\beta$ may be long. Condition (ii) says that the loop encloses very little. If it does not hold for a step, Theorem~\ref{thm:C} still bounds the turning angle in this step.
+
+\begin{proof}
+We take $C=16$ and $c=2^{-20}$. Let $\mu=\sqrt{\delta/R}$ and $\sigma=16(\delta/R)^{1/4}=16\sqrt\mu$. From $\delta\le cR$ we have $\sigma\le\frac12$, $\sqrt\mu\le\frac1{32}$ and $\mu\le2^{-10}$. We use Lemma~\ref{lem:strands} with $\varrho=\sqrt{\delta R}=\mu R=\delta/\mu$: at two points of $\gamma$ at distance $d$ the tangent lines make an angle $\alpha$ with $\sin\alpha\le2\mu+\mu d/\delta$.
+
+\emph{Step 1: along each arc $\beta$ the tangent turns by less than $5\mu$.} Let $v$ be the square of the unit tangent. At points of $\gamma$ at distance at most $6\delta$ we have $\sin\alpha\le8\mu$, so the values of $v$ differ by an angle of at most $2\alpha\le8\pi\mu<\frac1{30}$.
+Let $U$ be the set of all $x$ with $\dist(x,\beta)<2\delta$, let $Y\subset\beta$ be a finite set that has a point at distance less than $\delta$ from each point of $\beta$, and put
+\[
+g(x)=\sum_{y\in Y}\max(0,\,3\delta-|x-y|)\,v(y),\qquad x\in U.
+\]
+At each $x\in U$ some coefficient is positive, and the $y$ with positive coefficients have mutual distances below $6\delta$. So their $v(y)$ lie in an arc of the unit circle that is shorter than a half-circle, and $g(x)\ne0$. For $x\in\beta$ all these $y$ are within $6\delta$ of $x$, so $g(x)$ and $v(x)$ differ by an angle of less than $\frac1{30}$.
+
+Let $\Gamma$ be the loop of $\beta$ and the segment back to its start $A$. The segment has length at most $\delta$, so $\Gamma\subset U$. Let $x\notin U$. The open disc of radius $\delta$ about $x$ meets neither $\beta$ nor the segment, so $w$ is constant on it, and $|w(x)|\,\pi\delta^2\le\int|w|\,dA<\pi\delta^2$. So $w(x)=0$ for all $x\notin U$.
+Hence $\Gamma$ is homologous to $0$ in $U$, and since $g$ is continuous and has no zero in $U$, $\arg g$ returns to its value along $\Gamma$. For $x$ on the segment the $y$ with positive coefficients are within $4\delta$ of $A$, so $g(x)$ differs from $v(A)$ by an angle of less than $\frac1{30}$, and $\arg g$ changes along the segment by less than $\frac2{30}$.
+So it changes along $\beta$ by less than $\frac2{30}$, and $\arg v$ by less than $\frac4{30}$. The turning angle along $\beta$ is half of this, so it is less than $\frac1{15}$ in absolute value. In particular it is not a half-turn or more, and so its absolute value is the angle $\alpha$ between the tangent lines at the two ends of $\beta$. The ends are at distance at most $\delta$. So $\sin\alpha\le3\mu$, and $\alpha\le\frac\pi2\cdot3\mu<5\mu$.
+
+\emph{Step 2: conclusion.} By Step 1 each $\varphi_j-\varphi_k$ changes in one step by less than $s:=10\mu$. By Lemma~\ref{lem:Dsmall} $|D|\le24\mu$ at each time. Suppose that $|\sin(\varphi_j-\varphi_k)|\le s$ at some time for some $j\ne k$. By Lemma~\ref{lem:three} three rotated tangents are then parallel up to
+$10\mu+\sqrt{34\mu}<7\sqrt\mu<\sigma$, which is excluded by (iii). So $\varphi_j-\varphi_k$ always has a distance greater than $s$ from $\pi\Z$. Steps of length less than $s$ cannot pass a multiple of $\pi$, and $\varphi_j-\varphi_k$ stays between two neighbouring ones.
+\end{proof}
+
+\begin{example}[The hypotheses can hold together]\label{ex:together}
+We change Example~\ref{ex:coil} a little. Let $n\ge1$ and $r_0>0$ be fixed, let $c>0$ be small, and put $r(t)=r_0+ct$. Let the arms $2,3,4$ be as before, but let arm $1$ be turned by $-1$ radian, so that it consists of the points $(r(t)+c)e^{it}$, $-1\le t\le2\pi n-1$. In the radial direction neighbouring arms are at least $(\frac\pi2-1)c$ apart, so they are disjoint. We join their ends as before to a simple closed curve $\gamma$. The arms have radius of curvature at least $\frac12r_0$, and the joins can be chosen with radius of curvature at least $ar_0$, where $0<a\le\frac12$ does not depend on $c$. We take $R=ar_0$ and $\delta=c$, with $c$ so small that $\delta\le2^{-20}R$, and the quadruples
+\[
+z(t)=\bigl((r(t)+c)e^{it},\ ir(t)e^{it},\ -r(t)e^{it},\ -ir(t)e^{it}\bigr)
+\]
+at finitely many times $1\le t\le2\pi n-2$ that follow each other so closely that the points move by arcs $\beta$ of length at most $c$ along the arms.
+
+(i) $z(t)$ is within $c$ of the square with the corners $i^{\,k-1}r(t)e^{it}$, whose half-diagonal is at least $r_0\ge16\sqrt{\delta R}$. If a point moves on its arm by an arc length of at most $\sqrt{\delta R}\le\sqrt{cr_0}$, then its distance from $0$ changes by at most $c\sqrt{c/r_0}\le\frac c8$. For the new points $z_k$, with $r=r(t)$, we get
+\[
+|z_1|^2+|z_3|^2\ge(r+\tfrac78c)^2+(r-\tfrac18c)^2>2r^2+\tfrac32rc>2(r+\tfrac18c)^2\ge|z_2|^2+|z_4|^2 .
+\]
+For the corners of a square, and any origin, both sides would be equal. So there is no square nearby. (ii) The arc $\beta$ and its chord bound a convex region in the disc of radius $c$ about the start of $\beta$, so $\int|w|\,dA<\pi c^2$. (iii) The tangent of an arm at distance $r$ from $0$ makes the angle $90^\circ-\arctan(c/r)$ with the radius.
+So $\varphi_j-\varphi_k$ differs from $(j-k)\cdot45^\circ$ by at most $c/r_0$, and $|\sin(\varphi_j-\varphi_k)|>\frac12\ge16(\delta/R)^{1/4}$ for $j\ne k$. Hence Theorem~\ref{thm:jump} applies, with the constants of its proof.
+\end{example}
+
+\section{Why this matters for inscribed squares}\label{sec:squares}
+
+Toeplitz asked in 1911 whether every Jordan curve in the plane contains the corners of a square. This is known for curves that are smooth enough, and open in general; see the survey \cite{matschke-survey}. One approximates a Jordan curve $J$ by smooth curves. These have
+inscribed squares, but the squares may shrink to a point. If $J$ has no inscribed square, the size of all inscribed squares of the approximating curves tends to $0$. So, for each $\varepsilon>0$, on curves close enough to $J$ every quadruple of size at least $\varepsilon$ that looks like a square is only close to one. A case of interest is that $J$ winds infinitely often around one of its points. If one follows a family of
+such quadruples there, where the curve is smooth enough at the scale in question, Theorems~\ref{thm:B} and~\ref{thm:jump} say that the tangents at the four corners turn together, except where three rotated tangents are nearly parallel. If the family moves continuously, small exact squares nearby do no harm. Theorem~\ref{thm:C} says how much area a
+jump must enclose if the tangent at one corner is to make many full turns in it.
+
+This is a tool and not a solution. Nothing here excludes that three rotated tangents are nearly parallel, even infinitely often; nor do the theorems apply where the curve is rough at every scale. We do not know whether a Jordan curve without an inscribed square exists.
+
+\section{What is formalised}\label{sec:lean}
+
+Theorem~\ref{thm:A}, Remark~\ref{rem:closed}, Theorem~\ref{thm:B}, Theorem~\ref{thm:C} and Theorem~\ref{thm:jump} are formalised in Lean~4 \cite{lean4} with the library Mathlib \cite{mathlib}, without \texttt{sorry} and with the three standard axioms only.
+The files are \file{ParW340.lean} to \file{ParW345.lean} in the directory \file{code/lean/Gap/} of the repository that accompanies this paper. In the table, $340$ stands for \file{ParW340.lean}, and so on. They are checked with \texttt{lake build Gap.ParW344 Gap.ParW345}, which includes the other four. In the files the corners have the numbers $0$ to $3$.
+
+\begin{center}\small
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+\hline
+statement & file & theorem\\
+\hline
+identity \eqref{eq:im} & 340 & \texttt{pair\_key}\\
+Lemma~\ref{lem:three}, with $\varepsilon+2s$ for $\varepsilon+s$ and $s\le\frac12$ & 340 & \texttt{third}, \texttt{two\_three}\\
+Lemma~\ref{lem:two} & 341 & \texttt{Moving.two\_three}\\
+Theorem~\ref{thm:A}, existence of the $\theta_k$ & 341 & \texttt{corollary\_A\_four}\\
+Remark~\ref{rem:closed} & 341 & \texttt{Moving.corollary\_B}, \texttt{Moving.corollary\_B\_count},\\
+ & & \texttt{count\_sharp}, \texttt{one\_curve}\\
+Theorem~\ref{thm:B}, $c=1/160\,000$, $C=80$ & 344 & \texttt{theorem\_B'}\\
+Lemma~\ref{lem:strands}, for simple closed curves & 343 & \texttt{Simple.lines\_close}\\
+Lemma~\ref{lem:Dsmall}, with $64$ for $24$ & 342 & \texttt{form\_near}, \texttt{NearSquares.form}\\
+Theorem~\ref{thm:C}, $C=471\,859\,200$ & 345 & \texttt{FreeArc.price}, \texttt{FreeArc.theorem\_C}\\
+Step~1 in the proof of Theorem~\ref{thm:jump} & 343 & \texttt{Simple.lemma\_R2\_area}\\
+Theorem~\ref{thm:jump}, $c=2^{-20}$, $C=16$ & 343 & \texttt{theorem\_13}\\
+\hline
+\end{tabular}
+\end{center}
+
+The constants $80$ in Theorem~\ref{thm:B} and $16$ in Theorem~\ref{thm:jump} are those of the formal proofs; the proofs above give $40$ and $7$. The formal proofs differ from them in some places. In Theorem~\ref{thm:A} there is no passage to a limit: one shows $|D|\le\varepsilon$ for every $\varepsilon>0$. In Theorem~\ref{thm:B} the displacement is compared with its projection to the motions of squares and not with $q'-q$, which costs a factor $2$ in \eqref{eq:uy}.
+In Lemmas~\ref{lem:strands} and~\ref{lem:Dsmall} the contraction principle replaces the degree, and in Step~1 for Theorem~\ref{thm:jump} a sum over a fine square lattice replaces the homology of $U$.
+The turning number $\tau_k$ in Remark~\ref{rem:closed} is a hypothesis in the files; that it is $\pm1$ for a simple closed curve is Hopf's theorem and is not part of them, and neither is the finiteness of the integral in Theorem~\ref{thm:C}. Proposition~\ref{prop:when}, the examples and the two paragraphs after the proof of Theorem~\ref{thm:B} are not formalised.
+
+
+\par\bigskip\noindent\textbf{How this paper was produced.}
+This paper was written with AI assistance: its statements and proofs were developed with AI systems, and the proofs were checked by AI referees, and in part in Lean, as Section~\ref{sec:lean} says. No theorem of this paper depends on a computation. Corrections are welcome.\par
+
+{\small\begin{thebibliography}{99}\setlength{\itemsep}{0pt plus 1pt}
+\bibitem{abramesco} N.~Abramesco, Le mouvement d'une figure plane variable qui reste semblable \`a elle-m\^eme, Ann.\ Scuola Norm.\ Sup.\ Pisa Cl.\ Sci.\ (2) 1 (1932), no.~1--2, 155--164, \href{http://www.numdam.org/item?id=ASNSP_1932_2_1_1-2_155_0}{numdam}.
+\bibitem{bmo-class} J.~Bracho, L.~Montejano and D.~Oliveros, A classification theorem for Zindler carrousels, J.\ Dynam.\ Control Systems 7 (2001), no.~3, 367--384.
+\bibitem{bmo-carousels} J.~Bracho, L.~Montejano and D.~Oliveros, Carousels, Zindler curves and the floating body problem, Period.\ Math.\ Hungar.\ 49 (2004), no.~2, 9--23.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020),
+ACM, 2020, \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
+Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352, \href{https://doi.org/10.1090/noti1100}{doi:10.1090/noti1100}.
+\bibitem{lean4} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in: Automated Deduction -- CADE 28,
+Lecture Notes in Comput.\ Sci.\ 12699, Springer, 2021, pp.~625--635, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{sobnack-topping} A.~Sobnack and P.~M.~Topping, \emph{The Harnack inequality without convexity for curve shortening flow}, preprint, 2026, \href{https://arxiv.org/abs/2601.13767}{arXiv:2601.13767}.
+\bibitem{tao} T.~Tao, An integration approach to the Toeplitz square peg problem, Forum Math.\ Sigma 5 (2017), e30, \href{https://arxiv.org/abs/1611.07441}{arXiv:1611.07441}.
+\end{thebibliography}}
+\end{document}

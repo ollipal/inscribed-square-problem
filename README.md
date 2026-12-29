@@ -11,6 +11,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 | paper | main result |
 |---|---|
 | [Inscribed squares can be small](papers/small/small.pdf) | There are polygons around a disc of radius 1 all of whose inscribed squares are as small as one likes. |
+| [The turning of a curve along a moving square](papers/turns/turns.pdf) | If a square moves with its corners on four smooth curves, the four tangents turn alike, up to less than 180°, unless three of them, suitably rotated, become parallel. |
 
 ## Inscribed squares can be small
 
@@ -33,6 +34,18 @@ describes them.
 Lean: [the polygons with small squares](code/lean/Gap/CloverQ.lean),
 [the annulus](code/lean/Gap/Annulus.lean), [equality](code/lean/Gap/AnnulusEq.lean),
 [a curve in the integer grid](code/lean/Gap/GridJ214.lean)
+
+## The turning of a curve along a moving square
+
+<img src="papers/turns/readme-figure.svg" alt="A square whose corners run along four curves, with the four tangents" width="420">
+
+A square moves in the plane, and each of its corners runs along a smooth curve. Turn the tangent at the k-th corner back
+by (k − 1)·45°. **Theorem.** If at no time three of these four lines are parallel, then the tangents at the four corners
+turn by the same angle, up to less than 180°, however long the motion lasts and however often the curves wind; the bound
+180° is sharp.
+
+[PDF](papers/turns/turns.pdf) · doi: to be assigned ·
+Lean: [the theorem](code/lean/Gap/ParW341.lean), [all files](code/lean/README.md#turns)
 
 ## How to check
 

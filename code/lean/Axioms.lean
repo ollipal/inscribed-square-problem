@@ -44,3 +44,22 @@ open Gap.Grid
 #print axioms J214_square_29
 #print axioms J214_squares_le
 end
+
+-- "The turning of a curve along a moving square"
+#print axioms Gap.ParW340.pair_key
+#print axioms Gap.ParW340.third
+#print axioms Gap.ParW340.two_three
+#print axioms Gap.ParW341.Moving.two_three
+#print axioms Gap.ParW341.corollary_A_four
+#print axioms Gap.ParW341.Moving.corollary_B
+#print axioms Gap.ParW341.Moving.corollary_B_count
+#print axioms Gap.ParW341.count_sharp
+#print axioms Gap.ParW341.one_curve
+#print axioms Gap.ParW342.form_near
+#print axioms Gap.ParW342.NearSquares.form
+#print axioms Gap.ParW343.Simple.lines_close
+#print axioms Gap.ParW343.Simple.lemma_R2_area
+#print axioms Gap.ParW343.theorem_13
+#print axioms Gap.ParW344.theorem_B'
+#print axioms Gap.ParW345.FreeArc.price
+#print axioms Gap.ParW345.FreeArc.theorem_C

@@ -33,3 +33,24 @@ There is no `sorry` and no `native_decide`. Every theorem below uses at most the
 
 Not formalised: that `Q(m)` is a Jordan curve and that the disc lies in its interior; the passage to the limit in
 Section 2; Theorem 3 (a), which rests on the program `ringnice` (see [`../REPRODUCE.md`](../REPRODUCE.md)).
+
+## turns
+
+*The turning of a curve along a moving square.* In the files the corners have the numbers 0 to 3 in place of 1 to 4.
+
+| Statement in the paper | Theorem | File | Compared with the paper |
+|---|---|---|---|
+| the inscribed angle, identity (4) for two corners | `pair_key` | `Gap/ParW340.lean` | the same; the index difference is taken modulo 4 |
+| Lemma 5 | `third`, `two_three` | `Gap/ParW340.lean` | `ε + 2s` in place of `ε + s`, for `s ≤ 1/2` |
+| Lemma 6 | `Moving.two_three` | `Gap/ParW341.lean` | the same; the square must not rest for the whole time |
+| Theorem A | `corollary_A_four` | `Gap/ParW341.lean` | the same; the existence of the angles is included |
+| Remark 8 | `Moving.corollary_B`, `Moving.corollary_B_count`, `count_sharp`, `one_curve` | `Gap/ParW341.lean` | the turning numbers are a hypothesis |
+| Theorem B | `theorem_B'` | `Gap/ParW344.lean` | `c = 1/160000`, `C = 80` |
+| Lemma 12, for simple closed curves | `Simple.lines_close` | `Gap/ParW343.lean` | with a bound `η` for the change of the tangent in place of the radius of curvature |
+| Lemma 14 | `form_near`, `NearSquares.form` | `Gap/ParW342.lean` | constant 64 in place of 24 |
+| Theorem C | `FreeArc.price`, `FreeArc.theorem_C` | `Gap/ParW345.lean` | `C = 471859200`; that the integral is finite is not proved |
+| Theorem 15, Step 1 of its proof | `Simple.lemma_R2_area` | `Gap/ParW343.lean` | the same, for simple closed curves |
+| Theorem 15 | `theorem_13` | `Gap/ParW343.lean` | `c = 2⁻²⁰`, `C = 16` |
+
+Not formalised: Proposition 7, the examples, the best exponent in Theorem B, and Hopf's theorem that a simple closed curve has
+turning number ±1. `Gap/TurnsBasic.lean` holds the auxiliary results that these files share.
