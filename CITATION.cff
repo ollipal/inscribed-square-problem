@@ -35,6 +35,14 @@ references:
     license: CC-BY-NC-4.0
     doi: "10.5281/zenodo.24784976"
   - type: article
+    title: "Inscribed squares on Jordan curves with singular points"
+    authors:
+      - family-names: "Paloviita"
+        given-names: "Olli"
+    year: 2026
+    license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.24785010"
+  - type: article
     title: "Folded arcs in thin strips contain small squares"
     authors:
       - family-names: "Paloviita"

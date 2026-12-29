@@ -60,3 +60,10 @@ In `code/`, with `rust/target/release/` in front of the name:
     index_figs draw OUTPUT_DIRECTORY
 
 Expected output of the four commands: [`results/index_figs.out`](results/index_figs.out). Time: about 5 s for the first three, 2 s for the last.
+
+## Inscribed squares on Jordan curves with singular points
+
+No theorem of this paper needs a computation. The program computes the pictures and checks in integer arithmetic that the drawn polygons are simple and that the corners of the drawn squares lie on them:
+
+    rustc -O -o figures ../papers/singular/figures.rs
+    mkdir pictures && ./figures pictures 4
