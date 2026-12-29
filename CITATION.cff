@@ -83,6 +83,14 @@ references:
     license: CC-BY-NC-4.0
     doi: "10.5281/zenodo.24785004"
   - type: article
+    title: "Very rough Jordan curves without small inscribed squares"
+    authors:
+      - family-names: "Paloviita"
+        given-names: "Olli"
+    year: 2026
+    license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.25761252"
+  - type: article
     title: "A local degree for arcs of Jordan curves, and an odd number of inscribed squares"
     authors:
       - family-names: "Paloviita"

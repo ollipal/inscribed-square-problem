@@ -96,6 +96,13 @@ The number of undecided boxes must be 0 in the parts for Lemma 10 and for λ = 4
 
 **The figures.** `rustc -O -o figures ../papers/nosquare/figures.rs && ./figures OUTPUT_DIRECTORY` draws them (floating point; it proves nothing).
 
+## Very rough Jordan curves without small inscribed squares
+
+No theorem of this paper needs a computation. The program draws the figures (floating point; it proves nothing):
+
+    rustc -O -o figures ../papers/rough/figures.rs
+    mkdir pictures && ./figures pictures
+
 ## A local degree for arcs of Jordan curves, and an odd number of inscribed squares
 
 No theorem depends on this computation. The program finds, in rational arithmetic, all inscribed squares of an arc of index 1 closed by a cap, and draws the pictures. Floating point is used only to discard sides that are far apart.

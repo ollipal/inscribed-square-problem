@@ -19,6 +19,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 | [The sharp size of a square inscribed between two Lipschitz graphs](papers/strands/strands.pdf) | Between two graphs with Lipschitz constants of mean λ ≤ 1 there is an inscribed square of side at least the greatest distance of the graphs divided by 1 + λ; this is sharp. |
 | [Inscribed squares of curves with sharp hull corners](papers/hull/hull.pdf) | A Jordan curve whose convex hull has three corners of at most 90° has an inscribed square; nothing else is assumed. |
 | [Arcs and spirals without inscribed squares](papers/nosquare/nosquare.pdf) | There is a Jordan arc with no inscribed square that is not Liouville regular at an end point; steep logarithmic spirals and Fermat's spiral have no inscribed squares. |
+| [Very rough Jordan curves without small inscribed squares](papers/rough/rough.pdf) | Near every Jordan curve there is one that is as rough as possible at every point, in the sense of swept areas, and has no small inscribed square. |
 | [A local degree for arcs of Jordan curves, and an odd number of inscribed squares](papers/index/index.pdf) | A Jordan curve has an inscribed square if it can be cut into arcs that are locally monotone, symmetric, or similar in pairs. |
 | [Inscribed squares on Jordan curves with singular points](papers/singular/singular.pdf) | If short pieces of a Jordan curve sweep out little area, compared with the area of the curve, it has an inscribed square. |
 | [The spectral invariants of Greene and Lobb: construction and bounds](papers/spectral/spectral.pdf) | A complete construction of two area numbers of Greene and Lobb, for every Jordan curve; they lie strictly between 0 and the area of the curve. |
@@ -159,6 +160,17 @@ C. Davis (with an AI system, 27 December 2026) classified the logarithmic spiral
 programs: [first](code/rust/src/bin/beads_cert.rs) and [second](code/rust/src/bin/refbeads.rs) for Theorem A,
 [steep spirals](code/rust/src/bin/steepcert.rs) ·
 Lean: [Fermat's spiral](code/lean/Gap/FermatW8.lean), [two steps of Theorem A](code/lean/Gap/BeadsCore.lean)
+
+## Very rough Jordan curves without small inscribed squares
+
+<img src="papers/rough/readme-figure.svg" alt="An oval with many small double spirals inserted, one of them magnified, and one large inscribed square" width="420">
+
+Smooth curves have no small inscribed squares. Do very rough curves have them? **Theorem.** Arbitrarily near every Jordan curve there is one of dimension 1 in which arbitrarily short pieces near every point sweep arbitrarily large areas, and which has no inscribed square below a fixed size.
+It does have inscribed squares, so it is no counter-example to the problem of Toeplitz. A typical Jordan curve is equally rough but has small squares near every point. A third theorem gives curves of dimension 1 whose small squares cannot be removed by any change in a small disc.
+
+*Before:* curves without small squares near one singular point are in the paper on arcs and spirals above. The sets behind the third theorem are built as in work of T. Keleti, D. T. Nagy and P. Shmerkin.
+
+[PDF](papers/rough/rough.pdf) · doi: [10.5281/zenodo.25761252](https://doi.org/10.5281/zenodo.25761252) · no computation, no Lean
 
 ## A local degree for arcs of Jordan curves, and an odd number of inscribed squares
 
