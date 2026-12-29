@@ -1,0 +1,1268 @@
+% Build: tectonic index.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=2.4cm,vmargin=2.2cm]{geometry}
+\usepackage{enumitem}\setlist{topsep=3pt,itemsep=1pt,parsep=0pt}\setlist[enumerate,1]{label=\textup{(\arabic*)}}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,microtype,placeins}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{sqC}{HTML}{D1342F}\definecolor{famC}{HTML}{7A3DB8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\msckeywords}[3]{\par\medskip\noindent{\small\textbf{MSC 2020:} #1 (primary); #2
+  (secondary). \textbf{Keywords:} #3.\par}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\h}{\mathbf h}
+\newcommand{\Ft}{\widetilde F}
+\newcommand{\cnt}[2]{\tau_{#1}(#2)}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdftitle={A local degree for arcs of Jordan curves, and an odd number of inscribed squares},pdfauthor={Olli Paloviita}}
+\title{A local degree for arcs of Jordan curves,\\ and an odd number of inscribed squares}
+\author{Olli Paloviita}
+\newcommand{\docdoi}[1]{{\small\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}}
+\date{December 2026\\[2pt]\docdoi{24784976}}
+\begin{document}
+\maketitle
+\begin{abstract}
+It is not known whether every Jordan curve in the plane contains the four corners of a square. A generic smooth or polygonal
+curve has an odd number of inscribed squares whose corners follow one another along the curve. We show that this parity can be
+localised. To an arc of a Jordan curve we attach a local degree modulo~$2$, its index. It counts the inscribed isosceles trapezoids
+of one small size that have three equal sides and a shorter fourth side. Nothing is assumed about the
+regularity of the arc, only that no small trapezoid of this kind lies across one of its ends and that the arc carries no arbitrarily small inscribed squares (otherwise there is nothing to prove). The index does not depend on the size, it is additive when
+the arc is cut, and similar arcs have the same index. By a theorem of Matschke the indices of the pieces of a curve without inscribed squares add up to~$1$. So a
+curve has an inscribed square if it can be cut into arcs that are locally monotone, or symmetric, or similar in pairs, with any ratio. If a curve
+without inscribed squares can be cut at all, then arcs of index~$1$ shrink to a point or to an arc that cannot be cut. By the same degree argument, every point inside
+a Jordan curve lies in an inscribed square or on the fourth side of such a trapezoid.
+\msckeywords{51M04}{55M25, 57N05}{inscribed square, square peg problem, Jordan curve, special trapezoid,
+parity, local degree}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+In 1911 Toeplitz asked whether every Jordan curve in the plane contains the four corners of a square
+\cite{toeplitz}. The question is open; see \cite{matschke-survey} for a survey. The answer is yes for many
+classes of curves, among them the smooth ones \cite{schnirelman} and, more generally,
+Stromquist's locally monotone curves \cite[Theorem~3]{stromquist}: a curve is \emph{locally monotone} at
+a point if near it the curve is the graph of a continuous function over some line. The proofs count. A generic smooth curve has an odd number of inscribed squares, because the ellipse
+has one and squares appear and disappear in pairs. The count is about the whole curve. In a limit of smooth curves the squares may shrink to a point, and the
+count does not say where.
+
+This paper distributes the count over the arcs of the curve. For every arc whose ends are not crossed by small trapezoids of a certain kind we find a number modulo~$2$ that says whether an odd number of squares is
+lost in it, and we compute it for arcs on which nothing is assumed but a symmetry or a similarity.
+
+\subsection{Special trapezoids}
+
+Let $\gamma\colon\R\to\R^2$ be a Jordan curve: continuous, of period $1$ and injective on $[0,1)$. We consider four
+points $p_i=\gamma(x_i)$ with $x_1<x_2<x_3<x_4<x_1+1$ and
+\begin{equation}\label{eq:abe}
+|p_1p_2|=|p_2p_3|=|p_3p_4|=a,\qquad |p_1p_3|=|p_2p_4|=e,\qquad |p_4p_1|=b,\qquad 0<b\le a<e .
+\end{equation}
+If $b<a$, they are the corners of a convex isosceles trapezoid with three equal sides and a shorter \emph{fourth side} $p_4p_1$
+(Lemma~\ref{lem:shape}). If $b=a$, they are the corners of a square. Trapezoids of this kind are Matschke's \emph{special trapezoids}
+\cite[Definition~2.7]{matschke}. His definition requires $b<a$ and admits also trapezoids that cross themselves ($e<a$), which are not
+needed here. In this paper a \emph{special trapezoid} is a quadruple as in \eqref{eq:abe}, the square included; it is \emph{proper} if $b<a$. It \emph{spans} the
+closed arc $[x_1,x_4]$ of the curve, and its \emph{size} is $x_4-x_1$, as in \cite{matschke}. It is \emph{positively oriented} if $p_1,p_2,p_3,p_4$ go
+counterclockwise round it, and \emph{negatively oriented} if they go clockwise.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=2.6,line join=round]
+\draw[line width=1.3pt] (-1.000,-0.250)--(-1.900,-0.200)--(-1.500,-1.100)--(0.000,-2.100)--(1.800,-1.400)--(1.200,0.200)--(1.000,0.000);
+\draw[famC,line width=1.3pt] (1.000,0.000)--(0.933,0.200)--(0.831,0.373)--(0.701,0.515)--(0.551,0.621)--(0.390,0.689)--(0.227,0.722)--(0.067,0.719)--(-0.081,0.684)--
+ (-0.213,0.622)--(-0.323,0.538)--(-0.409,0.438)--(-0.469,0.327)--(-0.503,0.211)--(-0.512,0.097)--(-0.497,-0.012)--(-0.462,-0.111)--(-0.409,-0.196)--
+ (-0.342,-0.265)--(-0.267,-0.315)--(-0.186,-0.348)--(-0.104,-0.362)--(-0.025,-0.358)--(0.049,-0.339)--(0.113,-0.307)--(0.167,-0.264)--(0.209,-0.213)--
+ (0.237,-0.157)--(0.253,-0.099)--(0.256,-0.042)--(0.247,0.012)--(0.228,0.061)--(0.201,0.102)--(0.167,0.136)--(0.129,0.160)--(0.088,0.175)--
+ (0.047,0.181)--(0.008,0.179)--(-0.028,0.168)--(-0.060,0.151)--(-0.086,0.129)--(-0.106,0.103)--(-0.120,0.075)--(-0.127,0.046)--(-0.128,0.018)--
+ (-0.123,-0.009)--(-0.113,-0.033)--(-0.099,-0.053)--(-0.081,-0.070)--(-0.062,-0.081)--(-0.042,-0.088)--(-0.021,-0.091)--(-0.002,-0.089)--(0.016,-0.083)--
+ (0.032,-0.074)--(0.045,-0.063)--(0.054,-0.050)--(0.061,-0.036)--(0.064,-0.021)--(0.064,-0.007)--(0.061,0.006)--(0.056,0.018)--(0.048,0.028)--
+ (0.040,0.036)--(0.030,0.041)--(0.020,0.044)--(0.009,0.045)--(-0.000,0.044)--(-0.009,0.041)--(-0.017,0.037)--(-0.023,0.031)--(-0.028,0.024)--
+ (-0.031,0.017)--(-0.032,0.010)--(-0.032,0.003)--(-0.030,-0.004)--(-0.027,-0.010)--(-0.024,-0.014)--(-0.019,-0.018)--(-0.014,-0.021)--(-0.009,-0.022)--
+ (-0.004,-0.023)--(0.001,-0.022)--(0.005,-0.020)--(0.009,-0.018)--(0.012,-0.015)--(0.014,-0.012)--(0.015,-0.008)--(0.016,-0.004)--(0.016,-0.001)--
+ (0.015,0.002)--(0.014,0.005)--(0.012,0.007)--(0.009,0.009)--(0.007,0.011)--(0.004,0.011)--(0.000,0.000)--(-0.002,-0.012)--(-0.004,-0.012)--
+ (-0.007,-0.012)--(-0.010,-0.010)--(-0.012,-0.008)--(-0.014,-0.006)--(-0.016,-0.003)--(-0.017,0.000)--(-0.017,0.004)--(-0.017,0.008)--(-0.016,0.012)--
+ (-0.013,0.016)--(-0.010,0.019)--(-0.006,0.022)--(-0.002,0.024)--(0.004,0.025)--(0.009,0.024)--(0.015,0.023)--(0.020,0.020)--(0.025,0.016)--
+ (0.029,0.011)--(0.032,0.005)--(0.034,-0.002)--(0.035,-0.009)--(0.034,-0.017)--(0.031,-0.025)--(0.026,-0.032)--(0.019,-0.039)--(0.011,-0.044)--
+ (0.002,-0.048)--(-0.009,-0.049)--(-0.020,-0.049)--(-0.031,-0.046)--(-0.041,-0.040)--(-0.051,-0.032)--(-0.059,-0.021)--(-0.066,-0.009)--(-0.069,0.005)--
+ (-0.070,0.021)--(-0.067,0.036)--(-0.060,0.052)--(-0.050,0.067)--(-0.037,0.079)--(-0.021,0.089)--(-0.001,0.096)--(0.020,0.099)--(0.042,0.097)--
+ (0.064,0.090)--(0.085,0.078)--(0.104,0.061)--(0.120,0.040)--(0.132,0.014)--(0.139,-0.014)--(0.139,-0.045)--(0.132,-0.077)--(0.119,-0.108)--
+ (0.098,-0.136)--(0.070,-0.161)--(0.037,-0.180)--(-0.002,-0.193)--(-0.044,-0.197)--(-0.089,-0.192)--(-0.133,-0.178)--(-0.175,-0.153)--(-0.213,-0.118)--
+ (-0.244,-0.074)--(-0.266,-0.022)--(-0.278,0.036)--(-0.277,0.097)--(-0.262,0.161)--(-0.233,0.222)--(-0.190,0.279)--(-0.134,0.327)--(-0.065,0.364)--
+ (0.013,0.388)--(0.099,0.394)--(0.188,0.382)--(0.276,0.350)--(0.360,0.298)--(0.434,0.226)--(0.494,0.137)--(0.536,0.032)--(0.556,-0.085)--
+ (0.551,-0.210)--(0.519,-0.336)--(0.457,-0.458)--(0.368,-0.569)--(0.252,-0.664)--(0.113,-0.736)--(-0.046,-0.778)--(-0.218,-0.787)--(-0.396,-0.758)--
+ (-0.572,-0.690)--(-0.738,-0.581)--(-0.883,-0.433)--(-1.000,-0.250);
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (0.111,-2.057)--(1.690,-1.107)--(0.740,0.473)--(-0.840,-0.478)--cycle;
+\foreach \p in {{(0.111,-2.057)},{(1.690,-1.107)},{(0.740,0.473)},{(-0.840,-0.478)}} \fill[sqC] \p circle[radius=0.885pt];
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (1.032,0.032)--(0.640,0.558)--(0.114,0.166)--(0.506,-0.360)--cycle;
+\foreach \p in {{(1.032,0.032)},{(0.640,0.558)},{(0.114,0.166)},{(0.506,-0.360)}} \fill[sqC] \p circle[radius=0.885pt];
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (1.008,0.008)--(0.400,0.685)--(-0.277,0.077)--(0.331,-0.600)--cycle;
+\foreach \p in {{(1.008,0.008)},{(0.400,0.685)},{(-0.277,0.077)},{(0.331,-0.600)}} \fill[sqC] \p circle[radius=0.885pt];
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (1.034,0.034)--(0.506,0.640)--(-0.100,0.112)--(0.428,-0.494)--cycle;
+\foreach \p in {{(1.034,0.034)},{(0.506,0.640)},{(-0.100,0.112)},{(0.428,-0.494)}} \fill[sqC] \p circle[radius=0.885pt];
+\draw[fill=white,line width=0.7pt] (-1.000,-0.250) circle[radius=0.95pt];
+\draw[fill=white,line width=0.7pt] (-1.500,-1.100) circle[radius=0.95pt];
+\draw[fill=white,line width=0.7pt] (1.800,-1.400) circle[radius=0.95pt];
+\draw[fill=white,line width=0.7pt] (1.000,0.000) circle[radius=0.95pt];
+\node[left] at (-1.8,-0.75) {$0$};\node[below left] at (-0.85,-1.55) {$0$};\node[right] at (1.62,-0.7) {$0$};\node[famC,above left] at (-0.28,0.55) {$1$};
+\end{tikzpicture}
+\caption{A closed curve $\gamma$, run through counterclockwise, that is cut at four points into arcs of index $1$ (violet) and $0$ (black). The violet arc consists of two polygonal spirals that meet
+at the centre; nothing is assumed about it in Theorem~\ref{thm:index}, and its index is found in Section~\ref{sec:one}. By Theorem~\ref{thm:index}(4) the
+number of cyclically inscribed squares and the number of arcs of index $1$ add up to an odd number. Here they are the four squares in red, all positively oriented, and one arc. If there were no square, there would still have to be an arc of
+index~$1$.}
+\label{fig:main}
+\end{figure}
+
+An inscribed square is \emph{cyclically inscribed} if its corners lie on the curve in their cyclic order. If $\gamma$ is positively (counterclockwise) oriented, the positively oriented ones
+are the squares of type~I of Hugelmeyer \cite[Definition~3]{hugelmeyer}, also called gracefully inscribed \cite{schwartz-tri}, and the negatively oriented ones are his type~III. A square that is
+cyclically inscribed gives four quadruples \eqref{eq:abe}, one for each choice of the first corner $p_1$; a square with such a choice is called \emph{marked}. The four markings have the same
+orientation.
+
+\begin{definition}\label{def:free}
+The curve $\gamma$ is \emph{trapezoid-free} at the point $c=\gamma(t)$ if there is $\varepsilon_c>0$ such that no special trapezoid of size less than $\varepsilon_c$ spans an arc that
+contains $c$. (The arcs are closed, so $c$ is not a first or a last corner either.) We say in short that $c$ is a trapezoid-free point.
+\end{definition}
+
+At such a point the curve can be cut without cutting through a small trapezoid. Every point at which $\gamma$ is locally monotone is
+trapezoid-free. But a trapezoid-free point can be much worse: the tip of a double cone of slope less than $1$ in which the curve is arbitrary is one, and so is every point of a flat
+enough von Koch curve (Section~\ref{sec:free}).
+
+\subsection{The index of an arc}\label{sec:intromain}
+
+Let $W$ be an arc of $\gamma$, with the direction of $\gamma$, whose ends are trapezoid-free points of $\gamma$, and suppose that $W$ carries no arbitrarily small cyclically inscribed squares. The positively oriented special
+trapezoids of one small size $\varepsilon$ that span arcs in $W$ are the zeros of a map between spaces of dimension $3$, and they form a compact set. So their number modulo~$2$ is defined as a local degree,
+even if there are infinitely many. We call it the \emph{index} $h_+(W)$ of $W$, and $h_-(W)$ is the corresponding number for the negative orientation (Definition~\ref{def:index}). Put $h(W)=h_+(W)+h_-(W)$. Local degrees have been used for inscribed rectangles before,
+at the degenerate rectangles of an immersed curve, by Wang and Zhao \cite{wang-zhao}; here the degree belongs to an arc and not to a set of rectangles.
+
+\begin{mainthm}[Index of an arc]\label{thm:index}
+Let $W$ be an arc of a Jordan curve $\gamma$ that carries no arbitrarily small cyclically inscribed squares, and let $\gamma$ be trapezoid-free at both ends of $W$. Then $h_+(W)$ and $h_-(W)$ do not depend on the size
+$\varepsilon$, if it is small enough, nor on the parametrisation, nor on the part of $\gamma$ outside $W$, and the following hold.
+\begin{enumerate}
+\item \emph{(Additivity.)} If $W$ is cut at a trapezoid-free point into $W'$ and $W''$, then $h_\pm(W)=h_\pm(W')+h_\pm(W'')$.
+\item \emph{(Similarity.)} If a similarity of the plane carries $W$ to another such arc $W'$ of $\gamma$, then $h(W')=h(W)$.
+\item \emph{(Monotone arcs.)} If $\gamma$ is locally monotone at every point of $W$, then $h_\pm(W)=0$.
+\item \emph{(Total.)} Let $\gamma$ be positively oriented and without arbitrarily small cyclically inscribed squares, and let it be cut at trapezoid-free points into $W_1,\dots,W_m$, $m\ge1$. If $\gamma$ has no cyclically inscribed square, then
+\[
+\sum_ih_+(W_i)=1,\qquad\sum_ih_-(W_i)=0,\qquad\text{so}\qquad\sum_ih(W_i)=1 .
+\]
+If it has some, then the number of positively oriented ones is to be added to $1$, and the number of negatively oriented ones to $0$; both are counted modulo~$2$ as degrees, and by their actual number if they are finitely many and nondegenerate.
+\end{enumerate}
+\end{mainthm}
+
+The total $\sum_ih(W_i)=1$ is due to Matschke \cite[Theorem~2.8]{matschke}, apart from the division among the arcs: a curve without inscribed squares has an odd number of special trapezoids on every closed path of arcs that runs once around the curve. (His count includes the
+trapezoids that cross themselves. We prove (4) independently, so the number of the crossed ones is even here.) The values $1$ and $0$ for the two orientations follow from the corresponding parities of squares, which are in the proof of \cite[Corollary~2.2]{matschke} and in a proposition of Hugelmeyer \cite[Proposition~1]{hugelmeyer}. What we add is that a single arc has an
+index: the independence of the size, additivity, and invariance under similarities of any ratio. We have not found this in the literature.
+
+All values of $(h_+(W),h_-(W))$ occur. In Section~\ref{sec:one} we give an explicit arc of index $(1,0)$, made of two polygonal spirals with rational vertices; the last step there is a check by a short program in
+exact arithmetic. No theorem of this paper uses it.
+
+\subsection{Arcs that cancel}
+
+A curve has a cyclically inscribed square as soon as the indices of its pieces add up to $0$. The following cases need no computation.
+
+\begin{mainthm}\label{thm:main}
+Let a Jordan curve $\gamma$ be cut at finitely many trapezoid-free points, at least one, into arcs. Suppose that each of these arcs
+\begin{enumerate}
+\item[(a)] can be traversed by sub-arcs that no proper special trapezoid spans; that is, for every $\eta>0$ there is a continuous family of closed sub-arcs, none of them the whole curve and none spanned by a proper special trapezoid, that begins with an arc of diameter less than $\eta$ containing the first end and
+ends with an arc of diameter less than $\eta$ containing the last end; for instance, $\gamma$ is locally monotone at each of its points; or
+\item[(b)] is carried to itself by a reflection or a half turn that is not the identity on it; or
+\item[(c)] belongs to a pair $\{W,W'\}$ of two different arcs of the division with $W'=\varphi(W)$ for a similarity $\varphi$, direct or opposite, of any ratio, the pairs being disjoint.
+\end{enumerate}
+Then $\gamma$ has a cyclically inscribed square.
+\end{mainthm}
+
+Nothing else is assumed about the arcs in (b) and (c). They may be locally monotone nowhere, and they may have infinitely many
+spiral points. If $\gamma$ is locally monotone along all arcs, the theorem is Stromquist's. If all arcs satisfy (a), it follows from \cite[Theorem~2.8]{matschke}, once one knows that the trapezoids that cross themselves
+are even in number. If all similarities are isometries and short sub-arcs suffice in (a), one size of trapezoids is enough, and with a suitable parametrisation the theorem follows from \cite[Corollary~2.10]{matschke} and the same fact.
+Similarities of any ratio need the independence of the size.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.15,line join=round]
+\draw[line width=1.3pt] (2.000,2.400)--(1.400,1.200)--(0.700,2.100)--(1.000,3.300)--(-0.100,2.900)--(0.100,1.600)--(-0.900,1.100)--(-0.700,2.300)--(-1.300,3.100)--
+ (-2.000,2.400)--(-3.400,0.900)--(-3.200,-1.300)--(-2.000,-2.300)--(-0.460,-1.220)--(-0.530,-1.710)--(-0.030,-1.710)--(0.390,-1.270)--(0.490,-1.820)--
+ (-0.090,-2.130)--(0.080,-2.690)--(0.470,-2.210)--(1.040,-2.220)--(0.740,-2.820)--(2.000,-2.800)--(3.500,-0.800)--(3.400,1.400)--(2.000,2.400);
+\draw[famC,line width=1.3pt] (2.000,2.400)--(1.400,1.200)--(0.700,2.100)--(1.000,3.300)--(-0.100,2.900)--(0.100,1.600)--(-0.900,1.100)--(-0.700,2.300)--(-1.300,3.100)--
+ (-2.000,2.400);
+\draw[famC,line width=1.3pt] (0.740,-2.820)--(1.040,-2.220)--(0.470,-2.210)--(0.080,-2.690)--(-0.090,-2.130)--(0.490,-1.820)--(0.390,-1.270)--(-0.030,-1.710)--(-0.530,-1.710)--
+ (-0.460,-1.220);
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (-1.609,2.791)--(-2.664,-1.747)--(1.874,-2.802)--(2.929,1.736)--cycle;
+\foreach \p in {{(-1.609,2.791)},{(-2.664,-1.747)},{(1.874,-2.802)},{(2.929,1.736)}} \fill[sqC] \p circle[radius=2.000pt];
+\draw[fill=white,line width=0.7pt] (2.000,2.400) circle[radius=2.1pt];
+\draw[fill=white,line width=0.7pt] (-2.000,2.400) circle[radius=2.1pt];
+\draw[fill=white,line width=0.7pt] (0.740,-2.820) circle[radius=2.1pt];
+\draw[fill=white,line width=0.7pt] (-0.460,-1.220) circle[radius=2.1pt];
+\node[famC,below] at (0.35,2.0) {$W$};\node[famC,right] at (0.95,-1.75) {$W'$};
+\end{tikzpicture}
+\caption{Two arcs that cancel. The violet arc $W$ and its image $W'$ under a similarity (half as large, turned and reflected) have the same index, whatever it is, and the black arcs have index $0$. So the
+curve has a cyclically inscribed square by Theorem~\ref{thm:main}, and no property of $W$ is needed. The curve drawn is a polygon; one of its squares is shown.}
+\label{fig:cancel}
+\end{figure}
+\subsection{Where the obstruction sits}
+
+\begin{mainthm}[Localisation]\label{thm:local}
+Let $\gamma$ be a Jordan curve without cyclically inscribed squares that has a trapezoid-free point. Then there are arcs $W_1\supset W_2\supset\cdots$ of $\gamma$ with trapezoid-free ends and $h(W_n)=1$ whose
+intersection $C$ is a single point or an arc without trapezoid-free points in its interior. If every point at which $\gamma$ is not locally monotone is
+a limit of trapezoid-free points, then $C$ is a single point, and $\gamma$ is not locally monotone there.
+\end{mainthm}
+
+So a curve without inscribed squares, if it can be cut at all, loses an odd number of squares at one definite place. The theorem allows infinitely many points without local monotonicity, with any accumulation, but it has to be read with care: a
+limit of such points has to be examined like the points themselves (Section~\ref{sec:local}).
+
+\subsection{Two curves through one arc}
+
+The two orientations distinguish the two sides of a curve. This gives a statement about a single arc without any hypothesis. Let $G$ be a directed simple arc. A cyclically inscribed square of a Jordan curve $J\supset G$ is
+\emph{positively oriented with respect to $G$} if its corners go counterclockwise round it when $J$ is run through in the direction of
+$G$, and negatively oriented otherwise. The interior of $J$ lies \emph{on the left} of $G$ if the direction of $G$ gives $J$ the positive
+orientation, and \emph{on the right} otherwise.
+
+\begin{mainthm}\label{thm:twosense}
+Let $G$ be a directed simple arc in the plane, and let $J_L$, $J_R$ be Jordan curves that contain $G$, with the interior on the left of
+$G$ for $J_L$ and on the right for $J_R$. Suppose that each curve is locally monotone at every point that is not an interior point of
+the arc $G$. Then $J_L$ or $J_R$ has a cyclically inscribed square that is positively oriented with respect to $G$, and $J_L$ or $J_R$ has one that is negatively oriented. In particular, if one of the two curves has no cyclically
+inscribed square, the other has at least two, one of each orientation.
+\end{mainthm}
+
+\begin{corollary}[A good side]\label{cor:side}
+Every directed simple arc $G$ has a good side: either every Jordan curve $J\supset G$ that is locally monotone off the interior of $G$ and
+has its interior on the left of $G$ has an inscribed square, or every such curve with its interior on the right has one.
+\end{corollary}
+
+If there are no such curves on one side, for instance because $G$ spirals into one of its ends, the statement is empty for this side.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.75,line join=round]
+\begin{scope}[xshift=0cm]
+\draw[line width=1.2pt] (-1.000,-0.250)--(-1.400,-0.300)--(-1.500,-1.100)--(0.000,-2.200)--(1.600,-1.200)--(1.400,-0.500)--(1.000,0.000);
+\draw[famC,line width=1.2pt] (1.000,0.000)--(0.933,0.200)--(0.831,0.373)--(0.701,0.515)--(0.551,0.621)--(0.390,0.689)--(0.227,0.722)--(0.067,0.719)--(-0.081,0.684)--
+ (-0.213,0.622)--(-0.323,0.538)--(-0.409,0.438)--(-0.469,0.327)--(-0.503,0.211)--(-0.512,0.097)--(-0.497,-0.012)--(-0.462,-0.111)--(-0.409,-0.196)--
+ (-0.342,-0.265)--(-0.267,-0.315)--(-0.186,-0.348)--(-0.104,-0.362)--(-0.025,-0.358)--(0.049,-0.339)--(0.113,-0.307)--(0.167,-0.264)--(0.209,-0.213)--
+ (0.237,-0.157)--(0.253,-0.099)--(0.256,-0.042)--(0.247,0.012)--(0.228,0.061)--(0.201,0.102)--(0.167,0.136)--(0.129,0.160)--(0.088,0.175)--
+ (0.047,0.181)--(0.008,0.179)--(-0.028,0.168)--(-0.060,0.151)--(-0.086,0.129)--(-0.106,0.103)--(-0.120,0.075)--(-0.127,0.046)--(-0.128,0.018)--
+ (-0.123,-0.009)--(-0.113,-0.033)--(-0.099,-0.053)--(-0.081,-0.070)--(-0.062,-0.081)--(-0.042,-0.088)--(-0.021,-0.091)--(-0.002,-0.089)--(0.016,-0.083)--
+ (0.032,-0.074)--(0.045,-0.063)--(0.054,-0.050)--(0.061,-0.036)--(0.064,-0.021)--(0.064,-0.007)--(0.061,0.006)--(0.056,0.018)--(0.048,0.028)--
+ (0.040,0.036)--(0.030,0.041)--(0.020,0.044)--(0.009,0.045)--(-0.000,0.044)--(-0.009,0.041)--(-0.017,0.037)--(-0.023,0.031)--(-0.028,0.024)--
+ (-0.031,0.017)--(-0.032,0.010)--(-0.032,0.003)--(-0.030,-0.004)--(-0.027,-0.010)--(-0.024,-0.014)--(-0.019,-0.018)--(-0.014,-0.021)--(-0.009,-0.022)--
+ (-0.004,-0.023)--(0.001,-0.022)--(0.005,-0.020)--(0.009,-0.018)--(0.012,-0.015)--(0.014,-0.012)--(0.015,-0.008)--(0.016,-0.004)--(0.016,-0.001)--
+ (0.015,0.002)--(0.014,0.005)--(0.012,0.007)--(0.009,0.009)--(0.007,0.011)--(0.004,0.011)--(0.000,0.000)--(-0.002,-0.012)--(-0.004,-0.012)--
+ (-0.007,-0.012)--(-0.010,-0.010)--(-0.012,-0.008)--(-0.014,-0.006)--(-0.016,-0.003)--(-0.017,0.000)--(-0.017,0.004)--(-0.017,0.008)--(-0.016,0.012)--
+ (-0.013,0.016)--(-0.010,0.019)--(-0.006,0.022)--(-0.002,0.024)--(0.004,0.025)--(0.009,0.024)--(0.015,0.023)--(0.020,0.020)--(0.025,0.016)--
+ (0.029,0.011)--(0.032,0.005)--(0.034,-0.002)--(0.035,-0.009)--(0.034,-0.017)--(0.031,-0.025)--(0.026,-0.032)--(0.019,-0.039)--(0.011,-0.044)--
+ (0.002,-0.048)--(-0.009,-0.049)--(-0.020,-0.049)--(-0.031,-0.046)--(-0.041,-0.040)--(-0.051,-0.032)--(-0.059,-0.021)--(-0.066,-0.009)--(-0.069,0.005)--
+ (-0.070,0.021)--(-0.067,0.036)--(-0.060,0.052)--(-0.050,0.067)--(-0.037,0.079)--(-0.021,0.089)--(-0.001,0.096)--(0.020,0.099)--(0.042,0.097)--
+ (0.064,0.090)--(0.085,0.078)--(0.104,0.061)--(0.120,0.040)--(0.132,0.014)--(0.139,-0.014)--(0.139,-0.045)--(0.132,-0.077)--(0.119,-0.108)--
+ (0.098,-0.136)--(0.070,-0.161)--(0.037,-0.180)--(-0.002,-0.193)--(-0.044,-0.197)--(-0.089,-0.192)--(-0.133,-0.178)--(-0.175,-0.153)--(-0.213,-0.118)--
+ (-0.244,-0.074)--(-0.266,-0.022)--(-0.278,0.036)--(-0.277,0.097)--(-0.262,0.161)--(-0.233,0.222)--(-0.190,0.279)--(-0.134,0.327)--(-0.065,0.364)--
+ (0.013,0.388)--(0.099,0.394)--(0.188,0.382)--(0.276,0.350)--(0.360,0.298)--(0.434,0.226)--(0.494,0.137)--(0.536,0.032)--(0.556,-0.085)--
+ (0.551,-0.210)--(0.519,-0.336)--(0.457,-0.458)--(0.368,-0.569)--(0.252,-0.664)--(0.113,-0.736)--(-0.046,-0.778)--(-0.218,-0.787)--(-0.396,-0.758)--
+ (-0.572,-0.690)--(-0.738,-0.581)--(-0.883,-0.433)--(-1.000,-0.250);
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (-0.268,-2.003)--(1.473,-1.279)--(0.749,0.462)--(-0.992,-0.262)--cycle;
+\foreach \p in {{(-0.268,-2.003)},{(1.473,-1.279)},{(0.749,0.462)},{(-0.992,-0.262)}} \fill[sqC] \p circle[radius=1.314pt];
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (1.055,-0.069)--(0.707,0.509)--(0.129,0.160)--(0.478,-0.418)--cycle;
+\foreach \p in {{(1.055,-0.069)},{(0.707,0.509)},{(0.129,0.160)},{(0.478,-0.418)}} \fill[sqC] \p circle[radius=1.314pt];
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (1.057,-0.071)--(0.580,0.600)--(-0.091,0.124)--(0.386,-0.547)--cycle;
+\foreach \p in {{(1.057,-0.071)},{(0.580,0.600)},{(-0.091,0.124)},{(0.386,-0.547)}} \fill[sqC] \p circle[radius=1.314pt];
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (1.011,-0.014)--(0.416,0.679)--(-0.277,0.083)--(0.319,-0.610)--cycle;
+\foreach \p in {{(1.011,-0.014)},{(0.416,0.679)},{(-0.277,0.083)},{(0.319,-0.610)}} \fill[sqC] \p circle[radius=1.314pt];
+\node[famC,left] at (-0.42,0.45) {$G$};
+\end{scope}
+\begin{scope}[xshift=4.1cm]
+\draw[line width=1.2pt] (-1.000,-0.250)--(-1.600,0.400)--(-0.600,1.900)--(0.900,1.700)--(1.700,0.500)--(1.000,0.000);
+\draw[famC,line width=1.2pt] (1.000,0.000)--(0.933,0.200)--(0.831,0.373)--(0.701,0.515)--(0.551,0.621)--(0.390,0.689)--(0.227,0.722)--(0.067,0.719)--(-0.081,0.684)--
+ (-0.213,0.622)--(-0.323,0.538)--(-0.409,0.438)--(-0.469,0.327)--(-0.503,0.211)--(-0.512,0.097)--(-0.497,-0.012)--(-0.462,-0.111)--(-0.409,-0.196)--
+ (-0.342,-0.265)--(-0.267,-0.315)--(-0.186,-0.348)--(-0.104,-0.362)--(-0.025,-0.358)--(0.049,-0.339)--(0.113,-0.307)--(0.167,-0.264)--(0.209,-0.213)--
+ (0.237,-0.157)--(0.253,-0.099)--(0.256,-0.042)--(0.247,0.012)--(0.228,0.061)--(0.201,0.102)--(0.167,0.136)--(0.129,0.160)--(0.088,0.175)--
+ (0.047,0.181)--(0.008,0.179)--(-0.028,0.168)--(-0.060,0.151)--(-0.086,0.129)--(-0.106,0.103)--(-0.120,0.075)--(-0.127,0.046)--(-0.128,0.018)--
+ (-0.123,-0.009)--(-0.113,-0.033)--(-0.099,-0.053)--(-0.081,-0.070)--(-0.062,-0.081)--(-0.042,-0.088)--(-0.021,-0.091)--(-0.002,-0.089)--(0.016,-0.083)--
+ (0.032,-0.074)--(0.045,-0.063)--(0.054,-0.050)--(0.061,-0.036)--(0.064,-0.021)--(0.064,-0.007)--(0.061,0.006)--(0.056,0.018)--(0.048,0.028)--
+ (0.040,0.036)--(0.030,0.041)--(0.020,0.044)--(0.009,0.045)--(-0.000,0.044)--(-0.009,0.041)--(-0.017,0.037)--(-0.023,0.031)--(-0.028,0.024)--
+ (-0.031,0.017)--(-0.032,0.010)--(-0.032,0.003)--(-0.030,-0.004)--(-0.027,-0.010)--(-0.024,-0.014)--(-0.019,-0.018)--(-0.014,-0.021)--(-0.009,-0.022)--
+ (-0.004,-0.023)--(0.001,-0.022)--(0.005,-0.020)--(0.009,-0.018)--(0.012,-0.015)--(0.014,-0.012)--(0.015,-0.008)--(0.016,-0.004)--(0.016,-0.001)--
+ (0.015,0.002)--(0.014,0.005)--(0.012,0.007)--(0.009,0.009)--(0.007,0.011)--(0.004,0.011)--(0.000,0.000)--(-0.002,-0.012)--(-0.004,-0.012)--
+ (-0.007,-0.012)--(-0.010,-0.010)--(-0.012,-0.008)--(-0.014,-0.006)--(-0.016,-0.003)--(-0.017,0.000)--(-0.017,0.004)--(-0.017,0.008)--(-0.016,0.012)--
+ (-0.013,0.016)--(-0.010,0.019)--(-0.006,0.022)--(-0.002,0.024)--(0.004,0.025)--(0.009,0.024)--(0.015,0.023)--(0.020,0.020)--(0.025,0.016)--
+ (0.029,0.011)--(0.032,0.005)--(0.034,-0.002)--(0.035,-0.009)--(0.034,-0.017)--(0.031,-0.025)--(0.026,-0.032)--(0.019,-0.039)--(0.011,-0.044)--
+ (0.002,-0.048)--(-0.009,-0.049)--(-0.020,-0.049)--(-0.031,-0.046)--(-0.041,-0.040)--(-0.051,-0.032)--(-0.059,-0.021)--(-0.066,-0.009)--(-0.069,0.005)--
+ (-0.070,0.021)--(-0.067,0.036)--(-0.060,0.052)--(-0.050,0.067)--(-0.037,0.079)--(-0.021,0.089)--(-0.001,0.096)--(0.020,0.099)--(0.042,0.097)--
+ (0.064,0.090)--(0.085,0.078)--(0.104,0.061)--(0.120,0.040)--(0.132,0.014)--(0.139,-0.014)--(0.139,-0.045)--(0.132,-0.077)--(0.119,-0.108)--
+ (0.098,-0.136)--(0.070,-0.161)--(0.037,-0.180)--(-0.002,-0.193)--(-0.044,-0.197)--(-0.089,-0.192)--(-0.133,-0.178)--(-0.175,-0.153)--(-0.213,-0.118)--
+ (-0.244,-0.074)--(-0.266,-0.022)--(-0.278,0.036)--(-0.277,0.097)--(-0.262,0.161)--(-0.233,0.222)--(-0.190,0.279)--(-0.134,0.327)--(-0.065,0.364)--
+ (0.013,0.388)--(0.099,0.394)--(0.188,0.382)--(0.276,0.350)--(0.360,0.298)--(0.434,0.226)--(0.494,0.137)--(0.536,0.032)--(0.556,-0.085)--
+ (0.551,-0.210)--(0.519,-0.336)--(0.457,-0.458)--(0.368,-0.569)--(0.252,-0.664)--(0.113,-0.736)--(-0.046,-0.778)--(-0.218,-0.787)--(-0.396,-0.758)--
+ (-0.572,-0.690)--(-0.738,-0.581)--(-0.883,-0.433)--(-1.000,-0.250);
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05,densely dashed] (-1.303,0.846)--(-0.369,-0.763)--(1.239,0.171)--(0.306,1.779)--cycle;
+\foreach \p in {{(-1.303,0.846)},{(-0.369,-0.763)},{(1.239,0.171)},{(0.306,1.779)}} \fill[sqC] \p circle[radius=1.314pt];
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (1.034,0.024)--(0.645,0.554)--(0.115,0.165)--(0.504,-0.365)--cycle;
+\foreach \p in {{(1.034,0.024)},{(0.645,0.554)},{(0.115,0.165)},{(0.504,-0.365)}} \fill[sqC] \p circle[radius=1.314pt];
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (1.008,0.006)--(0.402,0.685)--(-0.277,0.078)--(0.330,-0.601)--cycle;
+\foreach \p in {{(1.008,0.006)},{(0.402,0.685)},{(-0.277,0.078)},{(0.330,-0.601)}} \fill[sqC] \p circle[radius=1.314pt];
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (1.036,0.026)--(0.512,0.637)--(-0.099,0.113)--(0.425,-0.498)--cycle;
+\foreach \p in {{(1.036,0.026)},{(0.512,0.637)},{(-0.099,0.113)},{(0.425,-0.498)}} \fill[sqC] \p circle[radius=1.314pt];
+\node[famC,left] at (-0.42,0.45) {$G$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two curves of Theorem~\ref{thm:twosense}. The arc $G$ (violet) is the same in both pictures and could be any simple arc. On the left it is closed so that the interior is on its left, on the right so that the interior is on its right. The squares shown are all cyclically inscribed squares of the two curves; positively oriented ones are
+drawn with full lines, negatively oriented ones with dashed lines. Here $h_+(G)=1$ and $h_-(G)=0$, so the numbers are even and even for the first curve, odd and odd for the second.}
+\label{fig:two}
+\end{figure}
+
+\subsection{Every interior point}
+
+The index is computed from small trapezoids. The same degree argument, applied to a region of arcs that is described by a winding number and not by a size, places a square or a trapezoid at every interior point.
+
+\begin{mainthm}[Dichotomy at an interior point]\label{thm:dich}
+Let $J$ be a Jordan curve, $c$ a point of its interior and
+$d=\dist(c,J)$. Then at least one of the following holds.
+\begin{enumerate}
+\item[(a)] $J$ has a cyclically inscribed square whose closed region contains $c$. Its side is at least $\sqrt2\,d$, and at
+least $2d$ if $c$ is on a side.
+\item[(b)] $J$ has a proper special trapezoid whose fourth side contains
+$c$. Its sides satisfy $a>b\ge2d$.
+\end{enumerate}
+\end{mainthm}
+
+In particular, a curve without inscribed squares carries, for each of its interior points $c$, a special trapezoid whose fourth side passes through $c$ (Figure~\ref{fig:dich}). The first alternative alone cannot hold in general, since inscribed squares can be small although the interior contains a large disc \cite[Theorem~1]{p-small}. Matschke
+\cite[Theorem~2.8 and Corollary~2.9]{matschke} found special trapezoids on every closed path of arcs of a curve without squares, for instance on the chords through a
+point, if these form such a path. Here the curve is arbitrary, and the square, if there is one, lies at $c$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.05,line cap=round,line join=round]
+\begin{scope}[yshift=0.9cm]
+\draw[line width=1.3pt] plot[smooth cycle,tension=0.7] coordinates
+  {(0.85,-0.85) (1.55,0) (0.85,0.85) (0.1,1.5) (-0.85,0.85) (-1.45,0.15) (-0.85,-0.85) (0,-1.35)};
+\draw[sqC,line width=0.9pt] (0.85,-0.85)--(0.85,0.85)--(-0.85,0.85)--(-0.85,-0.85)--cycle;
+\fill (0.2,-0.15) circle[radius=1.6pt] node[above] {$c$};
+\foreach \p in {(0.85,-0.85),(0.85,0.85),(-0.85,0.85),(-0.85,-0.85)} \fill[sqC] \p circle[radius=2.1pt];
+\node at (0,-2.15) {(a)};
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+\draw[line width=1.3pt] plot[smooth cycle,tension=0.7] coordinates
+  {(0.6,0) (1.7,0.5) (1,{sqrt(3.84)}) (0,2.55) (-1,{sqrt(3.84)}) (-1.75,0.9) (-0.6,0) (0,-0.75)};
+\draw[famC,line width=0.9pt] (0.6,0)--(1,{sqrt(3.84)})--(-1,{sqrt(3.84)})--(-0.6,0);
+\draw[famC,line width=0.9pt,densely dashed] (-0.6,0)--(0.6,0);
+\fill (0,0) circle[radius=1.6pt] node[above] {$c$};
+\foreach \p/\n/\a in {(0.6,0)/p_1/below right,(1,{sqrt(3.84)})/p_2/right,(-1,{sqrt(3.84)})/p_3/left,(-0.6,0)/p_4/below left}
+  {\fill[famC] \p circle[radius=2.1pt]; \node[\a] at \p {$\n$};}
+\node at (0,-1.25) {(b)};
+\end{scope}
+\end{tikzpicture}
+\caption{The two alternatives of Theorem~\ref{thm:dich}. (a) A cyclically inscribed square whose region contains $c$. (b) A special trapezoid with $c$ on its fourth side, drawn with $a=2$, $b=\frac65$. All corners are exact points of the curves.}
+\label{fig:dich}
+\end{figure}
+
+\subsection{Relation to other work}\label{sec:related}
+
+\emph{The odd number.} The parity of the number of inscribed squares goes back to Schnirelman \cite{schnirelman}; see also Jerrard \cite[Theorem~2]{jerrard} for analytic curves, Cantarella, Denne and McCleary \cite{cdm} for a dense class of smooth curves, and Pak
+\cite[Theorem~2.1]{pak-peg}, \cite[Theorem~23.11]{pak-book} for generic polygons. Matschke counts the squares that are cyclically inscribed; the proof of \cite[Corollary~2.2]{matschke} shows that on a generic smooth curve the positively oriented ones are already odd in number. He also determines a parity for immersed curves \cite[Theorem~3.1]{matschke}. Hugelmeyer \cite[Proposition~1]{hugelmeyer} proved that on a
+generic smooth Jordan curve the squares of types~I, II and III are odd, even and even in number, and used the small squares of an approximation, counted by type, to show that a curve without squares would have a certain odd winding number. For
+type~I and polygons see Schwartz \cite[Corollary~3.5]{schwartz-tri}. For all Jordan polygons, as a statement on degrees, both parities are Lemma~370.1 in the public research notes of Schulz \cite{schulz}. We use this form (Proposition~\ref{prop:polygon}), with the same proof. The parities need general position: for a smooth curve that is not generic
+nothing is forced except that squares of type~I occur, by a recent preprint \cite[Theorem~1.1]{masterbigpeg} (December 2026), and by Popvassilev \cite[Theorem~1]{popvassilev} there is for every $n\ge1$ a smooth convex curve with exactly $n$ inscribed squares.
+
+\emph{Special trapezoids.} Besides the total, Matschke has the criterion that a square exists if some closed path of arcs around the curve is not spanned by any
+special trapezoid \cite[Corollary~2.9]{matschke}, or if for some size their number is generically even \cite[Corollary~2.10]{matschke}; the remark that their number changes by a bordism when the size varies, except where a square appears \cite[Remark~2.11]{matschke}; and
+the theorem that curves without special trapezoids of some size form an open and dense class
+\cite[Corollary~2.12]{matschke}. All these statements concern the whole curve. Barber \cite{barber} counts the inscribed isosceles trapezoids of a given shape on smooth curves by symplectic methods. El Hassnaoui \cite{elhassnaoui} uses degrees modulo~$2$ for rectangles and rhombi, and also for a part of the curve: if two points of a Jordan curve are not corners of any positively oriented cyclically inscribed rectangle (or rhombus), then there is a square with corners on both arcs between them, or rectangles (rhombi) with corners on both arcs shrink to one of the two points \cite[Theorem~8.2]{elhassnaoui}. That hypothesis concerns all sizes, and the degree belongs to the pair of arcs. A manuscript of Hakimi \cite[Part~XV, Theorems~6.1 and~B]{hakimi} considers four points with three equal successive distances, without asking for a trapezoid. For a curve without inscribed squares it states that such quadruples form connected families at every small size, with a degree modulo two equal to~$1$. Single arcs of the curve have no index there.
+
+\emph{Squares on arcs without regularity.} For curves that are smooth off finitely
+many points Hugelmeyer derives the existence of a square from a conjecture on paths that avoid a linear relation \cite[Theorem~3]{hugelmeyer}. Theorem~\ref{thm:twosense} is a short consequence of his Proposition~1; new are the localisation at $G$ and the
+comparison of two curves that run through $G$ with their interiors on opposite sides. The closest earlier work is by Schulz \cite{schulz}, in notes of 24 and 25 November 2026. They prove
+that a Jordan curve has an inscribed square if it is polygonal off one point and is, near this point, an arc invariant under the half
+turn about it (note v370, Theorem~370.2, with a condition on symmetric chords that note v372 removes). The same holds for a reflection if the arms lie in the open cones of half-angle
+$45^\circ$ about the perpendicular of the mirror, and for finitely many points of both kinds (v372, Theorems~372.2 and~372.3). It is
+also shown there that, for one size of squares, the contributions of well separated points to a parity add up (v384, Theorem~384.4; for infinitely many symmetric points Corollary~384.5).
+That parity counts the squares of the whole curve above a given size. Here small special trapezoids are counted in place of large squares. So the
+number belongs to an arc and does not depend on the size. This removes the condition on the arms at a mirror point, allows arcs in place of
+points, and makes it possible to compare similar arcs of different size. Nielsen and Wright \cite[Theorems~1.1 and~1.3]{nw} proved that a Jordan curve that is symmetric about a point or a line inscribes rectangles of every
+shape. There the whole curve is symmetric; in Theorem~\ref{thm:main} each arc may have its own symmetry,
+and neither result contains the other.
+
+\emph{Other classes of curves} are treated in \cite{chambers,tao}. Under conditions on area, variation or distortion, squares, and rectangles of every shape, are known by symplectic methods: for a class
+of curves that contains the rectifiable and the locally monotone ones \cite[Theorem~1.3, Corollaries~1.4 and~1.5]{ai-rect}, for curves of
+finite $p$-variation with $p<2$ \cite{li-pan}, for quasicircles, such as the von Koch snowflake \cite[Corollary~1.8]{ai-liouville}, and
+for curves of finite $2$-variation \cite[Corollary~1]{p-variation}, \cite{jandhyala}. The present paper is about arcs on which
+nothing of this kind is assumed. As always with such statements, a curve that is given explicitly may have inscribed squares for some other
+reason; the content of Theorem~\ref{thm:main} is that none has to be found.
+
+\emph{Earlier versions.} This paper is the successor of our preprint \cite{p-parity}. That preprint contains Theorem~\ref{thm:dich} and, for polygons in general position, the parities of the squares by orientation and the parity law (Proposition~\ref{prop:law}); its other results, among them a transfer law, are not repeated here. For the odd number and for special trapezoids on polygons see also our preprints \cite{p-odd,p-position}. The proofs given here are new or shorter, and they need no general position. The index and Theorems~\ref{thm:index} to \ref{thm:twosense} are not in those preprints.
+
+\emph{Organisation.} Section~\ref{sec:shape} contains the elementary geometry of special trapezoids. Section~\ref{sec:squares} recalls the count of squares of a polygon. Section~\ref{sec:law} contains the degree argument that joins squares and trapezoids, and the proof of
+Theorem~\ref{thm:dich}. The index is defined in Section~\ref{sec:index}, where Theorem~\ref{thm:index} is proved. Theorems~\ref{thm:main}, \ref{thm:local} and~\ref{thm:twosense} are proved in
+Sections~\ref{sec:main}, \ref{sec:local} and~\ref{sec:two}. Section~\ref{sec:one} describes an arc of index~$1$, Section~\ref{sec:examples} further examples, and
+Section~\ref{sec:limits} the limits of the method and an open question. The proofs use mapping degrees modulo $2$, the ear theorem for polygons and the approximation of Jordan curves by simple
+polygons; everything else is proved here.
+\section{Special trapezoids and trapezoid-free points}\label{sec:shape}
+
+\subsection{The shape}
+
+\begin{lemma}\label{lem:shape}
+Let $p_1,\dots,p_4\in\R^2$ satisfy \eqref{eq:abe}. Then there are $\theta\in(\pi/3,\pi/2]$ and Cartesian coordinates, possibly after a reflection, with
+\[
+p_2=(-\tfrac a2,0),\quad p_3=(\tfrac a2,0),\quad p_1=(-\tfrac b2,a\sin\theta),\quad p_4=(\tfrac b2,a\sin\theta),\qquad b=a(1-2\cos\theta).
+\]
+So the four points are the corners, in this order, of a square ($b=a$) or of a convex isosceles trapezoid ($b<a$, Figure~\ref{fig:trap}), and
+\begin{enumerate}
+\item $p_3-p_2=\frac ab\,(p_4-p_1)$;
+\item $e^2=a^2+ab$, hence $\sqrt2\,b\le e\le\sqrt2\,a$;
+\item the distance $\eta$ of $p_2$ and $p_3$ from the line $p_1p_4$ satisfies $\eta\ge b+\frac{a-b}2\ge b$;
+\item $|\det(p_2-p_1,p_3-p_2)|=a^2\sin\theta\ge\frac{\sqrt3}2a^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose coordinates with $p_2,p_3$ as stated and $p_1=(-\frac a2+a\cos\theta,a\sin\theta)$, $0\le\theta\le\pi$. Then
+$e^2=2a^2(1-\cos\theta)$. The triangles $p_1p_2p_3$ and $p_4p_3p_2$ have the same sides, so $p_4=(\frac a2-a\cos\theta,\pm a\sin\theta)$. With the sign $-$
+one finds $b^2=a^2(1-2\cos\theta)^2+4a^2\sin^2\theta=a^2+2e^2>a^2$, which is excluded. So the sign is $+$. Since
+$e>a$, $\cos\theta<\frac12$, hence $b=a(1-2\cos\theta)$, and $b\le a$ gives $\cos\theta\ge0$. This proves the formulas and (1). For (2),
+$a^2+ab=2a^2(1-\cos\theta)=e^2$, and $b\le a$. For (3) put $\xi=\frac{a-b}2$; then $\eta^2=a^2-\xi^2=(b+2\xi)^2-\xi^2=(b+\xi)(b+3\xi)\ge(b+\xi)^2$. (4) is
+clear.
+\end{proof}
+
+By (4) the orientation of a special trapezoid is the sign $\sigma\in\{+,-\}$ of $\det(p_2-p_1,p_3-p_2)$. A reflection of the plane changes
+it. Reversing the direction of the curve, that is, replacing $(x_1,x_2,x_3,x_4)$ by $(-x_4,-x_3,-x_2,-x_1)$ and $\gamma(x)$ by $\gamma(-x)$, carries special trapezoids to
+special trapezoids that span the same arc, and also changes the orientation.
+
+\begin{lemma}\label{lem:free}
+No special trapezoid spans the arc $[x,y]$ in each of the following cases, in which $\beta=\gamma([x,y])$ and $s=|\gamma(x)-\gamma(y)|$.
+\begin{enumerate}
+\item Some linear function is strictly increasing along $\beta$; that is, $\beta$ is a graph over a line.
+\item $\diam\beta<\sqrt2\,s$.
+\item $\beta$ lies at distance less than $s$ from the line through $\gamma(x)$ and $\gamma(y)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a special trapezoid that spans $[x,y]$, $s=b$. (1) If $u$ is linear and strictly increasing along $\beta$, then by Lemma~\ref{lem:shape}(1)
+\[
+u(p_3)-u(p_2)=\tfrac ab\bigl(u(p_4)-u(p_1)\bigr)\ge u(p_4)-u(p_1)>u(p_3)-u(p_2),
+\]
+a contradiction. (2) and (3) contradict Lemma~\ref{lem:shape}(2) and~(3).
+\end{proof}
+
+Part (1) is the reason why Stromquist's theorem holds; for squares it is the observation of \cite[Section~6]{stromquist}, for special trapezoids Matschke's
+\cite[proof of Corollary~2.12]{matschke}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.15,line join=round]
+\coordinate (a) at (-0.4824,1.9319);\coordinate (b) at (-1,0);
+\coordinate (c) at (1,0);\coordinate (d) at (0.4824,1.9319);
+\fill[famC!10] (a)--(b)--(c)--(d)--cycle;
+\draw[famC,line width=0.9pt] (a)--(b)--(c)--(d);
+\draw[famC,line width=0.9pt,densely dashed] (a)--(d);
+\draw[line width=1.3pt] (-3.2,1.6) .. controls (-2.6,2.5) and (-1.9,1.2) .. (-1.4,1.9) .. controls (-1.2,2.1) and (-0.85,1.95) .. (a);
+\draw[line width=1.3pt,discC] (a) .. controls (-0.1,1.4) and (-0.9,1.5) .. (-0.75,1.15)
+ .. controls (-0.5,0.8) and (-1.9,1.3) .. (-1.7,0.6) .. controls (-1.6,0.2) and (-1.3,0.35) .. (b)
+ .. controls (-0.7,-0.5) and (-0.5,0.5) .. (-0.1,0.25) .. controls (0.3,0) and (0,-0.6) .. (0.5,-0.5)
+ .. controls (0.8,-0.45) and (0.7,-0.1) .. (c)
+ .. controls (1.5,0.2) and (1.9,0.5) .. (1.5,0.9) .. controls (1.2,1.2) and (0.5,0.7) .. (0.35,1.1)
+ .. controls (0.2,1.5) and (0.9,1.5) .. (d);
+\draw[line width=1.3pt] (d) .. controls (0.85,1.95) and (1.2,2.35) .. (1.5,2.0) .. controls (1.9,1.5) and (2.6,2.4) .. (3.2,1.6);
+\foreach \p in {a,b,c,d} \fill[famC] (\p) circle[radius=2.1pt];
+\node[above] at (-0.5,1.98) {$p_1$};\node[below left] at (b) {$p_2$};
+\node[below right] at (c) {$p_3$};\node[above] at (0.55,2.0) {$p_4$};
+\node[famC] at (0,2.1) {\small $b$};
+\node[famC] at (-0.62,0.75) {\small $a$};\node[famC] at (0.62,0.62) {\small $a$};
+\node[famC] at (0.35,-0.16) {\small $a$};
+\end{tikzpicture}
+\caption{A positively oriented special trapezoid on a curve that runs from left to right. It spans the blue arc. (The curve is a sketch, the trapezoid is exact.)}
+\label{fig:trap}
+\end{figure}
+
+\subsection{Trapezoid-free points}\label{sec:free}
+
+\begin{lemma}\label{lem:quiet}
+The curve $\gamma$ is trapezoid-free at $c=\gamma(t)$ in each of the following cases.
+\begin{enumerate}
+\item $\gamma$ is locally monotone at $c$.
+\item (Tip of a double cone.) In suitable coordinates $(X,Y)$ with $c=0$, $\gamma$ lies in $\{X<0,\ |Y|<|X|\}$ just before $t$
+and in $\{X>0,\ |Y|<X\}$ just after $t$.
+\item (Little turning.) Every sufficiently short sub-arc of $\gamma$ that contains $c$ has diameter less than $\sqrt2$ times the distance of its ends.
+\end{enumerate}
+If $\gamma$ is locally monotone at every point of a closed arc, then for some $\varepsilon>0$ no special trapezoid of size less than $\varepsilon$ spans an arc contained in it.
+\end{lemma}
+
+\begin{proof}
+(1) and (3) follow from Lemma~\ref{lem:free}(1) and~(2), and the last statement from (1) by compactness (Lebesgue's lemma). (2) Let $C=\{X>0,\ |Y|<X\}\cup\{0\}$, a convex cone, and suppose that a special trapezoid spans a short arc that contains $t$. Then $p_1\in-C$ and
+$p_4\in C$. By Lemma~\ref{lem:shape} the angles of the trapezoid at $p_1$ and $p_4$ are at least $90^\circ$. If $p_3\in-C$, then $p_1$ and $p_3$ are seen from $p_4$ in directions of the open cone $-C\setminus\{0\}$, so under an angle less than $90^\circ$, which is impossible. So $p_3\in C$, and in the same way $p_2\in-C$. Let $\alpha$ be the angle between the
+$X$-axis and the parallel vectors $p_4-p_1$, $p_3-p_2$ of lengths $b$, $a$, and let $\eta$ be the distance of these two sides. With $p_i=(X_i,Y_i)$ we get
+\[
+\textstyle\sum|X_i|=(X_4-X_1)+(X_3-X_2)=(a+b)\cos\alpha,\qquad \sum|Y_i|\ge|(Y_2+Y_3)-(Y_1+Y_4)|=2\eta\cos\alpha,
+\]
+since the midpoints of the two sides differ by a vector of length $\eta$ at a right angle to them. Not all $p_i$ are $0$, so $\sum|Y_i|<\sum|X_i|$. Hence $\cos\alpha>0$ and $2\eta<a+b$. But $4\eta^2-(a+b)^2=4a^2-(a-b)^2-(a+b)^2=2(a^2-b^2)\ge0$, a contradiction.
+\end{proof}
+
+Inside the double cone in (2) the curve is arbitrary. The slope $1$ is sharp: with $|Y|\le|X|$ the curve could pass through the corners $(\pm s,\pm s)$ of squares for arbitrarily small $s$. In (3) the curve may be locally monotone at no point. An example is the von
+Koch curve with a small angle $\alpha$ in place of $60^\circ$. Its sub-arcs, seen at their own scale, are uniformly close to a segment that is run through monotonically. So if $\alpha$ is small,
+all sufficiently short sub-arcs, wherever they lie, have diameter less than $\sqrt2$ times the distance of their ends. By
+Lemma~\ref{lem:free}(2) there is no special trapezoid of small size on the curve, and it is trapezoid-free at every point. But near every point it contains copies of itself rotated by all multiples of $\alpha$, so no linear function is monotone along
+any of its sub-arcs.
+
+\section{The squares of a polygon}\label{sec:squares}
+
+\subsection{Counting modulo 2}
+
+Let $M$ be an $n$-dimensional manifold without boundary, $\Phi\colon M\to\R^n$ continuous and $K\subset\Phi^{-1}(0)$ a compact set that is
+open in $\Phi^{-1}(0)$. Then $K$ has a number $\deg_2(\Phi,K)\in\Z/2$, the \emph{local degree} modulo $2$ of $\Phi$ at $K$, that is, the mapping degree over $0$ on a
+small neighbourhood of $K$ \cite{deimling}. We use the following properties.
+\begin{enumerate}
+\item[(D1)] It is additive for disjoint unions of such sets $K$, and $\deg_2(\Phi,\emptyset)=0$.
+\item[(D2)] Let $\Phi_t$, $t\in[0,1]$, be a homotopy and $\mathcal K$ a compact set that is open in $\{(t,z):\Phi_t(z)=0\}\subset[0,1]\times M$. Then
+its slices satisfy $\deg_2(\Phi_0,\mathcal K_0)=\deg_2(\Phi_1,\mathcal K_1)$.
+\item[(D3)] If $K$ is a point at which $\Phi$ is differentiable with invertible derivative, $\deg_2(\Phi,K)=1$. Such a zero is called \emph{nondegenerate}.
+\item[(D4)] It does not change under a homeomorphism of $M$ or an invertible linear map of $\R^n$.
+\item[(D5)] (Reduction.) If near $K$ the manifold is a product $N\times(-\delta,\delta)$ with $K\subset N\times\{0\}$, and
+$\Phi=(F,u)$, where $u$ is the second coordinate, then $\deg_2(\Phi,K)$ is the degree of $F$ restricted to $N\times\{0\}$.
+\item[(D6)] (Coverings.) If $\pi\colon M'\to M$ is a covering with $k$ sheets, then $\deg_2(\Phi\circ\pi,\pi^{-1}(K))=k\deg_2(\Phi,K)$.
+\end{enumerate}
+For (D6) change $\Phi$ a little near $K$ so that it has finitely many nondegenerate zeros there; each of them has $k$ preimages.
+The degree is local, so it is also defined for sections of a vector bundle of rank $n$ over $M$, with the same properties.
+
+The next lemma says that special trapezoids of definite size stay special trapezoids in a limit. It is used below for curves that may cross themselves, as long as the ends of the arcs
+in question stay apart.
+
+\begin{lemma}[Limits]\label{lem:limits}
+Let $\gamma_k\colon\R\to\R^2$ be continuous of period $1$, $\gamma_k\to\gamma$ uniformly, let $\Lambda$ be a compact set of arcs $[x,y]$, $x<y<x+1$, and suppose that $\gamma(x)\ne\gamma(y)$ for all
+$[x,y]\in\Lambda$. Let $z_k$ be a special trapezoid of $\gamma_k$ of orientation $\sigma$ that spans an arc in $\Lambda$. Then a subsequence of $(z_k)$ converges to a special trapezoid of $\gamma$
+of orientation $\sigma$ that spans an arc in $\Lambda$.
+\end{lemma}
+
+\begin{proof}
+Pass to a subsequence along which the parameters converge. In the limit $b=|\gamma(x_1)-\gamma(x_4)|>0$, so $a\ge b>0$, and $e^2=a^2+ab$ gives $e>a$. So any two of the four limit
+points except possibly $p_1,p_4$ are at distance $a$ or $e$ from each other, and $p_1\ne p_4$; hence $x_1<x_2<x_3<x_4$. The determinant in
+Lemma~\ref{lem:shape}(4) has the sign $\sigma$ and modulus at least $\frac{\sqrt3}2a^2$ along the sequence, so its limit has the same sign.
+\end{proof}
+
+\subsection{Cyclically inscribed squares by orientation}
+
+A \emph{simple $n$-gon} is a closed polygonal line without self-intersections with distinct vertices $v_1,\dots,v_n$ in this order; straight angles at vertices are allowed. It is parametrised
+affinely on the intervals $[\frac in,\frac{i+1}n]$.
+
+\begin{lemma}\label{lem:nosmall}
+Two rays from a point $v$ carry no four points that are the corners of a square. So for a continuous family $(P_t)_{t\in[0,1]}$ of simple $n$-gons, $n\ge4$, the sides of
+all squares inscribed in the polygons $P_t$ are bounded below by a positive constant.
+\end{lemma}
+
+\begin{proof}
+No three corners of a square lie on a line. So the rays are not on one line, $v$ is not a corner, and each ray carries two corners. If these are neighbours in the square, two opposite sides of it lie on the two rays, which are not parallel. If they are
+opposite corners, the two diagonals lie on the two rays and meet only in $v$; but the centre of the square lies strictly between two opposite corners, and $v$ is an end of the ray.
+For the second statement, the distance between two sides without a common vertex is bounded below on the family. A square of smaller diameter has its corners on two sides with a common vertex (as $n\ge4$, three sides cannot have common vertices in pairs), that is, on two rays, or on one side.
+\end{proof}
+
+Let $\Q$ be the space of quadruples $x_1<x_2<x_3<x_4<x_1+1$, modulo simultaneous translation by integers; it is a $4$-manifold. The group $\Z/4$ acts freely on it by $\rho(x_1,x_2,x_3,x_4)=(x_2,x_3,x_4,x_1+1)$. With $p_i=\gamma(x_i)$ let
+\begin{gather}\label{eq:F}
+F=\bigl(|p_1p_2|^2-|p_2p_3|^2,\ |p_2p_3|^2-|p_3p_4|^2,\ |p_1p_3|^2-|p_2p_4|^2\bigr),\\
+\Ft=(F,g)\colon\Q\to\R^4,\qquad g=|p_3p_4|^2-|p_4p_1|^2 .\notag
+\end{gather}
+So the special trapezoids are the zeros of $F$ with $g\ge0$ and $e>a$, and they have $g=a^2-b^2$. The zeros of $\Ft$ are exactly the marked cyclically inscribed squares. One checks that $\Ft\circ\rho=R\circ\Ft$ with an invertible linear map $R$. So $\Ft$ is a section of a vector bundle of rank $4$ over
+$\Q/(\Z/4)$, whose zeros are the cyclically inscribed squares, each counted once. The orientation is locally constant on the zeros. By Lemma~\ref{lem:nosmall} the zeros on a simple polygon $P$ form a compact set. So the numbers modulo $2$
+\[
+n_+(P),\ n_-(P)\in\Z/2
+\]
+of cyclically inscribed squares of $P$ of positive and of negative orientation are defined as degrees, without any assumption of general position. By (D4) they do not depend on the parametrisation of $P$.
+
+\begin{lemma}\label{lem:nondeg}
+Let $X=(p_1,\dots,p_4)$ be the corners of a square in the open sides of a polygon $P$, cyclically inscribed, and suppose that $P$ has only finitely many cyclically inscribed squares. Then $\Ft$, as a function of the positions of the four corners on their sides, has an invertible derivative at $X$.
+\end{lemma}
+
+\begin{proof}
+Let the corners go counterclockwise; the other case is a mirror image. Identify $\R^2$ with $\mathbb C$. The quadruples $V\in\mathbb C^4$ with $v_1-v_2+v_3-v_4=0$ and $v_4-v_2=i(v_3-v_1)$ form a real linear subspace $E$ of dimension $4$; they are the counterclockwise squares and the constant quadruples. Regard $\Ft$ as a function on
+$\mathbb C^4$. We show that the kernel of $d\Ft_X$ is $E$. It contains $E$, because $\Ft=0$ on $E$. Let $V$ be in the kernel, and denote derivatives in the direction $V$ by $\delta$. Adding a multiple of $X\in E$, we may assume that $\delta|p_1p_2|^2=0$. Then the squares of all four
+sides have derivative $0$, and $\delta|p_1p_3|^2=\delta|p_2p_4|^2$. In the identity
+\[
+|p_1p_2|^2+|p_2p_3|^2+|p_3p_4|^2+|p_4p_1|^2=|p_1p_3|^2+|p_2p_4|^2+|p_1-p_2+p_3-p_4|^2
+\]
+the last term has derivative $0$ at a square. So $\delta|p_1p_3|^2=\delta|p_2p_4|^2=0$. Hence all six distances are constant to first order, so $V$ is an infinitesimal isometry, and $V\in E$.
+
+Now let $U\subset\mathbb C^4$ be the $4$-dimensional space of the velocities of the corners along their sides. If the derivative in question were not invertible, there would be $V\ne0$ in $U\cap E$. Then $X+tV$ would be a square, cyclically inscribed in $P$, for all
+small $t$, against the finiteness.
+\end{proof}
+
+\begin{proposition}\label{prop:polygon}
+For every simple $n$-gon $P$, $n\ge4$, that is run through counterclockwise, $n_+(P)=1$ and $n_-(P)=0$. In particular, if a simple polygon has only finitely many cyclically inscribed squares and none of them has a corner at a vertex, then the number of
+the positively oriented ones is odd and the number of the negatively oriented ones is even.
+\end{proposition}
+
+For generic smooth curves this is \cite[Proposition~1]{hugelmeyer}, and for all Jordan polygons, as a statement on degrees, it is \cite[note v370, Lemma~370.1]{schulz}, with the same proof by ears. For generic polygons see also \cite[Corollary~3.5]{schwartz-tri} (positive orientation) and our
+\cite[Theorem~6]{p-parity}. The total
+number of squares of a polygon was treated by Pak \cite{pak-peg}, whose deformation we use. The hypothesis of the second sentence holds for $n\ge5$ and all simple $n$-gons outside a closed set of measure zero, by \cite[Theorem~4]{p-odd}; we repeat the argument in Appendix~\ref{app:generic}. A polygon with fewer than four sides
+is made a $4$-gon by declaring further points to be vertices.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.3,line join=round]
+\begin{scope}[xshift=0cm]
+\draw[line width=1.3pt] (0.000,0.000)--(14.000,0.000)--(5.000,12.000)--cycle;
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (2.692,0.000)--(9.154,0.000)--(9.154,6.462)--(2.692,6.462)--cycle;
+\foreach \p in {{(2.692,0.000)},{(9.154,0.000)},{(9.154,6.462)},{(2.692,6.462)}} \fill[sqC] \p circle[radius=7.667pt];
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (5.985,0.000)--(11.115,3.847)--(7.267,8.977)--(2.137,5.130)--cycle;
+\foreach \p in {{(5.985,0.000)},{(11.115,3.847)},{(7.267,8.977)},{(2.137,5.130)}} \fill[sqC] \p circle[radius=7.667pt];
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (7.021,0.000)--(9.513,5.982)--(3.531,8.475)--(1.039,2.493)--cycle;
+\foreach \p in {{(7.021,0.000)},{(9.513,5.982)},{(3.531,8.475)},{(1.039,2.493)}} \fill[sqC] \p circle[radius=7.667pt];
+\end{scope}
+\begin{scope}[xshift=25cm]
+\draw[line width=1.3pt] (0.000,0.000)--(14.000,0.000)--(-5.000,6.000)--cycle;
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.05] (2.445,0.000)--(3.493,3.318)--(0.175,4.366)--(-0.873,1.048)--cycle;
+\foreach \p in {{(2.445,0.000)},{(3.493,3.318)},{(0.175,4.366)},{(-0.873,1.048)}} \fill[sqC] \p circle[radius=7.667pt];
+\end{scope}
+\end{tikzpicture}
+\caption{Why the number is odd. An acute triangle has exactly three inscribed squares, one on each side. When one angle becomes a right angle, the squares on its two sides become one square with a corner at the vertex, and when the angle becomes obtuse, this square is gone. An obtuse triangle has one inscribed square.}
+\label{fig:tri}
+\end{figure}
+
+\begin{proof}
+Along a continuous family of simple $n$-gons the cyclically inscribed squares of one orientation form a compact set, by Lemma~\ref{lem:nosmall}, and corners never meet. So by (D2) $n_+$ and $n_-$ are constant along the family. We deform $P$ to a triangle. Call a vertex proper if its angle is not straight. If there are at least four proper vertices, the polygon of the proper vertices has an ear \cite{meisters}: a proper vertex $w$ with neighbouring proper vertices $w^-,w^+$ such that the
+triangle $w^-ww^+$ meets $P$ only in the sides $w^-w$ and $ww^+$. Move $w$ along a straight line to the midpoint of $w^-w^+$, and the straight vertices on the two sides along with it, keeping their proportions. All polygons on the way are simple, and at the end there are fewer proper vertices.
+After finitely many steps we have a triangle with $n-3$ straight vertices, still run through counterclockwise. Deform it, through triangles, to an obtuse triangle $\Delta$.
+
+We claim that $\Delta$ has exactly one inscribed square. Two corners lie on one side of $\Delta$. They are not opposite corners, since then the other two would lie on different sides of its line. So a side of the square lies on a side of $\Delta$, the base, of length $w$, say, and with height $h$ of $\Delta$ over it. The other two corners are at a
+height $s$ and are the ends of the section of $\Delta$ at that height; so $s=w(1-s/h)$, which determines $s$. Their feet lie on the base only if both angles at the base are at most right angles. So the base is the longest side, and then the feet lie in its interior and we do get a square. All its corners are in open sides, and we
+may move the straight vertices of $\Delta$ away from them. Along $\Delta$ the corners are met in the order: two on the base, one on the next side, one on the last. The interior is on the left of the base, so the orientation is positive. By Lemma~\ref{lem:nondeg} and (D3), $n_+(\Delta)=1$ and $n_-(\Delta)=0$. The second sentence of the proposition follows from the first by Lemma~\ref{lem:nondeg} and (D3).
+\end{proof}
+\section{Squares and trapezoids}\label{sec:law}
+
+This section joins the two counts. The argument is a homotopy that lowers the difference between the sides $a$ and $b$ of a special trapezoid until it is a square. It is used twice: for arcs that are bounded in size, which gives a parity law and later the index,
+and for arcs that are described by a winding number, which gives Theorem~\ref{thm:dich}.
+
+\subsection{Counting trapezoids on a path of arcs}
+
+A \emph{path of arcs} is a continuous path $L(s)=[x(s),y(s)]$, $0\le s\le1$, with $x(s)<y(s)<x(s)+1$; it is \emph{closed} if $L(1)=L(0)+j$ with $j\in\Z$. Let $\sigma\in\{+,-\}$. We suppose that
+\begin{equation}\label{eq:adm}
+\begin{gathered}
+\text{no arc $L(s)$ is spanned by a square of orientation $\sigma$, and, if $L$ is not closed,}\\ \text{neither $L(0)$ nor $L(1)$ is spanned by a special trapezoid of orientation $\sigma$.}
+\end{gathered}
+\end{equation}
+On the three-dimensional manifold
+$M_L=\{(s,x_2,x_3):x(s)<x_2<x_3<y(s)\}$, where $0<s<1$ (for a closed path, $s$ on a circle), put $x_1=x(s)$, $x_4=y(s)$, and let $F$ be as in \eqref{eq:F}.
+Let $K$ be the set of special trapezoids of orientation $\sigma$ that span arcs of $L$. It is compact, by Lemma~\ref{lem:limits} and since $L(0)$, $L(1)$ carry none.
+It is open in $F^{-1}(0)$: its points have $b<a<e$, since squares are excluded, and zeros of $F$ near them have the same properties and the same orientation. So
+\[
+\cnt{\sigma}{\gamma,L}:=\deg_2(F,K)\in\Z/2
+\]
+is defined whenever \eqref{eq:adm} holds. It is the number modulo $2$ of special trapezoids of orientation $\sigma$ that span arcs of $L$, whenever these are nondegenerate zeros of $F$.
+
+\begin{lemma}\label{lem:T}
+Suppose that \eqref{eq:adm} holds for $\gamma$ and $L$.
+\begin{enumerate}
+\item \emph{(Stability.)} If $\gamma_k\to\gamma$ uniformly, $\gamma_k$ continuous of period $1$, then for all large $k$ condition \eqref{eq:adm} holds for $\gamma_k$ and
+$\cnt{\sigma}{\gamma_k,L}=\cnt{\sigma}{\gamma,L}$.
+\item \emph{(Homotopy.)} $\cnt{\sigma}{\gamma,L}$ does not change if $L$ moves continuously through paths, all closed or all not closed, that satisfy \eqref{eq:adm}.
+\item \emph{(Cutting.)} If $L(s_0)$, $0<s_0<1$, is not spanned by a special trapezoid of orientation $\sigma$ and $L$ is not closed, then $\cnt{\sigma}{\gamma,L}=\cnt{\sigma}{\gamma,L|_{[0,s_0]}}+\cnt{\sigma}{\gamma,L|_{[s_0,1]}}$.
+\item \emph{(Similarities.)} $\cnt{\sigma}{\varphi\circ\gamma,L}$ is $\cnt{\sigma}{\gamma,L}$ for a direct similarity $\varphi$ and $\cnt{-\sigma}{\gamma,L}$ for an
+opposite one. Reversing the direction of $\gamma$ also exchanges $\tau_\sigma$ and $\tau_{-\sigma}$.
+\end{enumerate}
+\end{lemma}
+
+In (4) the statement for $-\sigma$ supposes, of course, that \eqref{eq:adm} holds for $-\sigma$ and $\gamma$, which is the same condition as \eqref{eq:adm} for $\sigma$ and the image.
+
+\begin{proof}
+(1) Let $\gamma_{k,t}=(1-t)\gamma+t\gamma_k$. The arcs of $L$ form a compact set $\Lambda$ on which $|\gamma(x)-\gamma(y)|$ is bounded below. If for infinitely many $k$ condition \eqref{eq:adm} failed for some $\gamma_{k,t}$, $t=t_k$, then by Lemma~\ref{lem:limits} it would fail for $\gamma$. So for large $k$ it holds for
+all $\gamma_{k,t}$. Lemma~\ref{lem:limits} applies to the family $\gamma_{k,t}$, $0\le t\le1$, for each large $k$, as its members separate the ends of the arcs in $\Lambda$. So the special trapezoids of the family of orientation $\sigma$ on $L$
+form a compact set, which is open in the zero set as above, and (D2) applies. (2) is (D2) with the same argument, and (3) is (D1). (4) A similarity multiplies $F$ by a constant, and the reversal
+changes $F=(F_1,F_2,F_3)$ to $(-F_2,-F_1,-F_3)$. The effect on the orientation was noted after Lemma~\ref{lem:shape}. Now use (D4).
+\end{proof}
+
+\subsection{Counting on a region of arcs}
+
+Let $\mathcal A$ be the space of all arcs $[x,y]$, $x<y<x+1$, modulo translation by integers; it is an open annulus.
+
+\begin{proposition}\label{prop:region}
+Let $P$ be a simple polygon with a parametrisation $\pi$ of period $1$, let $\sigma\in\{+,-\}$, let $\Omega\subset\mathcal A$ be open, and suppose that for some $\eta>0$ no arc of size greater than $1-\eta$ is in $\Omega$. Let $B$ be the set of the marked cyclically inscribed squares of orientation $\sigma$ that span arcs in $\Omega$.
+\begin{enumerate}
+\item If no special trapezoid of orientation $\sigma$ spans an arc on the boundary of $\Omega$, then $\deg_2(\Ft,B)=0$.
+\item Let $\Omega=\{[x,y]:y-x<\ell(x)\}$ with a continuous function $\ell\colon\R/\Z\to(0,1)$, and let $L_\ell(s)=[s,s+\ell(s)]$ be the corresponding closed path. If no arc of $L_\ell$ is spanned by a square of orientation $\sigma$, then $\deg_2(\Ft,B)=\cnt{\sigma}{\pi,L_\ell}$.
+\end{enumerate}
+\end{proposition}
+
+Without the orientation, and for generic curves and constant $\ell$, relation (2) is in \cite[Remark~2.11]{matschke}; for polygons in general position, with the orientation, it is
+\cite[Theorem~6]{p-parity}.
+
+\begin{proof}
+Two consecutive sides of a simple polygon form a graph over a line. So by Lemma~\ref{lem:quiet} there is $\delta>0$ such that $\pi$ has no special trapezoid of size less than $\delta$. Let $C$ be larger than all values of $g$.
+
+(1) On the open set of quadruples in $\Q$ with $[x_1,x_4]\in\Omega$ consider the homotopy $\Phi_t=(F,g-t)$, $0\le t\le C$, and let $\mathcal K$ be the set of all $(t,z)$ such that $z$ is a special trapezoid of orientation $\sigma$ that spans an arc in $\Omega$, and $g(z)=t$. A zero $z$ of $\Phi_t$ has $g=t\ge0$, that is, $b\le a$. So zeros of the family close to a special trapezoid of orientation $\sigma$ are themselves such trapezoids, and $\mathcal K$ is open in the set of all zeros. It is compact: the sizes lie in $[\delta,1-\eta]$, so by Lemma~\ref{lem:limits} a limit of points of $\mathcal K$ is a special trapezoid of orientation $\sigma$, and it spans an arc in the closure of $\Omega$, hence in $\Omega$, because none spans a boundary arc.
+For $t=C$ the slice is empty, and for $t=0$ it is $B$. By (D2), $\deg_2(\Ft,B)=0$.
+
+(2) Let $u=\ell(x_1)-(x_4-x_1)$ and $m=\min(g,u)$ on $\Q$. Consider the homotopy
+$\Phi_t=(F,\,m-t)$, $0\le t\le C$, and the set
+\[
+\mathcal K=\{(t,z):\ z\text{ is a special trapezoid of orientation }\sigma,\ m(z)=t\}\subset[0,C]\times\Q .
+\]
+A zero $z$ of $\Phi_t$ has $g\ge t\ge0$, that is $b\le a$, and size at most $\ell(x_1)\le\max\ell<1$. As in (1), $\mathcal K$ is open in the set of all zeros and compact, and the slice for $t=C$ is empty. By (D2), $\deg_2(\Phi_0,\mathcal K_0)=0$.
+
+The slice $\mathcal K_0$ consists of the special trapezoids of orientation $\sigma$ with $\min(g,u)=0$. These are the squares of size less than $\ell(x_1)$, near which $m=g$, and the proper special trapezoids of size $\ell(x_1)$, near which $m=u$. As no square of orientation $\sigma$ has size $\ell(x_1)$, the two sets are compact and
+disjoint. The first is $B$ and contributes $\deg_2(\Ft,B)$. Near the second we use the coordinates $x_1,x_2,x_3,u$ on $\Q$. By (D5) it contributes the degree of $F$ on the hypersurface
+$u=0$, that is, $\cnt{\sigma}{\pi,L_\ell}$. The sum is $0$.
+\end{proof}
+
+\subsection{The parity law}
+
+\begin{proposition}[Parity law]\label{prop:law}
+Let $\gamma$ be a positively oriented Jordan curve and $\ell\colon\R/\Z\to(0,\frac12)$ continuous, and suppose that no square of orientation $\sigma$ spans an arc of $L_\ell$, $L_\ell(s)=[s,s+\ell(s)]$. The cyclically inscribed squares of $\gamma$ of orientation $\sigma$, all of whose
+four markings have size $x_4-x_1>\ell(x_1)$, form a compact set, open in the set of all cyclically inscribed squares. If $n_\sigma(\gamma,\ell)$ is its degree, then
+\[
+\cnt{+}{\gamma,L_\ell}+n_+(\gamma,\ell)=1,\qquad \cnt{-}{\gamma,L_\ell}+n_-(\gamma,\ell)=0 .
+\]
+\end{proposition}
+
+So the special trapezoids of any prescribed size below one half, and the squares above that size, are together odd in number. For generic curves and without the orientation this is stated in \cite[\S2.4.2, item~1]{matschke}, for constant $\ell$ and with the remark that the same holds for every path of arcs; for polygons in general position it is in \cite{p-parity}.
+
+\begin{proof}
+The corners of a cyclically inscribed square divide the
+circle $\R/\Z$ into four arcs of lengths $l_1,\dots,l_4$ with sum $1$, and its four markings have the sizes $1-l_j$. Since $\ell<\frac12$, at most one marking has size at most $\ell(x_1)$: otherwise two of the $l_j$ would be greater than $\frac12$.
+
+\emph{Polygons.} Let $\gamma=\pi$ parametrise a simple polygon with at least four vertices. The squares of orientation $\sigma$ divide into those with one marking of size less than $\ell(x_1)$ and those with none; both sets are compact, since no marking has size $\ell(x_1)$. The set of the markings of size less than $\ell(x_1)$ is the set $B$ of Proposition~\ref{prop:region}(2), and the projection $\Q\to\Q/(\Z/4)$ maps it
+bijectively to the first set and is a homeomorphism near it. So $n_\sigma(P)=\deg_2(\Ft,B)+n_\sigma(\pi,\ell)=\cnt{\sigma}{\pi,L_\ell}+n_\sigma(\pi,\ell)$, and Proposition~\ref{prop:polygon} gives the values.
+
+\emph{Jordan curves.} There are simple polygons with parametrisations $\gamma_k$ of period $1$ and $\gamma_k\to\gamma$ uniformly; one can even take polygons inscribed in $\gamma$ \cite[Theorem~2.2]{bg-interp}. We may assume that they have at least four vertices, and for large $k$ they are positively oriented, because the winding number about an interior point of
+$\gamma$ is stable. By Lemma~\ref{lem:T}(1), $\cnt{\sigma}{\gamma,L_\ell}=\cnt{\sigma}{\gamma_k,L_\ell}$ for large $k$. Put $\gamma_{k,t}=(1-t)\gamma+t\gamma_k$, and let $z_k$ be marked squares of $\gamma_{k,t_k}$ of orientation $\sigma$, all of whose markings have size at least $\ell(x_1)$; the case $\gamma_{k,t_k}=\gamma$ is included. Pass to a limit of the parameters. Each $l_j$ stays at most $1-\min\ell$, so at least two of the $l_j$ have a positive limit, and the limit parameters represent at least two different points of
+$\R/\Z$. As $\gamma$ is injective, the side of the squares does not tend to $0$. So the limit points have positive distances from each other, and the limit is a marked square of $\gamma$ of orientation $\sigma$ whose markings have size at least $\ell(x_1)$, hence greater than $\ell(x_1)$. This shows that the set in the statement is compact. It also shows that for large $k$ the squares with this property of the curves
+$\gamma_{k,t}$, $0\le t\le1$, form a compact set. It is open in the set of all zeros $(t,z)$ of the corresponding family $\Ft$, since a zero with positive sides and positive diagonals is a square. By (D2), used on the quotient by $\Z/4$, $n_\sigma(\gamma,\ell)=n_\sigma(\gamma_k,\ell)$. So the case of polygons gives the statement.
+\end{proof}
+\subsection{Proof of the dichotomy at an interior point}\label{sec:dich}
+
+For a point $c$ that is not on the curve $\gamma$, let $\Delta_c\subset\mathcal A$ be the set of the arcs whose chord, the segment from $\gamma(x)$ to $\gamma(y)$, contains $c$. For $[x,y]\notin\Delta_c$ let $w_c(x,y)$ be the winding number
+about $c$ of the closed curve that runs along $\gamma$ from $\gamma(x)$ to $\gamma(y)$ and then back along the chord.
+
+\begin{lemma}\label{lem:wind}
+Let $P$ be a positively oriented simple polygon and $c$ a point of its interior.
+\begin{enumerate}
+\item $\Delta_c$ is closed in $\mathcal A$, and $w_c$ is locally constant on $\mathcal A\setminus\Delta_c$.
+\item There is $\eta>0$ such that every arc of size greater than $1-\eta$ is outside $\Delta_c$ and has $w_c=1$.
+\item Let $Q$ be a cyclically inscribed square with no side through $c$. The number of its four markings with $w_c(x_1,x_4)$ even is odd if $c$ lies outside $Q$, and even if $c$ lies in the interior of $Q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The closed curve depends continuously on the arc and avoids $c$ as long as $c$ is not on the chord.
+(2) The winding number of $P$ about $c$ is $1$. As cycles, the closed curve of $[x,y]$ and the closed curve that runs along $P$ from $\gamma(y)$ on to $\gamma(x)$ and back along the chord add up to $P$. If $y-x$ is close to $1$, the second curve lies in a small disc about a point of $P$ that does not contain $c$, so its winding number is $0$.
+(3) Let $q_1,\dots,q_4$ be the corners in their order along $P$, and let $w_j$ be the winding number about $c$ of the closed curve that runs along $P$ from $q_{j-1}$ to $q_j$, through no other corner, and back along the side. By the argument in (2) the marking with first corner $q_j$, whose last corner is $q_{j-1}$, has $w_c=1-w_j$. The four arcs add up to $P$ and the four sides to the polygon $q_4q_3q_2q_1$.
+So $\sum_jw_j=1-\iota$, where $\iota$ is the winding number of $q_1q_2q_3q_4$ about $c$, which is $\pm1$ if $c$ lies in the interior of $Q$ and $0$ otherwise. The number of markings with $w_c$ even is the number of odd $w_j$, which is congruent to $1-\iota$ modulo $2$.
+\end{proof}
+
+\begin{proposition}\label{prop:point}
+Let $P$ be a simple polygon and $c$ a point of its interior. Then $c$ lies on the fourth side of a special trapezoid of $P$, possibly a square, or in the interior of a cyclically inscribed square.
+\end{proposition}
+
+\begin{proof}
+We may assume that $P$ is positively oriented and has at least four vertices. Suppose that $c$ is on the fourth side of no special trapezoid. Then no special trapezoid spans an arc in $\Delta_c$. In particular no cyclically inscribed square has a side through $c$, since each side is the fourth side of one of the markings.
+
+Let $\Omega$ be the set of the arcs outside $\Delta_c$ with $w_c$ even. By Lemma~\ref{lem:wind}(1) it is open and its boundary lies in $\Delta_c$, and by (2) it contains no arc of size greater than $1-\eta$. So Proposition~\ref{prop:region}(1) applies for both orientations, and
+$\deg_2(\Ft,B)=0$ for the set $B$ of all marked squares that span arcs in $\Omega$.
+
+Let $\Sigma\subset\Q/(\Z/4)$ be the set of all cyclically inscribed squares, and $\Sigma_k$ the set of those with exactly $k$ markings in $B$. No square has a marking in $\Delta_c$, so $\Sigma$ is the disjoint union of the sets $\Sigma_0,\dots,\Sigma_4$, all of them compact and open in $\Sigma$. Near $\Sigma_k$ the arcs in $\Omega$ select $k$ of the four sheets of $\Q\to\Q/(\Z/4)$. So (D6) gives
+\[
+0=\deg_2(\Ft,B)=\sum_kk\deg_2(\Ft,\Sigma_k)=\deg_2(\Ft,\Sigma_1\cup\Sigma_3).
+\]
+By Lemma~\ref{lem:wind}(3), $\Sigma_1\cup\Sigma_3$ is the set of the squares that do not contain $c$. By Proposition~\ref{prop:polygon} the degree of $\Sigma$ is $n_+(P)+n_-(P)=1$. So the set $\Sigma_0\cup\Sigma_2\cup\Sigma_4$ of the squares with $c$ in their interior has degree $1$, and it is not empty.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dich}]
+\emph{Sizes.} A point of a closed square of side $s$ is at distance at most $s/\sqrt2$ from a corner. So a square with corners on $J$ whose region contains $c$ has side at least $\sqrt2\,d$. If $c$ is on a side of a square, or on the fourth side of a special trapezoid, the ends of this side are points of $J$ on opposite sides of $c$, and its length is at least $2d$.
+
+\emph{Existence.} For polygons this is Proposition~\ref{prop:point}; a special trapezoid that is not proper is a square with $c$ on a side. Let $\gamma$ parametrise $J$, and let $\gamma_k\to\gamma$ be parametrisations of simple polygons. For large $k$ the point $c$ is in the interior of $\gamma_k$, because its winding number is stable, and $d_k=\dist(c,\gamma_k)\to d$. Pass to a subsequence along
+which the same alternative holds for all $k$ and the four parameters converge. In a square of alternative (a) all distances between the corners are at least $\sqrt2\,d_k$; in a special trapezoid of alternative (b), $e>a>b\ge2d_k$. So in the limit the four points are different from each other, they lie on $J$ in cyclic order, the equalities between the distances persist, and $c$ lies in the closed square or on the segment $p_4p_1$. In the
+first case we have (a). In the second the limit satisfies \eqref{eq:abe}, because $e^2=a^2+ab$ persists. If $b=a$, it is a square with $c$ on a side, which is (a) again; otherwise it is (b).
+\end{proof}
+
+\section{The index}\label{sec:index}
+
+\subsection{Definition and first properties}
+
+An arc $W=[p,q]$, $p<q\le p+1$, always means a closed parameter arc of $\gamma$ or its image, with the direction of $\gamma$.
+
+\begin{definition}\label{def:index}
+Let $W=[p,q]$ be an arc of a Jordan curve $\gamma$ such that $\gamma$ is trapezoid-free at $\gamma(p)$ and $\gamma(q)$, with numbers $\varepsilon_p$, $\varepsilon_q$ as in
+Definition~\ref{def:free}, and suppose that for some $r>0$ no cyclically inscribed square of orientation $\sigma$ and size less than $r$ spans an arc in $W$. Put $r_W=\min(r,\varepsilon_p,\varepsilon_q,q-p)$, and for $0<\varepsilon<r_W$ let $L_\varepsilon(s)=[s,s+\varepsilon]$, $p\le s\le q-\varepsilon$. The \emph{index} of $W$ for the orientation $\sigma$ is the local degree
+\[
+h_\sigma(W)=\cnt{\sigma}{\gamma,L_\varepsilon}\in\Z/2 .
+\]
+If the hypothesis holds for both orientations, put $\h(W)=(h_+(W),h_-(W))$, and $h(W)=h_+(W)+h_-(W)$ is called the \emph{index} of $W$.
+\end{definition}
+
+Condition \eqref{eq:adm} holds for $L_\varepsilon$, since its first arc contains $p$, its last one $q$, and both have size $\varepsilon$. When we speak of $h_\sigma(W)$, we always suppose that $W$ satisfies the hypotheses of the definition; we then say that $h_\sigma(W)$ \emph{is defined}.
+
+\begin{proposition}\label{prop:index}
+Let $h_\sigma(W)$ be defined, $W=[p,q]$.
+\begin{enumerate}
+\item \emph{(Independence of the size.)} Let $L$ be a path of arcs in $W$, all of size less than $r_W$, whose first arc is $[p,y]$ and whose last arc is $[x,q]$. Then $\cnt{\sigma}{\gamma,L}=h_\sigma(W)$. In particular
+$h_\sigma(W)$ does not depend on $\varepsilon$, nor on the parametrisation.
+\item \emph{(Additivity.)} If $c\in(p,q)$ and $\gamma$ is trapezoid-free at $\gamma(c)$, then $h_\sigma(W)=h_\sigma([p,c])+h_\sigma([c,q])$.
+\item \emph{(Symmetry.)} Let $\varphi$ be a similarity that carries $W$ to an arc $\varphi(W)$ of $\gamma$ at whose ends $\gamma$ is trapezoid-free. If $\varphi$ is direct and keeps the direction of $\gamma$, or is opposite and reverses it, then
+$h_\sigma(\varphi(W))=h_\sigma(W)$. In the other two cases $h_{-\sigma}(\varphi(W))=h_\sigma(W)$.
+\item \emph{(Long sub-arcs.)} Suppose that no square of orientation $\sigma$ spans an arc in $W$. Let $L(s)=[x(s),y(s)]$ be a path of arcs in $W$ with $x(0)=p$, $y(1)=q$, such that no arc $[p,y]$ with $y\le y(0)$ and no arc $[x,q]$ with $x\ge x(1)$ is spanned by a special trapezoid of orientation $\sigma$. Then $\cnt{\sigma}{\gamma,L}=h_\sigma(W)$. In particular $h_\sigma(W)=0$ if $W$ satisfies condition \textup{(a)} of Theorem~\ref{thm:main}.
+\item If $\gamma$ is locally monotone at every point of $W$, then $h_\sigma(W)=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=4.6,line join=round,>=stealth]
+\begin{scope}
+\fill[famC!10] (0,0)--(0,1)--(1,1)--cycle;
+\draw[gray,->] (-0.06,0)--(1.12,0) node[below] {$x$};\draw[gray,->] (0,-0.06)--(0,1.13) node[left] {$y$};
+\draw[gray,densely dashed] (0,0)--(1,1);
+\draw[line width=0.8pt] (0,0)--(0,1)--(1,1);
+\draw[line width=2.2pt] (0,0)--(0,0.3);\draw[line width=2.2pt] (0.8,1)--(1,1);
+\draw[famC,line width=1.2pt] (0,0.13)--(0.87,1);
+\draw[discC,line width=1.2pt] (0,0.3) .. controls (0.12,0.75) and (0.3,0.55) .. (0.42,0.78) .. controls (0.5,0.92) and (0.65,0.85) .. (0.8,1);
+\node[famC,above left] at (0.6,0.71) {$L_\varepsilon$};\node[discC,above left] at (0.36,0.68) {$L$};
+\node[below left] at (0,0) {$p$};\node[left] at (0,1) {$q$};\node[below] at (1,0) {$q$};\draw[gray] (1,0.015)--(1,-0.015);
+\end{scope}
+\begin{scope}[xshift=1.55cm]
+\fill[famC!10] (0,0)--(0,1)--(1,1)--cycle;
+\begin{scope}\clip (0.24,0.46)--(0.46,0.46)--(0.46,0.68)--cycle;
+\foreach \k in {0,...,30} \draw[gray,line width=0.4pt] (0.1+0.03*\k,0.3)--(-0.3+0.03*\k,0.7);\end{scope}
+\draw[gray] (0.24,0.46)--(0.46,0.46)--(0.46,0.68)--cycle;
+\draw[gray,->] (-0.06,0)--(1.12,0) node[below] {$x$};\draw[gray,->] (0,-0.06)--(0,1.13) node[left] {$y$};
+\draw[gray,densely dashed] (0,0)--(1,1);
+\draw[line width=0.8pt] (0,0)--(0,1)--(1,1);
+\draw[famC,line width=1.2pt] (0,0.13)--(0.87,1);
+\draw[gray] (0.46,0.46)--(0.46,0) (0.24,0.46)--(0,0.46);
+\node[below] at (0.46,0) {$c$};\node[left] at (0,0.46) {$c$};
+\node[famC,above left] at (0.17,0.29) {$L_\varepsilon$};
+\node[below left] at (0,0) {$p$};\node[left] at (0,1) {$q$};\node[below] at (1,0) {$q$};\draw[gray] (1,0.015)--(1,-0.015);
+\end{scope}
+\end{tikzpicture}
+\caption{The sub-arcs $[x,y]$ of $W=[p,q]$ as points of a triangle; short arcs are near the diagonal. The index is the number modulo $2$ of the special trapezoids on the path $L_\varepsilon$. It is the same for every path from the left side to the upper side (blue), if no trapezoid lies on the short thick pieces at its ends. Additivity: no small trapezoid spans an arc that contains $c$ (hatched), so those on $L_\varepsilon$ divide into those before and those after $c$.}
+\label{fig:path}
+\end{figure}
+
+\begin{proof}
+(1) and (4). The arcs $[x,y]$ in $W$ form a convex set of pairs, so $L$ and $L_\varepsilon$ (with $s$ rescaled to $[0,1]$) are joined by the homotopy
+$L^t=(1-t)L+tL_\varepsilon$ (Figure~\ref{fig:path}). Its first arcs have the left end $p$; their right ends are at most $y(0)$, or their size is less than $\varepsilon_p$. So no special trapezoid of orientation $\sigma$ spans them. The last arcs likewise. (If $q=p+1$, the sizes stay below $1$ because those of $L$ and
+$L_\varepsilon$ do.) No $L^t(s)$ is spanned by a square of orientation $\sigma$: in (1) since all sizes are less than $r$, in (4) by hypothesis. Now use Lemma~\ref{lem:T}(2). A change of parameter carries $L_\varepsilon$ to a path as in (1) if
+$\varepsilon$ is small. If $W$ satisfies condition (a), take $\eta$ so small that arcs of diameter less than $\eta$ that contain an end of $W$ have size less than $\varepsilon_p$ or $\varepsilon_q$. The family in (a) does not contain the whole curve, so it is then a path as in (4), and there is no square on $W$ and no proper special trapezoid on the path, so the count is $0$.
+
+(2) Let $\varepsilon<\varepsilon_c$. The arcs $L_\varepsilon(s)$ with $c-\varepsilon\le s\le c$ contain $c$ and are spanned by no special trapezoid. So by (D1) the special trapezoids on $L_\varepsilon$ divide into those on $[p,c]$ and those on $[c,q]$.
+
+(3) Since $\gamma$ is injective, there is a homeomorphism $f$ of parameter arcs with $\varphi\circ\gamma=\gamma\circ f$ on $W$. By Lemma~\ref{lem:T}(4) and (D4) the count of $\gamma$ on the image path $f(L_\varepsilon)$ is that of $\gamma$ on
+$L_\varepsilon$, with the orientations kept or exchanged as stated: an opposite $\varphi$ exchanges them once, and a decreasing $f$ once more. If $\varepsilon$ is small, $f(L_\varepsilon)$, run through backwards if $f$ is decreasing, is a path as in (1) for $\varphi(W)$.
+
+(5) follows from the last statement of Lemma~\ref{lem:quiet}.
+\end{proof}
+
+In (4) it is not enough that the arcs at the beginning and at the end of the path shrink to the ends of $W$. They must contain these ends, for otherwise trapezoids can escape between the path and
+the boundary of the triangle in Figure~\ref{fig:path}.
+\subsection{The total, and the proof of Theorem~\ref{thm:index}}\label{sec:total}
+
+If $\gamma$ has no arbitrarily small cyclically inscribed squares, then its cyclically inscribed squares of orientation $\sigma$ form a compact set. Let $n_\sigma(\gamma)$ be the degree of this set in $\Q/(\Z/4)$. By (D3) it is the number modulo $2$ of these squares, if they are finitely many and nondegenerate.
+
+\begin{proposition}[Total]\label{prop:total}
+Let $\gamma$ be a positively oriented Jordan curve without arbitrarily small cyclically inscribed squares, cut at $m\ge1$ trapezoid-free points into $W_1,\dots,W_m$. Then
+\[
+\sum_{i=1}^m\h(W_i)=(1,0)+\bigl(n_+(\gamma),n_-(\gamma)\bigr).
+\]
+If $\gamma$ has no cyclically inscribed square of orientation $\sigma$, the statement for this orientation holds without any hypothesis on the other. For a negatively oriented curve $(1,0)$ is to be replaced by $(0,1)$.
+\end{proposition}
+
+\begin{proof}
+Let $c_1<\dots<c_m<c_1+1$ be the parameters of the cutting points and $W_i=[c_i,c_{i+1}]$, $c_{m+1}=c_1+1$. Let $\varepsilon<\frac12$ be smaller than $r_{W_1},\dots,r_{W_m}$ and smaller than the size of every marked cyclically inscribed square of orientation $\sigma$. For $c_i-\varepsilon\le s\le c_i$ the arc $[s,s+\varepsilon]$
+contains $c_i$ and is spanned by no special trapezoid. So by (D1) $\sum_ih_\sigma(W_i)$ is the count $\cnt{\sigma}{\gamma,L}$ on the closed path $L(s)=[s,s+\varepsilon]$ of all arcs of size $\varepsilon$. By Proposition~\ref{prop:law} with $\ell=\varepsilon$ it is $n_+(\gamma,\varepsilon)+1$ for $\sigma=+$ and $n_-(\gamma,\varepsilon)$ for $\sigma=-$, and $n_\sigma(\gamma,\varepsilon)=n_\sigma(\gamma)$ by the choice of $\varepsilon$. Reversing the direction gives the statement for negatively oriented curves (Lemma~\ref{lem:T}(4)).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:index}]
+The independence of the size and of the parametrisation is Proposition~\ref{prop:index}(1). Only special trapezoids that span arcs in $W$ are counted, so the part of $\gamma$ outside $W$ plays no role. Parts (1) to (4) are Proposition~\ref{prop:index}(2), (3), (5) and Proposition~\ref{prop:total}. In (2) the similarity preserves $h_++h_-$, whether it keeps or exchanges the two.
+\end{proof}
+
+The special case $\sum_ih(W_i)=1$ for curves without cyclically inscribed squares is \cite[Theorem~2.8]{matschke}, combined with additivity; the proof there uses equivariant obstruction theory.
+
+\section{Arcs that cancel: proof of Theorem~\ref{thm:main}}\label{sec:main}
+
+An arc that is carried to itself by a half turn has $h_+=h_-$, by Proposition~\ref{prop:index}(3). For a reflection this rule says nothing, but there is a direct argument.
+
+\begin{lemma}[Mirror arcs]\label{lem:mirror}
+Let $h_\sigma(W)$ be defined, $W=[p,q]$, $q\le p+1$, and suppose that no square of orientation $\sigma$ spans an arc in $W$. Let $\varphi$ be the reflection in a line
+$\ell$, and suppose that $\varphi$ carries $W$ to itself as an arc (so that it fixes $\gamma(p)$ if $q=p+1$) and is not the identity
+on $W$. Then $h_\sigma(W)=0$.
+\end{lemma}
+
+\begin{proof}
+There is a homeomorphism $f$ of $[p,q]$ with $\varphi\circ\gamma=\gamma\circ f$ and $f\circ f=\mathrm{id}$. An increasing involution of an interval is the identity, so $f$ is decreasing and has exactly one fixed
+point $t_0$. A point of $W$ on $\ell$ is fixed by $\varphi$; so $\gamma(t_0)$ is the only one, except for $\gamma(p)=\gamma(q)$ if $q=p+1$. Let $d(t)$ be the distance of $\gamma(t)$ from $\ell$; then $d\circ f=d$. Let $t_*\in[p,t_0)$ be a point at which $d$ takes its maximum over $[p,t_0]$. This maximum is positive, so if $q=p+1$ then $t_*>p$ and $[t_*,f(t_*)]$ has size less than $1$.
+
+Let $L_0$ be a path of arcs in $W$ from a short arc $[p,y_0]$ to $[t_*,f(t_*)]$, and let $L$ be $L_0$ followed by its mirror image $[x,y]\mapsto[f(y),f(x)]$, run through backwards. The last arc of $L$ is $[f(y_0),q]$, so $L$ is a path as in Proposition~\ref{prop:index}(4) if $y_0$ is close to $p$.
+
+\emph{No special trapezoid of orientation $\sigma$ spans $[t_*,f(t_*)]$.} Suppose that one does, so $x_1=t_*$, $x_4=f(t_*)$ and $p_4=\varphi(p_1)$. Its axis of symmetry is the perpendicular bisector of $p_1p_4$, which is $\ell$. So $p_3=\varphi(p_2)$ and $x_3=f(x_2)$, hence
+$t_*<x_2<t_0$. Then $a=|p_2p_3|=2d(x_2)\le2d(t_*)=|p_1p_4|=b\le a$. So it is a square of orientation $\sigma$, which is excluded.
+
+By Proposition~\ref{prop:index}(4) and Lemma~\ref{lem:T}(3), $h_\sigma(W)$ is the sum of the counts on $L_0$ and on its mirror image. These are equal by Lemma~\ref{lem:T}(4), since $\varphi$ exchanges the orientations and so does the reversal of the direction. The sum is $0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose that $\gamma$ has no cyclically inscribed square. Then all indices are defined. The index $h$ is $0$ for the arcs in (a) by Proposition~\ref{prop:index}(4). For the arcs in (b) it is $0$ by Lemma~\ref{lem:mirror} if the symmetry is a reflection. If it is a half turn, then as in the proof of the lemma it reverses the direction of
+the arc, so $h_+=h_-$ by Proposition~\ref{prop:index}(3), and $h=0$. For a pair in (c), $h(\varphi(W))=h(W)$ by Proposition~\ref{prop:index}(3), so the pair contributes $0$. Hence $\sum_ih(W_i)=0$, against Proposition~\ref{prop:total}.
+\end{proof}
+
+\begin{remark}\label{rem:mainprecise}
+(1) The proof uses only that arcs have $h=0$ or cancel in pairs. So any arc that is known to have $h_+=h_-$ may be added to the list. An arc with $\h=(1,1)$ is as good as one with $\h=(0,0)$.
+(2) The two arcs in (c) must be different: with $W=\varphi(W)$ and $\varphi=\mathrm{id}$ allowed, the statement would be the whole conjecture for curves with a trapezoid-free point.
+(3) If there is a single cutting point $c$, the only arc runs from $c$ to $c$, and ``carried to itself'' in (b) must mean carried to itself as an arc, so that the symmetry fixes $c$; otherwise one cuts at the image of $c$ too. For curves that are symmetric as a whole Nielsen and Wright prove more \cite{nw}.
+\end{remark}
+
+\subsection*{Two ways to find an index}
+
+\begin{lemma}[View from the ends]\label{lem:view}
+Let $h_+(W)$ be defined, $W=[p,q]$, $q<p+1$, and suppose that no square of positive orientation spans an arc in $W$. Suppose that, seen from $\gamma(p)$ and seen from $\gamma(q)$, no later point of $W$ lies to the left of an earlier one by an angle in $(90^\circ,120^\circ)$. Then $h_+(W)=0$. The same holds
+with ``right'', negative orientation and $h_-$. In particular, if $W$ carries no cyclically inscribed square and lies in a closed quarter plane with apex $\gamma(p)$ and in one with apex $\gamma(q)$, then it satisfies condition \textup{(a)} of Theorem~\ref{thm:main}.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:shape}(2) and the law of cosines the angle $\phi$ of a special trapezoid at $p_1$ and at $p_4$ has $\cos\phi=-\frac{a-b}{2a}$. So $90^\circ<\phi<120^\circ$ if it is proper. If its orientation is positive, then $p_4$ lies by $\phi$ to the left of $p_2$, seen from $p_1$, and $p_3$ lies by $\phi$ to the left of
+$p_1$, seen from $p_4$. So no arc $[p,y]$ or $[x,q]$ is spanned by a special trapezoid of positive orientation. These arcs form a path from a short arc at $p$ over $W$ to a short arc at $q$. Use Proposition~\ref{prop:index}(4).
+\end{proof}
+
+The second way uses squares only. A \emph{crosscut} of a set is here an arc that meets it only in the two ends.
+
+\begin{proposition}[Crosscuts]\label{prop:crosscut}
+Let $W$ and $c$ be simple arcs from $P$ to $Q$ that meet only in $P$ and $Q$. Let $c$ be locally monotone at each of its points, the ends included, and suppose that the Jordan curve $B=W\cup c$, directed along $W$, is trapezoid-free at $P$ and $Q$ and that $W$ carries no arbitrarily small cyclically inscribed squares. Then
+\[
+\h(W)=(n_+(B),n_-(B))+\begin{cases}(1,0)&\text{if $B$ is positively oriented,}\\(0,1)&\text{otherwise.}\end{cases}
+\]
+If $W$ carries no cyclically inscribed square, every square counted here has a corner on $c$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:quiet} there are no small special trapezoids on $c$, so $\h(c)=(0,0)$, and $B$ has no arbitrarily small cyclically inscribed squares. Now use Proposition~\ref{prop:total}.
+\end{proof}
+
+So the index of an arc can be read from the squares that rest on one crosscut, whatever the rest of the curve is.
+
+\section{Two curves through one arc}\label{sec:two}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twosense}]
+Parametrise $J_L$ and $J_R$ so that both run through $G$ in the direction of $G$. Then $J_L$ is positively and $J_R$ negatively oriented. Both curves are locally monotone at the ends of $G$, hence trapezoid-free. Cut each curve at the two ends, into
+$G$ and a remaining arc $G'_L$ or $G'_R$. Every point of a remaining arc, ends included, is a point at which the curve is locally monotone. So $h_\sigma(G'_L)=h_\sigma(G'_R)=0$ by Proposition~\ref{prop:index}(5).
+
+Suppose that neither curve has a cyclically inscribed square of positive orientation. Then $G$ carries none either, and $h_+(G)$ is defined. It is computed from special trapezoids that span arcs in $G$ alone, so it is the same number for both curves. By Proposition~\ref{prop:total}, $h_+(G)=1$ for the positively oriented curve $J_L$, and $h_+(G)=0$ for the negatively oriented curve
+$J_R$. This is a contradiction. If neither curve has a cyclically inscribed square of negative orientation, then in the same way $h_-(G)=0$ from $J_L$ and $h_-(G)=1$ from $J_R$, a contradiction.
+
+If one of the curves has no cyclically inscribed square, the other has one of each orientation, and these are different, because on one curve a cyclically inscribed square has only one orientation.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:side}]
+Otherwise there would be a curve $J_L$ and a curve $J_R$ as in Theorem~\ref{thm:twosense}, both without inscribed squares.
+\end{proof}
+
+\begin{remark}\label{rem:two}
+(1) If neither curve is known to be free of squares, the theorem does not claim two different squares: the two curves may meet off $G$, and four common points could be a square of positive orientation on $J_L$ and of negative orientation on $J_R$.
+(2) The hypothesis off $G$ is used only through the ends of $G$ and the index of the remaining arcs. So it is enough that both curves are trapezoid-free at the ends of $G$ and that the remaining arcs can be cut at trapezoid-free points into arcs with $\h=(0,0)$, for example arcs as in (a) of Theorem~\ref{thm:main} or mirror arcs.
+(3) It is essential that the curves are embedded. Lemma~\ref{lem:nosmall} and Proposition~\ref{prop:polygon} use simple polygons.
+(4) If $\h(G)$ is known, it names the good side: by Proposition~\ref{prop:total} the curves $J_L$ can be without squares only if $\h(G)=(1,0)$, and the curves $J_R$ only if $\h(G)=(0,1)$. Of course a proof of the square peg conjecture would
+make both sides good.
+\end{remark}
+
+\section{Localisation}\label{sec:local}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+As $\gamma$ has no cyclically inscribed square, every arc with trapezoid-free ends has an index $h$. Cut $\gamma$ at one trapezoid-free point; the resulting arc $W_1$ has $h(W_1)=1$ by Proposition~\ref{prop:total}. Suppose that $W_n=[p_n,q_n]$ is found, with $h(W_n)=1$. If there is no trapezoid-free point in $(p_n,q_n)$, put $W_k=W_n$ for all $k>n$; then
+$C=W_n$. Otherwise let $\mu_n>0$ be the supremum of $\min(c-p_n,q_n-c)$ over the trapezoid-free points $c\in(p_n,q_n)$, and choose $c$ for which this minimum is at least $\mu_n/2$. By additivity one of the arcs $[p_n,c]$, $[c,q_n]$ has $h=1$. Call it $W_{n+1}$.
+
+Let $C=[u,v]$ be the intersection. Suppose that there is a trapezoid-free point $c\in(u,v)$, and let $\beta=\min(c-u,v-c)>0$. Then $\mu_n\ge\beta$ for all $n$, and every step cuts off a piece of length at least $\beta/2$, which is impossible. So $C$ is a point, or an arc without trapezoid-free points in its interior.
+
+If every point at which $\gamma$ is not locally monotone is a limit of trapezoid-free points, then the trapezoid-free points are dense, since the points of local monotonicity are trapezoid-free. So $u=v$. If $\gamma$ were locally monotone at this point, $W_n$ would consist of such points for large $n$, and $h(W_n)=0$ by
+Proposition~\ref{prop:index}(5).
+\end{proof}
+
+Let $\mathcal C$ be the family of all sets $C$ that are a point, or an arc without trapezoid-free points in its interior, and the intersection of a decreasing sequence of arcs with trapezoid-free ends. In these terms the theorem has the following form.
+
+\begin{corollary}\label{cor:harmless}
+Let $\gamma$ have a trapezoid-free point. If every $C\in\mathcal C$ has a neighbourhood $V$ in $\gamma$ such that no arc $W$ with trapezoid-free ends and $C\subset W\subset V$ has $h(W)=1$, then $\gamma$ has a cyclically inscribed square.
+\end{corollary}
+
+Here an arc with arbitrarily small cyclically inscribed squares, which has no index, does not count; it carries such a square anyway. Four remarks on what this says and what it does not.
+
+(1) \emph{Limits have to be examined too.} If $\gamma$ has a trapezoid-free point, every point $x$ of $\gamma$ lies in a set of $\mathcal C$. Let $u$ be the supremum of the trapezoid-free points before $x$ and $v$ the infimum of those after $x$. Each of $u,v$ is trapezoid-free or a limit of trapezoid-free points from outside $[u,v]$. So $[x,v]\in\mathcal C$ if $x$ is trapezoid-free, and $[u,v]\in\mathcal C$ if not. If the trapezoid-free points are dense, then $u=x=v$, and every point is a set of $\mathcal C$. The index is finitely additive, not countably additive. The arc in Section~\ref{sec:one} is divided by trapezoid-free points converging to $0$ into infinitely many segments of index $(0,0)$, and it has index $1$. So it is
+false in general that infinitely many arcs of index $0$ can be ignored: the point at which they accumulate must be examined.
+
+(2) The corollary needs a condition on all small arcs about $C$, not on one of them. If infinitely many arcs of index $1$ that come in similar pairs accumulate at $p$, the index of an arc about $p$ changes each time one of its ends passes such an arc. In such a case one can use a single arc $W$ about $p$ as in Theorem~\ref{thm:main}, for example if $W$ satisfies (a).
+
+(3) The theorem gives arcs of index $1$ of arbitrarily small size about $C$. It does not say that all small arcs about $C$ have index $1$.
+
+(4) The same proof with $h_+$ in place of $h$ gives, for positively oriented $\gamma$, a set $C'\in\mathcal C$, possibly another one, and arcs $W'_n$ that shrink to it with $h_+(W'_n)=1$. One cannot ask for $\h(W_n)=(1,0)$, since $(0,1)+(1,1)=(1,0)$.
+
+\section{An arc of index 1}\label{sec:one}
+
+A polygonal arc has index $(0,0)$, by Proposition~\ref{prop:index}(5), and so does every arc along which the curve is locally monotone. So an arc of index $1$ must have a point near which it is complicated at every scale. In this section we give one. Let $\varrho,u\in\mathbb C$ with $0<|\varrho|<1$, let $A$ and $B$ be the polygonal lines with the vertices
+$\varrho^k$ and $u\varrho^k$, $k=0,1,2,\dots$, and put
+\[
+T=T(\varrho,u)=A\cup\{0\}\cup B,
+\]
+directed from $1$ through $0$ to $u$. For the parameters in Table~\ref{tab:one} the lines $A$ and $B$ are two polygonal spirals; the arc is drawn in Figures~\ref{fig:main} and~\ref{fig:two}.
+
+\begin{proposition}[Computer-checked]\label{prop:one}
+For the three pairs $(\varrho,u)$ in Table~\ref{tab:one}, $T$ is a simple arc that carries no inscribed square. Let $W\subset T$ be a sub-arc that contains $0$ in its interior and has its ends in open sides of $T$. If $W$ is an arc of a Jordan curve that agrees with $T$ near the ends of $W$, then
+$\h(W)$ is the value in the table. In particular $T\bigl(\frac{14+3i}{15},-1-\frac i4\bigr)$ has $\h=(1,0)$, and $h=1$.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccccc}\toprule
+$\varrho$ & $u$ & \multicolumn{2}{c}{squares of $T^1$ on the cap} & $\h(W)$\\
+&& positive & negative\\\midrule
+$(14+3i)/15$ & $-1-\frac i4$ & $3$ & $0$ & $(1,0)$\\[2pt]
+$(11+3i)/12$ & $-1-\frac i{10}$ & $3$ & $3$ & $(1,1)$\\[2pt]
+$(14+3i)/15$ & $-1$ & $6$ & $6$ & $(0,0)$\\\bottomrule
+\end{tabular}
+\caption{Three polygonal double spirals without inscribed squares. The third is symmetric about $0$, and Proposition~\ref{prop:index}(3) demands $h_+=h_-$. The first, run through in the other direction, has $\h=(0,1)$. So all four values occur.}
+\label{tab:one}
+\end{table}
+
+\begin{proof}
+Let $T^\infty$ be the set $T$ with $k\in\Z$ in place of $k\ge0$; it contains $0$ and is carried to itself by $z\mapsto\varrho z$. The sides $[\varrho^k,\varrho^{k+1}]$ and $[u\varrho^k,u\varrho^{k+1}]$ are the sides of \emph{level} $k$. Let $m$ be the distance of $0$ from the sides of level $0$, let $K=70$ and $\delta=\max(1,|u|)\,|\varrho|^K$. All points of $T^\infty$ of level at least $K$ lie in the disc $|z|\le\delta$, and $4\delta<m$. The \emph{cap} is the segment $[1,u]$. Let $T^1$ be the union of the cap and the sides of negative level. The program \file{index\_figs.rs}, described in Appendix~\ref{app:comp}, checks the following facts in exact rational arithmetic.
+\begin{enumerate}
+\item[(i)] A side of level $0$ meets another side of level $0,\dots,K-1$ only if the two are consecutive, and then only in their common vertex; the same holds for the cap and the sides of level $-K,\dots,-1$.
+\item[(ii)] There is no square with one corner on a side of level $0$ and each other corner on a side of level $0,\dots,K-1$, or, for at most one of them, in the box $|\mathrm{Re}\,z|,|\mathrm{Im}\,z|\le\delta'$, where $\delta'\ge\delta$ is a rational number.
+\item[(iii)] The squares with a corner on the cap whose other corners lie on the cap or on sides of level $-K,\dots,-1$ are those counted in Table~\ref{tab:one}. Their corners are in open sides, and all of them are cyclically inscribed in $T^1$.
+\end{enumerate}
+
+\emph{$T^\infty$ is a simple arc without squares.} The first statement follows from (i) and the similarity $z\mapsto\varrho z$, since sides whose levels differ by $K$ or more are separated by a circle about $0$. Suppose that $T^\infty$ carries a square. At most one corner is $0$. Apply a power of $z\mapsto\varrho z$ so that the least level of a corner is $0$. If two corners were in the disc $|z|\le\delta$, the side of the square would be at most $2\delta$, and all corners would have $|z|\le(1+2\sqrt2)\delta<4\delta<m$, against the corner of level $0$. So at most one is, and (ii) is contradicted.
+
+\emph{$T^1$ carries no squares with a corner on the cap except those in \textup{(iii)}.} Suppose that a square has a corner on the cap and a corner of level $-j<-K$, and let $-j$ be its least level. Multiply by $\varrho^j$. The cap goes into the disc $|z|\le\delta$, and we get a square with a corner of level $0$ and a corner in this disc, all of whose other corners lie on $T^\infty$ or in this disc. As before only one corner is in the disc, and (ii) is contradicted.
+
+\emph{The index.} The index of $W$ depends only on $W$, and by additivity it does not change if polygonal pieces are added or removed at its ends. So we may assume that $W$ is closed by a polygonal arc to a Jordan curve $\gamma$. Let $\gamma_n$ arise from $\gamma$ when the sides of level at least $n$ are replaced by the segment $\varrho^n[1,u]$. By (i) this is a simple polygon for large $n$, and with suitable parametrisations $\gamma_n\to\gamma$ uniformly.
+
+Let $L$ be the closed path of all arcs of size $\varepsilon$. For small $\varepsilon$ we have $h_\sigma(W)=\cnt{\sigma}{\gamma,L}$, as in the proof of Proposition~\ref{prop:total}, because the other arc has index $(0,0)$. For large $n$ this is $\cnt{\sigma}{\gamma_n,L}$, by Lemma~\ref{lem:T}(1), and by Proposition~\ref{prop:region}(2) it is the degree of the set $B_n$ of the marked squares of $\gamma_n$ of orientation $\sigma$ and size less than $\varepsilon$. If $\varepsilon$ is small, then arcs of size less than $\varepsilon$ that are not contained in the part of $\gamma_n$ coming from $W$ lie in a part of $\gamma$ that does not depend on $n$ and is locally monotone, and they are spanned by no special trapezoid. So the squares in $B_n$ lie on
+the arc $\varrho^nT^1$. They have a corner on the segment $\varrho^n[1,u]$, because $T^\infty$ carries no square. So they are among the finitely many squares $\varrho^nQ$, with $Q$ as in (iii). Conversely, for large $n$ each of these belongs to $B_n$, for one of its markings, since its diameter tends to $0$. They are nondegenerate, by the proof of Lemma~\ref{lem:nondeg}, since they are isolated by (iii). So $h_\sigma(W)$ is the number of the squares in (iii) of orientation $\sigma$, modulo $2$.
+\end{proof}
+
+The mechanism is that of a square that is lost. If $\gamma$ is positively oriented, the polygons $\gamma_n$ have, by Proposition~\ref{prop:polygon}, an odd number of positively oriented squares. For the first pair in the table exactly three of them sit at the cap; they shrink to $0$ as $n\to\infty$, and $\gamma$ is left with an even number. That a single monotone spiral arm of infinite swept area always has squares near its end is shown in the research notes \cite[Theorem~5]{zz}; the arms here sweep a finite area.
+
+\section{Examples}\label{sec:examples}
+
+In this section an \emph{arbitrary arc} is any simple arc, for instance one that spirals infinitely often about each point of a dense subset of itself, prolonged at both ends by a short
+straight segment by which it is attached to the rest of the curve. (We consider only arcs for which this is possible.) The segments belong to the arc, and we cut in their relative interiors. So the curve is trapezoid-free at the ends of an arbitrary arc.
+
+\begin{example}[Two copies]\label{ex:copies}
+Let $\gamma$ contain two disjoint arbitrary arcs $W$ and $\varphi(W)$, $\varphi$ a similarity, and let $\gamma$ be locally monotone off $W\cup\varphi(W)$ and at the ends of the two arcs. Then $\gamma$ has an inscribed square. The copy may be rotated, reflected and of another size, and it may have either direction along $\gamma$. This is Theorem~\ref{thm:main} with the pair in (c)
+and two arcs of type (a). The rest of the curve may also contain flat von Koch arcs as in Section~\ref{sec:free}; they are traversed by short arcs. One must
+then make sure that there are no small special trapezoids at the joints between these arcs and the attached segments. Nearly straight joints have this
+property, again by Lemma~\ref{lem:free}(2).
+\end{example}
+
+\begin{example}[Symmetric singular points]\label{ex:sym}
+Let $\gamma$ be locally monotone off finitely many points, and suppose that near each of these points $\gamma$ is symmetric about the point or about a line through it. Then $\gamma$ has an inscribed square. Indeed, a small symmetric arc about each point is of type (b), and $\gamma$ is locally monotone at its ends. The two arms at the point may be
+arbitrary curves, for example spirals of any pitch. For curves that are polygonal elsewhere, and with a condition on the arms in the case of a line, this is due to Schulz \cite[notes v370, v372]{schulz}.
+\end{example}
+
+\begin{example}[Arms exchanged by a similarity]\label{ex:spiral}
+Let $p$ be an isolated point at which $\gamma$ is not locally monotone, and let a direct similarity $\varphi$ that fixes $p$ carry each of the two arms at $p$ into the other one, near $p$. The ratio of $\varphi$ need not be $1$. Then small arcs $W$ about $p$ have $h_+(W)=h_-(W)$, if these are defined. To see this let $W=[x,\varphi(x)]$ (we write points for parameters), $x$ close to $p$. Then
+$\varphi(W)$ is the arc about $p$ with the ends $\varphi(x)$ and $\varphi^2(x)$, run through in the other direction, so $h_\sigma(\varphi(W))=h_{-\sigma}(W)$. The point $\varphi^2(x)$ lies on the same arm as $x$, and the arc between them does not contain $p$ and has index $(0,0)$; so $\h(\varphi(W))=\h(W)$. By Remark~\ref{rem:mainprecise}(1), such points may be
+added to those of Example~\ref{ex:sym}. The same conclusion holds if an opposite similarity that fixes $p$ carries each arm into itself, since it keeps the direction and exchanges the orientations. For the arc of index $(1,0)$ in Section~\ref{sec:one} the similarity $z\mapsto\varrho z$ is direct and carries each arm into itself, and nothing follows.
+\end{example}
+
+\begin{example}[An arbitrary arc in a flat box]\label{ex:box}
+Let $W$ begin with the segment from $(-l,0)$ to $(0,0)$, end with the segment from $(M,0)$ to $(M+l,0)$, and run in between in the box $[0,M]\times[-d,d]$, where $l\ge2d$, and let $\gamma$ be trapezoid-free at the ends of $W$. Then $W$ is of type (a), whatever it does in the box. So on a side of a polygon an arbitrary arc may be inserted, or infinitely many of them that accumulate at a Cantor set, if they
+lie in a flat box and the side continues straight on both sides of the box for at least the height $2d$ of the box.
+
+The family of sub-arcs first keeps $p_1=(-l,0)$ and moves the other end from the beginning to the end of $W$; then it keeps $p_4=(M+l,0)$ and moves the first end. Let a special trapezoid have $p_1=(-l,0)$. If $p_4$ is on the first segment, the arc is straight, which is impossible. Otherwise $b\ge l\ge2d$, and the angle $\alpha$ between the fourth
+side and the horizontal satisfies $\tan\alpha\le d/l\le\frac12$. With $\xi=\frac{a-b}2$, the corner $p_2$ is $p_1$ moved by $\xi$ along the fourth side, away from $p_4$, and by $\eta\ge b+\xi$ (Lemma~\ref{lem:shape}(3)) at a right angle to it. So its second coordinate has modulus at least
+$\eta\cos\alpha-\xi\sin\alpha\ge b\cos\alpha\ge\frac2{\sqrt5}\,2d>d$, which is impossible on $W$. The second half of the family is the mirror image of the first.
+For an arc in a small disc on a side of a convex polygon, \cite[Theorem~38]{p-arcs} gives in addition a lower bound for the side of the square.
+\end{example}
+
+\begin{example}[A polygon with arbitrary sides]\label{ex:sides}
+Let $\Pi$ be a simple polygon whose interior angles all lie strictly between $90^\circ$ and $270^\circ$, and let $\tau<90^\circ$ be the largest of its exterior angles in absolute value. Replace each side by any arc with the same ends that lies, apart from its ends, in the open rhombus that has the side as a
+diagonal and half-angle $45^\circ-\frac\tau2$ at its ends, and suppose that the result $\gamma$ is a Jordan curve. Then $\gamma$ has an inscribed square. It may be locally monotone nowhere. For a regular $n$-gon, $n\ge5$, the half-angle is $45^\circ-\frac{180^\circ}n$.
+
+To see this take at a vertex the $X$-axis at a right angle to the bisector of the angle. The two sides point to different sides of the bisector and deviate from the axis by at most $\frac\tau2$. So the two arcs lie near the vertex in the double cone of Lemma~\ref{lem:quiet}(2), one on each side, and $\gamma$ is trapezoid-free at the vertex. Cut $\gamma$ at the vertices. Each arc lies in a
+rhombus of half-angle less than $45^\circ$, so in a quarter plane with apex at either end. If $\gamma$ had no cyclically inscribed square, all arcs would satisfy (a) by Lemma~\ref{lem:view}, against Theorem~\ref{thm:main}.
+\end{example}
+
+\section{Limits of the method, and a question}\label{sec:limits}
+
+Theorem~\ref{thm:main} is a statement about parities, and it has the limits of such statements.
+
+\emph{Curves that cannot be cut.} If $\gamma$ has no trapezoid-free point, the index says nothing about it. Such curves are not rare: in the space of all Jordan curves with the uniform metric the curves without any trapezoid-free point contain a dense $G_\delta$ set. (This is a Baire space, since the injective maps form a $G_\delta$ in the space of all closed curves.) We only indicate the proof, since the fact is not used.
+For each $n$ consider the curves such that all curves close to them have finitely many special trapezoids of size less than $\frac1n$ for which the interiors of the arcs they span cover the whole curve. These curves form an open set. It is dense, because any simple polygon can be folded finely along its sides into dovetail meanders, whose teeth and gaps carry
+nondegenerate special trapezoids that span overlapping arcs, while thin fingers near the vertices provide such trapezoids there; nondegenerate zeros persist under small changes. Now use Baire's theorem. On the other hand typical curves do have inscribed squares, by \cite[Corollary~2.12]{matschke}. So what is missing here concerns particular curves, not typical ones.
+If $\gamma$ has trapezoid-free points but some part cannot be separated by them, Theorem~\ref{thm:local} only gives an arc $C$.
+
+\emph{Parity alone does not prove the conjecture,} even for curves with one singular point. By Proposition~\ref{prop:one} there are arcs of index $1$. A curve that contains one such arc and is otherwise locally monotone has an inscribed square if it is closed on the good side of the arc. If it is closed on the other side, its cyclically inscribed squares of each orientation are even in number (counted as degrees), and nothing follows. The curve in Figure~\ref{fig:main} is of this kind; it has four. So the first question that parity leaves open is this.
+
+\begin{question}
+Is there a Jordan curve without inscribed squares that can be cut at trapezoid-free points into finitely many arcs of which exactly one has index $1$?
+\end{question}
+
+By Theorem~\ref{thm:index}(4) the number of arcs of index $1$ of a curve without cyclically inscribed squares is odd for every such division. So a curve without inscribed squares that has a trapezoid-free point always has at least one, and the question asks about the simplest case.
+
+\appendix
+\section{Generic polygons}\label{app:generic}
+
+The space $\mathcal P_n$ of simple $n$-gons is an open subset of $\R^{2n}$, with the vertices $v=(v_1,\dots,v_n)$ as coordinates.
+
+\begin{proposition}\label{prop:generic}
+Let $n\ge5$. There is a closed subset $B_n$ of $\mathcal P_n$ of measure zero such that every polygon in $\mathcal P_n\setminus B_n$ has only finitely many inscribed squares, none of them with a corner at a vertex.
+\end{proposition}
+
+This is contained in \cite[Theorem~4]{p-odd}. We repeat the proof for squares. For $X=(x_1,\dots,x_4)\in(\R^2)^4$ let $\Ft(X)$ be as in \eqref{eq:F}, with $x_i$ in place of $p_i$. At a square $X$ the derivative $d\Ft_X$ has rank $4$, because its kernel has dimension $4$ by the proof of Lemma~\ref{lem:nondeg}.
+
+An \emph{incidence type} assigns to each of four corners either an open side $k_i$, with a free
+parameter $s_i\in(0,1)$, or a vertex $m_i$, such that no vertex receives two
+corners and no closed side three. The corners are then
+$x_i=\sum_mc_{i,m}v_m$, where the row $c_i$ is non-negative, has sum $1$ and is
+supported on $\{k_i,k_i+1\}$ or on $\{m_i\}$. Write $X(s,v)$ for the four
+corners.
+
+\begin{lemma}\label{lem:transv}
+Let $n\ge5$ and fix an incidence type. If $X(s,v)$ is a square, the derivative of
+$(s,v)\mapsto\Ft(X(s,v))$ is onto $\R^4$.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda$ annihilate the image and put $w=\lambda\cdot d\Ft_X=(w_1,\dots,w_4)$ with $w_i\in\R^2$. We show $w=0$; then $\lambda=0$. Varying the
+vertex $v_m$ gives (i) $\sum_ic_{i,m}w_i=0$ for every $m$; varying $s_i$ gives
+(ii) $w_i\cdot(v_{k_i+1}-v_{k_i})=0$ for every corner in an open side. By (i) the two coordinate
+vectors of $w$ lie in the left kernel of the $4\times n$ matrix $C=(c_{i,m})$.
+
+Suppose that $\sum_i\alpha_ic_i=0$ with
+$A=\{i:\alpha_i\ne0\}\ne\emptyset$, and let $U$ be the union of the supports of
+the rows $c_i$, $i\in A$. Every vertex of $U$ lies in the supports of at least
+two rows of $A$, so $2|U|\le8$ and $|U|\le4<n$: in the cycle of the $n$
+vertices, $U$ is a union of paths. Let $m,m+1,\dots,m+j$ be one of them. The
+rows of $A$ whose support contains $m$ belong to corners on the closed side $[v_m,v_{m+1}]$; there are at least two,
+hence exactly two, and not both are at $v_m$. The same holds at the other end
+$m+j$.
+If $j=0$, two corners are at one vertex, which is excluded.
+If $j=1$, the two corners each cover both $m$ and
+$m+1$, so both are in the open side, and their rows $(1-s,s)$, $(1-s',s')$ with
+$s\ne s'$ are independent, a contradiction.
+If $j\ge2$, the two rows covering $m$ and the two covering $m+j$ are four
+different rows, so $A$ consists of all four corners and $U$ is this path. An interior
+vertex of the path is covered by these rows only, so $j\le3$. If $j=3$, the vertex $m+1$ is covered
+only by the two corners of the side $m$, which are then both in the open side, and this is impossible as for $j=1$. So $j=2$: two corners on the closed side
+$[v_m,v_{m+1}]$, two on $[v_{m+1},v_{m+2}]$, none at $v_{m+1}$.
+
+So $C$ has rank $4$, and $w=0$, except in this last case. There the rows of the side $m$ span the coordinate plane
+$(m,m+1)$, those of the side $m+1$ the plane $(m+1,m+2)$, so $C$ has rank $3$
+and its left kernel is spanned by one vector $\alpha$. For the two corners
+$i,j$ of the side $m$, $\alpha_ic_i+\alpha_jc_j$ is a multiple of the basis
+vector of the coordinate $m+1$; neither $c_i$ nor $c_j$ is such a multiple, so $\alpha_i,\alpha_j\ne0$. The same holds on
+the side $m+1$. Hence $w_i=\alpha_iz$ for one $z\in\R^2$ with all
+$\alpha_i\ne0$. Each of the two closed sides has at most one corner at its
+outer end, so it has a corner in the open side, and by (ii) $z$ is perpendicular to both sides. If they were parallel, the four
+corners would be on a line. So $z=0$ and $w=0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:generic}]
+Fix an incidence type with $k$ free parameters. The set $D$ of all $(s,v)$, $s\in(0,1)^k$, such that $X(s,v)$ is a square is semialgebraic. By Lemma~\ref{lem:transv} and the transversality theorem
+\cite[Chapter~2, \S3]{gp}, for all $v$ outside a set of measure zero the derivative of $s\mapsto\Ft(X(s,v))$ is onto at all $s$ with $(s,v)\in D$; if $k<4$, this means that there is no such $s$. The exceptional set of $v$
+is the projection of a semialgebraic set, so it is semialgebraic
+\cite{bcr}; as it has measure zero, its dimension is at most $2n-1$, and so is the dimension of its closure. Let $B_n$
+be the intersection of $\mathcal P_n$ with the union of these closures over the finitely many incidence types. No corners of a square violate the conditions on incidence types, since three of them are never on a line. So for a polygon outside $B_n$ every inscribed square has its corners in open sides and is an isolated solution. By Lemma~\ref{lem:nosmall} a limit of inscribed squares of the polygon is an inscribed square, so there are only finitely many.
+\end{proof}
+\section{The computation for Proposition~\ref{prop:one}}\label{app:comp}
+
+The program \file{index\_figs.rs} works with rational numbers of any length. A square is written as $p$, $p+v$, $p+(1+i)v$, $p+iv$ with $v\ne0$. That a corner lies on the line of a given side is one linear equation for $(p,v)\in\R^4$. For each choice of four sides the program solves the four equations exactly and tests whether the corners lie on
+the closed sides. If the equations are dependent, it decides exactly whether there is a square at all, and stops with an error message if there is one. A choice of sides is skipped only if the bounding boxes of the sides, enlarged by $10^{-7}$, exclude a square; the
+rounding errors there are smaller than $10^{-12}$. Otherwise floating-point numbers serve only to propose the size of the box, which is then verified exactly, to choose how long sides are subdivided, and to print decimals. For fact (ii) one of the four sides may be replaced by the box, and the three remaining equations are treated in the same way. For the pairs in Table~\ref{tab:one} no error message occurs.
+
+Before each run the program tests itself on examples with known answers: an acute and an obtuse triangle (three squares and one), the reversed orientation, a square (which carries a whole family and has to be refused), and a polygon that crosses itself (which has to be refused). The commands
+\begin{center}
+\begin{tabular}{l}
+\file{index\_figs spiral 14 3 15 -4 -1 4 70}\\ \file{index\_figs spiral 11 3 12 -10 -1 10 70}\\ \file{index\_figs spiral 14 3 15 -1 0 1 70}
+\end{tabular}
+\end{center}
+check the three lines of the table; each takes a few seconds. The command \file{index\_figs draw DIR} computes the pictures: every polygon in Figures~\ref{fig:main}, \ref{fig:cancel}, \ref{fig:two} and~\ref{fig:tri} is checked to be simple, and all its inscribed squares are found, by the same exact method. In Figures~\ref{fig:main} and~\ref{fig:two} the
+polygonal arc that closes the spiral is found to have exactly the squares shown; here the sides of level $110$ and more were enclosed in a box around $0$, and no square has a corner in it.
+\FloatBarrier
+\par\bigskip\noindent\textbf{How this paper was produced.}
+This paper was written with AI assistance: its statements, proofs and computations were developed with AI systems, and
+the proofs were checked by AI referees. Proposition~\ref{prop:one} is computer-assisted; the computation uses exact rational arithmetic and can be
+reproduced with the program \file{index\_figs.rs} that accompanies the paper. No theorem of this paper depends on it. Corrections are welcome.\par
+{\footnotesize\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{0pt plus 1pt}
+\bibitem{ai-liouville} T.~Asano and Y.~Ike, \emph{Liouville regular Jordan curves}, preprint,
+\href{https://arxiv.org/abs/2609.11598}{arXiv:2609.11598} (2026; theorem numbers are those of version~3).
+\bibitem{ai-rect} T.~Asano and Y.~Ike, \emph{The Rectifiable Rectangular Peg
+Problem}, preprint, \href{https://arxiv.org/abs/2412.21057}{arXiv:2412.21057} (2024; version~5, 2026).
+\bibitem{barber} A.~Barber, \emph{Inscriptions of isosceles trapezoids in
+Jordan curves}, preprint, \href{https://arxiv.org/abs/2604.27717}{arXiv:2604.27717} (2026).
+\bibitem{bcr} J.~Bochnak, M.~Coste and M.-F.~Roy, \emph{Real algebraic geometry},
+Ergebnisse der Mathematik 36, Springer, 1998.
+\bibitem{bg-interp} H.~Boedihardjo and X.~Geng, Simple piecewise geodesic interpolation of simple
+and Jordan curves with applications, Constr.\ Approx.\ 42 (2015), no.~1, 161--180,
+\href{https://arxiv.org/abs/1309.1576}{arXiv:1309.1576}.
+\bibitem{cdm} J.~Cantarella, E.~Denne and J.~McCleary, Configuration spaces, multijet
+transversality, and the square-peg problem, Illinois J.\ Math.\ 66 (2022), 385--420,
+\href{https://arxiv.org/abs/2103.07506}{arXiv:2103.07506}.
+\bibitem{chambers} G.~R.~Chambers, \emph{On the square peg problem}, preprint,
+\href{https://arxiv.org/abs/2203.02613}{arXiv:2203.02613} (2022).
+\bibitem{deimling} K.~Deimling, \emph{Nonlinear functional analysis}, Springer, 1985,
+\href{https://doi.org/10.1007/978-3-662-00547-7}{doi:10.1007/978-3-662-00547-7}.
+\bibitem{elhassnaoui} Y.~El Hassnaoui, \emph{Quadrilaterals inscribed in a Jordan curve: missing points, arc balancing, and collapses}, preprint, 9 October 2026, \href{https://doi.org/10.5281/zenodo.23263137}{doi:10.5281/zenodo.23263137}.
+\bibitem{gp} V.~Guillemin and A.~Pollack, \emph{Differential topology}, Prentice-Hall, 1974.
+\bibitem{hakimi} W.~A.~Hakimi, \emph{Inscribed rectangles, parallelograms, and finite patterns on Jordan curves}, manuscript, figshare, 22 December 2026,
+\href{https://doi.org/10.6084/m9.figshare.35465101}{doi:10.6084/m9.figshare.35465101}.
+\bibitem{hugelmeyer} C.~Hugelmeyer, \emph{Inscribed squares and relation
+avoiding paths}, preprint, \href{https://arxiv.org/abs/2301.01340}{arXiv:2301.01340} (2023).
+\bibitem{jandhyala} V.~Jandhyala, \emph{Inscribed rectangles at the quadratic variation threshold and on distorted spirals},
+preprint, 2026, \href{https://doi.org/10.5281/zenodo.25166552}{doi:10.5281/zenodo.25166552}.
+\bibitem{jerrard} R.~P.~Jerrard, Inscribed squares in plane curves, Trans.\ Amer.\ Math.\ Soc.\ 98
+(1961), 234--241, \href{https://doi.org/10.1090/S0002-9947-1961-0120604-3}{doi:10.1090/S0002-9947-1961-0120604-3}.
+\bibitem{li-pan} X.~Li and Y.~Pan, \emph{Rectangular pegs on Jordan curves of finite $p$-variation}, preprint,
+\href{https://arxiv.org/abs/2609.04918}{arXiv:2609.04918} (2026).
+\bibitem{masterbigpeg} Master-Big-Peg (GitHub account joshrocket08; the paper names no author), \emph{Inscribed square multiplicities by side length and cyclic order} (2026), \url{https://github.com/joshrocket08/Master-Big-Peg}.
+\bibitem{matschke} B.~Matschke, On the square peg problem and its relatives,
+Trans.\ Amer.\ Math.\ Soc.\ 375 (2022), 6255--6280,
+\href{https://arxiv.org/abs/1001.0186}{arXiv:1001.0186} (theorem numbers are those of version~2).
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
+Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352,
+\href{https://doi.org/10.1090/noti1100}{doi:10.1090/noti1100}.
+\bibitem{meisters} G.~H.~Meisters, Polygons have ears, Amer.\ Math.\ Monthly
+82 (1975), 648--651.
+\bibitem{nw} M.~J.~Nielsen and S.~E.~Wright, Rectangles inscribed in symmetric
+continua, Geom.\ Dedicata 56 (1995), 285--297.
+\bibitem{pak-peg} I.~Pak, \emph{The discrete square peg problem}, preprint,
+\href{https://arxiv.org/abs/0804.0657}{arXiv:0804.0657} (2008).
+\bibitem{pak-book} I.~Pak, \emph{Lectures on Discrete and Polyhedral Geometry},
+manuscript, version of April 20, 2010,
+\url{https://www.math.ucla.edu/~pak/book.htm}.
+\bibitem{p-small} O.~Paloviita, \emph{Inscribed squares can be small}, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.24784937}{doi:10.5281/zenodo.24784937}.
+\bibitem{p-position} O.~Paloviita, \emph{Position and size of inscribed squares}, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.24784961}{doi:10.5281/zenodo.24784961}.
+\bibitem{p-arcs} O.~Paloviita, \emph{Confined arcs and the size of inscribed squares}, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.24784991}{doi:10.5281/zenodo.24784991}.
+\bibitem{p-odd} O.~Paloviita, \emph{An odd number of inscribed squares}, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.24785028}{doi:10.5281/zenodo.24785028}.
+\bibitem{p-parity} O.~Paloviita, \emph{Parity laws for inscribed squares}, preprint, 2026; version~2 of the record of this paper,
+\href{https://doi.org/10.5281/zenodo.24790564}{doi:10.5281/zenodo.24790564}.
+\bibitem{p-variation} O.~Paloviita, \emph{Jordan curves of finite 2-variation are Liouville regular}, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.24784981}{doi:10.5281/zenodo.24784981}.
+\bibitem{popvassilev} S.~G.~Popvassilev, \emph{On the number of inscribed squares of a simple closed curve in the plane}, preprint,
+\href{https://arxiv.org/abs/0810.4806}{arXiv:0810.4806} (2008).
+\bibitem{schnirelman} L.~G.~Schnirelman (Shnirel'man), On certain geometrical
+properties of closed curves (in Russian), Uspekhi Mat.\ Nauk 10 (1944),
+34--44.
+\bibitem{schulz} B.~J.~Schulz, \emph{Toeplitz square-peg research}, software repository with research notes (2026; notes v370, v372
+of 24~November, v384 of 25~November), \url{https://github.com/HiroSakuraba/Toeplitz.-Round-peg}.
+\bibitem{schwartz-tri} R.~E.~Schwartz, A trichotomy for rectangles inscribed in Jordan loops, Geom.\ Dedicata 208 (2020), 177--196,
+\href{https://arxiv.org/abs/1804.00740}{arXiv:1804.00740}.
+\bibitem{stromquist} W.~Stromquist, Inscribed squares and square-like
+quadrilaterals in closed curves, Mathematika 36 (1989), no.~2, 187--197.
+\bibitem{tao} T.~Tao, An integration approach to the Toeplitz square peg
+problem, Forum Math.\ Sigma 5 (2017), e30,
+\href{https://arxiv.org/abs/1611.07441}{arXiv:1611.07441}.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs, in:
+Verhandlungen der Schweizerischen Naturforschenden Gesellschaft,
+94.~Jahresversammlung vom 30.~Juli bis 2.~August 1911 in Solothurn, I.~Teil:
+Vortr\"age und Sitzungsprotokolle, H.~R.~Sauerl\"ander, Aarau, 1911, p.~197
+(abstract of a talk),
+\href{https://archive.org/details/verhandlungender1911schw/page/n215/mode/2up}{archive.org}.
+\bibitem{wang-zhao} J.~Wang and X.~Zhao, Rectangular peg problem for immersed curve with
+self-intersection points, Izv.\ Math.\ 90 (2026), no.~5, 851--864,
+\href{https://doi.org/10.4213/im9746e}{doi:10.4213/im9746e}.
+\bibitem{zz} zzstoatzz, \emph{Inscribed squares at a spiral point}, research notes, 10 October 2026,
+\href{https://tangled.org/zzstoatzz.io/notes/blob/bd1daa7761bbe44c52cf2f8f7cc8791106227dbd/math/geometry/squares-at-a-spiral-point.md}{tangled.org/zzstoatzz.io/notes}, revision bd1daa77.
+\end{thebibliography}}
+\end{document}

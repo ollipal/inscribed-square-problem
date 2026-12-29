@@ -12,6 +12,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 |---|---|
 | [Jordan curves of finite 2-variation are Liouville regular](papers/variation/variation.pdf) | Every Jordan curve of finite 2-variation is Liouville regular, so it has an inscribed rectangle of every shape. |
 | [Inscribed squares can be small](papers/small/small.pdf) | There are polygons around a disc of radius 1 all of whose inscribed squares are as small as one likes. |
+| [A local degree for arcs of Jordan curves, and an odd number of inscribed squares](papers/index/index.pdf) | A Jordan curve has an inscribed square if it can be cut into arcs that are locally monotone, symmetric, or similar in pairs. |
 | [Folded arcs in thin strips contain small squares](papers/folds/folds.pdf) | An S-shaped arc in a thin strip has an inscribed square if the two regions between its branches are not too small. |
 | [The turning of a curve along a moving square](papers/turns/turns.pdf) | If a square moves with its corners on four smooth curves, the four tangents turn alike, up to less than 180°, unless three of them, suitably rotated, become parallel. |
 
@@ -52,6 +53,19 @@ describes them.
 Lean: [the polygons with small squares](code/lean/Gap/CloverQ.lean),
 [the annulus](code/lean/Gap/Annulus.lean), [equality](code/lean/Gap/AnnulusEq.lean),
 [a curve in the integer grid](code/lean/Gap/GridJ214.lean)
+
+## A local degree for arcs of Jordan curves, and an odd number of inscribed squares
+
+<img src="papers/index/readme-figure.svg" alt="A closed curve that contains two spirals running into each other, and its inscribed squares" width="420">
+
+A generic closed curve has an odd number of inscribed squares whose corners follow one another along the curve. We give each arc of a curve an index, 0 or 1, that says how much of this parity is lost in the arc. **Theorem.** A Jordan curve
+has an inscribed square if it can be cut into finitely many arcs that are locally monotone, or symmetric, or similar in pairs; the cuts must be at points where no small trapezoid of a certain kind lies across.
+Nothing else is assumed about the symmetric and the similar arcs.
+
+*Before:* the count of the trapezoids is due to Matschke; for curves that are symmetric near a point, B. J. Schulz.
+
+[PDF](papers/index/index.pdf) · doi: [10.5281/zenodo.24784976](https://doi.org/10.5281/zenodo.24784976) ·
+program: [an arc of index 1, and the pictures](code/rust/src/bin/index_figs.rs), [output](code/results/index_figs.out)
 
 ## Folded arcs in thin strips contain small squares
 

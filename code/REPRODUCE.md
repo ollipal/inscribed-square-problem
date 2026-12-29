@@ -48,3 +48,15 @@ tests. `results/tvcells/records/n214_i8.txt` lists the 100 lattice points of the
 
     rustc -O -C debug-assertions=on -o figures ../papers/small/figures.rs
     ./figures results/tvcells/records/n214_i8.txt OUTPUT_DIRECTORY
+
+## A local degree for arcs of Jordan curves, and an odd number of inscribed squares
+
+No theorem depends on this computation. The program finds, in rational arithmetic, all inscribed squares of an arc of index 1 closed by a cap, and draws the pictures. Floating point is used only to discard sides that are far apart.
+In `code/`, with `rust/target/release/` in front of the name:
+
+    index_figs spiral 14 3 15 -4 -1 4 70
+    index_figs spiral 11 3 12 -10 -1 10 70
+    index_figs spiral 14 3 15 -1 0 1 70
+    index_figs draw OUTPUT_DIRECTORY
+
+Expected output of the four commands: [`results/index_figs.out`](results/index_figs.out). Time: about 5 s for the first three, 2 s for the last.
