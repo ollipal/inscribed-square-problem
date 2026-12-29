@@ -1,0 +1,664 @@
+% Build: tectonic strands.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,microtype}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\usepackage{placeins}
+\definecolor{sqC}{HTML}{D1342F}\definecolor{famC}{HTML}{7A3DB8}
+\tikzset{curve/.style={line width=1.2pt,line join=round},curveA/.style={famC,line width=1pt,line join=round},
+  sq/.style={sqC,line width=0.9pt,line join=round},sqn/.style={sqC,line width=0.9pt,line join=round,dash pattern=on 3pt off 1.5pt},
+  aux/.style={gray,dashed,line width=0.4pt}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\graph}{\operatorname{graph}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\msckeywords}[3]{\par\medskip\noindent{\small\textbf{MSC 2020:} #1 (primary); #2
+  (secondary).\quad\textbf{Keywords:} #3.\par}}
+\hypersetup{pdftitle={The sharp size of a square inscribed between two Lipschitz graphs},pdfauthor={Olli Paloviita}}
+\title{\vspace{-2.1cm}The sharp size of a square inscribed\\ between two Lipschitz graphs}
+\author{Olli Paloviita}
+\newcommand{\docdoi}[1]{{\small\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}}
+\date{December 2026\\[2pt]\docdoi{25761220}}
+\setlength{\emergencystretch}{1.5em}\setlength{\textfloatsep}{18pt plus 2pt minus 2pt}
+\begin{document}
+\maketitle\vspace{-0.6cm}
+\begin{abstract}
+Let $u$ and $v$ be two functions on an interval that agree at its ends, with $u<v$ in between. Their graphs form a closed curve. Tao proved that this
+curve contains the four corners of a square if both functions have a Lipschitz constant less than $1$. Rifford proved,
+for Lipschitz constants at most $1$, that some square has side at least $C\max(v-u)$ with a small absolute constant $C$,
+and his experiments suggested that $C=1/2$ is the best constant. We prove this. More precisely, if the
+mean $\lambda$ of the two Lipschitz constants is at most $1$, then there is an inscribed square of side at least
+$\max(v-u)/(1+\lambda)$, and this bound is sharp. The reason is that the squares are the critical points of a
+function of one variable, the abscissa of the centre, which is given by a max--min formula. The same function shows that a curve with $k$ sufficiently narrow
+places has at least $2k+1$ inscribed squares, and it gives the sharp size of inscribed rectangles for a range of shapes.
+We also determine how fast the distance of two graphs must grow to exclude all squares. The proofs are elementary.
+\msckeywords{51M04}{26A16, 49J35, 53A04}{inscribed square, inscribed rectangle, Toeplitz's square peg problem, Lipschitz graph,
+critical point}
+\end{abstract}
+
+\section{Introduction}\label{s:intro}
+
+Toeplitz asked in 1911 whether every Jordan curve in the plane contains the four corners of a square \cite{toeplitz}. The
+question is open; see \cite{matschke-survey} for a survey. One difficulty is that the squares of approximating curves may
+shrink to a point, so a lower bound for their size is worth more than their existence. This paper gives the
+best possible bound for the curves of a theorem of Tao.
+
+Let $u,v\colon[t_0,t_1]\to\R$ be continuous, with $u(t_0)=v(t_0)$, $u(t_1)=v(t_1)$ and $u<v$ on $(t_0,t_1)$. Then
+\[
+J=\graph u\cup\graph v
+\]
+is a Jordan curve. Put $W=v-u$ and $W^*=\max W$. A square is \emph{inscribed} in $J$ if its four corners are different points of $J$;
+nothing is asked about its interior. Tao \cite[Theorem~1.2]{tao} proved that $J$ has an inscribed square if $u$ and $v$
+have a Lipschitz constant less than $1$. Rifford \cite[Theorem~1]{rifford} proved that for Lipschitz constant at most $1$
+there is one of side at least $C\,W^*$ with $C=0.018$. He writes that computer simulations suggest that the optimal
+constant is probably $0.5$, and that it cannot be larger. We show that $1/2$ is the optimal constant, and we find the optimal
+constant for smaller Lipschitz constants.
+
+\begin{theorem}\label{t:size}
+Let $u$ and $v$ have Lipschitz constants $K$ and $L$, and let $\lambda=(K+L)/2\le1$. Then $J$ has an inscribed square of side at
+least
+\[
+\frac{W^*}{1+\lambda}.
+\]
+This is sharp: for all $K,L\in(0,1)$ there is such a curve $J$ whose only inscribed square has side $W^*/(1+\lambda)$.
+\end{theorem}
+
+For two functions with Lipschitz constant $1$ the bound is $W^*/2$, and letting $K=L\to1$ in the second part one sees that no constant
+larger than $1/2$ is possible there. The length of the interval and the number and width of the places where the two graphs come
+close to each other do not matter. If the region inside $J$ contains a disc of radius $\rho$, then $W^*\ge2\rho$, so there is an
+inscribed square of side at least $\rho$; and for $\lambda\le\sqrt2-1$ there is one of side at least $\sqrt2\,\rho$, the side of
+the square inscribed in the disc.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.595]
+\draw[curve] (0.0000,0.0000)--(4.0000,2.2000)--(7.0000,0.8000)--(11.0000,3.0000)--(13.0000,2.8000)--(16.5000,1.0000)--(19.5000,2.4000)--(24.0000,0.2000);
+\draw[curve] (0.0000,0.0000)--(3.5000,-1.8000)--(7.5000,-0.5000)--(12.0000,-2.6000)--(16.0000,-0.4000)--(20.0000,-1.6000)--(24.0000,0.2000);
+\draw[sq] (2.7335,-1.4058)--(5.5018,-1.1494)--(5.2454,1.6188)--(2.4771,1.3624)--cycle;
+\fill[sqC] (2.7335,-1.4058) circle (1.3pt);
+\fill[sqC] (5.5018,-1.1494) circle (1.3pt);
+\fill[sqC] (5.2454,1.6188) circle (1.3pt);
+\fill[sqC] (2.4771,1.3624) circle (1.3pt);
+\draw[aux] (3.9895,-3.1)--(3.9895,-6.3961);
+\fill[sqC] (3.9895,-6.3961) circle (1.6pt);
+\draw[sqn] (5.9772,-0.9949)--(8.3051,-0.8757)--(8.1858,1.4522)--(5.8579,1.3330)--cycle;
+\fill[sqC] (5.9772,-0.9949) circle (1.3pt);
+\fill[sqC] (8.3051,-0.8757) circle (1.3pt);
+\fill[sqC] (8.1858,1.4522) circle (1.3pt);
+\fill[sqC] (5.8579,1.3330) circle (1.3pt);
+\draw[aux] (7.0815,-3.1)--(7.0815,-7.2606);
+\fill[sqC] (7.0815,-7.2606) circle (1.6pt);
+\draw[sq] (9.8605,-1.6016)--(13.8308,-1.5931)--(13.8223,2.3771)--(9.8520,2.3686)--cycle;
+\fill[sqC] (9.8605,-1.6016) circle (1.3pt);
+\fill[sqC] (13.8308,-1.5931) circle (1.3pt);
+\fill[sqC] (13.8223,2.3771) circle (1.3pt);
+\fill[sqC] (9.8520,2.3686) circle (1.3pt);
+\draw[aux] (11.8414,-3.1)--(11.8414,-5.0785);
+\fill[sqC] (11.8414,-5.0785) circle (1.6pt);
+\draw[sqn] (15.1962,-0.8421)--(17.6774,-0.9032)--(17.7385,1.5780)--(15.2573,1.6391)--cycle;
+\fill[sqC] (15.1962,-0.8421) circle (1.3pt);
+\fill[sqC] (17.6774,-0.9032) circle (1.3pt);
+\fill[sqC] (17.7385,1.5780) circle (1.3pt);
+\fill[sqC] (15.2573,1.6391) circle (1.3pt);
+\draw[aux] (16.4674,-3.1)--(16.4674,-7.2145);
+\fill[sqC] (16.4674,-7.2145) circle (1.6pt);
+\draw[sq] (18.0602,-1.0181)--(20.8908,-1.1991)--(21.0719,1.6315)--(18.2413,1.8126)--cycle;
+\fill[sqC] (18.0602,-1.0181) circle (1.3pt);
+\fill[sqC] (20.8908,-1.1991) circle (1.3pt);
+\fill[sqC] (21.0719,1.6315) circle (1.3pt);
+\fill[sqC] (18.2413,1.8126) circle (1.3pt);
+\draw[aux] (19.5660,-3.1)--(19.5660,-6.3645);
+\fill[sqC] (19.5660,-6.3645) circle (1.6pt);
+\draw[curveA] (0.00,-7.6000)--(0.10,-7.5988)--(0.20,-7.5950)--(0.30,-7.5888)--(0.40,-7.5801)--(0.50,-7.5689)--(0.60,-7.5552)--(0.70,-7.5390)--(0.80,-7.5203)--(0.90,-7.4991)--(1.00,-7.4754)--(1.10,-7.4493)--(1.20,-7.4206)--(1.30,-7.3895)--(1.40,-7.3559)--(1.50,-7.3197)--(1.60,-7.2811)--(1.70,-7.2400)--(1.80,-7.1964)--(1.90,-7.1503)--(2.00,-7.1018)--(2.10,-7.0507)--(2.20,-6.9971)--(2.30,-6.9413)--(2.40,-6.8862)--(2.50,-6.8330)--(2.60,-6.7816)--(2.70,-6.7321)--(2.80,-6.6845)--(2.90,-6.6388)--(3.00,-6.5962)--(3.10,-6.5578)--(3.20,-6.5235)--(3.30,-6.4933)--(3.40,-6.4671)--(3.50,-6.4451)--(3.60,-6.4271)--(3.70,-6.4132)--(3.80,-6.4034)--(3.90,-6.3977)--(4.00,-6.3961)--(4.10,-6.3986)--(4.20,-6.4051)--(4.30,-6.4158)--(4.40,-6.4305)--(4.50,-6.4494)--(4.60,-6.4723)--(4.70,-6.4993)--(4.80,-6.5304)--(4.90,-6.5655)--(5.00,-6.6039)--(5.10,-6.6453)--(5.20,-6.6895)--(5.30,-6.7368)--(5.40,-6.7848)--(5.50,-6.8314)--(5.60,-6.8766)--(5.70,-6.9204)--(5.80,-6.9621)--(5.90,-7.0017)--(6.00,-7.0392)--(6.10,-7.0745)--(6.20,-7.1076)--(6.30,-7.1386)--(6.40,-7.1674)--(6.50,-7.1927)--(6.60,-7.2141)--(6.70,-7.2314)--(6.80,-7.2447)--(6.90,-7.2539)--(7.00,-7.2592)--(7.10,-7.2605)--(7.20,-7.2577)--(7.30,-7.2510)--(7.40,-7.2402)--(7.50,-7.2254)--(7.60,-7.2066)--(7.70,-7.1838)--(7.80,-7.1570)--(7.90,-7.1262)--(8.00,-7.0914)--(8.10,-7.0525)--(8.20,-7.0097)--(8.30,-6.9628)--(8.40,-6.9119)--(8.50,-6.8575)--(8.60,-6.8004)--(8.70,-6.7406)--(8.80,-6.6780)--(8.90,-6.6127)--(9.00,-6.5447)--(9.10,-6.4744)--(9.20,-6.4018)--(9.30,-6.3269)--(9.40,-6.2501)--(9.50,-6.1740)--(9.60,-6.0987)--(9.70,-6.0244)--(9.80,-5.9511)--(9.90,-5.8786)--(10.00,-5.8071)--(10.10,-5.7366)--(10.20,-5.6671)--(10.30,-5.6006)--(10.40,-5.5378)--(10.50,-5.4789)--(10.60,-5.4237)--(10.70,-5.3723)--(10.80,-5.3246)--(10.90,-5.2807)--(11.00,-5.2405)--(11.10,-5.2043)--(11.20,-5.1727)--(11.30,-5.1456)--(11.40,-5.1231)--(11.50,-5.1052)--(11.60,-5.0918)--(11.70,-5.0831)--(11.80,-5.0789)--(11.90,-5.0793)--(12.00,-5.0842)--(12.10,-5.0938)--(12.20,-5.1079)--(12.30,-5.1266)--(12.40,-5.1499)--(12.50,-5.1778)--(12.60,-5.2103)--(12.70,-5.2473)--(12.80,-5.2889)--(12.90,-5.3351)--(13.00,-5.3857)--(13.10,-5.4399)--(13.20,-5.4973)--(13.30,-5.5581)--(13.40,-5.6223)--(13.50,-5.6897)--(13.60,-5.7605)--(13.70,-5.8346)--(13.80,-5.9110)--(13.90,-5.9871)--(14.00,-6.0630)--(14.10,-6.1384)--(14.20,-6.2136)--(14.30,-6.2880)--(14.40,-6.3618)--(14.50,-6.4348)--(14.60,-6.5070)--(14.70,-6.5775)--(14.80,-6.6451)--(14.90,-6.7098)--(15.00,-6.7716)--(15.10,-6.8300)--(15.20,-6.8842)--(15.30,-6.9342)--(15.40,-6.9802)--(15.50,-7.0221)--(15.60,-7.0598)--(15.70,-7.0934)--(15.80,-7.1229)--(15.90,-7.1483)--(16.00,-7.1696)--(16.10,-7.1868)--(16.20,-7.1998)--(16.30,-7.2088)--(16.40,-7.2136)--(16.50,-7.2143)--(16.60,-7.2109)--(16.70,-7.2034)--(16.80,-7.1918)--(16.90,-7.1760)--(17.00,-7.1562)--(17.10,-7.1322)--(17.20,-7.1043)--(17.30,-7.0739)--(17.40,-7.0414)--(17.50,-7.0069)--(17.60,-6.9703)--(17.70,-6.9317)--(17.80,-6.8910)--(17.90,-6.8482)--(18.00,-6.8036)--(18.10,-6.7578)--(18.20,-6.7106)--(18.30,-6.6641)--(18.40,-6.6203)--(18.50,-6.5793)--(18.60,-6.5410)--(18.70,-6.5063)--(18.80,-6.4755)--(18.90,-6.4484)--(19.00,-6.4251)--(19.10,-6.4056)--(19.20,-6.3898)--(19.30,-6.3779)--(19.40,-6.3697)--(19.50,-6.3653)--(19.60,-6.3647)--(19.70,-6.3679)--(19.80,-6.3748)--(19.90,-6.3856)--(20.00,-6.4001)--(20.10,-6.4184)--(20.20,-6.4405)--(20.30,-6.4664)--(20.40,-6.4960)--(20.50,-6.5295)--(20.60,-6.5667)--(20.70,-6.6077)--(20.80,-6.6512)--(20.90,-6.6963)--(21.00,-6.7431)--(21.10,-6.7916)--(21.20,-6.8417)--(21.30,-6.8934)--(21.40,-6.9448)--(21.50,-6.9942)--(21.60,-7.0417)--(21.70,-7.0872)--(21.80,-7.1309)--(21.90,-7.1725)--(22.00,-7.2123)--(22.10,-7.2501)--(22.20,-7.2859)--(22.30,-7.3199)--(22.40,-7.3519)--(22.50,-7.3819)--(22.60,-7.4100)--(22.70,-7.4362)--(22.80,-7.4604)--(22.90,-7.4827)--(23.00,-7.5031)--(23.10,-7.5215)--(23.20,-7.5380)--(23.30,-7.5525)--(23.40,-7.5651)--(23.50,-7.5758)--(23.60,-7.5845)--(23.70,-7.5913)--(23.80,-7.5961)--(23.90,-7.5990)--(24.00,-7.6000);
+\node[right] at (13.2,2.95) {$\graph v$};\node[right] at (12.9,-2.75) {$\graph u$};
+\draw[gray,line width=0.5pt,->] (-0.3,-7.6)--(25,-7.6) node[right,black]{$x$};
+\node[famC,above] at (9.0,-6.2) {$A$};
+\end{tikzpicture}
+\caption{A curve $J$ made of two polygonal graphs with Lipschitz constant $11/20$, with three wide and two narrow places.
+Theorem~\ref{t:necks} gives at least five inscribed squares, and this curve has exactly five (counted in exact arithmetic). Below, the function $A$ of
+Theorem~\ref{t:function}: the centres of the squares lie over its critical points, three maxima (solid squares) and two minima (dashed
+squares).}\label{f:main}
+\end{figure}
+
+The bound comes from a description of all these squares.
+
+\begin{theorem}\label{t:function}
+Let $u$ and $v$ have Lipschitz constants $K$ and $L$ with $\lambda=(K+L)/2<1$. There is a $C^1$ function $A\colon\R\to\R$, given in~\eqref{e:defA},
+zero outside $(t_0,t_1)$ and positive inside, with the following properties.
+\begin{enumerate}
+\item[(a)] The map that sends a square to the abscissa of its centre is a bijection from the inscribed squares of $J$ whose lower side
+has both ends on $\graph u$ and whose opposite side has both ends on $\graph v$ onto the critical points of $A$ in $(t_0,t_1)$.
+If $K,L<1$, these are all inscribed squares of $J$.
+\item[(b)] For all $x\in(t_0,t_1)$,
+\[
+\frac{W(x)^2}{2(1+\lambda)}\ \le\ A(x)\ \le\ \frac{W(x)^2}{2(1-\lambda)} .
+\]
+\item[(c)] A square as in \textup{(a)} with centre over $x$ has side $c$ with
+\[
+\frac{W(x)}{1+\lambda}\ \le\ c\ \le\ \frac{W(x)}{1-\lambda}\qquad\text{and}\qquad
+\frac{1-\lambda}2\,c^2\ \le\ A(x)\ \le\ \frac{1+\lambda}2\,c^2 .
+\]
+\end{enumerate}
+\end{theorem}
+
+Here the \emph{lower side} of a square is $P_1P_2$ if its corners are $P_1P_2P_3P_4$ in counterclockwise order and the vector $P_2-P_1$ has a
+positive first coordinate and a slope of absolute value less than $1$. At an inscribed
+square, $A(x)$ is the signed area between the two graphs that is cut off by the two sides joining them, minus half the
+area of the square.
+
+Theorem~\ref{t:size} follows at once for $\lambda<1$: $A$ has a maximum, there is a square at it, and (b) and the last inequality in (c)
+bound its side from below. The function $A$ also counts squares, because between two high maxima it has a minimum.
+
+\begin{theorem}\label{t:necks}
+In the setting of Theorem~\textup{\ref{t:function}}, let $t_0<b_0<n_1<b_1<n_2<\dots<n_k<b_k<t_1$ be points with
+\[
+W(n_j)\ <\ \sqrt{\frac{1-\lambda}{1+\lambda}}\ \min\bigl(W(b_{j-1}),W(b_j)\bigr)\qquad(1\le j\le k).
+\]
+Then $J$ has at least $2k+1$ inscribed squares. Among them are $k+1$ different squares $Q_0,\dots,Q_k$ such that $Q_j$ has side at
+least $W(b_j)/(1+\lambda)$.
+\end{theorem}
+
+Some condition on the depth of the narrow places is needed, and the one above is right to first order as $\lambda\to0$: by
+Proposition~\ref{p:dip}, for $\lambda<\frac12$ the factor cannot be replaced by any number larger than $1/(1+\lambda)$.
+
+The third use is for rectangles. We consider rectangles such that both ends of one side lie on $\graph u$ and both ends of the opposite side lie on $\graph v$. These two sides
+are the \emph{sides along the graphs}, and the \emph{ratio} of the rectangle is the length of the other two sides divided by the length of these.
+
+\begin{theorem}\label{t:rect}
+Let $u$ and $v$ have Lipschitz constants $K$ and $L$, let $\lambda=(K+L)/2\le1$ and $\lambda\le\mu\le1/\lambda$. Then $J$ has such an
+inscribed rectangle of ratio $\mu$ whose sides along the graphs have length at least $W^*/(\mu+\lambda)$. For all
+$K,L\in(0,1)$ and $\lambda<\mu<1/\lambda$ there is a curve $J$ for which the sides along the graphs of every such rectangle have length exactly $W^*/(\mu+\lambda)$.
+\end{theorem}
+
+In Section~\ref{s:open} we look at two graphs that do not meet at the ends. Let both have Lipschitz constants less than $1$, and let $\eta$ be one for $u$.
+If $v-u$ grows at a rate larger than $2\eta^2$, then there is no inscribed square; if $\eta<\frac12$, then for every smaller positive rate, and for $2\eta^2$ itself, there may be one
+(Theorem~\ref{t:open}).
+
+\subsection*{The idea}
+
+Tao considers the squares $P_1P_2P_3P_4$ with $P_1,P_2$ on $\graph u$ and $P_4$ on $\graph v$. For Lipschitz constant less than $1$
+there is exactly one of them for every abscissa of $P_1$. When $P_1$ runs along $\graph u$, the free corner $P_3$ describes a simple curve. An
+integral that is conserved along families of squares shows that this curve and $\graph v$ enclose the total signed area zero, and by
+the Jordan curve theorem they meet. Rifford makes this argument quantitative.
+
+We only change the parameter. Fix the abscissa $x$ of the \emph{centre}, and do not ask that three corners lie on their graphs, but that all
+four miss them by the same amount, $P_1$ and $P_3$ in one vertical direction and $P_2$ and $P_4$ in the other
+(Figure~\ref{f:family}). The equations for this are again solved by a contraction, for every mean Lipschitz constant $\lambda<1$. Now
+Tao's conserved integral says that the common error is $A'(x)/4$ for a function $A$. So the squares are the critical points of $A$, and no
+topology is needed. The function $A(x)$ is moreover the value of a max--min problem, which gives the sharp
+bounds in Theorem~\ref{t:function}(b).
+
+\subsection*{What is known and what is new}
+
+\emph{Known.} Tao \cite[Theorem~1.2]{tao} proved the existence of a square for Lipschitz constants less than $1$. Rifford \cite[Theorem~1]{rifford} gave the first bound for its size, with the constant $0.018$, and stated $0.5$ as the probable value and as an
+upper bound for the best constant. Greene and Lobb \cite[Theorem~A, Corollaries~B and~C]{gl-graphs} proved that $J$ has an inscribed
+square if both Lipschitz constants are less than $1+\sqrt2$, and inscribed rectangles of every shape if they are $1$; their
+proof uses Floer homology, and they mention lower bounds for the size that depend on the area and the length of the curve, but none in terms of $W^*$. So the existence of a square is not new under our hypotheses. The conserved integral is due to Karasev \cite{karasev} and Tao
+\cite[Lemma~3.5]{tao}. For closed curves in a cylinder, El~Hassnaoui \cite{elhassnaoui}, Naseri Sadr \cite{naserisadr} and Valerio \cite{valerio} proved an inequality conjectured by Tao; in \cite{elhassnaoui} the squares are critical points of a function of many variables.
+
+\emph{New.} We have not found the following in the literature: the sharp constant $1/(1+\lambda)$ and so the value $1/2$ in Rifford's theorem, the description of the squares as the critical points of a function of one variable, curves for every $K,L\in(0,1)$ for which the bound is attained, the number of squares in
+terms of narrow places, and the size of the rectangles in Theorem~\ref{t:rect}. The estimate behind Theorem~\ref{t:open}(a) was used before in \cite{p-hull}; the examples in Theorem~\ref{t:open}(b) are new.
+
+\section{A rectangle for every centre}\label{s:family}
+
+Throughout Sections~\ref{s:family} to~\ref{s:proofs}, $u$ and $v$ have Lipschitz constants $K$ and $L$, $\lambda=(K+L)/2<1$, and $\mu$ is a number with
+\[
+\lambda<\mu<\frac1\lambda .
+\]
+Squares are the case $\mu=1$. (We have $\lambda>0$, because $u\ne v$ and $u(t_0)=v(t_0)$.) We extend $u$ and $v$ to $\R$ by their common values at $t_0$ and $t_1$. The extended functions have the same Lipschitz constants,
+and $W=v-u\ge0$ vanishes exactly outside $(t_0,t_1)$.
+
+For $x,y,a,b\in\R$ put
+\begin{equation}\label{e:pq}
+p=\frac{a-\mu b}2,\qquad q=\frac{a+\mu b}2
+\end{equation}
+and
+\begin{equation}\label{e:P}
+\begin{aligned}
+P_1&=\bigl(x-p,\ y-\tfrac{\mu a+b}2\bigr),&\qquad P_2&=\bigl(x+q,\ y-\tfrac{\mu a-b}2\bigr),\\
+P_4&=\bigl(x-q,\ y+\tfrac{\mu a-b}2\bigr),&\qquad P_3&=\bigl(x+p,\ y+\tfrac{\mu a+b}2\bigr).
+\end{aligned}
+\end{equation}
+Then $P_2-P_1=P_3-P_4=(a,b)$ and $P_4-P_1=P_3-P_2=\mu(-b,a)$. So for $(a,b)\ne0$ these are the corners of a rectangle in counterclockwise order, with
+centre $(x,y)$, two sides $P_1P_2$, $P_4P_3$ of length $c=\sqrt{a^2+b^2}$ and two sides of length $\mu c$. We want $P_1,P_2$ on
+$\graph u$ and $P_3,P_4$ on $\graph v$, and write
+\[
+u_1=u(x-p),\quad u_2=u(x+q),\quad v_3=v(x+p),\quad v_4=v(x-q)
+\]
+for the heights of the graphs at the four abscissas. Let
+\begin{equation}\label{e:Psi}
+\Psi(x;a,b)=\frac\mu2(b^2-a^2)+\int_{x-q}^{x+p}v\,dt-\int_{x-p}^{x+q}u\,dt .
+\end{equation}
+This is a $C^1$ function on $\R^3$, and by \eqref{e:pq}
+\begin{equation}\label{e:dPsi}
+\begin{aligned}
+\partial_a\Psi&=-\mu a+\tfrac12(v_3+v_4-u_1-u_2),\\
+\partial_b\Psi&=\mu\bigl(b-\tfrac12(v_3-v_4+u_2-u_1)\bigr),\\
+\partial_x\Psi&=v_3-v_4-u_2+u_1 .
+\end{aligned}
+\end{equation}
+
+\begin{lemma}\label{l:crit}
+Let $(a,b)\neq0$ and $x\in\R$. There is a $y$ such that the corners \eqref{e:P} satisfy $P_1,P_2\in\graph u$ and $P_3,P_4\in\graph v$ if and
+only if $(x;a,b)$ is a critical point of $\Psi$.
+\end{lemma}
+
+\begin{proof}
+If the corners are on the graphs, then \eqref{e:P} gives $v_3+v_4-u_1-u_2=2\mu a$ and $v_3-v_4=u_2-u_1=b$, so the three derivatives vanish. Conversely, if they vanish, then
+$v_3-v_4=u_2-u_1=b$ and $v_3+v_4-u_1-u_2=2\mu a$. With $y=\frac14(u_1+u_2+v_3+v_4)$ we get $v_3+v_4=2y+\mu a$ and $u_1+u_2=2y-\mu a$, and
+the four heights are those in \eqref{e:P}.
+\end{proof}
+
+\begin{lemma}\label{l:family}
+For fixed $x$ and $b$ the function $a\mapsto\Psi(x;a,b)$ is strictly concave, and for fixed $x$ and $a$ the function $b\mapsto\Psi(x;a,b)$ is strictly convex. For every
+$x$ there is exactly one pair $(a(x),b(x))$ with $\partial_a\Psi=\partial_b\Psi=0$ at $(x;a(x),b(x))$, and $a(x)$, $b(x)$ are continuous in $x$.
+\end{lemma}
+
+\begin{proof}
+Let $\delta>0$. If $a$ grows by $\delta$, then $p$ and $q$ grow by $\delta/2$, and $\frac12(v_3+v_4-u_1-u_2)$ changes by at most
+$\frac12(2L+2K)\frac\delta2=\lambda\delta$. So $\partial_a\Psi$ decreases by at least $(\mu-\lambda)\delta>0$. If $b$ grows by $\delta$, then $p$ and $q$ change by
+$\mu\delta/2$ in absolute value, and in the same way $\partial_b\Psi$ grows by at least $\mu(1-\lambda\mu)\delta>0$.
+
+By \eqref{e:dPsi}, the pairs in question are the fixed points of the map
+\[
+T_x(a,b)=\Bigl(\frac{v_3+v_4-u_1-u_2}{2\mu},\ \frac{v_3-v_4+u_2-u_1}2\Bigr).
+\]
+Use the norm $N(a,b)=\max(|a|,\mu|b|)$. For two pairs whose difference is $(\alpha,\beta)$, the values of $p$ and $q$ differ by $(\alpha-\mu\beta)/2$ and
+$(\alpha+\mu\beta)/2$, and the absolute values of these two numbers have the sum $N(\alpha,\beta)$. So each of the sums in $T_x$ changes by at most $(K+L)N(\alpha,\beta)$, and
+\[
+N\bigl(T_x(a,b)-T_x(a',b')\bigr)\le\max\Bigl(\frac\lambda\mu,\lambda\mu\Bigr)\,N(a-a',b-b').
+\]
+The factor is less than $1$, so $T_x$ has exactly one fixed point. As $T_x(a,b)$ is Lipschitz in $x$ with a constant that does not depend on $(a,b)$, the fixed point is a Lipschitz
+function of $x$.
+\end{proof}
+
+So for every $x$ there is one member of our family with centre over $x$. It is in general not inscribed. With $y=\frac14(u_1+u_2+v_3+v_4)$ and $\zeta=\frac14\partial_x\Psi$, the first two
+equations in \eqref{e:dPsi} say that
+\begin{equation}\label{e:error}
+\begin{aligned}
+u_1&=y-\tfrac{\mu a+b}2+\zeta,&\qquad u_2&=y-\tfrac{\mu a-b}2-\zeta,\\
+v_4&=y+\tfrac{\mu a-b}2-\zeta,&\qquad v_3&=y+\tfrac{\mu a+b}2+\zeta;
+\end{aligned}
+\end{equation}
+the graphs run at height $\zeta$ above $P_1$ and $P_3$ and at height $\zeta$ below $P_2$ and $P_4$ (Figure~\ref{f:family}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.92]
+\begin{scope}
+\clip (10,-3) rectangle (18,3.3);
+\draw[curve] (0,0)--(4,2.2)--(7,0.8)--(11,3)--(13,2.8)--(16.5,1)--(19.5,2.4)--(24,0.2);
+\draw[curve] (0,0)--(3.5,-1.8)--(7.5,-0.5)--(12,-2.6)--(16,-0.4)--(20,-1.6)--(24,0.2);
+\end{scope}
+\draw[sq] (12.2121,-1.6199)--(15.8762,-1.3315)--(15.5879,2.3325)--(11.9238,2.0442)--cycle;
+\draw[famC,line width=1pt,<->] (12.2121,-1.6199)--(12.2121,-2.4833) node[midway,right,black]{$|\zeta|$};
+\draw[famC,line width=1pt,<->] (15.8762,-1.3315)--(15.8762,-0.4681) node[midway,right,black]{$|\zeta|$};
+\draw[famC,line width=1pt,<->] (15.5879,2.3325)--(15.5879,1.4691) node[midway,right,black]{$|\zeta|$};
+\draw[famC,line width=1pt,<->] (11.9238,2.0442)--(11.9238,2.9076) node[midway,right,black]{$|\zeta|$};
+\foreach \x/\y in {12.2121/-1.6199,15.8762/-1.3315,15.5879/2.3325,11.9238/2.0442} \fill[sqC] (\x,\y) circle (1.5pt);
+\node[left] at (12.15,-1.55) {$P_1$};\node[below right] at (15.85,-1.3) {$P_2$};
+\node[above right] at (15.55,2.3) {$P_3$};\node[left] at (11.88,2.0) {$P_4$};
+\draw[aux] (13.9,0.3563)--(13.9,-3) node[below,black]{$x$};
+\fill (13.9,0.3563) circle (1.3pt);
+\node[left] at (10,2.45) {$\graph v$};\node[left] at (10,-1.667) {$\graph u$};
+\end{tikzpicture}
+\caption{A part of the curve of Figure~\ref{f:main} and the square of the family with centre over $x=13.9$. The four vertical distances to the graphs are equal, here with
+$\zeta<0$: the graphs run below $P_1$ and $P_3$ and above $P_2$ and $P_4$. The function $A$ decreases at $x$.}\label{f:family}
+\end{figure}
+
+Now we define
+\begin{equation}\label{e:defA}
+A(x)=\Psi\bigl(x;a(x),b(x)\bigr).
+\end{equation}
+
+\begin{lemma}\label{l:A}
+\begin{enumerate}
+\item[(a)] For all $x,a,b$ we have $\Psi(x;a,b(x))\le A(x)\le\Psi(x;a(x),b)$. In particular
+\[
+A(x)=\max_a\min_b\Psi(x;a,b)=\min_b\max_a\Psi(x;a,b).
+\]
+\item[(b)] $A$ is a $C^1$ function, and $A'(x)=\partial_x\Psi(x;a(x),b(x))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) At $(x;a(x),b(x))$ the concave function $a\mapsto\Psi(x;a,b(x))$ has a critical point, hence its maximum, and the convex function
+$b\mapsto\Psi(x;a(x),b)$ its minimum. So $\min_b\Psi(x;a,b)\le\Psi(x;a,b(x))\le A(x)$ for every $a$, with equality for $a=a(x)$, and similarly for the other formula.
+
+(b) Let $x'\ne x$. By (a), $A(x')\le\Psi(x';a(x'),b(x))$ and $A(x)\ge\Psi(x;a(x'),b(x))$, so
+\[
+A(x')-A(x)\le\Psi(x';a(x'),b(x))-\Psi(x;a(x'),b(x)).
+\]
+Exchanging $x$ and $x'$ gives $A(x')-A(x)\ge\Psi(x';a(x),b(x'))-\Psi(x;a(x),b(x'))$. By the mean value theorem both bounds have the form $(x'-x)\,\partial_x\Psi$ at a point that tends to
+$(x;a(x),b(x))$ as $x'\to x$. So $A'(x)$ exists and has the stated value, which is continuous in $x$.
+\end{proof}
+
+\begin{remark}\label{r:tao}
+Formula (b) is Tao's conserved integral \cite[Lemma~3.5]{tao} for this family. For $\mu=1$ his lemma says that along every family of squares the form
+$y_1dx_1-y_2dx_2+y_3dx_3-y_4dx_4$ of the corners $(x_i,y_i)$ is $d\,\frac{a^2-b^2}2$. By \eqref{e:error}, the heights $y_i$ of the corners differ from those of the graphs by $\pm\zeta$ with alternating
+signs, so the left side is $u_1dx_1-u_2dx_2+v_3dx_3-v_4dx_4-\zeta\,(dx_1+dx_2+dx_3+dx_4)$, and the last bracket is $4\,dx$.
+\end{remark}
+
+\section{The size of the function \texorpdfstring{$A$}{A}}\label{s:size}
+
+\begin{lemma}\label{l:W}
+For $x\notin(t_0,t_1)$ we have $a(x)=b(x)=A(x)=0$. For $x\in(t_0,t_1)$ we have $a(x)>0$ and
+\[
+\frac{W(x)^2}{2(\mu+\lambda)}\ \le\ A(x)\ \le\ \frac{W(x)^2}{2(\mu-\lambda)} .
+\]
+\end{lemma}
+
+\begin{proof}
+If $x\notin(t_0,t_1)$, then $u(x)=v(x)$, so $(0,0)$ is a fixed point of $T_x$, and $A(x)=\Psi(x;0,0)=0$. Let $x\in(t_0,t_1)$ and $w=W(x)>0$.
+
+\emph{The lower bound.} Let $a\ge0$ and $b\in\R$. The intervals $[x-q,x+p]$ and $[x-p,x+q]$ have length $p+q=a\ge0$. On them $v(t)\ge v(x)-L|t-x|$ and
+$u(t)\le u(x)+K|t-x|$. As $\int_{x-q}^{x+p}|t-x|\,dt=\int_{x-p}^{x+q}|t-x|\,dt=\frac12(p|p|+q|q|)$,
+\[
+\Psi(x;a,b)\ \ge\ \frac\mu2(b^2-a^2)+aw-\lambda\,(p|p|+q|q|).
+\]
+We claim that
+\begin{equation}\label{e:claim}
+\frac\mu2b^2-\lambda\,(p|p|+q|q|)\ \ge\ -\frac\lambda2a^2 .
+\end{equation}
+If $\mu|b|\le a$, then $p,q\ge0$, $p^2+q^2=\frac12(a^2+\mu^2b^2)$, and the difference of the two sides is $\frac\mu2(1-\lambda\mu)b^2\ge0$. If $\mu|b|>a$, then $p$ and $q$ have different signs (or one of them is $0$) and
+$p|p|+q|q|=|q^2-p^2|=\mu|b|a$. Put $s=\mu|b|$; since $\mu b^2=s^2/\mu\ge\lambda s^2$, the difference of the two sides is at least $\frac\lambda2(s^2-2sa+a^2)\ge0$. This proves
+\eqref{e:claim}, so
+\begin{equation}\label{e:minb}
+\min_b\Psi(x;a,b)\ \ge\ aw-\frac{\mu+\lambda}2a^2\qquad(a\ge0).
+\end{equation}
+With $a=w/(\mu+\lambda)$ and Lemma~\ref{l:A}(a) we get the lower bound.
+
+\emph{The upper bound.} By Lemma~\ref{l:A}(a), $A(x)\le\max_a\Psi(x;a,0)$. For $b=0$ we have $p=q=a/2$, both integrals in \eqref{e:Psi} go over the interval with the ends $x\pm a/2$, and
+\[
+\Psi(x;a,0)=-\frac\mu2a^2+\int_{x-a/2}^{x+a/2}W\,dt .
+\]
+For $a\le0$ this is at most $0$, because $W\ge0$. For $a>0$ we use $W(t)\le w+2\lambda|t-x|$ and get at most $aw-\frac{\mu-\lambda}2a^2\le w^2/(2(\mu-\lambda))$.
+
+\emph{The sign of $a(x)$.} If $a(x)\le0$, then $A(x)\le\Psi(x;a(x),0)\le0$ by Lemma~\ref{l:A}(a) and the last step, against the lower bound.
+\end{proof}
+
+\begin{lemma}\label{l:chord}
+Let $f$ have Lipschitz constant $M>0$ on an interval $[s,s+a]$, and let $\beta=f(s+a)-f(s)$. Then
+\[
+\Bigl|\int_s^{s+a}f\,dt-\frac a2\bigl(f(s)+f(s+a)\bigr)\Bigr|\ \le\ \frac{M^2a^2-\beta^2}{4M}.
+\]
+\end{lemma}
+
+\begin{proof}
+On $[s,s+a]$, $f$ is at most the function $\min\bigl(f(s)+M(t-s),\,f(s+a)+M(s+a-t)\bigr)$. The two lines meet over $t=s+h$ with $h=(Ma+\beta)/(2M)$, at height $h(M-\beta/a)$ above the chord from
+$(s,f(s))$ to $(s+a,f(s+a))$. The triangle over the chord has area $\frac12\,a\,h\,(M-\beta/a)=\frac12h(Ma-\beta)$, which is the right side. For the other sign replace $f$ by $-f$.
+\end{proof}
+
+\begin{lemma}\label{l:c}
+Let $x\in(t_0,t_1)$ be a critical point of $A$, let $a=a(x)$, $b=b(x)$, and let $c=\sqrt{a^2+b^2}$. Then $|b|\le\min(K,L)\,a$ and
+\[
+\frac{\mu-\lambda}2\,c^2\ \le\ A(x)\ \le\ \frac{\mu+\lambda}2\,a^2\ \le\ \frac{\mu+\lambda}2\,c^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l:crit} there is a rectangle with corners $P_1,P_2\in\graph u$ and $P_3,P_4\in\graph v$, and $b=u_2-u_1=v_3-v_4$ is the difference of two values of $u$, and of $v$, at distance $a>0$. This gives
+the first claim.
+
+Suppose first that $K,L>0$. Lemma~\ref{l:chord} for $v$ on $[x-q,x+p]$ and for $u$ on $[x-p,x+q]$, together with $v_3+v_4-u_1-u_2=2\mu a$, gives
+\[
+A(x)=\frac\mu2(b^2-a^2)+\mu a^2+e=\frac\mu2(a^2+b^2)+e,\qquad |e|\le\frac{L^2a^2-b^2}{4L}+\frac{K^2a^2-b^2}{4K}\le\frac\lambda2a^2-\frac{b^2}{2\lambda},
+\]
+where the last step uses $\frac1K+\frac1L\ge\frac4{K+L}=\frac2\lambda$. As $\mu<1/\lambda$, this gives $A(x)\le\frac{\mu+\lambda}2a^2-\frac12\bigl(\frac1\lambda-\mu\bigr)b^2\le\frac{\mu+\lambda}2a^2$ and
+$A(x)\ge\frac{\mu-\lambda}2a^2+\frac12\bigl(\mu+\frac1\lambda\bigr)b^2\ge\frac{\mu-\lambda}2(a^2+b^2)$.
+
+If $K=0$ or $L=0$, then $b=0$. The function with constant $0$ is constant, so its integral has no error, and the bound $|e|\le\frac\lambda2a^2$ and the conclusion hold as well.
+\end{proof}
+
+At an inscribed rectangle, $A(x)$ has a geometric meaning. The signed area enclosed by the arc of $\graph u$ from $P_1$ to $P_2$, the segment $P_2P_3$, the arc of $\graph v$ from $P_3$ to $P_4$ and the segment
+$P_4P_1$ is $\int_{x-q}^{x+p}v-\int_{x-p}^{x+q}u+\mu b^2$, because the two segments contribute $\frac{\mu b}2(u_2+v_3-u_1-v_4)=\mu b^2$. So $A(x)$ is this area minus $\frac\mu2(a^2+b^2)$, half the area of the rectangle.
+
+\begin{lemma}\label{l:onJ}
+Let $x\in(t_0,t_1)$ be a critical point of $A$. Then the four corners of the rectangle of Lemma~\textup{\ref{l:crit}} with $a=a(x)$, $b=b(x)$ lie over $[t_0,t_1]$, hence on $J$.
+\end{lemma}
+
+\begin{proof}
+We have to exclude corners over the parts of $\R$ where we extended $u$ and $v$ by constants. Let $x_i$ be the abscissa of $P_i$. Then $x_4=x_1-\mu b$ and
+$v_4-u_1=\mu a>0$. We also have $KL\le\lambda^2<1$.
+Suppose that $x_1<t_0$ or $x_4<t_0$. If both hold, then $u_1=u(t_0)=v(t_0)=v_4$, a contradiction. If only $x_4<t_0$, then $b>0$ and
+\[
+\mu a=v(t_0)-u(x_1)=u(t_0)-u(x_1)\le K(x_1-t_0)\le K\mu b\le K\mu La<\mu a .
+\]
+If only $x_1<t_0$, then $b<0$ and $\mu a=v(x_4)-v(t_0)\le L(x_4-t_0)\le L\mu|b|\le L\mu Ka<\mu a$. Both are contradictions. The same argument, reflected in a vertical line, applies to $x_2$, $x_3$ and $t_1$. Finally,
+$x_1<x_2$ and $x_4<x_3$, so all four abscissas lie in $[t_0,t_1]$.
+\end{proof}
+
+\section{Proof of the main results}\label{s:proofs}
+
+\begin{lemma}\label{l:two}
+Let $u\le v$ be functions with Lipschitz constants less than $1$ on an interval. Then every square with its four corners on $\graph u\cup\graph v$ has a lower side with both ends on $\graph u$, the opposite side has both ends on $\graph v$,
+and no corner lies on both graphs.
+\end{lemma}
+
+\begin{proof}
+A segment that joins two points of the same graph has a slope of absolute value less than $1$. Two perpendicular segments cannot both have such a slope. Among three corners of a square there are two perpendicular sides, so each graph contains
+at most two corners. Hence each contains exactly two, and none lies on both. If the two corners on $\graph u$ were opposite, then so would be those on $\graph v$, and the two diagonals would be perpendicular segments of slopes less than $1$. So the corners on $\graph u$ are
+the ends of a side. Call them $P$ and $P+(a,b)$ with $a>0$; then $|b|<a$. The other two corners are $P+(-b,a)$, $P+(a-b,a+b)$ or $P+(b,-a)$, $P+(a+b,b-a)$. In the second case put $P=(s,u(s))$. The corner $P+(b,-a)$ on $\graph v$ would give
+$u(s)-a=v(s+b)\ge u(s+b)\ge u(s)-|b|$, a contradiction. So we are in the first case, which is the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:function}}]
+Take $\mu=1$ in Sections~\ref{s:family} and~\ref{s:size}, and let $A$ be the function \eqref{e:defA}. It is $C^1$ by Lemma~\ref{l:A}, and Lemma~\ref{l:W} gives (b) and the values outside and the sign inside $(t_0,t_1)$.
+
+(a) Let $x\in(t_0,t_1)$ be a critical point of $A$. Then $(x;a(x),b(x))$ is a critical point of $\Psi$ by Lemma~\ref{l:A}(b), and $a(x)>0$. Lemmas~\ref{l:crit} and~\ref{l:onJ} give an inscribed square with $P_1,P_2\in\graph u$, $P_3,P_4\in\graph v$ and centre over $x$.
+Its lower side is $P_1P_2$, because $|b(x)|\le\min(K,L)\,a(x)\le\lambda a(x)<a(x)$ by Lemma~\ref{l:c}. Conversely, let an inscribed square have its lower side on $\graph u$ and the opposite side on $\graph v$ in the sense of (a), and let $x$ be the abscissa of its centre and $(a,b)$ the vector of its lower side.
+Its corners have the form \eqref{e:P}. By Lemma~\ref{l:crit}, $(x;a,b)$ is a critical point of $\Psi$. By Lemma~\ref{l:family} this means $(a,b)=(a(x),b(x))$, so the square is determined by $x$, and $A'(x)=0$. As $(a,b)\ne0$, we have $x\in(t_0,t_1)$ by Lemma~\ref{l:W}.
+The last statement of (a) is Lemma~\ref{l:two}.
+
+(c) The estimates for $A(x)$ are in Lemma~\ref{l:c}. With (b) they give $c^2\ge\frac{2A(x)}{1+\lambda}\ge\frac{W(x)^2}{(1+\lambda)^2}$ and $c^2\le\frac{2A(x)}{1-\lambda}\le\frac{W(x)^2}{(1-\lambda)^2}$.
+\end{proof}
+
+\begin{proof}[Proof of the bounds in Theorems~\textup{\ref{t:size}} and~\textup{\ref{t:rect}}]
+Theorem~\ref{t:size} is the case $\mu=1$ of Theorem~\ref{t:rect}. First let $\lambda<\mu<1/\lambda$; then $\lambda<1$. The continuous function $A$ is zero outside $(t_0,t_1)$ and positive inside, so it has a maximum at some $x_0\in(t_0,t_1)$, and
+$A'(x_0)=0$. As before, Lemmas~\ref{l:A}(b), \ref{l:crit}, \ref{l:W} and~\ref{l:onJ} give an inscribed rectangle of ratio $\mu$ with two sides of length $c$ along the graphs. Let $W(x^*)=W^*$. By Lemmas~\ref{l:c} and~\ref{l:W},
+\begin{equation}\label{e:main}
+\frac{\mu+\lambda}2\,c^2\ \ge\ A(x_0)\ \ge\ A(x^*)\ \ge\ \frac{(W^*)^2}{2(\mu+\lambda)},\qquad\text{so}\qquad c\ge\frac{W^*}{\mu+\lambda}.
+\end{equation}
+
+Now let $\lambda\le\mu\le1/\lambda$ and $\lambda\le1$. For $0<\eps<1$ the functions $(1-\eps)u$ and $(1-\eps)v$ have Lipschitz constants with the mean $\lambda_\eps=(1-\eps)\lambda$, and $\lambda_\eps<\mu<1/\lambda_\eps$. So their curve $J_\eps$ has an inscribed
+rectangle of ratio $\mu$ with two corners on each graph, whose sides along the graphs have length $c_\eps\ge(1-\eps)W^*/(\mu+(1-\eps)\lambda)$. All $J_\eps$ lie in one compact set. For a sequence $\eps\to0$ the corners converge, to points of the two graphs. The limit is a rectangle of ratio $\mu$
+with sides along the graphs of length at least $W^*/(\mu+\lambda)>0$, so its corners are four different points of $J$.
+\end{proof}
+
+\begin{proof}[Proof that the bounds are sharp]
+Let $K,L\in(0,1)$, let $\lambda<\mu<1/\lambda$ and $w>0$. We take a \emph{kite}: on the interval $|x|\le w/(K+L)$ let
+\[
+u(x)=K|x|,\qquad v(x)=w-L|x| .
+\]
+Here $W^*=W(0)=w$. We show that $x=0$ is the only critical point of $A$ in the open interval, and that the sides along the graphs there have length $w/(\mu+\lambda)$. Every rectangle as in Theorem~\ref{t:rect} comes from a critical point:
+its corners have the form \eqref{e:P} with $a>0$, and $P_1,P_2\in\graph u$. Indeed, otherwise $P_1,P_2\in\graph v$ and $P_3,P_4\in\graph u$, and we would have $\mu a=u(x-q)-v(x-p)\le v(x-q)-v(x-p)\le L\mu|b|\le L\mu Ka<\mu a$. So the kite proves the second part of Theorem~\ref{t:rect}. For $\mu=1$, with Lemma~\ref{l:two}, it proves the
+second part of Theorem~\ref{t:size}.
+
+Let $x>0$ be a critical point, $a=a(x)>0$ and $b=b(x)$. By Lemma~\ref{l:c}, $\mu|b|\le\mu\lambda a<a$, so $p,q>0$. The corners lie on the graphs, so $b=u(x+q)-u(x-p)=v(x+p)-v(x-q)$, that is
+\[
+\frac bK=x+q-|x-p|,\qquad \frac bL=|x-q|-(x+p).
+\]
+Recall $q-p=\mu b$ and $p+q=a$. We also use
+\begin{equation}\label{e:harm}
+\frac1K+\frac1L\ \ge\ \frac2\lambda\ >\ 2\mu .
+\end{equation}
+\emph{If $b>0$,} then $x<q$, since otherwise the second equation would be $b/L=-a$. So $b/L=\mu b-2x$. The first equation gives $b/K\le x+q-(p-x)=2x+\mu b$. The sum is $\frac bK+\frac bL\le2\mu b$, against \eqref{e:harm}.
+\emph{If $b<0$,} then $x<p$, since otherwise the first equation would be $b/K=a$. So $b/K=2x+\mu b$, and the second equation gives $b/L\ge(q-x)-(x+p)=\mu b-2x$. The sum is $\frac bK+\frac bL\ge2\mu b$, against \eqref{e:harm}, because $b<0$.
+\emph{If $b=0$,} then $p=q=a/2$ and the second equation says $|x-q|=x+q$, which is false for $x,q>0$.
+
+So there is no critical point with $x>0$, and by symmetry none with $x<0$. At $x=0$ the reflection in the vertical axis carries the member $(0;a(0),b(0))$ of the family to $(0;a(0),-b(0))$, so $b(0)=0$ by uniqueness and $A'(0)=0$. Then $p=q=a/2$ and
+$\mu a=v(a/2)-u(a/2)=w-\lambda a$, that is $a=w/(\mu+\lambda)$.
+\end{proof}
+
+\begin{remark}
+The estimates of Theorem~\ref{t:function}(b) and (c) are sharp too. For the kite with $\mu=1$ and $x=0$, all lower bounds for $c$ and $A$ in terms of $W(x)$ are equalities. If $u(t)=-K|t-x|$ and $v(t)=w+L|t-x|$ for $|t-x|\le\frac w{2(1-\lambda)}$, then $b(x)=0$ and $a(x)=w/(1-\lambda)$, and the
+upper bounds in terms of $W(x)$ are equalities.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.86]
+\begin{scope}
+\draw[curve] (-3.3333,1.3333)--(0,0)--(3.3333,1.3333)--(0,4)--cycle;
+\draw[sq] (-1.25,0.5)--(1.25,0.5)--(1.25,3)--(-1.25,3)--cycle;
+\foreach \x/\y in {-1.25/0.5,1.25/0.5,1.25/3,-1.25/3} \fill[sqC] (\x,\y) circle (1.5pt);
+\draw[gray,line width=0.5pt,<->] (0,0.08)--(0,3.92) node[midway,right,black]{$W^*$};
+\node at (0,-0.95) {(a)};
+\end{scope}
+\begin{scope}[shift={(4.6,0)},scale=0.66]
+\draw[curve] (0,0)--(3,2.7)--(3.9,1.89)--(7.8,5.4)--(13.8,0)--cycle;
+\draw[sq] (5.9379,0)--(9.6621,0)--(9.6621,3.7241)--(5.9379,3.7241)--cycle;
+\foreach \x/\y in {5.9379/0,9.6621/0,9.6621/3.7241,5.9379/3.7241} \fill[sqC] (\x,\y) circle (1.5pt);
+\draw[aux] (3,2.7)--(3,0) node[below,black,text height=1.5ex,text depth=0.4ex]{$b_0$};
+\draw[aux] (3.9,1.89)--(3.9,0) node[below,black,text height=1.5ex,text depth=0.4ex]{$n_1$};
+\draw[aux] (7.8,5.4)--(7.8,0) node[below,black,text height=1.5ex,text depth=0.4ex]{$b_1$};
+\node at (6.9,-1.44) {(b)};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) A kite and its only inscribed square, of side exactly $W^*/(1+\lambda)$. (b) The curve of Proposition~\ref{p:dip} for $L=9/10$ and $\theta=7/10$, up to scale: the distance of the graphs goes up, down and up again, and there is only one inscribed square.}\label{f:kite}
+\end{figure}
+
+\section{Narrow places}\label{s:necks}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t:necks}}]
+By Theorem~\ref{t:function}(b) and the hypothesis, for $i\in\{j-1,j\}$,
+\[
+A(n_j)\ \le\ \frac{W(n_j)^2}{2(1-\lambda)}\ <\ \frac{W(b_i)^2}{2(1+\lambda)}\ \le\ A(b_i).
+\]
+So for $1\le j\le k$ the function $A$ has its minimum over $[b_{j-1},b_j]$ at an interior point $m_j$, and $A(m_j)\le A(n_j)$. Put $m_0=t_0$ and $m_{k+1}=t_1$. For $0\le j\le k$ the point $b_j$ lies between $m_j$ and $m_{j+1}$, and $A(b_j)$ is larger than $A(m_j)$ and
+$A(m_{j+1})$. So $A$ has its maximum over $[m_j,m_{j+1}]$ at an interior point $M_j$. The $2k+1$ points
+\[
+M_0<m_1<M_1<m_2<\dots<m_k<M_k
+\]
+are different critical points of $A$ in $(t_0,t_1)$, and by Theorem~\ref{t:function}(a) they belong to different inscribed squares. For the square at $M_j$, Theorem~\ref{t:function}(c) and (b) give $\frac{1+\lambda}2c^2\ge A(M_j)\ge A(b_j)\ge\frac{W(b_j)^2}{2(1+\lambda)}$.
+\end{proof}
+
+If the distance $W$ goes down only a little and then up again, there need not be a square between.
+
+\begin{proposition}\label{p:dip}
+Let $0<L<1$ and $\frac2{2+L}<\theta<1$. There is a curve $J$ as in Theorem~\textup{\ref{t:function}}, with $u=0$ and with $v$ of Lipschitz constant $L$, and there are points $b_0<n_1<b_1$ with $W(n_1)=\theta W(b_0)$ and $W(b_1)=2W(b_0)$, such that
+$J$ has exactly one inscribed square.
+\end{proposition}
+
+Here $\lambda=L/2$ and $\frac2{2+L}=\frac1{1+\lambda}$. So for $\lambda<1/2$ the factor $\sqrt{(1-\lambda)/(1+\lambda)}$ in Theorem~\ref{t:necks} cannot be replaced by a number larger than $1/(1+\lambda)$. Both numbers are $1-\lambda+O(\lambda^2)$.
+
+\begin{proof}
+Let $u=0$, and let $v$ be the continuous function on $[0,T]$ with $v(0)=v(T)=0$ and $v(b_0)=1$, $v(n_1)=\theta$, $v(b_1)=2$ that is affine with slope $\pm L$ between these points (Figure~\ref{f:kite}(b)). So
+\[
+b_0=\frac1L,\qquad n_1=\frac{2-\theta}L,\qquad b_1=\frac{4-2\theta}L,\qquad T=\frac{6-2\theta}L>\frac4L .
+\]
+By Lemma~\ref{l:two} the lower side of an inscribed square lies on the axis $u=0$. So the squares correspond to the zeros of
+\[
+D(z)=v(\ell(z))-v(z),\qquad \ell(z)=z+v(z),\qquad 0<z<T .
+\]
+The function $\ell$ is strictly increasing because $L<1$, and $\ell(T)=T$.
+
+\emph{$0<z<\theta/L$.} Here $v(z)=Lz<\theta$, and $v>v(z)$ on $(z,T-z)$. As $\ell(z)=z+Lz$ and $2z+Lz<\frac{2\theta}L+\theta<\frac3L<T$, we have $D(z)>0$.
+
+\emph{$\theta/L\le z\le n_1$.} We have $\ell(z)\ge\ell(\theta/L)=\frac\theta L+\theta>n_1$, because $\theta L>2-2\theta$, and $\ell(z)\le\ell(n_1)=n_1+\theta<\frac2L<T-\frac1L$. If $\ell(z)>n_1+\frac{1-\theta}L$, then $v(\ell(z))>1\ge v(z)$.
+Otherwise $v(\ell(z))=\theta+L(\ell(z)-n_1)$. For $z\le b_0$ we have $\ell(z)-n_1>\ell(z)-\ell(\theta/L)=(1+L)(z-\frac\theta L)$ and get $v(\ell(z))>\theta+L(z-\frac\theta L)=v(z)$. For $z\ge b_0$ we have $\ell(z)\ge b_0+1$ and get
+$v(\ell(z))\ge\theta+L-(1-\theta)>1\ge v(z)$, because $\theta>\frac2{2+L}>\frac{2-L}2$. So $D(z)>0$.
+
+\emph{$n_1<z<T$.} As $\ell(n_1)<n_1+1<b_1$, there is a $z_1\in(n_1,b_1)$ with $\ell(z_1)=b_1$. For $z\le z_1$ both $z$ and $\ell(z)>z$ lie in $[n_1,b_1]$, where $v$ increases, so $D(z)>0$. On $[z_1,b_1]$ the function $D$ is affine with slope $-L(1+L)-L<0$, and $D(b_1)=v(\ell(b_1))-2<0$, so it has exactly one zero.
+For $z>b_1$ we have $D(z)<0$, because $v$ decreases there.
+\end{proof}
+
+\begin{remark}[Periodic graphs]\label{r:periodic}
+Let $u<v$ be functions on $\R$ with a common period and with $\lambda<1$. Sections~\ref{s:family} and~\ref{s:size} apply without extension, and $A$ is a positive periodic $C^1$ function. It has a maximum and a minimum in every period. So $\graph u\cup\graph v$ has at least two inscribed squares
+that are not translates of each other by a multiple of the period, one of side at least $\max W/(1+\lambda)$ and all others of the kind in Theorem~\ref{t:function}(a) of side at least $\min W/(1+\lambda)$. This is a case of the periodic square peg problem of Tao \cite[Conjecture~4.1]{tao}, which Hugelmeyer solved in general \cite[Theorem~1]{hugelmeyer-periodic}; what we add is the size.
+\end{remark}
+
+\section{Two graphs that open}\label{s:open}
+
+We now drop the condition that the two graphs meet at both ends. If $u$ is constant and $v$ is strictly increasing with Lipschitz constant less than $1$, there is no square between them, because its upper side would join two points of $\graph v$ of the same height. The next theorem says how fast $v-u$ must
+grow to exclude squares if $u$ is not constant (Figure~\ref{f:open}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1]
+\begin{scope}
+\draw[curve] (-2,0.8)--(0,0)--(3,1.2) node[right]{$u$};
+\draw[curve] (-2,1.128)--(0,0.968)--(3,3.128) node[right]{$v$};
+\draw[sq] (0,0)--(1,0.4)--(0.6,1.4)--(-0.4,1)--cycle;
+\foreach \x/\y in {0/0,1/0.4,0.6/1.4,-0.4/1} \fill[sqC] (\x,\y) circle (1.3pt);
+\node at (0.5,-0.55) {(a)};
+\end{scope}
+\begin{scope}[shift={(6.3,0.1)}]
+\draw[curve] (-2,0)--(-1.5,0.2)--(-1,0)--(-0.6,0.1)--(0,-0.1)--(0.5,0.1)--(1,0)--(2,0.4)--(3,0) node[right]{$u$};
+\draw[curve] (-2,0.168)--(-1.5,0.568)--(-1,0.568)--(-0.6,0.828)--(0,0.868)--(0.5,1.268)--(1,1.368)--(2,2.168)--(3,2.168) node[right]{$v$};
+\node at (0.5,-0.65) {(b)};
+\end{scope}
+\end{tikzpicture}
+\caption{Theorem~\ref{t:open} for $\eta=2/5$. (a) The distance of the graphs grows at the rate $s=2\eta^2=8/25$, and there is a square. (b) It grows at the rate $2/5>2\eta^2$, and there is none.}\label{f:open}
+\end{figure}
+
+\begin{theorem}\label{t:open}
+\begin{enumerate}
+\item[(a)] Let $u\le v$ be functions with Lipschitz constants less than $1$ on an interval, let $\eta$ be a Lipschitz constant of $u$, and suppose that $W=v-u$ satisfies $W(t')-W(t)\ge s\,(t'-t)$ for all $t<t'$, with a number
+\[
+s>2\eta^2 .
+\]
+Then $\graph u\cup\graph v$ contains no four corners of a square.
+\item[(b)] For every $\eta\in(0,\frac12)$ and every $s\in(0,2\eta^2]$ there are functions $u<v$ on an interval as in \textup{(a)}, except that $W$ is affine with this slope $s$, whose graphs contain the four corners of a square.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Suppose there is a square. By Lemma~\ref{l:two} its corners are $P_1=(x_1,u(x_1))$, $P_2=P_1+(a,b)$ on $\graph u$ and $P_4=P_1+(-b,a)$, $P_3=P_2+(-b,a)$ on $\graph v$, with $a>0$. Let $x_i$ be the abscissa of $P_i$. Then $x_3-x_4=a$, $v(x_3)-v(x_4)=b=u(x_2)-u(x_1)$, and
+\[
+sa\ \le\ W(x_3)-W(x_4)=\bigl(u(x_2)-u(x_3)\bigr)-\bigl(u(x_1)-u(x_4)\bigr)\ \le\ 2\eta|b|\ \le\ 2\eta^2a,
+\]
+because $|x_2-x_3|=|x_1-x_4|=|b|$ and $|b|=|u(x_2)-u(x_1)|\le\eta a$. This contradicts $s>2\eta^2$.
+
+(b) Let $\kappa=\frac s\eta-\eta\in(-\eta,\eta]$ and
+\[
+u(t)=\begin{cases}\eta t,&t\ge0,\\-\kappa t,&t\le0,\end{cases}\qquad v(t)=u(t)+1-\kappa\eta+s(t+\eta).
+\]
+Then $u$ has Lipschitz constant $\eta$, and $v$ has the slopes $\eta+s\le\eta+2\eta^2<1$ and $s-\kappa\in[-\eta,\eta]$. The points $(0,0)$, $(1,\eta)$, $(1-\eta,1+\eta)$, $(-\eta,1)$ are the corners of a square. The first two lie on $\graph u$. The last two lie on $\graph v$:
+$v(-\eta)=\kappa\eta+1-\kappa\eta=1$ and $v(1-\eta)=\eta(1-\eta)+1-\kappa\eta+s=1+\eta$, because $\kappa\eta=s-\eta^2$. On an interval that contains $[-\eta,1]$ and on which $1-\kappa\eta+s(t+\eta)>0$ we have $u<v$.
+\end{proof}
+
+
+The number $\eta$ enters by its square. The reason is the middle term of the estimate in (a): it is a second difference of $u$ with the steps $a$ and $b$, and $|b|$ itself is at most $\eta a$. The same estimate is a step in
+our study of curves near a point where one of two arcs is a Lipschitz graph \cite[Section~4]{p-hull}; there the second arc need not be a graph.
+
+\section{What is not known}\label{s:questions}
+
+Theorem~\ref{t:size} ends at $\lambda=1$, because for $\lambda\ge1$ the map $T_x$ need not be a contraction and there may be several squares of the family with the same centre abscissa. Existence is known beyond: up to the Lipschitz constant $1+\sqrt2$ for both functions \cite[Corollary~B]{gl-graphs}.
+
+\begin{question}
+Let $u$ and $v$ have Lipschitz constant $L$ with $1<L<1+\sqrt2$. Is there an inscribed square of side at least $W^*/(1+L)$?
+\end{question}
+
+The rhombus $u(x)=L|x|$, $v(x)=w-L|x|$ shows that one cannot ask for more: after a rotation by $90^\circ$ it is the rhombus with $1/L$ and $w/L$ in place of $L$ and $w$, and by the proof of Theorem~\ref{t:size} its only inscribed square has side $\frac{w/L}{1+1/L}=\frac w{1+L}$. For general Jordan curves the size of
+the region gives no lower bound: there are simple polygons that enclose a disc of radius $1$ and all of whose inscribed squares are as small as one likes \cite{p-small}.
+
+\begin{question}
+For given $\lambda$, what is the supremum of the numbers that can stand in place of the square root in Theorem~\textup{\ref{t:necks}}? For $\lambda<1/2$ we know only that it lies between $\sqrt{(1-\lambda)/(1+\lambda)}$ and $1/(1+\lambda)$.
+\end{question}
+
+\FloatBarrier
+\par\medskip\noindent\textbf{How this paper was produced.}
+This paper was written with AI assistance: its statements and proofs were developed with AI systems, and the proofs were checked by an AI referee. No theorem of this paper depends on a computation. Corrections are welcome.\par\medskip
+
+{\small\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{0pt}
+\bibitem{elhassnaoui} Y.~El~Hassnaoui, \emph{Tao's area inequality via conormal intersections. Ordered rectangles of every aspect ratio, and cyclic quadrilaterals}, preprint, version of 16 October 2026, \href{https://doi.org/10.5281/zenodo.23417378}{doi:10.5281/zenodo.23417378}.
+\bibitem{gl-graphs} J.~E.~Greene and A.~Lobb, Square pegs between two graphs, Comment.\ Math.\ Helv.\ (2026), \href{https://doi.org/10.4171/CMH/619}{doi:10.4171/CMH/619}, \href{https://arxiv.org/abs/2407.07798}{arXiv:2407.07798}.
+\bibitem{hugelmeyer-periodic} C.~Hugelmeyer, \emph{A solution to the periodic square peg problem}, preprint (2024), \href{https://arxiv.org/abs/2407.20412}{arXiv:2407.20412}.
+\bibitem{karasev} R.~N.~Karasev, A note on Makeev's conjectures, J.\ Math.\ Sci.\ (N.Y.) 212 (2016), no.~5, 521--526, \href{https://doi.org/10.1007/s10958-016-2679-3}{doi:10.1007/s10958-016-2679-3}.
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem, Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352, \href{https://doi.org/10.1090/noti1100}{doi:10.1090/noti1100}.
+\bibitem{naserisadr} A.~Naseri Sadr, \emph{The four periodic inscription problem}, preprint (2026), \href{https://arxiv.org/abs/2610.24376}{arXiv:2610.24376}.
+\bibitem{p-hull} O.~Paloviita, \emph{Inscribed squares of curves with sharp hull corners}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25757736}{doi:10.5281/zenodo.25757736}.
+\bibitem{p-small} O.~Paloviita, \emph{Inscribed squares can be small}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.24784937}{doi:10.5281/zenodo.24784937}.
+\bibitem{rifford} L.~Rifford, A quantitative version of Tao's result on the Toeplitz square peg problem, North-West.\ Eur.\ J.\ Math.\ 8 (2022), 61--90, \href{https://arxiv.org/abs/2106.01914}{arXiv:2106.01914}.
+\bibitem{tao} T.~Tao, An integration approach to the Toeplitz square peg problem, Forum Math.\ Sigma 5 (2017), e30, \href{https://arxiv.org/abs/1611.07441}{arXiv:1611.07441}.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs, Verhandlungen der Schweizerischen Naturforschenden Gesellschaft 94 (1911), 197.
+\bibitem{valerio} L.~Valerio, \emph{A proof of the area vanishing square peg conjecture}, preprint (2026), \href{https://arxiv.org/abs/2610.21076}{arXiv:2610.21076}.
+\end{thebibliography}}
+\end{document}

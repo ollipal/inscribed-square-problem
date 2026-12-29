@@ -15,6 +15,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 | [Homothets and translates of a Hölder curve without stable squares](papers/rigidity/rigidity.pdf) | Scaled copies of a closed Hölder curve carry a square that survives small changes, unless the curve is a circle. |
 | [How winding forces an inscribed square](papers/winding/winding.pdf) | An arc of any shape that winds often enough inside a thin ring, and enters and leaves it with few turns, contains the corners of a square. |
 | [The midpoint gap and the size of inscribed squares](papers/gap/gap.pdf) | If a curve does not come close to itself, measured by its midpoint gap g ≥ (2/√5)ρ, it has an inscribed square of side at least min(√2 ρ, g). |
+| [The sharp size of a square inscribed between two Lipschitz graphs](papers/strands/strands.pdf) | Between two graphs with Lipschitz constants of mean λ ≤ 1 there is an inscribed square of side at least the greatest distance of the graphs divided by 1 + λ; this is sharp. |
 | [Inscribed squares of curves with sharp hull corners](papers/hull/hull.pdf) | A Jordan curve whose convex hull has three corners of at most 90° has an inscribed square; nothing else is assumed. |
 | [Arcs and spirals without inscribed squares](papers/nosquare/nosquare.pdf) | There is a Jordan arc with no inscribed square that is not Liouville regular at an end point; steep logarithmic spirals and Fermat's spiral have no inscribed squares. |
 | [A local degree for arcs of Jordan curves, and an odd number of inscribed squares](papers/index/index.pdf) | A Jordan curve has an inscribed square if it can be cut into arcs that are locally monotone, symmetric, or similar in pairs. |
@@ -103,6 +104,18 @@ We conjecture this bound for all polygons. The conjecture is open; it would give
 [PDF](papers/gap/gap.pdf) · doi: [10.5281/zenodo.24784965](https://doi.org/10.5281/zenodo.24784965) ·
 programs: [ρ, g and squares of a polygon](code/rust/src/bin/gapmid.rs), [largest square](code/rust/src/bin/maxsq.rs), [the 41-gon](code/rust/src/bin/sharp41.rs) ·
 Lean: [the midpoint gap](code/lean/Gap/Mid.lean), part of the preliminaries only, not the theorem
+
+## The sharp size of a square inscribed between two Lipschitz graphs
+
+<img src="papers/strands/readme-figure.svg" alt="A closed curve made of two graphs with five inscribed squares, and below it a function with three maxima and two minima under the centres of the squares" width="420">
+
+Two graphs that meet at both ends form a closed curve. Tao proved that it has an inscribed square if both Lipschitz constants are less than 1. **Theorem.** Let λ ≤ 1 be the mean of the two Lipschitz constants and W the greatest vertical distance of
+the graphs. Then there is an inscribed square of side at least W/(1 + λ), and no larger bound of this form is true. For Lipschitz constant 1 the bound is W/2.
+The centres of the squares are the critical points of a function of one variable, so a curve with k sufficiently narrow places has at least 2k + 1 squares.
+
+*Before:* the existence of a square is due to Tao; L. Rifford gave the first bound, with a small constant, and expected the value 1/2.
+
+[PDF](papers/strands/strands.pdf) · doi: [10.5281/zenodo.25761220](https://doi.org/10.5281/zenodo.25761220) · no computation, no Lean
 
 ## Inscribed squares of curves with sharp hull corners
 

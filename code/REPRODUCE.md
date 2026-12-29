@@ -64,6 +64,13 @@ Three statements rest on computations in rational arithmetic: Proposition 6.1 on
 
 `sharp41` reads the polygon from `results/sharp41/gon41.poly` and a certificate from `results/sharp41/gon41.cert`.
 
+## The sharp size of a square inscribed between two Lipschitz graphs
+
+No theorem of this paper needs a computation. The program computes the squares of the drawn curves in rational arithmetic and prints the data of the figures; only the function in Figure 1 and the square in Figure 2 are floating point:
+
+    rustc -O -C overflow-checks=on -o figures ../papers/strands/figures.rs
+    mkdir pictures && ./figures pictures
+
 ## Arcs and spirals without inscribed squares
 
 These programs use interval arithmetic and no library, and each can be compiled alone, as the paper says. Each first prints a validation and stops if a part of it fails.

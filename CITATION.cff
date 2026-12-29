@@ -8,7 +8,7 @@ authors:
     given-names: "Olli"
 license: MIT
 repository-code: "https://github.com/ollipal/inscribed-square-problem"
-version: "3.0"
+version: "3.1"
 references:
   - type: article
     title: "Jordan curves of finite 2-variation are Liouville regular"
@@ -50,6 +50,14 @@ references:
     year: 2026
     license: CC-BY-NC-4.0
     doi: "10.5281/zenodo.24784965"
+  - type: article
+    title: "The sharp size of a square inscribed between two Lipschitz graphs"
+    authors:
+      - family-names: "Paloviita"
+        given-names: "Olli"
+    year: 2026
+    license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.25761220"
   - type: article
     title: "Inscribed squares of curves with sharp hull corners"
     authors:
