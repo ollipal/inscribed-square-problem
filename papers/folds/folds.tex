@@ -1,0 +1,723 @@
+% Build: tectonic folds.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumitem}\setlist{topsep=3pt,itemsep=1pt,parsep=0pt}
+\usepackage{amsmath,amssymb,amsthm,tikz,microtype}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{outC}{HTML}{D1342F}
+\definecolor{famC}{HTML}{7A3DB8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\msckeywords}[3]{\par\medskip\noindent{\small\textbf{MSC 2020:} #1 (primary); #2
+  (secondary). \textbf{Keywords:} #3.\par}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\file}[1]{\texttt{#1}}
+\hypersetup{pdftitle={Folded arcs in thin strips contain small squares},pdfauthor={Olli Paloviita}}
+\title{Folded arcs in thin strips contain small squares}
+\author{Olli Paloviita}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An arc lies in a horizontal strip of height $H$. It goes to the right, turns, comes back, turns again and goes to the right, like the letter~S.
+We show that such an arc contains the four corners of a square of side less than $H$, if each of the two regions between its three branches has area more than $\kappa H^2$, with an absolute constant~$\kappa$, and if the two ends of the arc go on a little beyond the
+turns. The branches need only be graphs of continuous functions, and the turns may be arbitrary arcs. The same holds for two U-shaped arcs that open to opposite sides and overlap, and for arcs that run back and forth along the strip any number of times. All three
+statements follow from one theorem. If there is no small square, then every quadruple of branches has a sign. The sign agrees with an alternating sum of areas, up to an error of
+$\kappa H^2$, and it obeys simple rules when corners of the square are moved around a turn. The theorem on S-shaped arcs is also proved in the proof assistant Lean.
+\msckeywords{51M04}{55M25, 57N35, 68V20}{inscribed square, square peg problem, arc, signed area, mapping degree, formalisation}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Toeplitz asked in 1911 whether every simple closed curve in the plane contains the four corners of a square. The answer is yes for curves that are regular enough, and unknown in general; see
+the survey \cite{matschke-survey}. This paper is about a local question. We look at an arc, not at a closed curve, and we ask for a \emph{small} square. Which shapes force one?
+
+\begin{mainthm}\label{thm:A}
+There is an absolute constant $\kappa$ with the following property. Let $\Gamma$ be a simple arc in the strip $0<y<H$, let $I=[x_1,x_2]$, and let $I_\kappa=[x_1-\kappa H,x_2+\kappa H]$. Suppose that the part of $\Gamma$ over $I_\kappa$ consists of the
+graphs of three continuous functions $U>M>V$, and that $\Gamma$ goes through $U$ to the right, turns, goes through $M$ to the left, turns, and goes through $V$ to the right. Suppose also that the end of $\Gamma$ after $V$ contains a point that lies at least $\kappa H$ further to the right than every
+point of $\Gamma$ between $U$ and $M$, and that the end of $\Gamma$ before $U$ contains a point that lies at least $\kappa H$ further to the left than every point of $\Gamma$ between $M$ and $V$. If
+\[
+\int_I(U-M)\,dx>\kappa H^2\qquad\text{and}\qquad\int_I(M-V)\,dx>\kappa H^2 ,
+\]
+then $\Gamma$ contains the four corners of a square of side less than $H$.
+\end{mainthm}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[scale=1.3]
+\fill[discC!14] (0,0) -- (0,.6) -- (3,.6) -- (3.3,.72) -- (3.6,.5) -- (3.9,.66) -- (4.3,.45) -- (4.7,.62) -- (5.2,.55) -- (6,.6)
+  .. controls (6.5,.7) and (6.7,.5) .. (6.5,.35) .. controls (6.35,.2) and (6.6,.1) .. (6,0) -- (5.3,.06) -- (4.9,-.12) -- (4.5,.05) -- (4,-.1) -- (3.5,.04) -- (3,0) -- cycle;
+\fill[famC!14] (0,0) -- (3,0) -- (3.5,.04) -- (4,-.1) -- (4.5,.05) -- (4.9,-.12) -- (5.3,.06) -- (6,0) -- (6,-.9) -- (5.2,-.8) -- (4.6,-.98) -- (4.2,-.75) -- (3.6,-.95) -- (3,-.9) -- (0,-.9) -- cycle;
+\draw[gray] (-1.6,1) -- (8.3,1) (-1.6,-1.2) -- (8.3,-1.2);
+\draw[<->,gray] (8.15,-1.2) -- node[right,black]{$H$} (8.15,1);
+\draw[gray,densely dashed] (2.7,-1.2) -- (2.7,1) (5.6,-1.2) -- (5.6,1);
+\draw[|-|,gray] (2.7,-1.42) -- node[below,black]{$I$} (5.6,-1.42);
+\draw[line width=1.2pt] (-1.3,.6) -- (3,.6) -- (3.3,.72) -- (3.6,.5) -- (3.9,.66) -- (4.3,.45) -- (4.7,.62) -- (5.2,.55) -- (6,.6)
+  .. controls (6.5,.7) and (6.7,.5) .. (6.5,.35) .. controls (6.35,.2) and (6.6,.1) .. (6,0) -- (5.3,.06) -- (4.9,-.12) -- (4.5,.05) -- (4,-.1) -- (3.5,.04) -- (3,0) -- (0,0)
+  -- (0,-.9) -- (3,-.9) -- (3.6,-.95) -- (4.2,-.75) -- (4.6,-.98) -- (5.2,-.8) -- (6,-.9) -- (7.8,-.9);
+\draw[outC,line width=1pt] (.6,.6) -- (0,-.3) -- (.9,-.9) -- (1.5,0) -- cycle;
+\foreach \x/\y/\n/\p in {.6/.6/A/above,0/-.3/B/left,.9/-.9/C/below,1.5/0/D/above right} {\fill[outC] (\x,\y) circle (1.6pt); \node[\p,font=\small,inner sep=2pt] at (\x,\y) {$\n$};}
+\node[left] at (-1.3,.6) {$U$};\node[above,font=\small] at (2.2,-.02) {$M$};\node[right] at (7.75,-.72) {$V$};
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:A}: an S-shaped arc, the two regions between its branches $U$, $M$, $V$, and an inscribed square $ABCD$ of side less than $H$. The picture is not to scale: in the theorem $I$ is much longer than $H$, and it keeps a distance of $\kappa H$ from the turns.}\label{fig:S}
+\end{figure}
+
+The arc is shown in Figure~\ref{fig:S}. The parts of $\Gamma$ between $U$ and $M$ and between $M$ and $V$ are its two \emph{turns}, and the condition on the ends says that both ends of $\Gamma$ go on beyond the turns by $\kappa H$. The three functions may be as rough as continuous functions can be, and nothing is assumed about the turns. The regions between the branches may be much thinner than $H$, as long as $I$ is long. Together they are thinner than $H$, so the theorem says something only if $I$ is longer than $2\kappa H$. The
+proof gives $\kappa=6$, see Remark~\ref{rem:kappa}; we did not try to optimise it.
+
+\paragraph{Two arcs, and more branches.} Two disjoint U-shaped arcs in the strip may open to opposite sides and overlap over a long interval
+(Figure~\ref{fig:L}). Again, if both enclose an area of more than $\kappa H^2$ over this interval and their ends go on beyond the turn of the other arc, then there is a square of side less than $H$. It has two neighbouring corners on each arc
+(Corollary~\ref{cor:linked}). Finally, an arc may go back and forth over $I$ any number of times, with its branches on top of each other in any order that a simple arc allows. If its ends go on far enough and there is no square of side less than $H$, then some two
+consecutive branches enclose an area of at most $\kappa H^2$ (Corollary~\ref{cor:stack}). The bound does not depend on the number of branches.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=1.15]
+\fill[discC!14] (0,0) -- (0,.6) -- (6,.6) .. controls (6.6,.6) and (6.6,0) .. (6,0) -- cycle;
+\fill[famC!14] (0,-.3) rectangle (6,-1.2);
+\draw[gray] (-1.6,.9) -- (8.3,.9) (-1.6,-1.5) -- (8.3,-1.5);
+\draw[<->,gray] (8.15,-1.5) -- node[right,black]{$H$} (8.15,.9);
+\draw[gray,densely dashed] (2.7,-1.5) -- (2.7,.9) (5.2,-1.5) -- (5.2,.9);
+\draw[|-|,gray] (2.7,-1.72) -- node[below,black]{$I$} (5.2,-1.72);
+\draw[line width=1.2pt] (-1.3,.6) -- (6,.6) .. controls (6.6,.6) and (6.6,0) .. (6,0) -- (-1.3,0);
+\draw[line width=1.2pt] (7.4,-.3) -- (0,-.3) -- (0,-1.2) -- (7.4,-1.2);
+\draw[outC,line width=1pt] (.6,.6) -- (0,-.6) -- (1.2,-1.2) -- (1.8,0) -- cycle;
+\foreach \x/\y/\n/\p in {.6/.6/A/above,0/-.6/B/left,1.2/-1.2/C/below,1.8/0/D/above right} {\fill[outC] (\x,\y) circle (1.6pt); \node[\p,font=\small,inner sep=2pt] at (\x,\y) {$\n$};}
+\node[left] at (-1.3,.6) {$U$};\node[left] at (-1.3,0) {$X$};\node[right] at (7.35,-.12) {$X'$};\node[right] at (7.35,-1.02) {$U'$};
+\node[right] at (6.45,.3) {$c$};\node[left] at (0,-1) {$c'$};
+\end{tikzpicture}
+\caption{Corollary~\ref{cor:linked}: two U-shaped arcs with turns $c$, $c'$, and an inscribed square with two neighbouring corners on each of them. Not to scale: in the corollary the ends go on beyond the turns by $H$.}\label{fig:L}
+\end{figure}
+
+\paragraph{The idea.} Let three corners $A$, $B$, $D$ of a square move on the arc and watch the fourth one. If the arc contains no small square, the fourth corner never meets the arc, so it always stays on the
+same side of a given branch. This side is a \emph{sign}, attached to four branches: those of $A$, $B$, $D$ and the one that the fourth corner is compared with. It has two properties. While the square moves along
+$I$, an identity for areas ties the sign to the areas between the branches. When a corner moves around a turn from one branch to the next, the sign does not change, under conditions that are stated in Theorem~\ref{thm:S}. For the S-shaped arc the two rules contradict each other, unless one
+of the two areas is small.
+
+Both parts of this idea have forerunners for closed curves, above all in the work of Tao \cite{tao}; we compare in Section~\ref{sec:known}. For rough branches the square with given $A$ is not unique. So ``the'' side of the fourth corner has no meaning, and we count modulo~$2$ instead.
+
+\paragraph{What is not claimed.} The theorems do not say which of the two areas is small, and a small area does not exclude small squares. The condition that the ends go on beyond the turns cannot be left out:
+see Section~\ref{sec:tests}. The results do not solve Toeplitz's problem. A curve without inscribed squares, if there is one, may avoid the shapes studied here, or enclose only small areas in them.
+
+\paragraph{Plan.} Section~\ref{sec:thm} contains the setting and the theorem on signs, Sections~\ref{sec:sign} to~\ref{sec:caps} its proof, and Section~\ref{sec:cor} the three corollaries and the proof of Theorem~\ref{thm:A}. Section~\ref{sec:tests} discusses the
+hypotheses, Section~\ref{sec:lean} says what is formalised, and Section~\ref{sec:known} what was known.
+
+\section{Setting and main theorem}\label{sec:thm}
+
+\paragraph{Branches and turns.} Let $H>0$, let $I=[x_1,x_2]$ be an interval, and let
+\[
+I^+=[x_1-5H,\;x_2+5H].
+\]
+Let $\Gamma$ be a finite union of disjoint simple arcs in the open strip $0<y<H$. Arcs contain their end points, so $\Gamma$ is compact. We assume that $\Gamma\cap(I^+\times\R)$ consists of finitely many disjoint graphs of continuous functions on $I^+$. These graphs are the \emph{branches} of $\Gamma$ over $I^+$ (an arc of $\Gamma$ may traverse them to the right or to the left), and
+we use one letter for a branch and its function. Since the branches are disjoint, they are ordered from top to bottom.
+
+\begin{definition}\label{def:strands}
+A \emph{turn} is a sub-arc of $\Gamma$ that joins two branches and lies, except for its two ends, outside $I^+\times\R$. So a turn lies to the right or to the left of $I^+$, and we speak of right and left turns.
+Let $c$ be a right turn and $\eta>0$, and write $\max_cx$ for the largest abscissa of a point of $c$. We say that a branch \emph{extends beyond $c$ by $\eta$} if the arc of $\Gamma$, followed from this branch to the right, reaches a point with abscissa at least
+$\max_cx+\eta$ before it returns to $I^+\times\R$. For left turns the definition is the mirror image. The two branches that $c$ joins do not extend beyond $c$.
+\end{definition}
+
+\emph{Nothing else is assumed:} not about the turns, not about the ends of the arcs, and not about slopes.
+
+\paragraph{Squares and near-squares.} The corners of a square are always named $A,B,C,D$ \emph{counterclockwise}. Then
+\begin{equation}\label{eq:uv}
+D=A+(u,v),\qquad B=A+(v,-u),\qquad C=B+D-A=A+(u+v,\,v-u)
+\end{equation}
+with real numbers $u,v$, and the side is $\sqrt{u^2+v^2}$. For $u,v>0$, for example, $D$ lies to the right of $A$ and higher, and $B$ lies below $A$.
+
+\begin{definition}\label{def:near}
+A \emph{quadruple} is a list $q=(q_A,q_B,q_C,q_D)$ of branches that are not all equal; some of them may be equal. Consider points $A\in q_A$, $B\in q_B$, $D\in q_D$ such that $A,B,C',D$ are the corners of a square, for a suitable point $C'$. We call this a \emph{near-square} of $q$, and $C'$ its \emph{fourth corner}. The square may be a single point, $A=B=D=C'$; this can happen only if $q_A=q_B=q_D$. If $C'$
+lies on $q_C$, all four corners lie on $\Gamma$.
+\end{definition}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=1.65]
+\draw[thick] (-1.2,.95) .. controls (-.7,1.15) .. (0,1) .. controls (.6,.85) and (.8,.6) .. (1.2,.7) .. controls (1.6,.8) .. (2.4,.75);
+\draw[thick] (-1.2,-.05) .. controls (-.7,-.1) .. (-.3,-.2) .. controls (.2,-.32) and (.8,.05) .. (1.4,-.05) .. controls (1.8,-.1) .. (2.4,.02);
+\draw[thick] (-1.2,-.8) .. controls (-.3,-.95) and (.3,-.7) .. (.9,-.9) .. controls (1.6,-1.05) .. (2.4,-.85);
+\draw[gray,densely dashed] (0,-1.15) -- (0,1.3) node[above,black]{$x=t$};
+\draw[outC,thick] (0,1) -- (-.3,-.2) -- (.9,-.5) -- (1.2,.7) -- cycle;
+\foreach \x/\y/\n/\p in {0/1/A/above right,-.3/-.2/B/below left,1.2/.7/D/above right} {\fill[outC] (\x,\y) circle (1.1pt); \node[\p,font=\small,inner sep=2pt] at (\x,\y) {$\n$};}
+\draw[outC,fill=white] (.9,-.5) circle (1.1pt); \node[right,font=\small] at (.93,-.5) {$C'$};
+\node[right] at (2.4,.75) {$q_A=q_D$};\node[right] at (2.4,.02) {$q_B$};\node[right] at (2.4,-.85) {$q_C$};
+\end{tikzpicture}
+\caption{A near-square of the quadruple $(q_A,q_B,q_C,q_D)$, here with $q_A=q_D$. Its fourth corner $C'$ lies above $q_C$.}\label{fig:near}
+\end{figure}
+
+\paragraph{The sign.} Suppose that no square of side less than $H$ has its four corners on $\Gamma$. Fix $t\in I$ and look at all near-squares of $q$ for which $A$ has the abscissa $t$ (Figure~\ref{fig:near}). In general position there are finitely many, and we shall see that their number is odd. We put
+\begin{equation}\label{eq:signdef}
+s(q)=+1\quad\text{if an odd number of them has $C'$ below $q_C$,}\qquad s(q)=-1\quad\text{if not.}
+\end{equation}
+Without general position ``number modulo $2$'' has to be read as a mapping degree modulo $2$; Definition~\ref{def:sign} makes this precise. The sign does not depend on $t$. It also does not matter which of the four corners is the fourth one, that is, the one that need not lie on its branch, and which corner has the
+abscissa $t$; the general rule is that $s(q)=+1$ if and only if, for an odd number of near-squares, a fourth corner $A$ or $C$ lies below its branch, respectively a fourth corner $B$ or $D$ above its branch.
+
+\paragraph{The theorem.} For a quadruple $q$ put
+\[
+\cA(q)=\int_I\bigl(q_A-q_B+q_C-q_D\bigr)\,dx .
+\]
+
+\begin{theorem}[Signs of quadruples]\label{thm:S}
+There is an absolute constant $\kappa$ with the following property. Suppose that no square of side less than $H$ has its four corners on $\Gamma$. Then every quadruple of branches has a sign $s(q)\in\{+1,-1\}$, as described above, and:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{(Rotation)} $s(q_A,q_B,q_C,q_D)=-s(q_B,q_C,q_D,q_A)$.
+\item \emph{(Area)} $s(q)\,\cA(q)\ge-\kappa H^2$.
+\item \emph{(Turns)} Let $c$ be a right turn with upper branch $p$ and lower branch $r$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If the branches $h,g,k$ extend beyond $c$ by $H$, then $s(p,h,g,k)=s(r,h,g,k)$.
+\item If the branches $h,g$ extend beyond $c$ by $H$ and $h$ lies below $r$, then $s(p,h,g,p)=s(p,h,g,r)$.
+\item If the branch $g$ extends beyond $c$ by $\frac12H$, then $s(p,r,g,p)=s(p,r,g,r)$. If $g,g'$ are the two branches of another right turn, then
+\[
+s(p,r,g,p)\,s(p,r,g',p)=s(p,r,g,r)\,s(p,r,g',r).
+\]
+\end{enumerate}
+\end{enumerate}
+The same holds after a reflection in a horizontal or in a vertical line, with the corners named anew.
+\end{theorem}
+
+In words, (2) says: if $\cA(q)>\kappa H^2$ then $s(q)=+1$, and if $\cA(q)<-\kappa H^2$ then $s(q)=-1$. In (3) one corner moves around the turn $c$ from one branch to the other, while one, two or none of the other corners stay on branches of $c$. The effect of reflections is made explicit in Lemma~\ref{lem:reflect}.
+
+\begin{remark}[Constants]\label{rem:kappa}
+The proof gives $\kappa=6$. If all branches have Lipschitz constant $\frac18$, it gives $\kappa=1$. We did not try to optimise these numbers, nor the distances $5H$, $H$ and $\frac12H$ in the setting and in (3). The best $\kappa$ is at least $1$, in the sense of
+Remark~\ref{rem:const}. In Lean, the consequences for S-shaped arcs are \texttt{rough\_three} for $\kappa=6$ (file \file{ParW372.lean}) and \texttt{stackW\_light} for $\kappa=1$ (file \file{ParW370.lean}); see Section~\ref{sec:lean}.
+\end{remark}
+
+\section{The sign}\label{sec:sign}
+
+\paragraph{Four functions.} In this section and the next we forget the arcs and work with four continuous functions $f_A,f_B,f_C,f_D\colon\R\to[0,H]$. For a quadruple of branches they are $q_A,\dots,q_D$ on $I^+$, extended to $\R$ by constants.
+We use the numbers $u,v$ from \eqref{eq:uv}. The corners $A$, $B$, $C$, $D$ have the abscissae
+\[
+x_A,\qquad x_B=x_A+v,\qquad x_C=x_A+u+v,\qquad x_D=x_A+u .
+\]
+We write $f_A$ for $f_A(x_A)$, and so on, when the abscissae are clear, and put
+\[
+\Delta=f_A(x_A)-f_B(x_B)+f_C(x_C)-f_D(x_D).
+\]
+A \emph{jointly inscribed square} is a square, possibly a single point ($u=v=0$), with the corner $A$ on the graph of $f_A$, $B$ on that of $f_B$, and so on; this is the term of Tao \cite[Definition~5.1]{tao}, who also admits single points.
+
+\begin{lemma}\label{lem:joint}
+Let $q$ be a quadruple of branches, and suppose that no square of side less than $H$ has its corners on $\Gamma$. Then $q$ has no jointly inscribed square with all four abscissae in $I^+$.
+\end{lemma}
+
+\begin{proof}
+A jointly inscribed square that is a point would be a common point of all four branches. The branches are disjoint and not all equal, so there is none. In all other cases the ordinates of the corners are $y_A$, $y_A-u$, $y_A+v-u$, $y_A+v$. The largest and the smallest of them differ by $|u|+|v|$. The corners lie in the open
+strip, so $|u|+|v|<H$, and the side is less than $H$. This is excluded.
+\end{proof}
+
+\paragraph{Weighted near-squares.} In a near-square one corner is free. To compare different fourth corners we let the four corners share the error. Let $w=(w_A,w_B,w_C,w_D)$ be weights, $w_\bullet\ge0$, $\sum w_\bullet=1$. We look for squares whose corners have the ordinates
+\begin{equation}\label{eq:weights}
+y_A=f_A-w_A\Delta,\qquad y_B=f_B+w_B\Delta,\qquad y_C=f_C-w_C\Delta,\qquad y_D=f_D+w_D\Delta .
+\end{equation}
+For $w_C=1$ these are the near-squares with fourth corner $C$, and $y_C=f_C-\Delta$. So \emph{the fourth corner $C'$ lies below $q_C$ if and only if $\Delta>0$}. On every square $y_A-y_B+y_C-y_D=0$. The right-hand sides of \eqref{eq:weights} satisfy this relation too, so one of the four equations follows from the other three. Since $v=y_C-y_B$ and $-u=y_C-y_D$, what remains are two equations for $u$ and $v$ (the third one only gives $y_A$):
+\begin{equation}\label{eq:two}
+u+f_C-f_D-(w_C+w_D)\Delta=0,\qquad -v+f_C-f_B-(w_B+w_C)\Delta=0 .
+\end{equation}
+To fix the place we choose further weights $m_\bullet\ge0$, $\sum m_\bullet=1$, and a number $t$, and require
+\begin{equation}\label{eq:place}
+m_Ax_A+m_Bx_B+m_Cx_C+m_Dx_D=t .
+\end{equation}
+For $m_A=1$ this says that $A$ has the abscissa $t$. By \eqref{eq:place} $x_A$ is a function of $u$ and $v$, so \eqref{eq:two} is a system $G(u,v)=0$ with a continuous map $G=G_{w,m,t}\colon\R^2\to\R^2$.
+
+\begin{lemma}\label{lem:bound}
+Every solution of \eqref{eq:two} satisfies $|u|\le H$ and $|v|\le H$, for all weights $w$. If also \eqref{eq:place} holds, all four abscissae are within $2H$ of $t$.
+\end{lemma}
+
+\begin{proof}
+Put $\lambda=w_B+w_C$. Since $f_C-f_B-\Delta=f_D-f_A$, the second equation says $v=(1-\lambda)(f_C-f_B)+\lambda(f_D-f_A)$. In the same way, with $\nu=w_C+w_D$, the first one says $-u=(1-\nu)(f_C-f_D)+\nu(f_B-f_A)$. These are convex combinations of numbers in $[-H,H]$.
+Any two of the four abscissae differ by at most $|u|+|v|\le2H$, and $t$ lies between the smallest and the largest.
+\end{proof}
+
+\paragraph{Degrees.} We use the mapping degree in the plane, see for example \cite[Chapter~1]{deimling}. For a continuous map $G$ and a compact set $Z$ of zeros of $G$ that is also open in the set of all zeros, the degree of $G$ on a small neighbourhood of $Z$ is defined. We call it the degree of $G$ on $Z$. It is constant
+under deformations of $G$ as long as $Z$ stays compact and separated from the other zeros. If there are finitely many zeros in $Z$ and $G$ is differentiable there with invertible derivative, the degree modulo~$2$ is the number of points of $Z$ modulo~$2$.
+
+\begin{lemma}\label{lem:sign}
+Let $x_1\le x_2$, and suppose that $f_A,\dots,f_D$ have no jointly inscribed square with abscissae in $[x_1-2H,x_2+2H]$. For $t\in[x_1,x_2]$ let $d^+$ and $d^-$ be the degrees of $G_{w,m,t}$ on the solutions with $\Delta>0$ and with $\Delta<0$. They are defined, they do not depend on $w$, $m$ and $t$, and $d^++d^-=-1$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:weights} a solution with $\Delta=0$ is a jointly inscribed square, and by Lemma~\ref{lem:bound} its abscissae lie in $[x_1-2H,x_2+2H]$. So there is none. Consider all solutions for all $(w,m,t)$ together. They form a compact set by Lemma~\ref{lem:bound}, and $\Delta\ne0$ on it. So the parts with $\Delta>0$ and $\Delta<0$ are both compact. The parameters $(w,m,t)$
+form a connected set, hence $d^+$ and $d^-$ are constant. Their sum is the degree of $G$ on all its zeros. As $G$ differs from the linear map $(u,v)\mapsto(u,-v)$ by a bounded map, this is the degree of the linear map, which is $-1$.
+\end{proof}
+
+\begin{definition}\label{def:sign}
+Let $q$ be a quadruple of branches, and suppose that no square of side less than $H$ has its corners on $\Gamma$. Then $s(q)=+1$ if $d^+$ is odd, and $s(q)=-1$ if $d^+$ is even.
+\end{definition}
+
+By Lemmas~\ref{lem:joint} and~\ref{lem:sign} this makes sense for every $t\in I$, with any fourth corner and any corner held at the abscissa $t$. As $d^++d^-$ is odd,
+\begin{equation}\label{eq:dminus}
+s(q)=+1\iff d^+\text{ is odd}\iff d^-\text{ is even}.
+\end{equation}
+For the fourth corner $C$ and $A$ over $t$, in general position, this is \eqref{eq:signdef}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:S}~(1)]
+Name the corners of all squares anew, starting from $B$: $A^*=B$, $B^*=C$, $C^*=D$, $D^*=A$. A near-square of $(q_A,q_B,q_C,q_D)$ becomes a near-square of $(q_B,q_C,q_D,q_A)$ with $\Delta^*=f_B-f_C+f_D-f_A=-\Delta$, and $(u^*,v^*)=(-v,u)$. This linear change of coordinates turns the system \eqref{eq:two} for the new names into the old one, up to the order and the signs of the two equations.
+So $d^+$ and $d^-$ change places modulo $2$, and the claim is \eqref{eq:dminus}.
+\end{proof}
+
+\begin{lemma}\label{lem:reflect}
+Let $\Gamma'$ be the image of $\Gamma$ under a reflection, $q'$ the image of a branch $q$, and $s'$ the sign for $\Gamma'$. For the reflection $x\mapsto-x$ we have $s'(q_A',q_D',q_C',q_B')=s(q_A,q_B,q_C,q_D)$. For the reflection $y\mapsto H-y$ we have $s'(q_A',q_D',q_C',q_B')=-s(q_A,q_B,q_C,q_D)$. For
+the half-turn, the product of both, $s'(q_A',q_B',q_C',q_D')=-s(q_A,q_B,q_C,q_D)$.
+\end{lemma}
+
+\begin{proof}
+A reflection changes the orientation, so the images of $A,D,C,B$ are the counterclockwise names. The first reflection does not change the ordinates, and $\Delta'=f_A-f_D+f_C-f_B=\Delta$. The second one replaces each $f$ by $H-f$, and $\Delta'=-\Delta$. The third claim follows. In all cases near-squares go to near-squares, and the coordinates $(u,v)$ and the two equations \eqref{eq:two} change by invertible linear maps. So the degrees modulo~$2$ on $\Delta>0$ and $\Delta<0$ are kept, or exchanged if $\Delta'=-\Delta$.
+\end{proof}
+
+\begin{remark}\label{rem:halfturn}
+We need the half-turn of (3b) and (3c). \emph{Let $c$ be a left turn with \emph{lower} branch $p$ and \emph{upper} branch $r$. If the branches $h,g$ extend beyond $c$ by $H$ and $h$ lies \emph{above} $r$, then $s(p,h,g,p)=s(p,h,g,r)$. If $g$ extends beyond $c$ by $\frac12H$, then $s(p,r,g,p)=s(p,r,g,r)$.} The two changes of sign cancel.
+\end{remark}
+
+\section{The area rule}\label{sec:area}
+
+\paragraph{A function whose critical points are the near-squares.} Let $f_A,\dots,f_D\colon\R\to[0,H]$ be continuous and put
+\begin{equation}\label{eq:P}
+\cP(x,u,v)=\int_{x_1}^{x}f_A-\int_{x_1}^{x+v}f_B+\int_{x_1}^{x+u+v}f_C-\int_{x_1}^{x+u}f_D+\tfrac12\bigl(u^2-v^2\bigr).
+\end{equation}
+This is a function of class $C^1$ with
+\begin{equation}\label{eq:dP}
+\partial_u\cP=u+f_C-f_D,\qquad \partial_v\cP=-v+f_C-f_B,\qquad \partial_x\cP=\Delta ,
+\end{equation}
+where $x_A=x$. By \eqref{eq:two} with $w_A=1$ the critical points of $\cP(x,\cdot,\cdot)$ are the near-squares with fourth corner $A$ and $x_A=x$. We say that they are near-squares \emph{over $x$}, and call the value of $\cP$ there the value of the near-square. For exact squares, and with other notation, \eqref{eq:P} is the conserved area integral of Karasev and Tao; see Section~\ref{sec:known}. Put
+\[
+S(x)=\cP(x,0,0)=\int_{x_1}^{x}(f_A-f_B+f_C-f_D),\qquad\text{so that } S(x_2)=\int_{x_1}^{x_2}(f_A-f_B+f_C-f_D).
+\]
+
+\paragraph{Lipschitz constant $\frac18$.} Let the four functions have Lipschitz constant $\frac18$. By \eqref{eq:dP}, for fixed $x$ and $v$ the function $\cP-\frac38u^2$ is convex in $u$, and for fixed $x$ and $u$ the function $\cP+\frac38v^2$ is concave in $v$.
+So $\cP(x,\cdot,\cdot)$ has exactly one critical point $(u(x),v(x))$, it is a saddle, and it depends continuously on $x$. Let $c(x)$ be the value of $\cP$ there. Then
+\[
+c(x)=\min_u\max_v\cP(x,u,v)=\max_v\min_u\cP(x,u,v).
+\]
+The minimum over $u$ is at most the value at $u=0$, and $\cP(x,0,v)-S(x)=\int_x^{x+v}(f_C-f_B)-\frac12v^2\le H|v|-\frac12v^2\le\frac12H^2$. The maximum over $v$ is at least the value at $v=0$, and in the same way $\cP(x,u,0)-S(x)\ge-\frac12H^2$. So
+\begin{equation}\label{eq:cS}
+|c(x)-S(x)|\le\tfrac12H^2 .
+\end{equation}
+Moreover, $c$ is differentiable and $c'(x)=\Delta$ at the near-square over $x$. Indeed, with $u=u(x)$ and $v^*=v(x+\epsilon)$ we have $c(x+\epsilon)\le\cP(x+\epsilon,u,v^*)$ and $c(x)\ge\cP(x,u,v^*)$. So $c(x+\epsilon)-c(x)\le\int_x^{x+\epsilon}\partial_x\cP(\xi,u,v^*)\,d\xi$. There is a similar bound
+from below, and both integrands tend to $\Delta$ as $\epsilon\to0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:S}~(2) for Lipschitz constant $\frac18$]
+There is only one near-square over $x$, and $\Delta\ne0$ there by Lemma~\ref{lem:joint}. The degrees $d^\pm$ are odd or zero, so $s(q)$ is the sign of $\Delta$ for each $x\in I$. Hence $c$ is monotone on $I$ in the direction of $s(q)$, and $s(q)\,(c(x_2)-c(x_1))\ge0$. By \eqref{eq:cS} $s(q)\,\cA(q)\ge-H^2$.
+\end{proof}
+
+\paragraph{Continuous functions.} Now nothing is assumed about slopes. Several near-squares may lie over one $x$, and they may have different signs of $\Delta$. We first locate the values of $\cP$ at them.
+
+\begin{lemma}\label{lem:level}
+At a near-square over $x$ we have $|\cP-S(x)|\le\frac32H^2$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:dP} $v=f_C-f_B$, $-u=f_C-f_D$ and $u+v=f_D-f_B$. So $|u|,|v|,|u+v|\le H$. Let $m$ be the largest of these three numbers. It is the sum of the other two. If we subtract $\frac H2$ from all four functions, neither $\cP$ nor $S$ changes, because the lengths $v$, $u+v$, $u$ cancel. So we may take $|f_\bullet|\le\frac H2$. Then
+$|\cP-S(x)|\le\frac H2\bigl(|v|+|u+v|+|u|\bigr)+\frac12|u^2-v^2|\le Hm+\frac12m^2\le\frac32H^2$.
+\end{proof}
+
+\begin{proposition}\label{prop:area}
+Let $f_A,\dots,f_D\colon\R\to[0,H]$ be continuous, without a jointly inscribed square with $x_A\in[x_1,x_2]$. If $\int_{x_1}^{x_2}(f_A-f_B+f_C-f_D)\,dx<-6H^2$, then $d^-$ is odd, for the fourth corner $A$ and every place $x_A\in[x_1,x_2]$.
+\end{proposition}
+
+This gives Theorem~\ref{thm:S}~(2) with $\kappa=6$. If $\cA(q)<-6H^2$, then $s(q)=-1$ by \eqref{eq:dminus}. If $\cA(q)>6H^2$, we apply this to $(q_B,q_C,q_D,q_A)$, whose integral is $-\cA(q)$, and use (1).
+
+\begin{proof}
+\emph{Preparation.} The set of all near-squares over $[x_1,x_2]$ is compact, and $\Delta\ne0$ on it. So we may replace the functions by smooth ones that are uniformly close. The hypotheses stay true, if $H$ is replaced by a slightly larger number, and $d^-$ does not change. By Sard's theorem we can add small constants to $f_C$ and $f_D$ such that all critical points of $\cP(x_1,\cdot,\cdot)$
+and of $\cP(x_2,\cdot,\cdot)$ are non-degenerate.
+
+\emph{Three ranges of critical values.} Since $S$ falls by more than $6H^2$, there is $x'$ with $S(x_1)-S(x')>3H^2$ and $S(x')-S(x_2)>3H^2$. By Lemma~\ref{lem:level} there are numbers $\ell_2<\ell_1$ such that all near-squares over $x_1$ have values above $\ell_1$, those over $x'$ have values strictly between $\ell_2$ and $\ell_1$, and those over $x_2$ have values below $\ell_2$.
+
+\emph{Sublevel sets.} For a compact interval or a single point $J\subset[x_1,x_2]$ let $W_J^\ell=\{(x,u,v):x\in J,\ \cP\le\ell\}$. We use homology with coefficients in the field $\F_2$ and write $H(J,\ell)=H_*(W_J^\ell,W_J^{-K})$, with a large constant $K$. We need three facts.
+
+(i) \emph{If no near-square over an end of $J$ has its value in $[\ell,\ell']$, then $H(J,\ell)\to H(J,\ell')$ is an isomorphism.} There is no jointly inscribed square, so the gradient of $\cP$ vanishes nowhere over $[x_1,x_2]$. For $|u|\ge2H$ or $|v|\ge2H$ its $(u,v)$-part has length at least $H$, so the gradient is bounded away from $0$. Over the ends of $J$ even the $(u,v)$-part is not $0$ at the values in question. So there is a vector field that is tangent to the
+slices over the ends of $J$, along which $\cP$ falls at a speed bounded from below, at all points with $\cP\in[\ell,\ell']$, and which is $0$ where $\cP$ lies outside a slightly larger interval. It pushes $W_J^{\ell'}$ into $W_J^{\ell}$, and it maps $W_J^{-K}$ into itself, since $\cP$ only falls. The value $\ell'=\infty$ is allowed. In particular $H(J,\ell)=0$, if all near-squares over the ends of $J$ have values above $\ell$.
+
+(ii) \emph{$H(J,\infty)$ is $\F_2$ in degree $1$ and $0$ in all other degrees, and for $x\in J$ the inclusion of the slice over $x$ induces an isomorphism $H(\{x\},\infty)\to H(J,\infty)$.} By \eqref{eq:dP} $\cP$ falls when $|v|$ grows and $|v|>H$. For $|v|\le H$ it is bounded from below. So for large $K$ and fixed $(x,u)$ the set $\{v:\cP\le-K\}$ consists of two half-lines $v\le-\alpha$ and
+$v\ge\beta$, where $\alpha,\beta$ depend continuously on $(x,u)$. Hence $W_J^{-K}$ consists of two contractible pieces, and $J\times\R^2$ is contractible.
+
+(iii) \emph{Let $J=[x_1,x_2]$, and let no near-square over $x_1$ or $x_2$ have the value $\ell$. Then the total dimension of $H(J,\ell)$ has the same parity as the number of near-squares of value below $\ell$ that lie over $x_2$ with $\Delta<0$ or over $x_1$ with $\Delta>0$.} This is Morse theory on a manifold with boundary. There are finitely many near-squares over $x_1$ and $x_2$, as they are non-degenerate and form a compact set. The other near-squares over $x_1$ and $x_2$ are those at which $\cP$ rises when one leaves $J\times\R^2$. Near them there is a
+descending vector field that points inwards, so they do not change the sublevel sets. At the near-squares in the statement $\cP$ falls to first order when one leaves $J\times\R^2$. When $\ell$ passes their value, a cell is attached, whose dimension is the index in the slice. So the Euler characteristic of the pair changes by $\pm1$.
+
+\emph{The count.} Let $J=[x_1,x_2]$, $L=[x_1,x']$ and $R=[x',x_2]$. By (i) $H(J,\ell_2)\to H(J,\ell_1)$ is an isomorphism. By (i) also $H(L,\ell_2)=0$ and $H(\{x'\},\ell_2)=0$, so $H(R,\ell_2)\to H(J,\ell_2)$ is an isomorphism, by the Mayer--Vietoris sequence (it applies, since no near-square over $x'$ has the value $\ell_2$ or $-K$, so near $x'$ both sets are products). The composition
+\[
+H(R,\ell_2)\to H(J,\ell_2)\to H(J,\ell_1)
+\]
+is an isomorphism, and it factors through $H(R,\ell_1)$. By (i) and (ii) $H(R,\ell_1)\cong H(R,\infty)$ has dimension $1$. So $H(J,\ell_2)$ has dimension at most $1$. On the other hand, the values over $x_2$ are all below $\ell_2$, so $H(\{x_2\},\ell_2)\cong H(\{x_2\},\infty)\cong H(J,\infty)$, and this isomorphism factors through $H(J,\ell_2)$. So
+$H(J,\ell_2)$ has dimension exactly $1$. Over $x_1$ there are no near-squares of value below $\ell_2$, and over $x_2$ all have lower values. By (iii) the number of near-squares over $x_2$ with $\Delta<0$ is odd. This number is $d^-$ modulo $2$.
+\end{proof}
+
+\begin{remark}\label{rem:const}
+In Proposition~\ref{prop:area} the constant $6$ cannot be replaced by a number below $1$. Let $0<h<H$, let $\varphi$ be continuous with values in $[0,h]$ and $\varphi=0$ outside $[0,h]$, and take $f_A=H$, $f_B=f_D=\varphi$, $f_C=0$. In a jointly inscribed square $-u=0-\varphi(x_D)$ and $v=0-\varphi(x_B)$, so
+$u=\varphi(x_D)\ge0$, $-v=\varphi(x_B)\ge0$, and $u-v=y_A-y_C=H$. Since $h<H$, both $u$ and $-v$ are positive, hence $x_B,x_D\in(0,h)$. But $x_D-x_B=u-v=H>h$. So there is no jointly inscribed square. Over $x<-H$ the only near-square is the one with $u=v=0$, and $\Delta=H>0$, so $d^-$ is even. If $\varphi$ is close to $h$ on most of $[0,h]$, the integral over $[0,h]$ is close to $h(H-2h)$, and for $h\to H$ this tends to $-H^2$. Between $1$ and $6$ we
+do not know the best constant.
+\end{remark}
+
+\section{Moving a corner around a turn}\label{sec:caps}
+
+From now on $\Gamma$ is as in Section~\ref{sec:thm}, no square of side less than $H$ has its corners on $\Gamma$, and $c$ is a right turn with upper branch $p$ and lower branch $r$. We always take $C$ as the fourth corner.
+
+\subsection{Preparations}\label{sec:prep}
+
+\paragraph{Distances.} Let $A,B,D$ be three points of the strip that are corners of a square as in \eqref{eq:uv}, with $C'=B+D-A$. Then $u=y_A-y_B$, $v=y_D-y_A$ and $u+v=y_D-y_B$, so
+\begin{equation}\label{eq:dist}
+|u|,\ |v|,\ |u+v|<H,\qquad\text{where}\quad u=x_D-x_A,\quad v=x_B-x_A,\quad u+v=x_{C'}-x_A .
+\end{equation}
+So $B$, $D$ and $C'$ are at a horizontal distance less than $H$ from $A$, and $|x_D-x_B|=|u-v|<2H$.
+
+\paragraph{Near-squares as zeros.} Write points of the plane as complex numbers. The points $A,B,D$ are corners of a square, in this position, if and only if
+\begin{equation}\label{eq:Psi}
+\Psi(A,B,D):=(D-A)-i(B-A)=0 .
+\end{equation}
+Let $A$, $B$, $D$ lie on the graphs of $f_A$, $f_B$, $f_D$, and hold one of them fixed. In the coordinates $u=x_D-x_A$, $v=x_B-x_A$ we get $\Psi=(u-f_A+f_B,\;-v+f_D-f_A)$. This is the map $G$ of \eqref{eq:two} for the fourth corner $C$. So for corners on branches, counting zeros of $\Psi$ (that is, taking degrees modulo~$2$) is the same as counting near-squares in Section~\ref{sec:sign}. But \eqref{eq:Psi} also makes sense when the corners lie on turns.
+
+\paragraph{Prolonged branches.} Let a branch $g$ extend beyond $c$ by $\eta$. Let $\widetilde g$ be the following curve: the graph of $g$ over $I^+$; to its left the horizontal ray that begins at its left end; to its right the arc of $\Gamma$ up to the first point with abscissa $\max_cx+\eta$, and from there the horizontal ray to the right. By Definition~\ref{def:strands}, the
+arc in the middle does not return to $I^+\times\R$. So $\widetilde g$ is a simple curve that goes to infinity at both ends, and it divides the plane into an upper and a lower side. Over $I^+$ these are the points above and below $g$. Points of $\widetilde g$ that do not lie on the two rays belong to $\Gamma$.
+
+\subsection{One corner on the turn: rule (a)}\label{sec:capa}
+
+\begin{proof}[Proof of Theorem~\ref{thm:S}~(3a)]
+Let $h,g,k$ extend beyond $c$ by $H$, and let $t\in I$. Let $A$ move on $\Gamma$ from $p(t)$ over $c$ to $r(t)$, let $B$ lie on $\widetilde h$ and $D$ on $\widetilde k$, and consider the zeros of $\Psi$. All three points lie in the strip, so \eqref{eq:dist} holds. As $t\le x_A\le\max_cx$, the points $B$, $D$, $C'$ have abscissae in $(t-H,\max_cx+H)$. So $B$ and $D$ lie on $\Gamma$, and $C'$ is not on a ray of $\widetilde g$. If $C'$ were on $\widetilde g$, then
+$A,B,C',D$ would be the corners of a square on $\Gamma$ with side at most $|u|+|v|$. This number is the height of the square, hence less than $H$. The square is not a point, since $h$ extends beyond $c$ and so $B\ne A$. Such a square is excluded, and therefore $C'$ never lies on $\widetilde g$.
+
+For given $A$, let $n(A)$ be the degree modulo $2$ of $(B,D)\mapsto\Psi(A,B,D)$ on the zeros with $C'$ below $\widetilde g$; here $\widetilde h$ and $\widetilde k$ are parametrised by $\R$. The zeros with $C'$ below $\widetilde g$, for all $A$ together, form a compact set, and so do those with $C'$ above. So $n(A)$ does not depend on $A$. For $A=p(t)$ and for $A=r(t)$ all corners lie on branches. So $n(A)$ is odd if and only if $s(p,h,g,k)=+1$,
+respectively $s(r,h,g,k)=+1$.
+\end{proof}
+
+\subsection{Near-squares in the wrong order}\label{sec:order}
+
+If two or three corners lie on branches of the same turn, their order on the arc matters. The following lemmas say that near-squares with the corners in the wrong order cancel. For branches with small slopes there are no such near-squares at all.
+
+\begin{lemma}[Cones that touch a graph]\label{lem:support}
+Let $\theta=\frac89$, and let $f\colon[t-5H,t+5H]\to(0,H)$ be continuous. There are $x^*$ and $x_*$ at a distance less than $3H$ from $t$ with
+\begin{align}
+f(x)&\le f(x^*)+\theta|x-x^*|&&\text{for }|x-x^*|\le2H,\label{eq:above}\\
+f(x)&\ge f(x_*)-\theta|x-x_*|&&\text{for }|x-x_*|\le2H.\label{eq:below}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let $\gamma=\frac1{9H}$, and let $x^*$ be a point where $f(x)-\gamma(x-t)^2$ is largest. If $|x-t|\ge3H$, this function is at most $f(x)-H<0<f(t)$. So $|x^*-t|<3H$. For all $x$ we get
+$f(x)\le f(x^*)+\gamma\bigl((x-t)^2-(x^*-t)^2\bigr)=f(x^*)+\gamma(x-x^*)\bigl(2(x^*-t)+(x-x^*)\bigr)$. For $|x-x^*|\le2H$ the last term is at most $\gamma(6H+2H)|x-x^*|=\frac89|x-x^*|$. The second claim follows by applying this to $H-f$.
+\end{proof}
+
+What matters is $\theta<1$: a square has perpendicular sides of equal length.
+
+\begin{lemma}[Near-squares in the wrong order]\label{lem:wrong}
+Let $p$ and $r$ be two branches, $p$ above $r$, let $g$ be any branch and $t\in I$. Consider the near-squares that belong to one of the following two classes:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item[1.] $A\in p$ and $D,B\in r$, with $u<v$, that is $x_D<x_B$;
+\item[2.] $A,D\in p$ and $B\in r$, with $u<0$, that is $x_D<x_A$.
+\end{enumerate}
+Let one chosen corner have the abscissa $t$, and let $C'$ be on a chosen side of $g$. Then the number of near-squares in the class is $0$ modulo~$2$.
+\end{lemma}
+
+\begin{proof}
+\emph{The number does not depend on the place.} In class~1 the case $u=v$ cannot occur: then $D$ and $B$ would be points of $r$ with the same abscissa, so $D=B$, hence $u=v=0$ and $A=B$, but $p$ and $r$ are disjoint. So near-squares with $u<v$ and with $u>v$ are separated. In class~2 the case $u=0$ cannot occur, for the same reason.
+The case $v=0$ cannot occur either, because then $B=A+(0,-u)\in r$ would lie straight above $A\in p$. So class~2 consists of two separated parts, $v>0$ and $v<0$. By Lemma~\ref{lem:joint} $C'$ does not lie on $g$. We move the place, and pass from one held corner to another, as in Lemma~\ref{lem:sign}. If the place stays in $[t-3H,t+3H]$, all abscissae stay in $[t-5H,t+5H]\subset I^+$, and the number modulo $2$ of near-squares in each part,
+with $C'$ on the chosen side, does not change.
+
+\emph{At a suitable place there are none.}
+
+Class~1: by Lemma~\ref{lem:support} let $x_A$ be a point where $p$ satisfies \eqref{eq:above}. The points $D,B$ lie below $p$, so $v<\theta|u|$ and $-u<\theta|v|$. If $u\ge0$, then $v>u\ge0$ contradicts the first inequality. So $u<0$, and the second one gives $|u|<\theta|v|$. If $v>0$, both inequalities together give $v<\theta^2v$. If $v\le0$, then $v<-|u|=u$, against $u<v$.
+
+Class~2, $v>0$: let $x_A$ be a point where $p$ satisfies \eqref{eq:above}. As $D\in p$, $v\le\theta|u|$. As $B\in r$ lies below $p$, $|u|=-u<\theta v$. This is a contradiction.
+
+Class~2, $v<0$: let $x_B$ be a point where $r$ satisfies \eqref{eq:below}. We have $D-B=(u-v,u+v)$, and $D\in p$ lies above $r$. So $u+v>-\theta|u-v|$. Since $u$ and $v$ are negative, this says $|u|+|v|<\theta\,\bigl||u|-|v|\bigr|$, a contradiction.
+\end{proof}
+
+\subsection{Two neighbouring corners on the turn: rule (b)}\label{sec:capb}
+
+\begin{proof}[Proof of Theorem~\ref{thm:S}~(3b)]
+Let $h,g$ extend beyond $c$ by $H$, let $h$ lie below $r$, and let $t\in I$. Let $F$ be the arc that consists of the graph of $p$ over $I^+$, the turn $c$ and the graph of $r$ over $I^+$, ordered from $p$ to $r$. Let $B$ move on $\widetilde h$ from $h(t)$ to the right, up to the first point with abscissa $\max_cx+H$. Consider the zeros of $\Psi$ with $A,D\in F$ and
+\emph{$A$ before $D$ on $F$}.
+
+As $x_B\ge t$, we have $x_A>t-H$, $x_D>t-2H$ and $x_{C'}>t-2H$ by \eqref{eq:dist}. So $A$ and $D$ stay away from the two ends of $F$. If $A=D$, then $B=A$, but $h$ does not meet $F$; so the order of $A$ and $D$ never changes. As $x_{C'}<x_A+H\le\max_cx+H$, the point $C'$ is never on a ray of $\widetilde g$, and as in the proof of (a) it is never on $\widetilde g$ at all. So the number modulo~$2$ of these zeros with $C'$ below $\widetilde g$ is the same for all $B$. When $B$ is at
+its last place, $x_A>x_B-H=\max_cx$ is impossible. So the number is $0$.
+
+Now let $B=h(t)$. Then $A$ and $D$ lie on the branches $p$ and $r$, and ``$A$ before $D$'' leaves three classes:
+\begin{itemize}
+\item $A,D\in p$ and $u>0$;
+\item $A\in p$ and $D\in r$;
+\item $A,D\in r$ and $u<0$.
+\end{itemize}
+The third class is class~2 of Lemma~\ref{lem:wrong} for the pair of branches $r$ above $h$. So it contributes $0$. In the first class only the near-squares of $(p,h,g,p)$ with $u<0$ are missing ($u=0$ cannot occur). They form class~2 for the pair $p$ above $h$ and contribute $0$ too. So the first class has the same parity as all near-squares of $(p,h,g,p)$ with $C'$ below $g$,
+and the second class consists of all near-squares of $(p,h,g,r)$ with $C'$ below $g$. The sum is even. So $s(p,h,g,p)=s(p,h,g,r)$.
+\end{proof}
+
+\subsection{Three corners on the turn: rule (c)}\label{sec:capc}
+
+Now $A$, $B$ and $D$ all lie on the arc $F$, which is as in Section~\ref{sec:capb}. There is a new phenomenon: the three corners may come together in one point of $F$. Then $C'$ tends to the same point. We avoid
+this by counting only the near-squares whose fourth corner is separated from $F$ by the other curve.
+
+\paragraph{The other curve.} If $g$ is a branch that extends beyond $c$ by $\frac12H$, let $G=\widetilde g$, and let the two sides of $G$ be the lower and the upper one. If $g,g'$ are the two branches of another right turn $c^*$, let $G$ consist of $c^*$, the graphs of $g$ and $g'$ over $I^+$ and two horizontal rays from their left ends to the left. Then the two sides of $G$ are the inner and the outer one, and over $I^+$ the
+inner side is the set of points between $g$ and $g'$. In both cases $G$ and $F$ are disjoint. It does not matter whether $c^*$ lies inside $F$, around $F$ or beside $F$, and whether it reaches further than $c$ or less far. As $F$ is connected, it lies on one side of $G$. Let $\Omega$ be the other side, the one that does not contain $F$.
+
+Fix $t\in I$. For a side $\sigma$ of $G$ let $N_\sigma(p,r,r)$ and $N_\sigma(p,r,p)$ be the numbers modulo $2$ of near-squares with $B=r(t)$, $A\in p$, $C'$ on the side $\sigma$, and $D\in r$ respectively $D\in p$. As before, numbers modulo $2$ are degrees.
+
+\begin{proposition}\label{prop:three}
+$N_\sigma(p,r,r)=N_\sigma(p,r,p)$ for both sides $\sigma$ of $G$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:S}~(3c) from Proposition~\ref{prop:three}]
+For a branch $g$ that extends beyond $c$ take the lower side: $N_\sigma(p,r,p)$ is odd if and only if $s(p,r,g,p)=+1$, and $N_\sigma(p,r,r)$ is odd if and only if $s(p,r,g,r)=+1$. For a turn take the inner side. The number of near-squares with $C'$ between $g$ and $g'$ is, modulo $2$, the sum of the number with $C'$ below $g$ and the number with $C'$ below $g'$.
+So $N_\sigma(p,r,p)$ is even if and only if $s(p,r,g,p)=s(p,r,g',p)$, and $N_\sigma(p,r,r)$ is even if and only if $s(p,r,g,r)=s(p,r,g',r)$.
+\end{proof}
+
+\begin{lemma}[Three corners on one branch]\label{lem:onerun}
+Let $q$ be one of the branches $p$, $r$, and let $t\in I$. Consider the near-squares with $A,B,D\in q$ and $C'\in\Omega$ that belong to one of the classes
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item[3.] $v<u<0$, that is $x_B<x_D<x_A$;
+\item[4.] $0<u<v$, that is $x_A<x_D<x_B$.
+\end{enumerate}
+Let one chosen corner have the abscissa $t$. Then the number of near-squares in the class is $0$ modulo~$2$.
+\end{lemma}
+
+\begin{proof}
+If two of the points $A,B,D$ coincide, then all three do, and $C'=A\in F$ is not in $\Omega$. So $u=0$ and $u=v$ do not occur, and each class is separated from all other near-squares with $C'\in\Omega$. If $C'$ were on $G$, over $I^+$, then $A,B,C',D$ would be the corners of a square on $\Gamma$ with side less than $H$, and not a single point, since $F$ and $G$ are disjoint. This is excluded.
+So we can move the place in $[t-3H,t+3H]$ and pass from one held corner to another, as in the proof of Lemma~\ref{lem:wrong}, and the number does not change. Let $q$ satisfy \eqref{eq:above} at $x^*$. In class~3 let $x_D=x^*$. From $A=D-(u,v)\in q$ we get $|v|\le\theta|u|$, against $|v|>|u|$. In class~4 let $x_A=x^*$. From $D=A+(u,v)\in q$ we get $v\le\theta u$, against $v>u>0$. So at these places there are none.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:three}]
+\emph{The side $\Omega$.} Let $B$ move on $F$ from $r(t)$ back over $c$ to $p(t)$. Consider the zeros of $\Psi$ with $A,D\in F$,
+\[
+A\text{ before }D\text{ before }B\text{ on }F,\qquad C'\in\Omega .
+\]
+As $x_B\ge t$, \eqref{eq:dist} gives $x_A>t-H$, $x_D>t-2H$ and $x_{C'}=x_B+u>t-H$. So $A$ and $D$ stay away from the ends of $F$. All three corners lie to the left of or at $\max_cx$, and
+\[
+x_{C'}=\tfrac12(x_B+x_D)+\tfrac12(u+v)<\max_cx+\tfrac12H .
+\]
+So $C'$ is never on a ray of $G$. If it were on $G$, then $A,B,C',D$ would be the corners of a square on $\Gamma$. Its side would be less than $H$, and it would not be a point, since $F$ and $G$ are disjoint. This is excluded. If two of the points $A,D,B$ coincided, all three would, and $C'=A\in F$ would not be in $\Omega$. So the order of $A,D,B$ on $F$ never changes. Hence the zeros in question, for all $B$ together, form a compact set that is
+separated from all other zeros, and their number modulo $2$, for given $B$, is the same for all $B$.
+
+Let $B=p(t)$. Then $A$ and $D$ lie on $p$, and we have class~4 of Lemma~\ref{lem:onerun} for the branch $p$. So the number is $0$.
+
+Let $B=r(t)$. Then $A$ and $D$ have abscissae in $(t-2H,t+2H)$, so they lie on branches. By the order on $F$ there are three cases:
+\begin{itemize}
+\item $A\in p$, $D\in r$ and $x_D>x_B$. From the count $N_\sigma(p,r,r)$ only the near-squares of class~1 are missing.
+\item $A,D\in p$ and $x_A<x_D$. From the count $N_\sigma(p,r,p)$ only the near-squares of class~2 are missing.
+\item $A,D,B\in r$ and $x_B<x_D<x_A$. This is class~3 of Lemma~\ref{lem:onerun} for the branch $r$, and it contributes $0$.
+\end{itemize}
+By Lemma~\ref{lem:wrong}, with ``$C'\in\Omega$'' in place of ``a chosen side of $g$'', the classes 1 and 2 contribute $0$. So $N_\sigma(p,r,r)+N_\sigma(p,r,p)=0$ modulo $2$ for $\sigma=\Omega$.
+
+\emph{The other side.} The near-squares with $B=r(t)$, $A\in p$, $D\in r$, wherever $C'$ lies, have the degree $-1$ by the proof of Lemma~\ref{lem:sign}, and $C'$ is never on $G$, by Lemma~\ref{lem:joint}. So the numbers $N_\sigma(p,r,r)$ for the two sides have an odd sum. The same holds for $N_\sigma(p,r,p)$. Therefore equality for $\Omega$ implies equality for the other side.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:S}. The statement on reflections is clear, since the hypotheses are symmetric.
+
+\begin{remark}\label{rem:used}
+The proofs use fewer squares than Theorem~\ref{thm:S} excludes. For the sign of $q$ and for (1) and (2) it is enough that no square of side less than $H$ has $A\in q_A$, $B\in q_B$, $C\in q_C$, $D\in q_D$. For (3b) it is enough that none has $A$ and $D$ on the arc $F$ formed by $c$ and its two branches, $B$ on $\widetilde h\cap\Gamma$ and $C$ on $\widetilde g\cap\Gamma$.
+\end{remark}
+
+\section{Three corollaries}\label{sec:cor}
+
+The setting is that of Section~\ref{sec:thm}, and $\kappa$ is the constant of Theorem~\ref{thm:S}~(2), with the values of Remark~\ref{rem:kappa}. We use (2) in the form
+\begin{equation}\label{eq:use}
+\cA(q)<-\kappa H^2\ \Rightarrow\ s(q)=-1,\qquad \cA(q)>\kappa H^2\ \Rightarrow\ s(q)=+1 .
+\end{equation}
+
+\begin{corollary}[Three branches]\label{cor:three}
+Let one arc of $\Gamma$ pass through a branch $U$, a right turn $c$, a branch $M$, a left turn $c'$ and a branch $V$, with $U$ above $M$ and $M$ above $V$. Let $V$ extend beyond $c$ by $\frac12H$, and let $U$ extend beyond $c'$ by $\frac12H$. If no square of side less than $H$ has its corners on this arc, then
+\[
+\int_I(U-M)\,dx\le\kappa H^2\qquad\text{or}\qquad\int_I(M-V)\,dx\le\kappa H^2 .
+\]
+\end{corollary}
+
+\begin{proof}
+We may assume that $\Gamma$ is this arc. Rule (3c) for $c$ with $p=U$, $r=M$, $g=V$ gives $s(U,M,V,U)=s(U,M,V,M)$. For the left turn $c'$ we use Remark~\ref{rem:halfturn} with lower branch $V$, upper branch $M$ and $g=U$: $s(V,M,U,V)=s(V,M,U,M)$. Two rotations of the names do not change the sign, so $s(U,V,V,M)=s(U,M,V,M)$. Hence
+\[
+s(U,M,V,U)=s(U,V,V,M),\quad \cA(U,M,V,U)=-\int_I(M-V),\quad \cA(U,V,V,M)=\int_I(U-M).
+\]
+If the common sign is $+1$, (2) gives $\int_I(M-V)\le\kappa H^2$. If it is $-1$, (2) gives $\int_I(U-M)\le\kappa H^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Let $\kappa$ be as in Theorem~\ref{thm:S}; we may take it to be at least $5$. Then $I_\kappa$ contains $I^+$, the part of $\Gamma$ over $I^+$ consists of three branches, and $V$ and $U$ extend beyond the right and the left turn by $\kappa H\ge\frac12H$. So Corollary~\ref{cor:three} applies.
+\end{proof}
+
+\begin{corollary}[Two U-shaped arcs]\label{cor:linked}
+Let one arc of $\Gamma$ pass through $U$, a right turn $c$ and $X$, and another one through $X'$, a left turn $c'$ and $U'$. From top to bottom let the order be $U,X,X',U'$. Let $X'$ and $U'$ extend beyond $c$ by $H$, and let $U$ and $X$ extend beyond $c'$ by $H$. If no square of side less than $H$ has two neighbouring corners on each of the two arcs, then
+\[
+\int_I(U-X)\,dx\le\kappa H^2\qquad\text{or}\qquad\int_I(X'-U')\,dx\le\kappa H^2 .
+\]
+\end{corollary}
+
+\begin{proof}
+Rule (3b) for $c$ with $h=X'$, $g=U'$ gives $s(U,X',U',U)=s(U,X',U',X)$. Remark~\ref{rem:halfturn} for $c'$ with lower branch $U'$, upper branch $X'$, $h=X$ and $g=U$ gives $s(U',X,U,U')=s(U',X,U,X')$, and after two rotations $s(U,U',U',X)=s(U,X',U',X)$. So
+\[
+s(U,X',U',U)=s(U,U',U',X),\ \ \cA(U,X',U',U)=-\!\int_I(X'-U'),\ \ \cA(U,U',U',X)=\int_I(U-X),
+\]
+and we conclude as before. We may assume that $\Gamma$ consists of the two arcs. In all these quadruples, and while corners move around the turns, two neighbouring corners lie on the first arc and the other two on the second one. By Remark~\ref{rem:used} only squares of this kind have to be excluded.
+\end{proof}
+
+\begin{corollary}[Any number of branches]\label{cor:stack}
+Let one arc of $\Gamma$ pass through $n\ge3$ branches $1,2,\dots,n$, in this order, with a turn $c_k$ between the branches $k$ and $k+1$. Let branch $1$, followed backwards, extend beyond $c_2$ by $\frac12H$, and let branch $n$, followed forwards, extend beyond $c_{n-2}$ by $\frac12H$. If no square of side less than $H$ has its corners on the arc, then there is a $k<n$ such that the area between the branches
+$k$ and $k+1$ over $I$ is at most $\kappa H^2$.
+\end{corollary}
+
+The bound does not depend on $n$, and nothing is assumed about the order of the branches from top to bottom.
+
+\begin{proof}
+We may assume that $\Gamma$ is this arc. Let $e_k>0$ be the area between the branches $k$ and $k+1$ over $I$, and \emph{suppose that $e_k>\kappa H^2$ for all $k$}. The turns $c_k$ lie alternately on the right and on the left.
+
+\emph{Which neighbour is nearer?} Let $1<k<n$. We compare the branches $k-1$ and $k+1$. If they lie on different sides of the branch $k$, call $a$ the one above and $b$ the one below. We say that $b$ is nearer to $k$ if $s(a,k,b,k)=+1$, and that $a$ is nearer if $s(a,k,b,k)=-1$. If both lie on the same side of $k$, the nearer one is the one that lies between $k$ and the other. So exactly one of the two is nearer. By
+Lemma~\ref{lem:reflect} and (1) this notion does not change under reflections: the reflection $y\mapsto H-y$ exchanges above and below, and $s'(b',k',a',k')=s'(a',k',b',k')=-s(a,k,b,k)$. We write $c_k\prec c_{k-1}$ if $k+1$ is nearer to $k$ than $k-1$, and $c_{k-1}\prec c_k$ if not.
+
+\emph{Step 1: $c_2\prec c_1$ and $c_{n-2}\prec c_{n-1}$.} By reversing the arc it is enough to show the first claim, and after reflections we may assume that $c_2$ is a right turn. Let first $1$ and $3$ lie on the same side of $2$. Branch $1$ is not between $2$ and $3$, because then branch $1$, followed backwards, could not get out of the region bounded by the branches $2$, $3$ and the turn $c_2$, but it extends beyond $c_2$. So $3$ lies between $2$ and $1$, and $3$ is nearer. Now let $1$ and $3$ lie on different sides of $2$. After a reflection
+$3$ is above $2$ and $1$ below. Rule (3c) for $c_2$ with $p=3$, $r=2$, $g=1$ gives $s(3,2,1,3)=s(3,2,1,2)$. As $\cA(3,2,1,3)=-e_1<-\kappa H^2$, this sign is $-1$. So $1$ is not nearer, and $3$ is.
+
+For $n=3$ the two claims contradict each other. So let $n\ge4$. The first two of the turns $c_1,\dots,c_{n-1}$ are in descending order and the last two in ascending order. So there is a $k$ with $2\le k\le n-2$ and
+\[
+c_k\prec c_{k-1}\qquad\text{and}\qquad c_k\prec c_{k+1}.
+\]
+
+\emph{Step 2: then $e_k\le\kappa H^2$.} We write $K'=k-1$, $K=k$, $L=k+1$, $L'=k+2$. So $c_k$ joins $K$ and $L$. The turns $c_{k-1}$, which joins $K'$ and $K$, and $c_{k+1}$, which joins $L$ and $L'$, both lie on the other side of the interval $I$, and we may assume that they are right turns. We may also assume that $K$ is above $L$. We know that $L$ is nearer to $K$ than $K'$, and $K$ is nearer to $L$ than $L'$. There are four cases, according to
+whether $K'$ is above or below $K$ and $L'$ above or below $L$.
+
+\emph{Case 1: $K'$ above $K$, and $L'$ below $L$.} The order is $K',K,L,L'$. We use the product formula (3c) with $p=K'$, $r=K$ and with the branches $L,L'$ of the other right turn:
+\[
+s(K',K,L,K')\,s(K',K,L',K')=s(K',K,L,K)\,s(K',K,L',K).
+\]
+The areas of the two quadruples on the left are $-e_k$ and $-(e_k+e_{k+1})$, so both signs are $-1$. Since $L$ is nearer to $K$ than $K'$, $s(K',K,L,K)=+1$. So $s(K',K,L',K)=+1$ as well, and (2) gives
+\[
+\cA(K',K,L',K)=e_{k-1}-(e_k+e_{k+1})\ge-\kappa H^2 .
+\]
+A reflection $y\mapsto H-y$ and a reversal of the arc exchange the roles of $(K',K)$ and $(L',L)$. So in the same way $e_{k+1}-(e_k+e_{k-1})\ge-\kappa H^2$. The sum of the two inequalities is $e_k\le\kappa H^2$.
+
+\emph{Case 2: $K'$ below $K$, and $L'$ below $L$.} Both $L$ and $K'$ lie below $K$, and $L$ is nearer, so $L$ is between $K$ and $K'$. The turns $c_{k-1}$ and $c_{k+1}$ lie on the same side of the interval $I$ and do not cross. So with $L$ also $L'$ lies between $K$ and $K'$, and the order is $K,L,L',K'$. After the reflection $y\mapsto H-y$ the order is $K',L',L,K$ from top to bottom. We use the product formula with $p=L'$, $r=L$ and
+the branches $K',K$ of the other right turn:
+\[
+s(L',L,K,L')\,s(L',L,K',L')=s(L',L,K,L)\,s(L',L,K',L).
+\]
+Since $K$ is nearer to $L$ than $L'$, $s(L',L,K,L)=+1$. The areas $\cA(L',L,K',L')=\int_I(K'-L)$ and $\cA(L',L,K',L)=\int_I(L'-L)+\int_I(K'-L)$ are both at least $e_{k+1}>\kappa H^2$, so both signs are $+1$. Hence $s(L',L,K,L')=+1$, and (2) gives $\cA(L',L,K,L')=-e_k\ge-\kappa H^2$.
+
+\emph{Case 3: $K'$ above $K$, and $L'$ above $L$.} A reflection $y\mapsto H-y$ and a reversal of the arc lead to Case 2.
+
+\emph{Case 4: $K'$ below $K$, and $L'$ above $L$.} As $L$ is nearer to $K$ than $K'$, the order of these three is $K,L,K'$. As $K$ is nearer to $L$ than $L'$, $K$ is between $L$ and $L'$. So the order is $L',K,L,K'$, and the two right turns, which join $K$ with $K'$ and $L$ with $L'$, would cross. This is impossible.
+
+In all cases $e_k\le\kappa H^2$, against the assumption.
+\end{proof}
+
+\section{The hypotheses}\label{sec:tests}
+
+\paragraph{The ends must go on beyond the turns.} Without this condition Theorem~\ref{thm:A} is false for every $\kappa$. Let $H=1$ and $L>2$, and let $\Gamma$ consist of five segments: $U$ is the graph of $\frac{24}{25}-\frac{x}{25L}$ over $[1,L]$, $M$ is the graph of $\frac25$ over $[0,L]$, $V$ is the graph of $\frac{17}{100}-\frac{3x}{100L}$ over $[0,L-1]$,
+and the turns are the vertical segments $c$ over $x=L$, from $U$ to $M$, and $c'$ over $x=0$, from $M$ to $V$. So $U$ and $V$ end at the distance $1$ before the turns. For large $L$ and $I=[1+\kappa,L-1-\kappa]$ all other hypotheses hold, and both areas tend to infinity with $L$. \emph{But $\Gamma$ contains no square.}
+
+Indeed, the smallest rectangle with horizontal and vertical sides around a square is itself a square, and the heights in $\Gamma$ differ by less than $1$. So the abscissae of two corners differ by less than $1$. If one corner is on $c$, then none is on $V$ or $c'$, and all four lie on the arc formed by $U$, $c$ and $M$. This arc is convex, and its direction turns by less than $180^\circ$. So it does not contain the corners of a
+parallelogram, since two opposite sides, each directed along the arc, would have opposite directions. In the same way no corner is on $c'$. Hence all corners lie on the segments $U$, $M$, $V$, of which no two are parallel and no two meet.
+
+Suppose that two neighbouring corners lie on one segment. The two others do not lie on one segment, since it would be parallel to the first. So they lie on the two other segments, on the same side of the line of the first one and at the same distance from it. But this line is not that of $M$, since $U$ and $V$ lie on different sides of $M$. And all points of $M$ are closer to the line of $U$ than all points of $V$ are, and closer to the line of $V$ than all points of $U$ are.
+So two opposite corners lie on one segment, and the centre of the square lies on it too. The two others do not lie on one segment, since it would meet the first one in the centre. So they lie on the two other segments, on different sides of the first one. Hence the first segment is $M$, and the two others lie on $U$ and $V$, equally far above and below $M$. But $U$ is more than $\frac12$ above $M$, and $V$ is less than $\frac3{10}$ below it.
+
+\paragraph{What we do not know.} We do not know whether the hypothesis on the areas is needed at all: we know no S-shaped arc with ends as in Theorem~\ref{thm:A} that contains no square of side less than $H$. In exact computations with more than two thousand S-shaped polygonal arcs whose ends go on beyond the turns, some of them with small areas, every arc contained squares. We also do not know the best constant $\kappa$ in Theorem~\ref{thm:S}, nor whether the distances $H$, $H$ and $\frac12H$ in rules (a) to (c) can be made smaller.
+
+\section{What is formalised}\label{sec:lean}
+
+Theorem~\ref{thm:A} with $\kappa=6$ is contained in the theorem \texttt{rough\_three} of the file \file{ParW372.lean}, and a large part of the other results is formalised too, in Lean~4 \cite{lean4} with the library Mathlib \cite{mathlib}, without \texttt{sorry} and with the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} only. Besides Mathlib the proofs use the formal proof of Brouwer's fixed point theorem by Lyu and Li \cite{lyu-li}.
+The files are \file{ParW366.lean} to \file{ParW372.lean} in the directory \file{code/lean/Gap/} of the repository that accompanies this paper. They are checked with \texttt{lake build Gap.ParW372}, which includes the other six. In Table~\ref{tab:lean}, $366$ stands for \file{ParW366.lean}, and so on; file 367 contains only auxiliary results.
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+\hline
+statement & file & theorem\\
+\hline
+\multicolumn{3}{@{}l}{\emph{Branches with Lipschitz constant $\frac18$}}\\
+existence of the sign, any fourth corner & 369 & \texttt{sign}, \texttt{one\_sign}\\
+Theorem~\ref{thm:S} (1); reflections & 369 & \texttt{pos\_rot}, \texttt{neg\_rot}; \texttt{pos\_flip}, \texttt{pos\_flop}\\
+Theorem~\ref{thm:S} (2), $\kappa=1$ & 369 & \texttt{area\_pos}, \texttt{area\_neg}\\
+Theorem~\ref{thm:S} (3a), (3b) & 369 & \texttt{cap\_one}, \texttt{cap\_two}\\
+Theorem~\ref{thm:S} (3c), both parts & 369 & \texttt{cap\_three}, \texttt{cap\_three\_cap}\\
+Corollaries~\ref{cor:three} and~\ref{cor:stack}, $\kappa=1$ & 370 & \texttt{stackW\_light}\\
+Corollary~\ref{cor:linked}, $\kappa=1$ & 370 & \texttt{two\_folds\_light}\\
+Corollaries~\ref{cor:three} and~\ref{cor:linked}, $\frac{81}{128}$ for $\kappa$, see below & 366 & \texttt{theorem\_two}, \texttt{theorem\_L}\rule[-1.2ex]{0pt}{0pt}\\
+\hline
+\multicolumn{3}{@{}l}{\emph{Branches that are only continuous}}\\
+Proposition~\ref{prop:area} and its counterpart for $+6H^2$ & 371 & \texttt{Four.fall}, \texttt{Four.rise}\\
+Corollary~\ref{cor:three}, $\kappa=6$, ends longer by $H$ & 372 & \texttt{rough\_three}\\
+Corollary~\ref{cor:linked}, $\kappa=6$ & 372 & \texttt{rough\_linked}\\
+Proposition~\ref{prop:D} and the lower bound $1$ & 368 & \texttt{propD}, \texttt{constant\_ge\_one}\\
+\hline
+\multicolumn{3}{@{}l}{\emph{Without curves, for every $\kappa$}}\\
+the corollaries, deduced from the rules (1) to (3) & 370 & \texttt{Rules.three\_runs}, \texttt{Rules.two\_folds},\\
+and the order of the branches & & \texttt{Rules.stack}\\
+\hline
+\end{tabular}
+\caption{Statements in Lean.}\label{tab:lean}
+\end{table}
+
+\paragraph{Differences.} The formal statements are not word for word those of this paper.
+\begin{itemize}
+\item \emph{The sign.} In file 369, $s(q)=+1$ means that there is a square whose corners $A$ and $C$ lie on or below their graphs and whose corners $B$ and $D$ lie on or above theirs. For Lipschitz constant $\frac18$ this is the same as our definition, and (1) becomes trivial. In file 371 a set of near-squares ``has degree $0$'' is replaced by the statement that these
+zeros can be removed by a change of the map near them. The area rule is stated in this form, for all weights $w$ and $m$ of Section~\ref{sec:sign} and every $t\in I$. There the interval $I$ has to be enlarged by $2H$ or $3H$ in the hypothesis on jointly inscribed squares. The proof uses the descending flow of $\cP$ and no homology.
+\item \emph{Margins.} In files 369 and 370 the interval $I$ has to keep only a distance of $\frac32H$ from the ends of the interval on which the branches are graphs, if this interval has length at least $8H$; in file 366 the distance is $4H$. For continuous branches the distance is $5H$, as here.
+\item \emph{Excluded squares.} The corollaries in files 370 and 372 exclude all squares of side less than $H$ on the set in question. In Corollary~\ref{cor:linked} above, and in \texttt{theorem\_L}, only squares with two neighbouring corners on each arc are excluded.
+\item \emph{The constant $\frac{81}{128}$.} In file 366 the conclusion is that $\int(U-M)$ over $[x_1,x_2-H]$ or $\int(M-V)$ over $[x_1+H,x_2]$ is less than $\frac{81}{128}H^2$, and similarly for two U-shaped arcs. The proof follows the area under the path of one moving corner. In \texttt{theorem\_two} the arc may not turn back by $135^\circ$ or more at a point of the turns, and the outer branches extend beyond the turns by $H$; on the other
+hand, only squares with their corners in the order $A,D,B,C$ on the arc are excluded.
+\end{itemize}
+
+\paragraph{Not formalised.} For branches that are only continuous, the following rests on the proofs in this paper alone: that \emph{every} quadruple has a sign (Lemma~\ref{lem:sign} and rule (1)), the three turn rules, Corollary~\ref{cor:stack}, and Corollary~\ref{cor:three} with distance $\frac12H$ in place of $H$. For both values of $\kappa$, Corollary~\ref{cor:linked} is formalised only with all squares of side less than $H$ excluded. The version in which only squares with two neighbouring corners on each arc are excluded is formalised with $\frac{81}{128}$ and shorter intervals.
+
+\paragraph{A single quadruple.} The following statement is related to the area rule. It needs neither signs nor turns.
+
+\begin{proposition}\label{prop:D}
+Let $H>0$ and $x_1\le x\le x_2$. Let $f_A$ be continuous on $[x_1,x_2]$, and let $f_B,f_C,f_D$ be continuous on $[x_1-H,x_2+H]$ with values in an interval of length $H$. Suppose that there is no jointly inscribed square, not even one that is a point, with $x_A\in[x_1,x_2]$ and $x_B,x_C,x_D\in[x_1-H,x_2+H]$. Then $S(x)=\int_{x_1}^x(f_A-f_B+f_C-f_D)$ satisfies
+\[
+\min(0,S(x_2))-2H^2\ \le\ S(x)\ \le\ \max(0,S(x_2))+2H^2 .
+\]
+\end{proposition}
+
+So without a jointly inscribed square the alternating area is almost monotone. The proof, which is in the Lean file, compares the minimax values of $\cP$ over $x_1$, $x$ and $x_2$ with the help of its descending flow. The example of Remark~\ref{rem:const} shows that the constant $2$ cannot be replaced by a number below $1$.
+
+\section{Relation to known work}\label{sec:known}
+
+\paragraph{Areas.} If a square moves with its corners on four curves, the alternating sum of the four integrals $\int y\,dx$ is determined by the first and the last square. This was found by Karasev \cite{karasev} and by Tao \cite[Lemma~3.5]{tao}. Matschke \cite[Lemmas~3.3 and~3.4]{matschke-quad} has it for all cyclic quadrilaterals. For exact squares our function $\cP$ is this integral. For closed curves, El Hassnaoui
+\cite{elhassnaoui} describes inscribed squares as critical points of a generating function. For two continuous graphs Hakimi \cite[Part~III]{hakimi} uses the same function.
+
+\paragraph{No square, hence a sign.} Tao \cite[Conjecture~5.6]{tao} conjectured: if four simple closed polygonal curves $\sigma_1,\dots,\sigma_4$ that go once around a cylinder do not ``jointly inscribe a square'', then $\int_{\sigma_1}y\,dx-\int_{\sigma_2}y\,dx+\int_{\sigma_3}y\,dx-\int_{\sigma_4}y\,dx\ne0$. Here a square has its corners on $\sigma_1,\dots,\sigma_4$ in this order, and it may be a single point \cite[Definition~5.1]{tao}. The same paper proves this if the second and the fourth curve are graphs with Lipschitz constant less than $1$
+\cite[Theorem~5.7]{tao}. In the proof three corners move on the curves, the fourth one stays on one side of its curve, and this side gives the sign. This is the idea behind rule (2) for small slopes. The conjecture was proved in 2026 by El Hassnaoui \cite{elhassnaoui}, Naseri Sadr \cite{naseri-four} and Valerio \cite{valerio}, in three preprints. Closed curves have no
+ends, and so there is no error term. We did not find there a local version, for an arc over an interval, with the error $\kappa H^2$ and for branches of any slope.
+
+\paragraph{Signs at the turns.} Rules like (3) also have a model in Tao's paper. In \cite[Section~6]{tao} one corner is put on a horizontal line. Then a square corresponds to three numbers with sum $0$, every triple of curves has a sign, and conditions on these signs are formulated at the places where the curves turn back (``non-crossing sums'', Definition~6.3 and Examples~6.5 and~6.7). They lead to a combinatorial form of the problem (Conjecture~6.8 and Theorem~6.10). If one of three curves turns
+back and the other two go on, the condition says that the sign is the same before and after the turn. This has the form of our rule (a). The product formula in (c) has the form of the condition for two turns there. We did not find rules for two or three corners on the same turn, as in (b) and in the first part of (c), in the literature.
+
+\paragraph{Three corners move, the fourth is watched.} This is an old method for inscribed squares and other quadrilaterals; see Pak \cite{pak-peg}, Karasev \cite{karasev} and Akopyan and Avvakumov \cite{akopyan-avvakumov}. Counting inscribed squares modulo~$2$ goes back to Schnirelman \cite{schnirelman}.
+
+\paragraph{Graphs, and arcs that turn back.} Tao \cite[Theorem~1.2]{tao} and Greene and Lobb \cite{gl-graphs} find squares on closed curves that consist of two graphs with bounds for the slopes, and Rifford \cite{rifford} bounds the size of such squares from below. Two disjoint periodic curves, however rough, carry a square with two corners on each; this was proved by Hugelmeyer \cite{hugelmeyer-periodic} and, for isosceles trapezoids, by Naseri Sadr
+\cite{naseri-two}. It is the type of square in Corollary~\ref{cor:linked}, but for curves without ends. Hakimi's manuscript \cite{hakimi} treats, in Parts~III and~IV, two continuous graphs with common ends, and two arcs that meet only at their common ends and may turn back (with a condition near these ends), and states the existence of rectangles with two neighbouring corners on each arc. There the turns do not prevent the rectangle; here they produce the square.
+
+\paragraph{Winding instead of folding.} There are analogues for arcs that wind about a point in thin annuli, where the squared distance from the centre plays the part of the height, and its alternating sum over the corners of a square vanishes. For monotone spirals see \cite{pSpirals}. Lin \cite[Theorem~1.2]{lin} proves
+that among finitely many paths that cross thin annuli of different sizes one contains a square, if the angle of each path follows one monotone function of the squared radius up to a small part of its increase, and under a condition on the growth of this function; radius and angle may turn back there. These theorems and those of the present paper do not contain each other.
+
+\paragraph{What we did not find.} We did not find Corollaries~\ref{cor:three} to~\ref{cor:stack} in the literature, nor another statement that derives a small square on a single arc from the areas between its branches. We went through the titles of the papers that cite \cite{tao} and several related papers, and searched arXiv and the web. MathSciNet, zbMATH and Google Scholar were not searched.
+
+\par\bigskip\noindent\textbf{How this paper was produced.}
+This paper was written with AI assistance: its statements, proofs and computations were developed with AI systems, and the proofs were checked by AI referees, and in part in Lean, as Section~\ref{sec:lean} says. The computations mentioned in Section~\ref{sec:tests} use exact integer and rational arithmetic; no theorem of this paper depends on them. Corrections are welcome.\par
+
+{\small\begin{thebibliography}{99}\setlength{\itemsep}{0pt plus 1pt}
+\bibitem{akopyan-avvakumov} A.~Akopyan and S.~Avvakumov, Any cyclic quadrilateral can be inscribed in any closed convex smooth curve, Forum Math.\ Sigma 6 (2018), e7, \href{https://doi.org/10.1017/fms.2018.7}{doi:10.1017/fms.2018.7}.
+\bibitem{deimling} K.~Deimling, \emph{Nonlinear functional analysis}, Springer, 1985, \href{https://doi.org/10.1007/978-3-662-00547-7}{doi:10.1007/978-3-662-00547-7}.
+\bibitem{elhassnaoui} Y.~El Hassnaoui, \emph{Tao's area inequality via conormal intersections: Ordered rectangles of every aspect ratio, and cyclic quadrilaterals}, preprint, version of 16 October 2026, Zenodo, \href{https://doi.org/10.5281/zenodo.23417378}{doi:10.5281/zenodo.23417378}.
+\bibitem{gl-graphs} J.~E.~Greene and A.~Lobb, Square pegs between two graphs, Comment.\ Math.\ Helv.\ (2026), \href{https://doi.org/10.4171/CMH/619}{doi:10.4171/CMH/619}, \href{https://arxiv.org/abs/2407.07798}{arXiv:2407.07798}.
+\bibitem{hakimi} W.~A.~Hakimi, \emph{Inscribed rectangles, parallelograms, and finite patterns on Jordan curves}, manuscript, figshare, 22 December 2026, \href{https://doi.org/10.6084/m9.figshare.35465101}{doi:10.6084/m9.figshare.35465101}.
+\bibitem{hugelmeyer-periodic} C.~Hugelmeyer, \emph{A solution to the periodic square peg problem}, preprint, 2024, \href{https://arxiv.org/abs/2407.20412}{arXiv:2407.20412}.
+\bibitem{karasev} R.~N.~Karasev, A note on Makeev's conjectures, J.\ Math.\ Sci.\ (N.Y.) 212 (2016), no.~5, 521--526, \href{https://doi.org/10.1007/s10958-016-2679-3}{doi:10.1007/s10958-016-2679-3}.
+\bibitem{lin} C.~Lin, \emph{Inscribed squares from annular crossings with relative angular error}, preprint, version~2, 28 December 2026, \href{https://hexagonmath.org/2612.08629}{Hexagon:2612.08629}.
+\bibitem{lyu-li} Y.~Lyu and K.~Li, \emph{Formalizing Scarf, Brouwer, and Nash in Lean}, preprint, 2026, \href{https://arxiv.org/abs/2607.05987}{arXiv:2607.05987}; Lean files: \href{https://github.com/math-xmum/Brouwer}{github.com/math-xmum/Brouwer}, commit \texttt{7ad618b}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem, Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352, \href{https://doi.org/10.1090/noti1100}{doi:10.1090/noti1100}.
+\bibitem{matschke-quad} B.~Matschke, Quadrilaterals inscribed in convex curves, Trans.\ Amer.\ Math.\ Soc.\ 374 (2021), 5719--5738, \href{https://arxiv.org/abs/1801.01945}{arXiv:1801.01945} (numbers of statements as in version~3).
+\bibitem{lean4} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in: Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ 12699, Springer, 2021, pp.~625--635, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{naseri-two} A.~Naseri Sadr, \emph{Periodic inscription of isosceles trapezoids}, preprint, 2025, \href{https://arxiv.org/abs/2503.04077}{arXiv:2503.04077}.
+\bibitem{naseri-four} A.~Naseri Sadr, \emph{The four periodic inscription problem}, preprint, 2026, \href{https://arxiv.org/abs/2610.24376}{arXiv:2610.24376}.
+\bibitem{pak-peg} I.~Pak, \emph{The discrete square peg problem}, preprint, 2008, \href{https://arxiv.org/abs/0804.0657}{arXiv:0804.0657}.
+\bibitem{pSpirals} O.~Paloviita, \emph{Inscribed squares on monotone spirals}, preprint, version~2, December 2026, \href{https://doi.org/10.5281/zenodo.24790568}{doi:10.5281/zenodo.24790568}.
+\bibitem{rifford} L.~Rifford, A quantitative version of Tao's result on the Toeplitz square peg problem, North-West.\ Eur.\ J.\ Math.\ (2022), 61--90, \href{https://arxiv.org/abs/2106.01914}{arXiv:2106.01914}.
+\bibitem{schnirelman} L.~G.~Schnirelman (Shnirel'man), On certain geometrical properties of closed curves (in Russian), Uspekhi Mat.\ Nauk 10 (1944), 34--44.
+\bibitem{tao} T.~Tao, An integration approach to the Toeplitz square peg problem, Forum Math.\ Sigma 5 (2017), e30, \href{https://arxiv.org/abs/1611.07441}{arXiv:1611.07441}.
+\bibitem{valerio} L.~Valerio, \emph{A proof of the area vanishing square peg conjecture}, preprint, 2026, \href{https://arxiv.org/abs/2610.21076}{arXiv:2610.21076}.
+\end{thebibliography}}
+\end{document}

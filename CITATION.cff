@@ -27,6 +27,13 @@ references:
     license: CC-BY-NC-4.0
     doi: "10.5281/zenodo.24784937"
   - type: article
+    title: "Folded arcs in thin strips contain small squares"
+    authors:
+      - family-names: "Paloviita"
+        given-names: "Olli"
+    year: 2026
+    license: CC-BY-NC-4.0
+  - type: article
     title: "The turning of a curve along a moving square"
     authors:
       - family-names: "Paloviita"

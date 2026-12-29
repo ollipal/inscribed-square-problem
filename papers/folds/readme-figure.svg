@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 30 472 134" width="472" height="134" role="img" aria-label="An S-shaped arc in a thin strip and an inscribed square smaller than the height of the strip"><rect y="30" width="472" height="134" fill="#fff"/><g transform="translate(74,92) scale(46,-46)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M0 0L0 .6L3 .6L3.3 .72L3.6 .5L3.9 .66L4.3 .45L4.7 .62L5.2 .55L6 .6C6.5 .7 6.7 .5 6.5 .35C6.35 .2 6.6 .1 6 0L5.3 .06L4.9 -.12L4.5 .05L4 -.1L3.5 .04L3 0Z" fill="#2A7DE1" fill-opacity=".14"/><path d="M0 0L3 0L3.5 .04L4 -.1L4.5 .05L4.9 -.12L5.3 .06L6 0L6 -.9L5.2 -.8L4.6 -.98L4.2 -.75L3.6 -.95L3 -.9L0 -.9Z" fill="#7A3DB8" fill-opacity=".14"/><path d="M-1.5 1L8.3 1M-1.5 -1.2L8.3 -1.2" stroke="#888" stroke-width=".022"/><path d="M-1.3 .6L3 .6L3.3 .72L3.6 .5L3.9 .66L4.3 .45L4.7 .62L5.2 .55L6 .6C6.5 .7 6.7 .5 6.5 .35C6.35 .2 6.6 .1 6 0L5.3 .06L4.9 -.12L4.5 .05L4 -.1L3.5 .04L3 0L0 0L0 -.9L3 -.9L3.6 -.95L4.2 -.75L4.6 -.98L5.2 -.8L6 -.9L7.8 -.9" stroke="#000" stroke-width=".036"/><path d="M.6 .6L0 -.3L.9 -.9L1.5 0Z" stroke="#D1342F" stroke-width=".034"/>
+<circle cx=".6" cy=".6" r=".06" fill="#D1342F"/>
+<circle cx="0" cy="-.3" r=".06" fill="#D1342F"/>
+<circle cx=".9" cy="-.9" r=".06" fill="#D1342F"/>
+<circle cx="1.5" cy="0" r=".06" fill="#D1342F"/>
+</g></svg>

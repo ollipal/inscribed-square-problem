@@ -34,6 +34,30 @@ There is no `sorry` and no `native_decide`. Every theorem below uses at most the
 Not formalised: that `Q(m)` is a Jordan curve and that the disc lies in its interior; the passage to the limit in
 Section 2; Theorem 3 (a), which rests on the program `ringnice` (see [`../REPRODUCE.md`](../REPRODUCE.md)).
 
+## folds
+
+*Folded arcs in thin strips contain small squares.* In the files a *run* is a branch and a *cap* is a turn.
+
+| Statement in the paper | Theorem | File | Compared with the paper |
+|---|---|---|---|
+| Theorem A, Corollary 19 with `κ = 6` | `rough_three` | `Gap/ParW372.lean` | the outer branches go on by `H` beyond the turns (paper: `H/2`); all squares of side `< H` on the set are excluded |
+| Corollary 20 with `κ = 6` | `rough_linked` | `Gap/ParW372.lean` | all squares of side `< H` on the set are excluded |
+| Proposition 12 and its counterpart | `Four.fall`, `Four.rise` | `Gap/ParW371.lean` | "degree 0" is replaced by "these zeros can be removed by a change of the map near them"; the interval without common squares is longer by `2H` or `3H` |
+| **Lipschitz constant 1/8, `κ = 1`:** the sign | `sign`, `one_sign` | `Gap/ParW369.lean` | defined by squares with corners on or below, on or above the graphs |
+| Theorem 3 (1), reflections | `pos_rot`, `neg_rot`, `pos_flip`, `pos_flop` | `Gap/ParW369.lean` | the same |
+| Theorem 3 (2) | `area_pos`, `area_neg` | `Gap/ParW369.lean` | the same |
+| Theorem 3 (3a), (3b) | `cap_one`, `cap_two` | `Gap/ParW369.lean` | the same; windows of length at least `4H`, `5H` |
+| Theorem 3 (3c) | `cap_three`, `cap_three_cap` | `Gap/ParW369.lean` | the same; window of length at least `8H` |
+| Corollaries 19 and 21 | `stackW_light` | `Gap/ParW370.lean` | distance `3H/2` from the ends |
+| Corollary 20 | `two_folds_light` | `Gap/ParW370.lean` | distance `3H/2` from the ends |
+| the corollaries from the rules, every `κ` | `Rules.three_runs`, `Rules.two_folds`, `Rules.stack` | `Gap/ParW370.lean` | the rules of Theorem 3 are hypotheses |
+| Corollaries 19 and 20 with `81/128` | `theorem_two`, `theorem_L` | `Gap/ParW366.lean` | shorter intervals; see "Differences" in Section 8 of the paper |
+| Proposition 22, and that the constant is at least 1 | `propD`, `constant_ge_one` | `Gap/ParW368.lean` | the same |
+
+Not formalised: for branches that are only continuous, that every quadruple has a sign, the three turn rules, and Corollary 21.
+`Gap/FoldsBasic.lean` and `Gap/ParW367.lean` hold auxiliary results. Brouwer's fixed point theorem, on which they rest, is proved in `BrouwerExt/`,
+which is the work of others; see [`BrouwerExt/VENDORED.md`](BrouwerExt/VENDORED.md).
+
 ## turns
 
 *The turning of a curve along a moving square.* In the files the corners have the numbers 0 to 3 in place of 1 to 4.
@@ -54,3 +78,7 @@ Section 2; Theorem 3 (a), which rests on the program `ringnice` (see [`../REPROD
 
 Not formalised: Proposition 7, the examples, the best exponent in Theorem B, and Hopf's theorem that a simple closed curve has
 turning number ±1. `Gap/TurnsBasic.lean` holds the auxiliary results that these files share.
+
+## Libraries by others
+
+* `BrouwerExt`: Brouwer's fixed point theorem, by Lyu and Li ([arXiv:2607.05987](https://arxiv.org/abs/2607.05987), [source](https://github.com/math-xmum/Brouwer)); [MIT licence](BrouwerExt/LICENSE).

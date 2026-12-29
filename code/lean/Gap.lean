@@ -2,6 +2,14 @@ import Gap.Annulus
 import Gap.AnnulusEq
 import Gap.CloverQ
 import Gap.GridJ214
+import Gap.FoldsBasic
+import Gap.ParW366
+import Gap.ParW367
+import Gap.ParW368
+import Gap.ParW369
+import Gap.ParW370
+import Gap.ParW371
+import Gap.ParW372
 import Gap.TurnsBasic
 import Gap.ParW340
 import Gap.ParW341

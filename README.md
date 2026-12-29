@@ -12,6 +12,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 |---|---|
 | [Jordan curves of finite 2-variation are Liouville regular](papers/variation/variation.pdf) | Every Jordan curve of finite 2-variation is Liouville regular, so it has an inscribed rectangle of every shape. |
 | [Inscribed squares can be small](papers/small/small.pdf) | There are polygons around a disc of radius 1 all of whose inscribed squares are as small as one likes. |
+| [Folded arcs in thin strips contain small squares](papers/folds/folds.pdf) | An S-shaped arc in a thin strip has an inscribed square if the two regions between its branches are not too small. |
 | [The turning of a curve along a moving square](papers/turns/turns.pdf) | If a square moves with its corners on four smooth curves, the four tangents turn alike, up to less than 180°, unless three of them, suitably rotated, become parallel. |
 
 ## Jordan curves of finite 2-variation are Liouville regular
@@ -52,6 +53,18 @@ Lean: [the polygons with small squares](code/lean/Gap/CloverQ.lean),
 [the annulus](code/lean/Gap/Annulus.lean), [equality](code/lean/Gap/AnnulusEq.lean),
 [a curve in the integer grid](code/lean/Gap/GridJ214.lean)
 
+## Folded arcs in thin strips contain small squares
+
+<img src="papers/folds/readme-figure.svg" alt="An S-shaped arc in a horizontal strip with an inscribed square" width="420">
+
+An arc in a horizontal strip of height H runs to the right, turns, comes back, turns again and runs to the right, like
+the letter S. **Theorem.** There is a constant κ such that the arc contains the four corners of a square of side less than
+H if each of the two regions between its three branches has area more than κH² and its ends go on a little beyond
+the turns. The branches are graphs of continuous functions, and the turns may be arbitrary arcs.
+
+[PDF](papers/folds/folds.pdf) · doi: to be assigned ·
+Lean: [the theorem with κ = 6](code/lean/Gap/ParW372.lean), [all files](code/lean/README.md#folds)
+
 ## The turning of a curve along a moving square
 
 <img src="papers/turns/readme-figure.svg" alt="A square whose corners run along four curves, with the four tangents" width="420">
@@ -85,3 +98,7 @@ branch `revision-2`, not here. All published versions stay available on Zenodo.
 ## Licence and citation
 
 Papers and figures: [CC BY-NC 4.0](papers/LICENSE). Programs and Lean files: [MIT](LICENSE). To cite a paper, please use its DOI.
+
+The Lean files use the work of others, included here under its own licence; only the names of the modules are changed:
+
+* `code/lean/BrouwerExt`: Brouwer's fixed point theorem, by Lyu and Li ([arXiv:2607.05987](https://arxiv.org/abs/2607.05987), [source](https://github.com/math-xmum/Brouwer)); [MIT licence](code/lean/BrouwerExt/LICENSE).

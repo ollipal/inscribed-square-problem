@@ -45,6 +45,33 @@ open Gap.Grid
 #print axioms J214_squares_le
 end
 
+-- "Folded arcs in thin strips contain small squares"
+#print axioms Gap.ParW366.theorem_two
+#print axioms Gap.ParW366.theorem_L
+#print axioms Gap.ParW368.propD
+#print axioms Gap.ParW368.constant_ge_one
+#print axioms Gap.ParW369.sign
+#print axioms Gap.ParW369.one_sign
+#print axioms Gap.ParW369.pos_rot
+#print axioms Gap.ParW369.neg_rot
+#print axioms Gap.ParW369.pos_flip
+#print axioms Gap.ParW369.pos_flop
+#print axioms Gap.ParW369.area_pos
+#print axioms Gap.ParW369.area_neg
+#print axioms Gap.ParW369.cap_one
+#print axioms Gap.ParW369.cap_two
+#print axioms Gap.ParW369.cap_three
+#print axioms Gap.ParW369.cap_three_cap
+#print axioms Gap.ParW370.stackW_light
+#print axioms Gap.ParW370.two_folds_light
+#print axioms Gap.ParW370.Rules.three_runs
+#print axioms Gap.ParW370.Rules.two_folds
+#print axioms Gap.ParW370.Rules.stack
+#print axioms Gap.ParW371.Four.fall
+#print axioms Gap.ParW371.Four.rise
+#print axioms Gap.ParW372.rough_three
+#print axioms Gap.ParW372.rough_linked
+
 -- "The turning of a curve along a moving square"
 #print axioms Gap.ParW340.pair_key
 #print axioms Gap.ParW340.third
