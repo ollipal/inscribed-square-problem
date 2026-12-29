@@ -129,6 +129,13 @@ No theorem of this paper needs a computation. The program computes the pictures 
     rustc -O -o figures ../papers/singular/figures.rs
     mkdir pictures && ./figures pictures 4
 
+## Inscribed rectangles on Jordan curves that are regular off finitely many spiral points
+
+No theorem of this paper needs a computation. The program computes the pictures. It checks in integer and rational arithmetic that the polygon of Figure 1 is simple and that the corners of the square lie on it; the rest is floating point:
+
+    rustc -O -o figures ../papers/spirals/figures.rs
+    mkdir pictures && ./figures pictures
+
 ## The spectral invariants of Greene and Lobb: construction and bounds
 
 No result of this paper depends on a computation. The program of the pictures (floating point) is `papers/spectral/figures.rs`:

@@ -23,6 +23,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 | [Very rough Jordan curves without small inscribed squares](papers/rough/rough.pdf) | Near every Jordan curve there is one that is as rough as possible at every point, in the sense of swept areas, and has no small inscribed square. |
 | [A local degree for arcs of Jordan curves, and an odd number of inscribed squares](papers/index/index.pdf) | A Jordan curve has an inscribed square if it can be cut into arcs that are locally monotone, symmetric, or similar in pairs. |
 | [Inscribed squares on Jordan curves with singular points](papers/singular/singular.pdf) | If short pieces of a Jordan curve sweep out little area, compared with the area of the curve, it has an inscribed square. |
+| [Inscribed rectangles on Jordan curves that are regular off finitely many spiral points](papers/spirals/spirals.pdf) | A Jordan curve that is Liouville regular except at finitely many points has inscribed rectangles of every shape if near each of them the angle or the distance is monotone. |
 | [The spectral invariants of Greene and Lobb: construction and bounds](papers/spectral/spectral.pdf) | A complete construction of two area numbers of Greene and Lobb, for every Jordan curve; they lie strictly between 0 and the area of the curve. |
 | [Inscribed rhombi of a Jordan curve](papers/rhombi/rhombi.pdf) | Every Jordan curve carries a connected family of inscribed rhombi that covers its interior. |
 | [What a Jordan curve without inscribed squares must look like](papers/profile/profile.pdf) | A Jordan curve without inscribed squares, if there is one, has a point near which it winds more and more often in both senses, and it comes close to itself at every small scale. |
@@ -210,6 +211,18 @@ thin rings around them only twice.
 *Before:* the case ω = 0 is the theorem of Asano and Ike on Liouville regular curves; for curves of finite length, Greene and Lobb. C. Davis (with an AI system, 27 December 2026) has a different condition, on the number of points in which small circles meet the curve; neither theorem contains the other.
 
 [PDF](papers/singular/singular.pdf) · doi: [10.5281/zenodo.24785010](https://doi.org/10.5281/zenodo.24785010) · no computation, no Lean
+
+## Inscribed rectangles on Jordan curves that are regular off finitely many spiral points
+
+<img src="papers/spirals/readme-figure.svg" alt="A closed curve that spirals into two of its points, at one of them with an angle that turns back, at the other with a distance that goes up and down, and an inscribed square" width="420">
+
+Where a curve winds around one of its points infinitely often, the squares of smooth approximations might shrink to that point. **Theorem.** Let a Jordan curve be Liouville regular except at finitely many points, and suppose that at each of these points
+either the angle is monotone along both arcs that end there, or the distance is; the other of the two may vary in any way. Then the curve has inscribed rectangles of every shape, in particular an inscribed square.
+The proof uses the Floer homology of Greene and Lobb.
+
+*Before:* for squares and monotone distance this is contained in a result of C. Davis (with an AI system, 27 December 2026). Under further conditions there are results of zzstoatzz for squares, and of V. Jandhyala, C. Davis and Z. Yu for rectangles of every shape.
+
+[PDF](papers/spirals/spirals.pdf) · doi: [10.5281/zenodo.25761255](https://doi.org/10.5281/zenodo.25761255) · no computation, no Lean
 
 ## The spectral invariants of Greene and Lobb: construction and bounds
 
