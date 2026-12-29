@@ -13,6 +13,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 | [Jordan curves of finite 2-variation are Liouville regular](papers/variation/variation.pdf) | Every Jordan curve of finite 2-variation is Liouville regular, so it has an inscribed rectangle of every shape. |
 | [Inscribed squares can be small](papers/small/small.pdf) | There are polygons around a disc of radius 1 all of whose inscribed squares are as small as one likes. |
 | [Homothets and translates of a Hölder curve without stable squares](papers/rigidity/rigidity.pdf) | Scaled copies of a closed Hölder curve carry a square that survives small changes, unless the curve is a circle. |
+| [Foliations of the plane without stable squares](papers/foliations/foliations.pdf) | A foliation of the plane without stable squares consists of parallel lines, if near one point the slopes of the leaves are bounded on one side. |
 | [How winding forces an inscribed square](papers/winding/winding.pdf) | An arc of any shape that winds often enough inside a thin ring, and enters and leaves it with few turns, contains the corners of a square. |
 | [Inscribed squares near a spiral point](papers/onearm/onearm.pdf) | A path that winds into a point has squares near that point if its squared distance follows a slowly decreasing function, up to a fixed factor; infinite swept area alone is not enough. |
 | [The midpoint gap and the size of inscribed squares](papers/gap/gap.pdf) | If a curve does not come close to itself, measured by its midpoint gap g ≥ (2/√5)ρ, it has an inscribed square of side at least min(√2 ρ, g). |
@@ -78,6 +79,19 @@ In the same way, vertical translates of a graph carry one unless the graph is a 
 
 [PDF](papers/rigidity/rigidity.pdf) · doi: [10.5281/zenodo.25757652](https://doi.org/10.5281/zenodo.25757652) ·
 Lean: [scaled copies](code/lean/Gap/ParW506.lean), [translates](code/lean/Gap/ParW478.lean)
+
+## Foliations of the plane without stable squares
+
+<img src="papers/foliations/readme-figure.svg" alt="Four families of curves, parallel lines, circles, rays from a point and logarithmic spirals; in each a square is moved along four of the curves" width="420">
+
+Look again for a square with one corner on each of four given curves, now for curves that fill a region without crossing. If they are the paths of a flow of similarities (parallel lines, circles about a point, rays from a point, or
+logarithmic spirals), the flow moves every such square along, and no square is stable. **Theorem.** There are no other foliations without stable squares, if near one point the leaves are graphs whose chord slopes are bounded on one side.
+In the whole plane only the parallel lines remain. No tangents are assumed.
+
+*Before:* for continuous fields of tangent lines, a note of October 2026 by zzstoatzz; for smoother foliations and rectangles of any fixed shape, a manuscript of Salikhzyanov.
+
+[PDF](papers/foliations/foliations.pdf) · doi: [10.5281/zenodo.25761267](https://doi.org/10.5281/zenodo.25761267) ·
+Lean: two theorems close to results of the paper, [the whole plane](code/lean/Gap/ParW602.lean) and [no condition on the leaves](code/lean/Gap/ParW639.lean)
 
 ## How winding forces an inscribed square
 

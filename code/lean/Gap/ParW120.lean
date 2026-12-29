@@ -95,6 +95,17 @@ def HillChord (F : ℝ → ℝ) (b₁ c₂ : ℝ) : Prop :=
 def StrictMaxReach (F : ℝ → ℝ) (p R : ℝ) : Prop :=
   0 < R ∧ ∀ x, 0 < |x - p| → |x - p| ≤ R → F x < F p
 
+lemma continuous_q {F : ℝ → ℝ} (hF : Continuous F) (s : ℝ) : Continuous (q F s) := by
+  unfold q; fun_prop
+
+/-- A continuous function with opposite signs of `q F s` at the two ends of `[lo, hi]` has a chord of width `s` with equal heights at its ends. -/
+lemma exists_zero_of_oppSign {F : ℝ → ℝ} (hF : Continuous F) {s lo hi : ℝ} (hlt : lo ≤ hi)
+    (h : OppSign (q F s lo) (q F s hi)) : ∃ a ∈ Icc lo hi, q F s a = 0 := by
+  have hc := (continuous_q hF s).continuousOn (s := Icc lo hi)
+  rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · exact intermediate_value_Icc hlt hc ⟨h1.le, h2.le⟩
+  · exact intermediate_value_Icc' hlt hc ⟨h2.le, h1.le⟩
+
 end
 
 end Gap.ParW120

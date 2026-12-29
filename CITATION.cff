@@ -35,6 +35,14 @@ references:
     license: CC-BY-NC-4.0
     doi: "10.5281/zenodo.25757652"
   - type: article
+    title: "Foliations of the plane without stable squares"
+    authors:
+      - family-names: "Paloviita"
+        given-names: "Olli"
+    year: 2026
+    license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.25761267"
+  - type: article
     title: "How winding forces an inscribed square"
     authors:
       - family-names: "Paloviita"

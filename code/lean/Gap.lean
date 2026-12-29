@@ -7,6 +7,8 @@ import Gap.ParW506
 import Gap.ParW508
 import Gap.ParW471
 import Gap.ParW472
+import Gap.ParW602
+import Gap.ParW639
 import Gap.ParW640
 import Gap.FermatW8
 import Gap.ParW303

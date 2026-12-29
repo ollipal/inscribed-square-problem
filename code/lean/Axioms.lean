@@ -54,6 +54,10 @@ end
 #print axioms Gap.ParW471.theoremW4
 #print axioms Gap.ParW472.theoremW4_interval
 
+-- "Foliations of the plane without stable squares"
+#print axioms Gap.ParW602.parallel
+#print axioms Gap.ParW639.theorem3
+
 -- "How winding forces an inscribed square"
 #print axioms Gap.ParW640.theoremA_paper
 #print axioms Gap.ParW640.theoremA_K

@@ -49,6 +49,18 @@ The Brouwer degree does not occur in the files. A stable square is replaced by a
 The formal proofs differ from those in the paper (Section "Formalisation" there). Not formalised: Theorem D, Remark on absolutely continuous functions, Corollary 5.3.
 The files `ParW120` to `ParW125`, `ParW468`, `ParW470`, `ParW473` to `ParW477`, `ParW500` to `ParW505` and `ParW507` hold the steps.
 
+## Foliations of the plane without stable squares
+
+The Brouwer degree does not occur in the files. A stable square is replaced by a *robust* one: on a compact set of squares of positive size every map near the map of the four side functions has a zero. A stable square is robust. The proofs of the paper are not formalised; the two theorems below are close to statements of the paper and have their own proofs.
+
+| Statement in the paper | Theorem | File | Compared with the paper |
+|---|---|---|---|
+| close to Theorem B (b) | `parallel` | `Gap/ParW602.lean` | the members are graphs with filled jumps and values in `[−∞, ∞]`, the family contains suprema and infima of its subsets, and the chord slopes are bounded on one side only; robust in place of stable; the members are parallel lines, all of one slope or all vertical, or one of the two improper members `≡ ±∞` |
+| close to Proposition 7.1 | `theorem3` | `Gap/ParW639.lean` | four foliations near the four corners, which need not come from one; the hypothesis is that there is no crossed rectangle of one kind, which is weaker than the hypothesis of the proposition; the conclusion is that near one corner of one square the chord slopes of the leaves are bounded on one side |
+
+Not formalised: Theorems A, B (a), C, D and E, Theorems 5.1 and 6.2, and everything in Sections 4 to 6.
+The files `ParW467`, `ParW520` to `ParW523`, `ParW550` to `ParW569`, `ParW590` to `ParW618` and `ParW630` to `ParW638` hold the steps. `ParW95` to `ParW127` and most of `ParW131` belong to other questions on squares with corners on translates of one graph; they are here because `ParW631` and `ParW632` use `locMinVals_countable` and `convexOn_of_local_midpoint` of `ParW131`.
+
 ## How winding forces an inscribed square
 
 | Statement in the paper | Theorem | File | Compared with the paper |

@@ -49,6 +49,13 @@ tests. `results/tvcells/records/n214_i8.txt` lists the 100 lattice points of the
     rustc -O -C debug-assertions=on -o figures ../papers/small/figures.rs
     ./figures results/tvcells/records/n214_i8.txt OUTPUT_DIRECTORY
 
+## Foliations of the plane without stable squares
+
+No theorem of this paper needs a computation. The program draws the figures (floating point; it proves nothing):
+
+    rustc -O -o figures ../papers/foliations/figures.rs
+    mkdir pictures && ./figures pictures
+
 ## Inscribed squares near a spiral point
 
 No theorem of this paper needs a computation. The program computes the figures and checks the claims of the caption of Figure 1 in integer arithmetic, in a few seconds:
