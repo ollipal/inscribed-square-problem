@@ -12,6 +12,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 |---|---|
 | [Jordan curves of finite 2-variation are Liouville regular](papers/variation/variation.pdf) | Every Jordan curve of finite 2-variation is Liouville regular, so it has an inscribed rectangle of every shape. |
 | [Inscribed squares can be small](papers/small/small.pdf) | There are polygons around a disc of radius 1 all of whose inscribed squares are as small as one likes. |
+| [Homothets and translates of a Hölder curve without stable squares](papers/rigidity/rigidity.pdf) | Scaled copies of a closed Hölder curve carry a square that survives small changes, unless the curve is a circle. |
 | [How winding forces an inscribed square](papers/winding/winding.pdf) | An arc of any shape that winds often enough inside a thin ring, and enters and leaves it with few turns, contains the corners of a square. |
 | [The midpoint gap and the size of inscribed squares](papers/gap/gap.pdf) | If a curve does not come close to itself, measured by its midpoint gap g ≥ (2/√5)ρ, it has an inscribed square of side at least min(√2 ρ, g). |
 | [Inscribed squares of curves with sharp hull corners](papers/hull/hull.pdf) | A Jordan curve whose convex hull has three corners of at most 90° has an inscribed square; nothing else is assumed. |
@@ -61,6 +62,19 @@ describes them.
 Lean: [the polygons with small squares](code/lean/Gap/CloverQ.lean),
 [the annulus](code/lean/Gap/Annulus.lean), [equality](code/lean/Gap/AnnulusEq.lean),
 [a curve in the integer grid](code/lean/Gap/GridJ214.lean)
+
+## Homothets and translates of a Hölder curve without stable squares
+
+<img src="papers/rigidity/readme-figure.svg" alt="Left: concentric circles and a square that can be turned; right: scaled copies of a wavy curve and a stable square" width="420">
+
+Look for a square with one corner on each of four given curves. The square is stable if it survives every small change of the curves. **Theorem.** Let K be a closed curve that meets each ray from the
+origin once and is Hölder continuous there, with any positive exponent. Four scaled copies of K carry a stable square, for scales in any short interval, unless K is a circle about the origin.
+In the same way, vertical translates of a graph carry one unless the graph is a line.
+
+*Before:* for curves with continuous tangents, a note of October 2026 by zzstoatzz and a manuscript of Salikhzyanov; for Lipschitz curves and all scales, V. Jandhyala.
+
+[PDF](papers/rigidity/rigidity.pdf) · doi: to be assigned ·
+Lean: [scaled copies](code/lean/Gap/ParW506.lean), [translates](code/lean/Gap/ParW478.lean)
 
 ## How winding forces an inscribed square
 

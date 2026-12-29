@@ -34,6 +34,21 @@ There is no `sorry` and no `native_decide`. Every theorem below uses at most the
 Not formalised: that `Q(m)` is a Jordan curve and that the disc lies in its interior; the passage to the limit in
 Section 2; Theorem 3 (a), which rests on the program `ringnice` (see [`../REPRODUCE.md`](../REPRODUCE.md)).
 
+## Homothets and translates of a Hölder curve without stable squares
+
+The Brouwer degree does not occur in the files. A stable square is replaced by an *essential* one: the four values form a cell, that is, on an injective image of the 4-cube and after an invertible linear map they satisfy the sign conditions of Lemma 2.3.
+
+| Statement in the paper | Theorem | File | Compared with the paper |
+|---|---|---|---|
+| Theorem A | `theoremD`, `theoremD_square` | `Gap/ParW506.lean` | essential in place of stable; the Hölder exponent may depend on the place; the squares are small, but that their corners lie in a narrow sector is not stated |
+| Theorem B | `theoremT`, `theoremT_square` | `Gap/ParW478.lean` | essential in place of stable; that the sides can be arbitrarily short is not stated |
+| Theorem C | `corollary53` | `Gap/ParW508.lean` | `min m = 0` is replaced by a bound for one value of `m`; paths are needed only for a dense enough set of `τ` |
+| Theorem 3.1 on the line | `theoremW4` | `Gap/ParW471.lean` | essential in place of stable |
+| Theorem 3.1 on an interval | `theoremW4_interval` | `Gap/ParW472.lean` | essential in place of stable |
+
+The formal proofs differ from those in the paper (Section "Formalisation" there). Not formalised: Theorem D, Remark on absolutely continuous functions, Corollary 5.3.
+The files `ParW120` to `ParW125`, `ParW468`, `ParW470`, `ParW473` to `ParW477`, `ParW500` to `ParW505` and `ParW507` hold the steps.
+
 ## How winding forces an inscribed square
 
 | Statement in the paper | Theorem | File | Compared with the paper |

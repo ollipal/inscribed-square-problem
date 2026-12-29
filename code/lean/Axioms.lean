@@ -45,6 +45,15 @@ open Gap.Grid
 #print axioms J214_squares_le
 end
 
+-- "Homothets and translates of a Hölder curve without stable squares"
+#print axioms Gap.ParW506.theoremD
+#print axioms Gap.ParW506.theoremD_square
+#print axioms Gap.ParW478.theoremT
+#print axioms Gap.ParW478.theoremT_square
+#print axioms Gap.ParW508.corollary53
+#print axioms Gap.ParW471.theoremW4
+#print axioms Gap.ParW472.theoremW4_interval
+
 -- "How winding forces an inscribed square"
 #print axioms Gap.ParW640.theoremA_paper
 #print axioms Gap.ParW640.theoremA_K
