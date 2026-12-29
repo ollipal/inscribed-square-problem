@@ -34,6 +34,19 @@ There is no `sorry` and no `native_decide`. Every theorem below uses at most the
 Not formalised: that `Q(m)` is a Jordan curve and that the disc lies in its interior; the passage to the limit in
 Section 2; Theorem 3 (a), which rests on the program `ringnice` (see [`../REPRODUCE.md`](../REPRODUCE.md)).
 
+## nosquare
+
+*Arcs and spirals without inscribed squares.*
+
+| Statement in the paper | Theorem | File | Compared with the paper |
+|---|---|---|---|
+| Theorem C (b) | `Gap.FermatW8.fermat_no_square` | `Gap/FermatW8.lean` | the same, with `c = −1/D`, `d = C/D`; the set contains both arms and the centre |
+| Lemma 13, steps (iii) to (v) | `bd_core` | `Gap/BeadsCore.lean` | the results of steps (i) and (ii) are hypotheses |
+| Lemma 15, end of Step 2 | `hairpin_core` | `Gap/BeadsCore.lean` | the bounds for `s₀`, `s₁`, `ε`, the ratio of `ℓ` and the powers are hypotheses |
+
+Not formalised: the computations, the geometry of the arc, Theorems A and B, and the other parts of Theorem C.
+`Gap/BeadsNum.lean` holds the numerical estimates for the function `h`, and `Gap/CoilW8.lean` an identity for opposite corners of a square.
+
 ## folds
 
 *Folded arcs in thin strips contain small squares.* In the files a *run* is a branch and a *cap* is a turn.

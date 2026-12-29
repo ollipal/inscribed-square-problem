@@ -45,6 +45,11 @@ open Gap.Grid
 #print axioms J214_squares_le
 end
 
+-- "Arcs and spirals without inscribed squares"
+#print axioms Gap.FermatW8.fermat_no_square
+#print axioms Gap.bd_core
+#print axioms Gap.hairpin_core
+
 -- "Folded arcs in thin strips contain small squares"
 #print axioms Gap.ParW366.theorem_two
 #print axioms Gap.ParW366.theorem_L

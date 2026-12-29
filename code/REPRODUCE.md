@@ -49,6 +49,24 @@ tests. `results/tvcells/records/n214_i8.txt` lists the 100 lattice points of the
     rustc -O -C debug-assertions=on -o figures ../papers/small/figures.rs
     ./figures results/tvcells/records/n214_i8.txt OUTPUT_DIRECTORY
 
+## Arcs and spirals without inscribed squares
+
+These programs use interval arithmetic and no library, and each can be compiled alone, as the paper says. Each first prints a validation and stops if a part of it fails.
+The paper needs the first three; the others belong to remarks.
+
+| Command (after the build above, with `rust/target/release/` in front) | For | Expected output | Time |
+|---|---|---|---|
+| `beads_cert` | Lemma 10, on which Theorem A rests | [`results/beads/beads_cert.txt`](results/beads/beads_cert.txt) | 4.5 minutes |
+| `refbeads` | Lemma 10, second and independent program | [`results/beads/refbeads.txt`](results/beads/refbeads.txt) | 21 minutes |
+| `steepcert` | Proposition 22 | [`results/steepcert/steepcert.txt`](results/steepcert/steepcert.txt) | 32 s |
+| `refbeadconst` | numerical constants in Sections 3 and 5 | [`results/beads/refbeadconst.txt`](results/beads/refbeadconst.txt) | under a second |
+| `reachtx_tip` | the remark that T₀ = 1 is possible in Lemma 15 | [`results/reach-tx/tip/tip.out`](results/reach-tx/tip/tip.out) | 1 s |
+| `spiralcert 2000` | the pitch κ∗ of Figure 4 | [`results/spiral/spiralcert_2000.txt`](results/spiral/spiralcert_2000.txt) | 10 minutes |
+
+The number of undecided boxes must be 0 in the parts for Lemma 10 and for λ = 43/10. `reachtb_iv` is the interval arithmetic that `reachtx_tip` uses; on its own it prints a test of itself.
+
+**The figures.** `rustc -O -o figures ../papers/nosquare/figures.rs && ./figures OUTPUT_DIRECTORY` draws them (floating point; it proves nothing).
+
 ## A local degree for arcs of Jordan curves, and an odd number of inscribed squares
 
 No theorem depends on this computation. The program finds, in rational arithmetic, all inscribed squares of an arc of index 1 closed by a cap, and draws the pictures. Floating point is used only to discard sides that are far apart.

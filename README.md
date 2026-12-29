@@ -12,6 +12,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 |---|---|
 | [Jordan curves of finite 2-variation are Liouville regular](papers/variation/variation.pdf) | Every Jordan curve of finite 2-variation is Liouville regular, so it has an inscribed rectangle of every shape. |
 | [Inscribed squares can be small](papers/small/small.pdf) | There are polygons around a disc of radius 1 all of whose inscribed squares are as small as one likes. |
+| [Arcs and spirals without inscribed squares](papers/nosquare/nosquare.pdf) | There is a Jordan arc with no inscribed square that is not Liouville regular at an end point; steep logarithmic spirals and Fermat's spiral have no inscribed squares. |
 | [A local degree for arcs of Jordan curves, and an odd number of inscribed squares](papers/index/index.pdf) | A Jordan curve has an inscribed square if it can be cut into arcs that are locally monotone, symmetric, or similar in pairs. |
 | [Inscribed squares on Jordan curves with singular points](papers/singular/singular.pdf) | If short pieces of a Jordan curve sweep out little area, compared with the area of the curve, it has an inscribed square. |
 | [The spectral invariants of Greene and Lobb: construction and bounds](papers/spectral/spectral.pdf) | A complete construction of two area numbers of Greene and Lobb, for every Jordan curve; they lie strictly between 0 and the area of the curve. |
@@ -57,6 +58,23 @@ describes them.
 Lean: [the polygons with small squares](code/lean/Gap/CloverQ.lean),
 [the annulus](code/lean/Gap/Annulus.lean), [equality](code/lean/Gap/AnnulusEq.lean),
 [a curve in the integer grid](code/lean/Gap/GridJ214.lean)
+
+## Arcs and spirals without inscribed squares
+
+<img src="papers/nosquare/readme-figure.svg" alt="An arc that passes through smaller and smaller double spirals on its way to its end point" width="420">
+
+Every closed curve without an inscribed square must have a point near which it is not Liouville regular (Asano and Ike).
+One could hope that there is always a square close to such a point. **Theorem.** There is a Jordan arc that is not Liouville regular at one
+end point, continuously differentiable elsewhere, and contains no four corners of a square; and it can be closed to a Jordan curve whose inscribed squares all stay away from that point.
+The proof uses a computation in interval arithmetic, done with two independent programs. Steep logarithmic spirals and Fermat's spiral have no inscribed
+squares either; this is proved by hand.
+
+*Before:* for one logarithmic spiral, B. J. Schulz; for one arm of a spiral whose squared radius is linear in the angle, zzstoatzz.
+
+[PDF](papers/nosquare/nosquare.pdf) · doi: [10.5281/zenodo.24785004](https://doi.org/10.5281/zenodo.24785004) ·
+programs: [first](code/rust/src/bin/beads_cert.rs) and [second](code/rust/src/bin/refbeads.rs) for Theorem A,
+[steep spirals](code/rust/src/bin/steepcert.rs) ·
+Lean: [Fermat's spiral](code/lean/Gap/FermatW8.lean), [two steps of Theorem A](code/lean/Gap/BeadsCore.lean)
 
 ## A local degree for arcs of Jordan curves, and an odd number of inscribed squares
 

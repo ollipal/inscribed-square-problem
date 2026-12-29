@@ -2,6 +2,10 @@ import Gap.Annulus
 import Gap.AnnulusEq
 import Gap.CloverQ
 import Gap.GridJ214
+import Gap.BeadsNum
+import Gap.BeadsCore
+import Gap.CoilW8
+import Gap.FermatW8
 import Gap.FoldsBasic
 import Gap.ParW366
 import Gap.ParW367

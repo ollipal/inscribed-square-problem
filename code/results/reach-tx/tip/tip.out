@@ -1,0 +1,31 @@
+reachtx_tip: an explicit form of Lemma 15, for every T >= 1
+tube tolerance TD = 1e-12 per coordinate; window xi >= -4.5; cap cells 16384
+
+VALIDATION
+  PASS IV self-test: sin, cos, atan, ln enclosures contain libm values at 3000 points (sanity) with width < 1e-12; ln(e) contains 1; NEGATIVE: ln 2 excludes 0.6931, sin 1 excludes 0.84147
+  PASS exp series: exp(1) contains e, width 5.6e-14; NEGATIVE: excludes 2.71828; exp(pi) contains 23.1406926327792 (libm, sanity)
+  PASS membership: (0.5,0.5), (-1,1), (-4.4,0), (0,1), cap(0.3) = (0.42,0.216) on U_0; NEGATIVE: (0.3,0.5), (-1,0.5), (-4.6,0) [outside window], (0.5,0.52), (0.2,1+1e-5), (0.4201,0.216) not within 1e-6
+  PASS the limit square S* = [-1,0]x[0,1] is kept (not discarded) in both descriptions, boxes of widths 1e-2..1e-8
+  PASS planted square (corners (0.5,0.5) cap, (-0.6,1) ray1, planted (-0.3,0.2), (0.2,1.3)): kept as 8 terminal box(es) away from S* (full run: 51091 boxes)
+  PASS cone certificate NEGATIVE: with an eta-window of 0.9 the certificate fails (least margin < 0)
+VALIDATION PASSED
+
+K  constants (T = 1 is the worst case: h_+ = h(2 pi T), l(p_e) h_+ and l(p_e + pi) h_+ decrease in T)
+  sinh(pi) in [11.548739357257629, 11.548739357257874], ln h(2 pi) <= -92.389915, l(2 pi) <= 46.367813, l(3 pi) <= 222.653524
+  CERT h_+ <= h(2 pi) < 1.2e-40;  CERT Lambda = l(p_e) h_+ <= l(2 pi) h(2 pi) < 4e-39;  CERT Lambda' = l(p_e + pi) h_+ <= l(3 pi) h(2 pi) < 2e-38
+  CERT |d0|^2 >= 2.221571 >= 1.96 on the cap of U_0 (d0 = (2 - 4t, 6t(1-t)))
+  CERT C^1 tube of U_T about U_0 in the window (K): position deviation <= 1.212e-37 < TD = 1e-12; direction deviation <= 9.762e-38 rad
+  CERT h_+/eps <= 2.000006975 <= 2.0001; scaled side <= 1.00002 h_+/eps <= 2.000046976 < 2.001; corners within 1.5 h_+/eps <= 3.000010 < 3.5 of the cap
+
+C  CERT cone certificate: for cap parameters t1 <= t2 of U_0 with eta(t2) - eta(t1) <= 0.283 the velocities satisfy d1.d2 >= 0.01 |d1||d2| (least margin 1.1554); the rays have the directions of d0(0), d0(1). So the directions of the sub-arc lie in an arc of length <= pi/2 - 0.0099
+
+B  branch and bound: a on the cap (tube 1e-12), c = the opposite corner on ray0 / ray1 / cap, scaled side in [0.1, 2.001]
+  c on ray0 (eta = 0) : boxes    186727, discarded: off U_0     78692, side < 0.1       1, side > 2.001       0; terminal (width < 1e-7): near S*  14671, away from S* 0
+  c on ray1 (eta = 1) : boxes     49927, discarded: off U_0     20555, side < 0.1       5, side > 2.001       0; terminal (width < 1e-7): near S*   4404, away from S* 0
+  c on cap            : boxes      1467, discarded: off U_0       467, side < 0.1     267, side > 2.001       0; terminal (width < 1e-7): near S*      0, away from S* 0
+  total: boxes 238121, off 99714, small 273, large 0, near S* 19075, away 0
+
+RESULT (CERTIFIED + the steps by hand in the paper): for every T >= 1, every square of Case S with h_0 <= 2 h_+ and a corner
+  on the cap of M_T has scaled side >= 0.1 (cone certificate C) and then all four corners within 0.02 of those of S*
+  (branch and bound B); those are excluded for every T >= 1 by the exact identity of Lemma 15. Hence Lemma 15 holds
+  with T_0 = 1, in particular at T = 2.
