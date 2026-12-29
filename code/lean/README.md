@@ -48,6 +48,17 @@ Only the preliminaries of the paper are formalised, not the main theorem. In the
 
 Not formalised: everything from Section 3 on, among it Theorem A.
 
+## Inscribed squares of curves with sharp hull corners
+
+Some elementary steps are formalised, not the arguments with the degree, and so not the three theorems.
+
+| Paper | Theorem | File | Comparison |
+|---|---|---|---|
+| Lemma 13, the step at a corner | `face`, `cone_nf` | `Gap/Round85.lean` | for two sets in a sector of angle less than 90° |
+| Lemma 20 | `sep` | `Gap/Round85.lean` | the same, for every ratio of the sides |
+| Section 4, a small rectangle stands on the graph | `standing_of_typed` | `Gap/Round85.lean` | for a function with Lipschitz constant less than 1 |
+| Lemma 23, end of the proof | `chain_lens_b` | `Gap/Round85.lean` | the contradiction in the two cases; what the proof has constructed before is the hypothesis `ChainData` |
+
 ## nosquare
 
 *Arcs and spirals without inscribed squares.*

@@ -55,6 +55,13 @@ end
 #print axioms Gap.reductionMid_inradius
 #print axioms Gap.reductionMid_min_inradius
 
+-- "Inscribed squares of curves with sharp hull corners"
+#print axioms Gap.Round85.face
+#print axioms Gap.Round85.cone_nf
+#print axioms Gap.Round85.sep
+#print axioms Gap.Round85.standing_of_typed
+#print axioms Gap.Round85.chain_lens_b
+
 -- "Arcs and spirals without inscribed squares"
 #print axioms Gap.FermatW8.fermat_no_square
 #print axioms Gap.bd_core

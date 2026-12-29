@@ -13,6 +13,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 | [Jordan curves of finite 2-variation are Liouville regular](papers/variation/variation.pdf) | Every Jordan curve of finite 2-variation is Liouville regular, so it has an inscribed rectangle of every shape. |
 | [Inscribed squares can be small](papers/small/small.pdf) | There are polygons around a disc of radius 1 all of whose inscribed squares are as small as one likes. |
 | [The midpoint gap and the size of inscribed squares](papers/gap/gap.pdf) | If a curve does not come close to itself, measured by its midpoint gap g ≥ (2/√5)ρ, it has an inscribed square of side at least min(√2 ρ, g). |
+| [Inscribed squares of curves with sharp hull corners](papers/hull/hull.pdf) | A Jordan curve whose convex hull has three corners of at most 90° has an inscribed square; nothing else is assumed. |
 | [Arcs and spirals without inscribed squares](papers/nosquare/nosquare.pdf) | There is a Jordan arc with no inscribed square that is not Liouville regular at an end point; steep logarithmic spirals and Fermat's spiral have no inscribed squares. |
 | [A local degree for arcs of Jordan curves, and an odd number of inscribed squares](papers/index/index.pdf) | A Jordan curve has an inscribed square if it can be cut into arcs that are locally monotone, symmetric, or similar in pairs. |
 | [Inscribed squares on Jordan curves with singular points](papers/singular/singular.pdf) | If short pieces of a Jordan curve sweep out little area, compared with the area of the curve, it has an inscribed square. |
@@ -74,6 +75,18 @@ We conjecture this bound for all polygons. The conjecture is open; it would give
 [PDF](papers/gap/gap.pdf) · doi: [10.5281/zenodo.24784965](https://doi.org/10.5281/zenodo.24784965) ·
 programs: [ρ, g and squares of a polygon](code/rust/src/bin/gapmid.rs), [largest square](code/rust/src/bin/maxsq.rs), [the 41-gon](code/rust/src/bin/sharp41.rs) ·
 Lean: [the midpoint gap](code/lean/Gap/Mid.lean), part of the preliminaries only, not the theorem
+
+## Inscribed squares of curves with sharp hull corners
+
+<img src="papers/hull/readme-figure.svg" alt="A rough closed curve whose convex hull, drawn dashed, has three sharp corners, and an inscribed square" width="420">
+
+**Theorem.** If the convex hull of a Jordan curve has three corners with angles of at most 90°, then the curve has an inscribed square, and inscribed rectangles of every shape. If the angles are less than 90°, there are at
+least three inscribed squares, as in an acute triangle. Nothing else is assumed about the curve.
+
+*Before:* that there is at least one square also follows from a theorem of Matschke, as the paper explains.
+
+[PDF](papers/hull/hull.pdf) · doi: to be assigned ·
+Lean: [some of the lemmas](code/lean/Gap/Round85.lean), not the theorem
 
 ## Arcs and spirals without inscribed squares
 

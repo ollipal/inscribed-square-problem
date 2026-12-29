@@ -1,0 +1,1099 @@
+% Build: tectonic hull.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,microtype}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\definecolor{squareC}{HTML}{D1342F}\definecolor{discC}{HTML}{2A7DE1}\definecolor{famC}{HTML}{7A3DB8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\msckeywords}[3]{\par\medskip\noindent{\small\textbf{MSC 2020:} #1 (primary); #2
+  (secondary).\quad\textbf{Keywords:} #3.\par}}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\conv}{\operatorname{conv}}\newcommand{\diam}{\operatorname{diam}}\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}[1]{\overline{#1}}
+\emergencystretch=2.5em
+\hypersetup{pdftitle={Inscribed squares of curves with sharp hull corners},pdfauthor={Olli Paloviita}}
+\title{Inscribed squares of curves with sharp hull corners}
+\author{Olli Paloviita}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Toeplitz asked in 1911 whether every Jordan curve in the plane contains the four corners of a square. We prove this for curves
+whose convex hull has three corners with angles of at most $90^\circ$. Nothing else is assumed about the curve.
+The three points cut the curve into three arcs, and for each arc and every
+aspect ratio there is an inscribed rectangle with two adjacent corners on this arc and one corner on each of the
+others. If the angles are less than $90^\circ$, there are at least three inscribed squares, as in an acute triangle.
+The proof counts these rectangles by a Brouwer degree while the arcs are moved to the sides of the triangle. No rectangle is lost on the way: a corner cannot
+reach a hull corner, because it would see a right angle there, and a rectangle cannot shrink to a point, because no point lies on all three
+arcs. If the hull has only two corners with angles less than $90^\circ$, the same method gives rectangles of every shape with two adjacent corners on each of the two arcs, under a condition on the curve at these two points only.
+\msckeywords{51M04}{55M25, 52A10}{inscribed square, square peg problem, inscribed rectangle, Jordan curve, convex hull, Brouwer degree}
+\end{abstract}
+
+\section{Introduction}\label{s:intro}
+
+A Jordan curve \emph{inscribes} a square, or a rectangle, if the four corners lie on the curve. Toeplitz~\cite{toeplitz} asked whether every
+Jordan curve inscribes a square. This is open. It is known for many classes of curves, and in nearly all of them the curve is
+assumed to be regular near each of its points; see~\cite{matschke-survey} and the comparison below. In this paper we assume something only at three points, or at two.
+
+Let $J$ be a Jordan curve and $u$ a point of $J$. We say that the convex hull $\conv J$ has a \emph{corner of angle at most $\alpha$} at $u$ if $J$
+lies in a convex angle of size $\alpha<180^\circ$ with apex $u$. The \emph{angle} of the corner is the smallest such $\alpha$.
+
+\begin{mainthm}[Three corners]\label{A}
+Let $J$ be a Jordan curve whose convex hull has corners of angle at most $90^\circ$ at three points $u_1,u_2,u_3$. They cut $J$ into
+three closed arcs. For each of the three arcs and for every $r>0$, $J$ has an inscribed rectangle with two adjacent corners on this arc and one corner on each of
+the two other arcs, such that the side between the first two corners is $r$ times as long as the neighbouring sides.
+
+In particular, $J$ has an inscribed square. If the three angles are less than $90^\circ$, then $J$ has at least three inscribed squares, and for every $r>1$ at least
+six inscribed rectangles whose sides have the ratio~$r$.
+\end{mainthm}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=0.0040cm,y=0.0040cm,line join=round,every node/.style={font=\footnotesize}]
+\fill[squareC!12] (56.594,8.628)--(536.366,-69.577)--(614.571,410.194)--(134.799,488.400)--cycle;
+\draw[gray,dashed,line width=0.5pt] (0,0)--(285,-70)--(464,-91)--(526,-91)--(1000,40)--(908,286)--(450,880)--(175,660)--(118,474)--cycle;
+\draw[line width=0.8pt] (0,0)--(25,16)--(85,2)--(74,32)--(95,59)--(136,87)--(183,56)--(217,59)--(249,18)--(276,-8)--(239,-52)--(274,-48)--(285,-70)--(303,-40)--(370,-35)--(413,-83)--(464,-91)--(526,-91)--(541,-60)--(515,-37)--(534,-2)--(647,-1)--(672,89)--(719,30)--(772,63)--(800,73)--(809,114)--(839,144)--(871,138)--(881,75)--(941,46)--(963,30)--(1000,40)--(970,52)--(948,50)--(930,91)--(940,112)--(904,170)--(859,174)--(864,265)--(908,286)--(820,300)--(779,233)--(760,295)--(656,386)--(595,306)--(536,298)--(563,238)--(503,194)--(523,220)--(511,264)--(489,278)--(487,298)--(482,371)--(543,412)--(581,387)--(636,425)--(553,458)--(480,430)--(359,531)--(416,626)--(498,633)--(531,732)--(468,787)--(450,880)--(418,777)--(459,726)--(385,711)--(347,667)--(285,646)--(261,595)--(249,655)--(175,660)--(194,627)--(214,618)--(238,553)--(227,520)--(160,510)--(118,474)--(151,454)--(141,384)--(127,365)--(123,313)--(112,253)--(141,228)--(153,217)--(158,195)--(180,218)--(224,197)--(221,114)--(145,100)--(99,160)--(35,138)--(58,89)--(51,40)--(11,35)--cycle;
+\draw[discC,line width=1.5pt] (0,0)--(25,16)--(85,2)--(74,32)--(95,59)--(136,87)--(183,56)--(217,59)--(249,18)--(276,-8)--(239,-52)--(274,-48)--(285,-70)--(303,-40)--(370,-35)--(413,-83)--(464,-91)--(526,-91)--(541,-60)--(515,-37)--(534,-2)--(647,-1)--(672,89)--(719,30)--(772,63)--(800,73)--(809,114)--(839,144)--(871,138)--(881,75)--(941,46)--(963,30)--(1000,40);
+\draw[squareC,line width=1.1pt] (56.594,8.628)--(536.366,-69.577)--(614.571,410.194)--(134.799,488.400)--cycle;
+\fill[squareC] (56.594,8.628) circle[radius=1.8pt];
+\fill[squareC] (536.366,-69.577) circle[radius=1.8pt];
+\fill[squareC] (614.571,410.194) circle[radius=1.8pt];
+\fill[squareC] (134.799,488.400) circle[radius=1.8pt];
+\fill (0,0) circle[radius=1.4pt];
+\fill (1000,40) circle[radius=1.4pt];
+\fill (450,880) circle[radius=1.4pt];
+\node[left=1pt] at (0,0){$u_1$};\node[below=1pt] at (1000,40){$u_2$};\node[right=2pt] at (450,880){$u_3$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=0.0040cm,y=0.0040cm,line join=round,every node/.style={font=\footnotesize}]
+\fill[squareC!12] (893.464,288.313)--(514.152,681.455)--(121.009,302.142)--(500.322,-91.000)--cycle;
+\draw[gray,dashed,line width=0.5pt] (0,0)--(285,-70)--(464,-91)--(526,-91)--(1000,40)--(908,286)--(450,880)--(175,660)--(118,474)--cycle;
+\draw[line width=0.8pt] (0,0)--(25,16)--(85,2)--(74,32)--(95,59)--(136,87)--(183,56)--(217,59)--(249,18)--(276,-8)--(239,-52)--(274,-48)--(285,-70)--(303,-40)--(370,-35)--(413,-83)--(464,-91)--(526,-91)--(541,-60)--(515,-37)--(534,-2)--(647,-1)--(672,89)--(719,30)--(772,63)--(800,73)--(809,114)--(839,144)--(871,138)--(881,75)--(941,46)--(963,30)--(1000,40)--(970,52)--(948,50)--(930,91)--(940,112)--(904,170)--(859,174)--(864,265)--(908,286)--(820,300)--(779,233)--(760,295)--(656,386)--(595,306)--(536,298)--(563,238)--(503,194)--(523,220)--(511,264)--(489,278)--(487,298)--(482,371)--(543,412)--(581,387)--(636,425)--(553,458)--(480,430)--(359,531)--(416,626)--(498,633)--(531,732)--(468,787)--(450,880)--(418,777)--(459,726)--(385,711)--(347,667)--(285,646)--(261,595)--(249,655)--(175,660)--(194,627)--(214,618)--(238,553)--(227,520)--(160,510)--(118,474)--(151,454)--(141,384)--(127,365)--(123,313)--(112,253)--(141,228)--(153,217)--(158,195)--(180,218)--(224,197)--(221,114)--(145,100)--(99,160)--(35,138)--(58,89)--(51,40)--(11,35)--cycle;
+\draw[discC,line width=1.5pt] (1000,40)--(970,52)--(948,50)--(930,91)--(940,112)--(904,170)--(859,174)--(864,265)--(908,286)--(820,300)--(779,233)--(760,295)--(656,386)--(595,306)--(536,298)--(563,238)--(503,194)--(523,220)--(511,264)--(489,278)--(487,298)--(482,371)--(543,412)--(581,387)--(636,425)--(553,458)--(480,430)--(359,531)--(416,626)--(498,633)--(531,732)--(468,787)--(450,880);
+\draw[squareC,line width=1.1pt] (893.464,288.313)--(514.152,681.455)--(121.009,302.142)--(500.322,-91.000)--cycle;
+\fill[squareC] (893.464,288.313) circle[radius=1.8pt];
+\fill[squareC] (514.152,681.455) circle[radius=1.8pt];
+\fill[squareC] (121.009,302.142) circle[radius=1.8pt];
+\fill[squareC] (500.322,-91.000) circle[radius=1.8pt];
+\fill (0,0) circle[radius=1.4pt];
+\fill (1000,40) circle[radius=1.4pt];
+\fill (450,880) circle[radius=1.4pt];
+\node[left=1pt] at (0,0){$u_1$};\node[below=1pt] at (1000,40){$u_2$};\node[right=2pt] at (450,880){$u_3$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=0.0040cm,y=0.0040cm,line join=round,every node/.style={font=\footnotesize}]
+\fill[squareC!12] (179.902,512.970)--(49.135,39.767)--(522.338,-91.000)--(653.105,382.204)--cycle;
+\draw[gray,dashed,line width=0.5pt] (0,0)--(285,-70)--(464,-91)--(526,-91)--(1000,40)--(908,286)--(450,880)--(175,660)--(118,474)--cycle;
+\draw[line width=0.8pt] (0,0)--(25,16)--(85,2)--(74,32)--(95,59)--(136,87)--(183,56)--(217,59)--(249,18)--(276,-8)--(239,-52)--(274,-48)--(285,-70)--(303,-40)--(370,-35)--(413,-83)--(464,-91)--(526,-91)--(541,-60)--(515,-37)--(534,-2)--(647,-1)--(672,89)--(719,30)--(772,63)--(800,73)--(809,114)--(839,144)--(871,138)--(881,75)--(941,46)--(963,30)--(1000,40)--(970,52)--(948,50)--(930,91)--(940,112)--(904,170)--(859,174)--(864,265)--(908,286)--(820,300)--(779,233)--(760,295)--(656,386)--(595,306)--(536,298)--(563,238)--(503,194)--(523,220)--(511,264)--(489,278)--(487,298)--(482,371)--(543,412)--(581,387)--(636,425)--(553,458)--(480,430)--(359,531)--(416,626)--(498,633)--(531,732)--(468,787)--(450,880)--(418,777)--(459,726)--(385,711)--(347,667)--(285,646)--(261,595)--(249,655)--(175,660)--(194,627)--(214,618)--(238,553)--(227,520)--(160,510)--(118,474)--(151,454)--(141,384)--(127,365)--(123,313)--(112,253)--(141,228)--(153,217)--(158,195)--(180,218)--(224,197)--(221,114)--(145,100)--(99,160)--(35,138)--(58,89)--(51,40)--(11,35)--cycle;
+\draw[discC,line width=1.5pt] (450,880)--(418,777)--(459,726)--(385,711)--(347,667)--(285,646)--(261,595)--(249,655)--(175,660)--(194,627)--(214,618)--(238,553)--(227,520)--(160,510)--(118,474)--(151,454)--(141,384)--(127,365)--(123,313)--(112,253)--(141,228)--(153,217)--(158,195)--(180,218)--(224,197)--(221,114)--(145,100)--(99,160)--(35,138)--(58,89)--(51,40)--(11,35)--(0,0);
+\draw[squareC,line width=1.1pt] (179.902,512.970)--(49.135,39.767)--(522.338,-91.000)--(653.105,382.204)--cycle;
+\fill[squareC] (179.902,512.970) circle[radius=1.8pt];
+\fill[squareC] (49.135,39.767) circle[radius=1.8pt];
+\fill[squareC] (522.338,-91.000) circle[radius=1.8pt];
+\fill[squareC] (653.105,382.204) circle[radius=1.8pt];
+\fill (0,0) circle[radius=1.4pt];
+\fill (1000,40) circle[radius=1.4pt];
+\fill (450,880) circle[radius=1.4pt];
+\node[left=1pt] at (0,0){$u_1$};\node[below=1pt] at (1000,40){$u_2$};\node[right=2pt] at (450,880){$u_3$};
+\end{tikzpicture}
+\caption{A Jordan curve whose convex hull (dashed) has acute corners at $u_1,u_2,u_3$. For each of the three arcs (blue) there is a square with two
+adjacent corners on it and one corner on each of the two other arcs. The curve is a polygon with 96 vertices; the squares were computed exactly for this polygon.}\label{f:main}\end{figure}
+
+Figure~\ref{f:main} shows an example. The theorem applies, for instance, to every Jordan curve whose convex hull is an acute triangle, a right triangle or a rectangle. The curve may have positive area, and it may fail to be rectifiable, or to be a graph in any direction, near each of its points other than the three.
+Neither the angle $90^\circ$ nor the number of three squares can be improved. An acute triangle has exactly three inscribed squares, a right triangle only two; and in a triangle with an
+obtuse angle there is no such rectangle for the two arcs that end at the obtuse angle (Remark~\ref{r:sharp}).
+
+\paragraph{Why it is true.} Suppose that the angles are less than $90^\circ$. We look for a square with corners $x_1,x_2$ on the first arc, in this order, $x_3$ on the second and $x_4$ on the third. These are four
+unknown parameters, and to be a square is four equations. So we expect finitely many solutions, and we count them with signs, by the Brouwer degree of a map on
+the polytope of parameters. The count does not change if we move the three arcs continuously, as long as no solution reaches the boundary of the polytope. On this
+boundary either one of the corners is a point $u_j$, or $x_1=x_2$ (Figure~\ref{f:idea}). A corner at $u_j$ would see its two neighbours under a right angle; but the whole curve is seen from $u_j$
+under a smaller angle. If $x_1=x_2$, the square has shrunk to a point; this point would lie on all three arcs. So we may
+move the arcs as we like, if they stay in the three angles and no point ever lies on all three. This freedom is large: the arcs may cross themselves and each other. Six straight-line homotopies, of one
+arc at a time, lead to the sides of the triangle $u_1u_2u_3$. There the count is easy: exactly one square stands on each side. This is why three
+corners pin a square: with only two of them, a square with two corners on each arc can shrink into one of the two points, which lie on both arcs.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=0.95,line join=round,every node/.style={font=\footnotesize}]
+\fill[discC!10] (0,0)--(-10:5) arc(-10:54:5)--cycle;
+\draw[gray,dashed] (0,0)--(-10:5) (0,0)--(54:5);
+\draw[line width=1.2pt] (3.9,2.3)--(3.5,2.0)--(3.3,2.5)--(2.8,1.9)--(2.4,2.3)--(2.1,1.7)--(1.7,1.9)--(1.5,1.3)--(1.1,1.2)--(0.9,0.8)--(0.5,0.6)--(0,0)
+ --(0.6,0.15)--(0.9,0.4)--(1.3,0.1)--(1.8,0.3)--(2.1,-0.1)--(2.5,0.3)--(3.0,-0.2)--(3.4,0.2)--(4.1,0.0);
+\draw[squareC,dashed,line width=1pt] (0,0)--(1.8,0.3)--(1.5,2.1)--(-0.3,1.8)--cycle;
+\fill[squareC] (1.8,0.3) circle[radius=1.8pt] (0,0) circle[radius=1.8pt];
+\draw[squareC,fill=white,line width=0.8pt] (-0.3,1.8) circle[radius=1.8pt];
+\node[below left=-1pt] at (0,0) {$u_j$};
+\node at (4.35,1.15) {$J$};\node[discC!80!black] at (3.95,2.75) {angle $<90^\circ$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.95,line join=round,every node/.style={font=\footnotesize}]
+\draw[line width=1.2pt] (4.3,0.25)--(3.8,0.0)--(3.4,0.35)--(2.9,0.1)--(2.5,0.4)--(2.1,0.15)--(1.7,0.45)--(1.3,0.2)--(0.9,0.35)--(0.5,0.1)--(0,0);
+\draw[discC,line width=1.2pt] (0,0)--(0.2,0.6)--(0.6,0.8)--(0.5,1.2)--(1.0,1.4)--(0.9,1.8)--(1.4,2.1)--(1.3,2.5)--(1.9,2.7)--(1.8,3.0)--(2.4,3.3);
+\draw[famC,line width=1.2pt] (2.4,3.3)--(2.8,2.9)--(2.7,2.4)--(3.3,2.3)--(3.2,1.8)--(3.8,1.6)--(3.6,1.0)--(4.1,0.8)--(4.3,0.25);
+\fill (0,0) circle[radius=1.6pt] (4.3,0.25) circle[radius=1.6pt] (2.4,3.3) circle[radius=1.6pt];
+\draw[squareC,line width=1pt] (0.62,0.17)--(0.92,0.35)--(0.74,0.65)--(0.44,0.47)--cycle;
+\node[below left=-1pt] at (0,0) {$u_{j}$};\node[below right=-1pt] at (4.3,0.25) {$u_{j+1}$};\node[right] at (2.4,3.3) {$u_{j+2}$};
+\node at (2.3,-0.2) {$A_{j}$};\node[famC] at (3.95,2.1) {$A_{j+1}$};\node[discC] at (0.7,2.5) {$A_{j+2}$};
+\end{tikzpicture}
+\caption{Why no square is lost (sketch). Left: a square with a corner at $u_j$ has a neighbouring corner outside the angle that contains the curve. Right: near $u_j$
+there are points of two arcs, but the third arc is far away; so a square with a corner on each of the arcs cannot shrink to a point.}\label{f:idea}
+\end{figure}
+
+The proof of Theorem~\ref{A} is in Section~\ref{s:three}. It is short and uses only the degree. It also gives, for angles less than $90^\circ$, connected families of rectangles of all ratios (Proposition~\ref{p:family}), and copies of every convex
+quadrilateral whose angles are larger than the three angles of the hull (Proposition~\ref{p:quad}).
+
+\paragraph{Two corners.} Let $\conv J$ have corners at $P\ne P'$. The two arcs of $J$ between them give two \emph{branches} of $J$ at $P$ and two at $P'$. A branch has a
+\emph{tangent ray} at $P$ if the direction from $P$ to a point of the branch converges as the point tends to $P$.
+
+\begin{mainthm}[Two corners with tangent rays]\label{B}
+Let $J$ be a Jordan curve whose convex hull has corners of angle less than $90^\circ$ at two points $P\ne P'$. Suppose that at $P$, and also at $P'$, the two branches
+of $J$ have tangent rays and that these are different.
+\begin{enumerate}
+\item[\textup{(a)}] For every $r>0$, $J$ has an inscribed rectangle with two adjacent corners on each of the two arcs between $P$ and $P'$, such that the two sides whose ends lie on the
+same arc are $r$ times as long as the two others. In particular, $J$ has an inscribed square.
+\item[\textup{(b)}] For $0<r_1<r_2$ the set of these rectangles with $r\in[r_1,r_2]$, as a subset of $\C^4$, contains a connected set that has a member of every ratio in $[r_1,r_2]$.
+\end{enumerate}
+\end{mainthm}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=0.0092cm,y=0.0092cm,line join=round,every node/.style={font=\footnotesize}]
+\fill[squareC!12] (553.452,-195.449)--(678.281,195.838)--(286.994,320.667)--(162.165,-70.620)--cycle;
+\draw[discC,line width=1.3pt] (0,0)--(49,17)--(75,12)--(134,1)--(169,-88)--(213,-62)--(203,-20)--(232,-1)--(253,-7)--(273,-18)--(268,-40)--(260,-86)--(236,-98)--(263,-124)--(283,-127)--(274,-169)--(300,-210)--(324,-205)--(353,-213)--(384,-212)--(402,-242)--(409,-207)--(386,-192)--(394,-148)--(450,-151)--(471,-133)--(494,-154)--(504,-190)--(551,-190)--(560,-210)--(540,-225)--(562,-235)--(560,-250)--(597,-277)--(642,-279)--(659,-298)--(662,-320)--(699,-284)--(707,-200)--(769,-149)--(820,-181)--(792,-147)--(808,-98)--(822,-68)--(841,-60)--(873,-45)--(907,-70)--(926,-7)--(1000,20);
+\draw[line width=1.3pt] (1000,20)--(944,19)--(908,81)--(865,7)--(792,-21)--(762,-7)--(740,30)--(748,59)--(722,96)--(700,79)--(681,92)--(636,104)--(621,144)--(657,157)--(697,230)--(624,265)--(640,330)--(602,298)--(545,329)--(526,364)--(526,426)--(460,404)--(408,455)--(367,450)--(348,414)--(361,390)--(346,378)--(362,361)--(360,342)--(337,319)--(277,321)--(280,294)--(250,260)--(218,273)--(195,254)--(203,209)--(183,183)--(176,157)--(162,152)--(167,123)--(195,119)--(200,91)--(192,67)--(160,30)--(131,45)--(100,65)--(42,50)--(42,17)--(0,0);
+\draw[squareC,line width=1.2pt] (553.452,-195.449)--(678.281,195.838)--(286.994,320.667)--(162.165,-70.620)--cycle;
+\fill[squareC] (553.452,-195.449) circle[radius=2pt];
+\fill[squareC] (678.281,195.838) circle[radius=2pt];
+\fill[squareC] (286.994,320.667) circle[radius=2pt];
+\fill[squareC] (162.165,-70.620) circle[radius=2pt];
+\fill (0,0) circle[radius=1.6pt] (1000,20) circle[radius=1.6pt];
+\node[left=1pt] at (0,0) {$P$};\node[right=1pt] at (1000,20) {$P'$};
+\end{tikzpicture}
+\caption{Two acute hull corners $P$, $P'$, and a square with two adjacent corners on each of the two arcs between them. The curve is a polygon with 96 vertices; the square was computed exactly for this polygon.}\label{f:two}\end{figure}
+
+Again nothing is assumed of the arcs away from $P$ and $P'$ (Figure~\ref{f:two}). The tangent rays prevent small rectangles near $P$ and $P'$. If they do not exist, one regular branch at each point is enough, at
+least for rectangles that are long in the direction of the arcs.
+
+\begin{mainthm}[One Lipschitz branch]\label{C}
+There is a function $\lambda\colon[0,1)\to[0,\infty)$ with $\lambda(m)\ge m$ and $\lambda(m)\to0$ as $m\to0$ such that the following holds. Let $J$ be a Jordan curve whose convex hull has corners of angle less than $90^\circ$ at $P\ne P'$. Suppose that at $P$, and also at $P'$, one of
+these conditions holds:
+\begin{enumerate}
+\item[\textup{(i)}] the two branches have tangent rays, and these are different;
+\item[\textup{(ii)}] in some Cartesian coordinates $x,y$ centred at the point, one branch is, close to the point, the graph of a function on an interval $[0,X]$ with Lipschitz constant $m<1$, and the other
+branch lies, close to the point, in a wedge $\{x>0,\ y\ge\lambda x\}\cup\{0\}$ with $\lambda>\lambda(m)$.
+\end{enumerate}
+Then the conclusion of Theorem~\ref{B}\textup{(a)} holds for every $r\ge1$. In particular, $J$ has an inscribed square.
+\end{mainthm}
+
+In (ii) the other branch may be any arc in the wedge, and the coordinates may have either orientation. The proof gives $\lambda(m)=m+2m^2$. Theorems~\ref{B} and~\ref{C} are proved in Sections~\ref{s:two} and~\ref{s:lip}.
+
+\paragraph{Curves without regularity: what was known.} Every Jordan curve inscribes some rectangle (Vaughan, see~\cite{meyerson}), but neither its shape nor its place is
+under control. The square is known for the following classes, in which no regularity is assumed.
+\begin{itemize}
+\item Curves that are symmetric about a point or a line: Nielsen and Wright~\cite{nw}, who find rectangles of every shape.
+\item Curves in an annulus between circles whose radii have a ratio of at most $1+\sqrt2$, if they wind once around it, and similar thin regions between two squares or two triangles: Matschke~\cite[Theorems~1.3, 2.3, 2.4]{matschke}.
+\item Curves close to a curve with bounded curvature: Matschke~\cite[Corollary~2.13]{matschke}, Chambers~\cite{chambers}.
+\item Curves without a \emph{special trapezoid} (three equal sides, a shorter fourth side, equal diagonals) whose short side is on a given loop of chords: Matschke~\cite[Corollary~2.9]{matschke}.
+\end{itemize}
+In the first three classes the hypothesis is on the curve as a whole; here it is on the convex hull at three points. The last class is different in kind, because it asks that certain trapezoids do not occur. This can be used here: the existence of one inscribed square in Theorem~\ref{A} also follows from it. Take the loop of chords from
+$u_1$, $u_2$, $u_3$ to the arcs opposite to them. An end of the short side of a special trapezoid sees two of the other corners under an obtuse angle, so none of these chords is such a side. Matschke's
+Remark~1 in \cite[Section~2.4.2]{matschke}, applied to the same loop, gives more: for generic curves with angles less than $90^\circ$ the number of squares with two adjacent corners on one of the three arcs and one corner on
+each of the others is odd, for the three arcs together. New here are the count for each arc separately, and so three squares, and the rectangles of every ratio. We know of no earlier theorem on general Jordan curves with a hypothesis on the angles of the convex hull.
+
+\paragraph{Other results.} Squares are known for convex and piecewise analytic curves (Emch~\cite{emch,emch16}), for curves of bounded curvature (Schnirelman~\cite{schnirelman}), and for locally monotone curves (Stromquist~\cite{stromquist}). Rectangles of
+every shape are known for smooth curves (Greene and Lobb~\cite{gl-rect}), for rectifiable curves and for the larger class of Liouville regular curves (Asano and Ike~\cite{ai-rect,ai-liouville}), and for curves of finite $p$-variation with $p<2$ (Li and Pan~\cite{li-pan},
+and~\cite{ai-liouville}). In all these results there is a condition at every point of the curve. Every closed convex curve, smooth or not, inscribes rectangles of every shape (Akopyan and Avvakumov~\cite[Theorem~2]{aa}). For convex curves Friedl and Ince~\cite{fi} study when the table theorem of Fenn gives an inscribed square. There an acute corner is an obstacle; here acute corners make the
+argument work.
+
+To count squares, and to show that the count survives a deformation, is an old idea; it goes back to Schnirelman, and Matschke~\cite{matschke,matschke-survey} gives a modern form. There all squares are counted on smooth or generic curves, and small squares must be excluded by regularity. Here the corners are
+assigned to three given arcs, and then no regularity is needed. For Theorem~\ref{B} the nearest source is Tao~\cite{tao}. His Theorem~1.2 gives a square on the union of two graphs with the same ends and Lipschitz constant less than~$1$. In his Remark~3.9 he sketches a homological argument for graphs that are differentiable at the ends with
+different slopes. Theorem~\ref{B} contains this case, without graphs. If the slopes agree or do not exist, Tao's theorem still holds, while Theorem~\ref{B} does not apply; Theorem~\ref{C} covers some of these cases. Greene and Lobb~\cite[Corollary~B]{gl-graphs} allow Lipschitz constants less than $1+\sqrt2$. That theorem and ours do not contain each other.
+Lemma~\ref{l:thin} is a form of~\cite[Lemma~4.5]{tao}, and the right-angle argument is used at the end of Tao's proof of his Theorem~1.2. Hugelmeyer~\cite{hugelmeyer-periodic} finds squares with two adjacent corners on each of two disjoint periodic smooth curves, and by a limit a square on two disjoint periodic continuous curves.
+
+\paragraph{What is proved, and how.} All proofs are on paper and complete, given the theorems quoted from textbooks. No proof uses a computation. Some elementary steps have been checked in Lean~4: that a rectangle between two arcs has no corner at $P$ if both lie in a sector of angle less than
+$90^\circ$ (\texttt{face} and \texttt{cone\_nf}), Lemma~\ref{l:sep} (\texttt{sep}), that a small rectangle stands on the graph (\texttt{standing\_of\_typed}), and the contradiction in the two cases at the end of the proof of Lemma~\ref{l:chain} (\texttt{chain\_lens\_b}), all in the file \texttt{code/lean/Gap/Round85.lean}
+of~\url{https://github.com/ollipal/inscribed-square-problem}. The arguments with the degree, and so the three theorems, are not formalised.
+
+\section{Three acute corners}\label{s:three}
+
+\subsection{Setting}\label{s:setting}
+
+We identify the plane with $\C$. A \emph{path} is a continuous map $[0,1]\to\C$, not necessarily
+injective; we use the same letter for a path and for its image. A \emph{cone} with apex $u$ is a
+closed convex cone $u+\{\lambda e:\lambda\ge0,\ e\in E\}$, where $E$ is a closed arc of the unit
+circle of length less than $180^\circ$; that length is the \emph{angle} of the cone. So $\conv J$ has a corner of angle at most
+$\alpha<180^\circ$ at $u\in J$, as defined in the introduction, if $J$ lies in a cone with apex $u$ and angle at most $\alpha$.
+Such a point is an extreme point of $\conv J$.
+A point $u$ of a convex set $K$ is an \emph{extreme point} of $K$ if
+$u=(1-\tau)x+\tau y$ with $x,y\in K$, $0<\tau<1$ is possible only for $x=y=u$. We write
+$\operatorname{int}$ for the interior.
+
+\paragraph{The degree.} Let $V\subset\R^4$ be bounded and open and $G\colon\cl V\to\R^4$
+continuous without zeros on $\partial V$. The Brouwer degree $\deg(G,V,0)\in\Z$ has the following
+properties~\cite[Chapter~1]{deimling}.
+\begin{enumerate}
+\item[(D1)] If $\deg(G,V,0)\ne0$, then $G$ has a zero in $V$.
+\item[(D2)] If $V'\subset V$ is open and $G$ has no zero in $\cl V\setminus V'$, then
+$\deg(G,V,0)=\deg(G,V',0)$.
+\item[(D3)] Let $O$ be a bounded subset of $[0,1]\times\R^4$, open in $[0,1]\times\R^4$, with slices
+$O_\tau=\{x:(\tau,x)\in O\}$, and let $(\tau,x)\mapsto G_\tau(x)$ be continuous on $\cl O$ without zeros on
+$\cl O\setminus O$. Then $\deg(G_\tau,O_\tau,0)$ does not depend on $\tau$. In particular this holds for $O=[0,1]\times V$ if
+no $G_\tau$ has a zero on $\partial V$.
+\item[(D4)] If $G$ is affine and invertible with its zero in $V$, then $\deg(G,V,0)$ is the sign of the
+determinant of its linear part.
+\end{enumerate}
+For slices $O_\tau$ that change with $\tau$, (D3) is called the general homotopy invariance; a short proof from the case $O=[0,1]\times V$ is in~\cite[Theorem~4.5]{bfps}.
+
+\begin{definition}[Rectangles of type $i$]\label{d:type}
+Let $u_1,u_2,u_3$ be the vertices of a triangle in counterclockwise order, and let $A_i$ be a path
+from $u_i$ to $u_{i+1}$, $i=1,2,3$; indices of $u$ and $A$ are taken modulo~$3$. Let $r>0$. A
+\emph{rectangle of type $i$ and ratio $r$} is a quadruple $(x_1,x_2,x_3,x_4)$ with
+\[
+x_1=A_i(s),\quad x_2=A_i(t),\quad x_3=A_{i+1}(p),\quad x_4=A_{i+2}(q),\qquad 0\le s\le t\le1,\quad p,q\in[0,1],
+\]
+with $x_1\ne x_2$ and
+\begin{equation}\label{e:rect}
+x_4-x_1=x_3-x_2=\tfrac{\mathrm i}{r}\,(x_2-x_1).
+\end{equation}
+\end{definition}
+
+So $x_1,x_2,x_3,x_4$ are the corners of a rectangle in counterclockwise order; the side $x_1x_2$,
+whose ends lie on $A_i$, is $r$ times as long as the sides $x_2x_3$ and $x_4x_1$. For $r=1$ it is a square.
+The quadruples of parameters form the polytope (Figure~\ref{f:domain})
+\[
+\Pi=\{(s,t,p,q)\in[0,1]^4:\ s\le t\},
+\]
+and the rectangles are zeros of the \emph{test map} $G=G^i_r\colon\Pi\to\C^2=\R^4$,
+\[
+G(s,t,p,q)=\bigl(x_4-x_1-\tfrac{\mathrm i}{r}(x_2-x_1),\ x_3-x_2-\tfrac{\mathrm i}{r}(x_2-x_1)\bigr).
+\]
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=3.1,every node/.style={font=\footnotesize}]
+\fill[famC!12] (0,0)--(0,1)--(1,1)--cycle;
+\draw[line width=1pt] (0,0)--(0,1)--(1,1); \draw[squareC,line width=1.4pt] (0,0)--(1,1);
+\draw[gray,->] (0,-0.1)--(1.12,-0.1) node[right] {$s$}; \draw[gray,->] (-0.1,0)--(-0.1,1.12) node[above] {$t$};
+\node[below] at (0,-0.1) {$0$};\node[below] at (1,-0.1) {$1$};\node[left] at (-0.1,0) {$0$};\node[left] at (-0.1,1) {$1$};
+\node[rotate=90] at (0.08,0.5) {$x_1=u_i$};\node[above] at (0.5,1) {$x_2=u_{i+1}$};
+\node[squareC,rotate=45] at (0.58,0.45) {$x_1=x_2$: all corners equal};
+\end{tikzpicture}\qquad\raisebox{1.75cm}{$\times$}\qquad
+\begin{tikzpicture}[scale=3.1,every node/.style={font=\footnotesize}]
+\fill[famC!12] (0,0) rectangle (1,1); \draw[line width=1pt] (0,0) rectangle (1,1);
+\draw[gray,->] (0,-0.1)--(1.12,-0.1) node[right] {$p$}; \draw[gray,->] (-0.1,0)--(-0.1,1.12) node[above] {$q$};
+\node[below] at (0,-0.1) {$0$};\node[below] at (1,-0.1) {$1$};\node[left] at (-0.1,0) {$0$};\node[left] at (-0.1,1) {$1$};
+\node[rotate=90] at (0.08,0.5) {$x_3=u_{i+1}$};\node[rotate=90] at (0.92,0.5) {$x_3=u_{i+2}$};
+\node[above] at (0.5,1) {$x_4=u_i$};\node[above] at (0.5,0) {$x_4=u_{i+2}$};
+\end{tikzpicture}
+\caption{The polytope $\Pi$ is the product of a triangle and a square. On every part of its boundary a corner is at a hull corner, or $x_1=x_2$ (red). Lemma~\ref{l:boundary} excludes both.}\label{f:domain}
+\end{figure}
+
+\subsection{No zero on the boundary}
+
+\begin{lemma}\label{l:boundary}
+Let $u_i$, $A_i$ be as in Definition~\ref{d:type}, and suppose that
+\begin{enumerate}
+\item[\textup{(a)}] no point of the plane lies on all three paths $A_1,A_2,A_3$;
+\item[\textup{(b)}] for $j=1,2,3$ the three paths lie in a cone with apex $u_j$ and angle less than $90^\circ$.
+\end{enumerate}
+Then every zero of $G^i_r$ in $\Pi$ is a rectangle of type $i$, no corner of it is one of the points
+$u_1,u_2,u_3$, and it lies in the interior of $\Pi$.
+\end{lemma}
+
+\begin{proof}
+Let $(s,t,p,q)$ be a zero. If $x_1=x_2$, then $x_4=x_1$ and $x_3=x_2$ by~\eqref{e:rect}, so one point
+lies on $A_i$, $A_{i+1}$ and $A_{i+2}$, against~(a). So $x_1\ne x_2$ and the zero is a rectangle with
+sides of positive length. Suppose that a corner of it is $u_j$. Its two neighbours in the rectangle
+are different from $u_j$, they lie in the cone of~(b), and the angle between them seen from $u_j$ is
+$90^\circ$; but two points of the cone other than its apex are seen from the apex under an angle
+less than $90^\circ$. So no corner is $u_1$, $u_2$ or $u_3$. Finally, on the boundary of $\Pi$ we have
+$s=t$, which gives $x_1=x_2$, or one of $s,t,p,q$ is $0$ or $1$, which gives a corner at one of the
+$u_j$. Both are excluded.
+\end{proof}
+
+Under (a) and (b) we can therefore define
+\[
+d_i(A_1,A_2,A_3;r)=\deg\bigl(G^i_r,\operatorname{int}\Pi,0\bigr)\in\Z .
+\]
+By (D1), if $d_i\ne0$, there is a rectangle of type $i$ and ratio $r$.
+
+\begin{lemma}[Invariance]\label{l:inv3}
+Let $A^\tau_j(s)$, $j=1,2,3$, and $r_\tau>0$ be continuous in $\tau\in[0,1]$ and $s\in[0,1]$, with
+fixed ends $A_j^\tau(0)=u_j$, $A_j^\tau(1)=u_{j+1}$, and let \textup{(a)} and \textup{(b)} hold for every
+$\tau$. Then $d_i(A^\tau_1,A^\tau_2,A^\tau_3;r_\tau)$ does not depend on $\tau$.
+\end{lemma}
+
+\begin{proof}
+The test map is continuous in $(\tau,s,t,p,q)$, and it has no zero on $\partial\Pi$ by
+Lemma~\ref{l:boundary}. Use (D3).
+\end{proof}
+
+The paths need not be injective during the deformation, and two of them may cross. All that matters is
+that no point lies on all three.
+
+\subsection{The triangle}
+
+\begin{lemma}\label{l:triangle}
+Let $T$ be a triangle with vertices $u_1,u_2,u_3$ in counterclockwise order and angles less than $90^\circ$, and let $S_j(s)=(1-s)u_j+su_{j+1}$
+be its sides. For every $i$ and every $r>0$ there is exactly one rectangle of type $i$ and ratio $r$,
+and $d_i(S_1,S_2,S_3;r)=-1$.
+\end{lemma}
+
+\begin{proof}
+(a) and (b) hold for the three sides. A similarity $z\mapsto\lambda z+\mu$ multiplies both components of
+$G$ by $\lambda$, which does not change the sign of the determinant; so let $u_i=0$, $u_{i+1}=1$,
+$u_{i+2}=c+\mathrm ih$ with $h>0$. As the angles at $0$ and $1$ are less than $90^\circ$, $0<c<1$.
+Put $k=1/r$. Then $x_1=s$, $x_2=t$, $x_3=1+p(c-1+\mathrm ih)$, $x_4=(1-q)(c+\mathrm ih)$, and $G=0$
+reads
+\[
+(1-q)c=s,\qquad (1-q)h=k(t-s),\qquad 1-p(1-c)=t,\qquad ph=k(t-s).
+\]
+With $y=k(t-s)$ this is $p=1-q=y/h$, $s=cy/h$, $t=1-(1-c)y/h$; so $t-s=1-y/h$ and $y=k(1-y/h)$,
+that is, $y=kh/(k+h)$. This is one solution; since $0<y<h$ it has $0<s<t<1$ and $0<p,q<1$, so it lies in
+$\operatorname{int}\Pi$. The map $G$ is affine; in the order $(\Rea G_1,\Ima G_1,\Rea G_2,\Ima G_2)$
+its linear part is
+\[
+\begin{pmatrix}-1&0&0&-c\\ k&-k&0&-h\\ 0&-1&c-1&0\\ k&-k&h&0\end{pmatrix}
+\]
+with columns $s,t,p,q$, and expansion along the first row gives the determinant
+$-\bigl(h^2+hk(1-c)\bigr)-chk=-h(h+k)<0$. Use (D4).
+\end{proof}
+
+\begin{figure}[ht]\centering
+\newcommand{\hullK}{(0,0)--(3.1,-0.8)--(6,0)--(4.7,2.9)--(2.6,4.8)--(1.0,2.7)--cycle}
+\newcommand{\hullnames}{\fill (0,0) circle[radius=2pt] (6,0) circle[radius=2pt] (2.6,4.8) circle[radius=2pt];
+\node[below=2pt] at (0,0) {$u_1$};\node[below=2pt] at (6,0) {$u_2$};\node[above=1pt] at (2.6,4.8) {$u_3$};}
+\begin{tikzpicture}[scale=0.74,line join=round,every node/.style={font=\footnotesize}]
+\fill[gray!12] \hullK; \draw[gray,dashed] \hullK;
+\draw[discC,line width=1.2pt] (0,0)--(0.8,0.2)--(1.1,-0.1)--(1.5,0.5)--(2.0,0.3)--(1.9,1.2)--(2.4,1.0)--(2.6,-0.2)--(3.2,-0.4)--(3.4,0.6)--(3.9,0.2)--(4.2,0.7)--(4.8,0.1)--(5.3,0.2)--(6,0);
+\draw[line width=1.2pt] (6,0)--(5.4,0.7)--(5.5,1.0)--(4.8,1.2)--(5.0,1.8)--(4.1,1.6)--(3.4,2.0)--(4.2,2.4)--(3.9,3.0)--(3.3,2.7)--(3.4,3.7)--(2.9,3.8)--(2.6,4.8);
+\draw[famC,line width=1.2pt] (2.6,4.8)--(2.3,4.1)--(2.5,3.6)--(1.9,3.5)--(2.1,2.9)--(1.4,2.8)--(1.3,2.2)--(2.0,2.1)--(1.1,1.6)--(1.2,1.1)--(0.6,1.0)--(0.5,0.5)--(0,0);
+\hullnames \node[discC] at (2.95,1.0) {$A_1$};\node at (4.5,2.0) {$A_2$};\node[famC] at (2.55,2.45) {$A_3$};\node[gray] at (0.6,2.9) {$K$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.74,line join=round,every node/.style={font=\footnotesize}]
+\fill[gray!12] \hullK;
+\draw[discC,line width=1.2pt] (0,0)--(3.1,-0.8)--(6,0); \draw[line width=1.2pt] (6,0)--(4.7,2.9)--(2.6,4.8); \draw[famC,line width=1.2pt] (2.6,4.8)--(1.0,2.7)--(0,0);
+\hullnames \node[discC,above] at (3.1,-0.75) {$B_1$};\node[left] at (4.6,2.7) {$B_2$};\node[famC,right] at (1.1,2.6) {$B_3$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.74,line join=round,every node/.style={font=\footnotesize}]
+\fill[gray!12] \hullK;
+\fill[squareC!12] (1.4444,0) rectangle (4.1111,2.6667);
+\draw[discC,line width=1.2pt] (0,0)--(6,0); \draw[line width=1.2pt] (6,0)--(2.6,4.8); \draw[famC,line width=1.2pt] (2.6,4.8)--(0,0);
+\draw[squareC,line width=1.1pt] (1.4444,0) rectangle (4.1111,2.6667);
+\fill[squareC] (1.4444,0) circle[radius=2.2pt] (4.1111,0) circle[radius=2.2pt] (4.1111,2.6667) circle[radius=2.2pt] (1.4444,2.6667) circle[radius=2.2pt];
+\hullnames \node[discC,below] at (2.8,0) {$S_1$};\node[right] at (4.6,2.1) {$S_2$};\node[famC,left] at (1.0,2.1) {$S_3$};
+\end{tikzpicture}
+\caption{The two stages of the deformation (sketch). Steps 1--3 move the arcs of $J$, one after the other, to arcs of $\partial K$; steps 4--6 move these to the sides of the triangle. In the triangle exactly one square stands on $S_1$.}\label{f:moves}
+\end{figure}
+
+\subsection{From the curve to the triangle}
+
+\begin{theorem}\label{t:degree}
+Let $J$ be a Jordan curve and $u_1,u_2,u_3$ three corners of $\conv J$ of angle less than $90^\circ$, in
+counterclockwise order. Let $A_i$ be the arc of $J$ from $u_i$ to $u_{i+1}$ that does not contain $u_{i+2}$.
+Then $A_1,A_2,A_3$ satisfy \textup{(a)} and \textup{(b)}, and $d_i(A_1,A_2,A_3;r)=-1$ for $i=1,2,3$ and every
+$r>0$.
+\end{theorem}
+
+\begin{proof}
+Three different extreme points of a convex set are not on a line, so the $u_i$ are the vertices of a
+triangle. As $J$ does not cross itself, two of the arcs meet only in their common end:
+\begin{equation}\label{e:meet}
+A_j\cap A_{j+1}=\{u_{j+1}\},\qquad u_{j+2}\notin A_j .
+\end{equation}
+
+\emph{A convex set around $J$.} For $j=1,2,3$ let $C_j$ be a cone with apex $u_j$ and angle less than
+$90^\circ$ that contains $J$, hence $\conv J$, and let $C'_j$ be a cone with the same apex and axis and a slightly larger
+angle, still less than $90^\circ$; so $C_j\setminus\{u_j\}\subset\operatorname{int}C'_j$. Let $\Delta$ be a
+closed disc with $\conv J\subset\operatorname{int}\Delta$, and put
+\[
+K=C'_1\cap C'_2\cap C'_3\cap\Delta .
+\]
+This is a compact convex set. A point of $\conv J$ other than $u_1,u_2,u_3$ lies in the interior of
+all four sets, so
+\begin{equation}\label{e:inside}
+\conv J\setminus\{u_1,u_2,u_3\}\subset\operatorname{int}K .
+\end{equation}
+Each $u_j$ is the apex of $C'_j\supset K$; so it lies on $\partial K$ and is an extreme point of $K$. The boundary
+$\partial K$ is a Jordan curve through $u_1,u_2,u_3$. Let $B_j$ be the closed arc of $\partial K$
+from $u_j$ to $u_{j+1}$ that does not contain $u_{j+2}$, parametrised as a path, and let
+$S_j$ be the side $[u_j,u_{j+1}]$ of the triangle. From~\eqref{e:inside},
+\begin{equation}\label{e:bd}
+A_j\cap\partial K=\{u_j,u_{j+1}\}=S_j\cap\partial K ,\qquad B_j\cap B_{j+1}=\{u_{j+1}\}.
+\end{equation}
+
+\emph{Six straight-line homotopies.} We move one path at a time, by
+$(1-\tau)X+\tau Y$, $0\le\tau\le1$, and keep the other two fixed (Figure~\ref{f:moves}):
+\begin{center}
+\begin{tabular}{@{}clll@{}}
+\toprule
+step & moving path & fixed paths & common points of the fixed paths\\
+\midrule
+1 & $A_1\to B_1$ & $A_2$, $A_3$ & $\{u_3\}$, by \eqref{e:meet}\\
+2 & $A_2\to B_2$ & $A_3$, $B_1$ & $\{u_1\}$, by \eqref{e:bd}, as $u_3\notin B_1$\\
+3 & $A_3\to B_3$ & $B_1$, $B_2$ & $\{u_2\}$, by \eqref{e:bd}\\
+4 & $B_1\to S_1$ & $B_2$, $B_3$ & $\{u_3\}$, by \eqref{e:bd}\\
+5 & $B_2\to S_2$ & $B_3$, $S_1$ & $\{u_1\}$, by \eqref{e:bd}, as $u_2\notin B_3$\\
+6 & $B_3\to S_3$ & $S_1$, $S_2$ & $\{u_2\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each step the moving path $(1-\tau)X+\tau Y$ goes from $u_j$ to $u_{j+1}$ for every $\tau$, and the two fixed paths
+have only the point $u_{j+2}$ in common. Neither $X$ nor $Y$ contains
+$u_{j+2}$. This point is an extreme point of $K$, and $X,Y\subset K$; so $(1-\tau)X(s)+\tau Y(s)\ne u_{j+2}$ for all
+$\tau$ and $s$. Hence no point lies on all three paths, which is~(a). All paths stay in the convex set $K$,
+which lies in the cone $C'_j$ for $j=1,2,3$; this is~(b). By Lemma~\ref{l:inv3} the degree does not change, and
+by Lemma~\ref{l:triangle} it is $-1$ at the end. The angles of the triangle are less than $90^\circ$,
+because the triangle lies in the three cones.
+\end{proof}
+
+We go through the ways in which a zero could be lost, to show that none has been passed over.
+\emph{A corner at a hull corner} is impossible at every moment, by the angle, also if a path runs through a point $u_j$ at an interior
+parameter. \emph{Two corners that meet}: neighbouring corners that meet force all four to meet,
+by~\eqref{e:rect}, and opposite corners of a rectangle meet only if all four do. \emph{A rectangle that shrinks to
+a point} would, by continuity, end in a point of all three paths, against~(a); this is where the third
+point $u_3$ is needed. \emph{Degenerate arcs}: some of the $A_j$ may be segments, may contain segments of
+the sides of the triangle, or may coincide with $S_j$; nothing in the proof excludes this, and a homotopy
+may then be constant.
+
+The proof uses less than a Jordan curve. It uses that $A_2$ and $A_3$ meet only in $u_3$, that $u_{j+2}\notin A_j$ for each $j$, and
+that the paths lie in the three cones and pass through $u_1,u_2,u_3$ only at their ends. The path $A_1$ may cross itself and the two others.
+
+\begin{corollary}[At least three squares]\label{c:three}
+In the situation of Theorem~\ref{t:degree}, $J$ has for every $r>0$ and $i=1,2,3$ an inscribed rectangle
+of type $i$ and ratio $r$. No inscribed rectangle of $J$ has a corner at $u_1$, $u_2$ or $u_3$, and a rectangle of type $i$ has exactly
+two corners on $A_i$ and one on each other arc. So rectangles of different types are different sets of
+four points: $J$ has at least three inscribed squares, and for every $r>1$ at least six
+inscribed rectangles whose sides have the ratio $r$.
+\end{corollary}
+
+\begin{proof}
+Existence is Theorem~\ref{t:degree} with (D1). The second statement is the argument with the angle in the proof of
+Lemma~\ref{l:boundary}, which applies to every rectangle with corners on $J$. So every corner lies on
+exactly one of the arcs, and the four corners as a set determine the type: it is the arc with two corners. Given the type, the side with both ends on $A_i$ is determined;
+so for $r\ne1$ the rectangles of type $i$ with ratios $r$ and $1/r$ are different too.
+\end{proof}
+
+An acute triangle has exactly three inscribed squares, so the number three cannot be improved.
+
+\subsection{Angles of exactly \texorpdfstring{$90^\circ$}{90 degrees}}\label{s:right}
+
+If one of the angles is $90^\circ$, a rectangle may have a corner at a hull corner, and the degree is
+not defined. We pass to the limit from curves with smaller angles.
+
+\begin{lemma}[Sharpening the corners]\label{l:sharpen}
+Let $J$ be a Jordan curve with parametrisation $\gamma\colon S^1\to J$, and let $u_j=\gamma(\tau_j)$, $j=1,2,3$, be three
+corners of $\conv J$ of angle at most $90^\circ$. For every $\eps>0$ there is a Jordan curve $J'$ with a
+parametrisation $\gamma'$ such that $|\gamma'-\gamma|<\eps$ and the points $\gamma'(\tau_j)$ are corners of $\conv J'$ of
+angle less than $90^\circ$.
+\end{lemma}
+
+\begin{proof}
+Let $C_j\supset J$ be a cone with apex $u_j$ and angle exactly $90^\circ$, $b_j$ the unit vector along its axis, pointing
+into $C_j$, and $h_j(z)$ the real inner product of $z-u_j$ with $b_j$. Then
+\begin{equation}\label{e:cone}
+C_j=\{z:\ |z-u_j|\le\sqrt2\,h_j(z)\},
+\end{equation}
+and $h_j>0$ on $J\setminus\{u_j\}$. We first shrink $J$, then cut off a small piece at each of the three points and put a new corner in
+its place.
+
+\emph{Shrinking.} Let $o$ be a point in the open triangle $u_1u_2u_3$. The triangle lies in $C_j$, so
+$o\in\operatorname{int}C_j$ for all $j$. For $0<\delta<1$ put $\gamma^\delta=(1-\delta)\gamma+\delta o$ and
+$X^\delta=\gamma^\delta(S^1)$. This is a Jordan curve in $\operatorname{int}C_1\cap\operatorname{int}C_2\cap\operatorname{int}C_3$.
+
+\emph{Cutting.} Take disjoint open arcs $I_j\ni\tau_j$ of $S^1$ with $\diam\gamma(I_j)<\eps/4$. Then take
+$m>0$ with $m<\eps/16$, with $h_j\circ\gamma>2m$ outside $I_j$, and so small that the three discs of radius $4m$ about
+$u_1,u_2,u_3$ are disjoint. Take $\delta$ so small that $|\gamma^\delta-\gamma|<m$. Then $h_j\circ\gamma^\delta>m$ outside $I_j$ and
+$h_j(\gamma^\delta(\tau_j))<m$. So the set of $t\in I_j$ with $h_j(\gamma^\delta(t))\le m$ is compact; let $t_j^-$ and
+$t_j^+$ be its first and its last point. Then $t_j^-<\tau_j<t_j^+$, and $h_j=m$ at the two different
+points $\gamma^\delta(t^\pm_j)$. Let $v_j$ be a point with $|v_j-u_j|<m$ and $h_j(v_j)<m$, to be chosen. Define $\gamma'$ from
+$\gamma^\delta$ by replacing it on $[t_j^-,t_j^+]$, for $j=1,2,3$, by the segment from $\gamma^\delta(t_j^-)$ to $v_j$ and the segment
+from $v_j$ to $\gamma^\delta(t_j^+)$, with $\gamma'(\tau_j)=v_j$. The two segments lie in $\{h_j\le m\}$, touch the line
+$h_j=m$ only at their outer ends, and meet each other only in $v_j$; the rest of the curve has $h_j>m$.
+By~\eqref{e:cone} the points $\gamma^\delta(t^\pm_j)$ are at distance at most $\sqrt2\,m$ from $u_j$, so the segments for different
+$j$ lie in disjoint discs. So $\gamma'$ is injective. Outside the intervals $[t^-_j,t^+_j]$ we have
+$|\gamma'-\gamma|<m$, and on them both $\gamma'$ and $\gamma$ stay within $\eps/4+2m$ of $u_j$; so $|\gamma'-\gamma|<\eps$.
+
+\emph{The angles.} $J'=\gamma'(S^1)$ lies in the convex hull of $X^\delta\cup\{v_1,v_2,v_3\}$. At most one angle of
+the triangle $u_1u_2u_3$ is a right angle, and none is obtuse. If there is none, put $v_j=u_j$ for all $j$. The cone spanned from
+$u_j$ by the compact set $X^\delta\cup\{u_1,u_2,u_3\}\setminus\{u_j\}$ lies in $C_j$. If its angle were $90^\circ$, the set
+would have points on both boundary rays of $C_j$. As $X^\delta\subset\operatorname{int}C_j$, these would be the
+two other vertices, and the triangle would have a right angle at $u_j$. So the angle is less than $90^\circ$.
+
+If the triangle has a right angle, say at $u_1$, put $v_2=u_2$, $v_3=u_3$ and $v_1=u_1-\zeta b_1$ with a small $\zeta\in(0,m)$. All other points
+that count at $v_1$ lie in $C_1$, at heights $h_1\le H$ for some constant $H$. Their distance from the axis of $C_1$ is at most
+$h_1$, so they are seen from $v_1$ at an angle to the axis with tangent at most $H/(H+\zeta)<1$. So the
+angle at $v_1$ is less than $90^\circ$. At $u_2$ and $u_3$ the angle is less than $90^\circ$ for $\zeta=0$, as in the
+first case, and it depends continuously on $\zeta$; so it is less than $90^\circ$ for small $\zeta$.
+\end{proof}
+
+\begin{theorem}[Three hull corners of angle at most $90^\circ$]\label{t:right}
+Let $J$ be a Jordan curve and $u_1,u_2,u_3$ corners of $\conv J$ of angle at most $90^\circ$, in counterclockwise order, and
+$A_1,A_2,A_3$ as in Theorem~\ref{t:degree}. Then $J$ has an inscribed rectangle of type $i$ and ratio $r$ for
+$i=1,2,3$ and every $r>0$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{l:sharpen} there are Jordan curves $J_n$ with parametrisations $\gamma_n\to\gamma$, uniformly, such
+that $\gamma_n(\tau_1),\gamma_n(\tau_2),\gamma_n(\tau_3)$ are corners of $\conv J_n$ of angle less than $90^\circ$; for large
+$n$ they are in counterclockwise order. By Theorem~\ref{t:degree} and (D1), $J_n$ has a rectangle of type $i$ and ratio $r$. Pass
+to a subsequence along which its four parameters on $S^1$ converge. They stay in the closed parameter
+intervals of the three arcs and in the same order. So the limits give points $x_1,x_2\in A_i$, $x_3\in A_{i+1}$,
+$x_4\in A_{i+2}$, with $x_1$ not after $x_2$ on $A_i$, that satisfy~\eqref{e:rect}. If $x_1=x_2$, then all four points are the
+same point, which lies on all three arcs; but no point does, since $J$ is a Jordan curve. So $x_1\ne x_2$, and this is a
+rectangle of type $i$ and ratio $r$.
+\end{proof}
+
+Theorem~\ref{t:right} and Corollary~\ref{c:three} together are Theorem~\ref{A}. The definition of the types also shows that $x_1,x_2,x_3,x_4$ follow each other in this order along $J$.
+
+\begin{remark}[What is lost at $90^\circ$, and beyond]\label{r:sharp}
+For angles of exactly $90^\circ$ the rectangles of the three types still exist, but they may have corners at the
+$u_j$, and then the same rectangle can be of two types. The number three in Corollary~\ref{c:three} fails:
+a right triangle has exactly two inscribed squares~\cite[Section~23.6]{pak-book}, because the squares standing on the two legs are the same, with a
+corner at the right angle. For angles above $90^\circ$ the statement fails for two of the three types: in
+a triangle with an obtuse angle at $u_1$ there is no rectangle of type $1$ or $3$, whatever its ratio. Indeed, in the
+notation of Lemma~\ref{l:triangle} we then have $c<0$ or $c>1$, and the only solution of $G=0$ has
+$s=cy/h<0$ or $t=1-(1-c)y/h>1$.
+\end{remark}
+
+\subsection{Connected families, and an odd number}
+
+\begin{proposition}\label{p:family}
+Let $J$, $u_i$, $A_i$ be as in Theorem~\ref{t:degree} (angles less than $90^\circ$), and let $0<r_1<r_2$ and $i\in\{1,2,3\}$. The set of rectangles of type $i$
+with ratio in $[r_1,r_2]$, as a subset of $\C^4$, contains a connected set that has a member of every ratio
+in $[r_1,r_2]$.
+\end{proposition}
+
+\begin{proof}
+Let $Z$ be the set of zeros $(r,x)$ of $(r,x)\mapsto G^i_r(x)$ in $[r_1,r_2]\times\Pi$. It is compact, and it lies in
+$[r_1,r_2]\times\operatorname{int}\Pi$ by Lemma~\ref{l:boundary}. Suppose that no connected subset of
+$Z$ meets both $\{r_1\}\times\Pi$ and $\{r_2\}\times\Pi$. By Whyburn's lemma (the cut-wire theorem~\cite[Theorem~5.2]{nadler}),
+$Z$ is the union of two disjoint compact sets $Z_1$, $Z_2$, where $Z_1$ contains all zeros with $r=r_1$ and $Z_2$ all zeros with
+$r=r_2$. Let $O$ be open in $[r_1,r_2]\times\operatorname{int}\Pi$, with $Z_1\subset O$ and closure in $[r_1,r_2]\times\operatorname{int}\Pi$ disjoint from $Z_2$. By
+(D3) the degree of $G^i_r$ on the slice $O_r$ does not depend on $r$. For $r=r_1$ it is $-1$ by Theorem~\ref{t:degree} and (D2). For
+$r=r_2$ it is $0$, because there is no zero in that slice. This is a contradiction. So some connected subset of $Z$
+contains zeros with $r=r_1$ and $r=r_2$, and by connectedness zeros of every ratio between. Its image under
+the continuous map from parameters to corners is the set we want.
+\end{proof}
+
+If the zeros of $G^i_1$ are finite in number and at each of them $G^i_1$ is differentiable with invertible derivative, then $J$ has an odd number of
+inscribed squares of type $i$, for each $i$: the degree $-1$ is a sum of signs $\pm1$, one for each zero.
+This is so for almost all polygons with a given number of vertices: for four given sides the equations are linear, and a singular system, or a solution at a vertex, means that a polynomial in the
+coordinates of the vertices vanishes, which is not identically zero.
+
+\subsection{Other quadrilaterals}\label{s:quad}
+
+The right angle was used only to exclude corners at the hull corners. So the same proof works for every
+convex quadrilateral whose angles are larger than those of the hull.
+
+\begin{proposition}\label{p:quad}
+Let $q_1q_2q_3q_4$ be a convex quadrilateral with corners in counterclockwise order, and let $J$ be a Jordan curve such
+that $\conv J$ has three corners $u_1,u_2,u_3$, in counterclockwise order, whose angles are less than each of the
+four angles of the quadrilateral. Let $A_i$ be as in Theorem~\ref{t:degree}. Then for $i=1,2,3$ there is an
+orientation-preserving similarity that maps $q_1,q_2$ to points of $A_i$, $q_3$ to a point of $A_{i+1}$ and
+$q_4$ to a point of $A_{i+2}$.
+\end{proposition}
+
+\begin{proof}
+Let $\theta_k$ be the angle at $q_k$; the smallest of the $\theta_k$ is at most $90^\circ$. Put $\alpha=(q_4-q_1)/(q_2-q_1)$ and
+$\beta=(q_3-q_2)/(q_2-q_1)$; they have positive imaginary parts, $\theta_1=\arg\alpha$ and $\theta_2=180^\circ-\arg\beta$. The test
+map is now $G=(x_4-x_1-\alpha(x_2-x_1),\ x_3-x_2-\beta(x_2-x_1))$ on $\Pi$. In (b) we take cones of angle less than $\min_k\theta_k$. The
+proofs of Lemmas~\ref{l:boundary} and~\ref{l:inv3} and of Theorem~\ref{t:degree} stay the same: at a corner $u_j$ the
+two neighbours are seen under one of the angles $\theta_k$, which is larger than the angle of the cone. It remains to show that for the
+triangle $T=u_1u_2u_3$ the degree is not zero.
+
+Let $\omega_1,\omega_2,\omega_3$ be the angles of $T$ at $u_i=0$, $u_{i+1}=1$ and $w=u_{i+2}=c+\mathrm ih$. With $x_1=s$, $x_2=t$, $\ell=t-s$ we have
+$x_4=s+\alpha\ell$ and $x_3=t+\beta\ell$. The point $x_4$ lies on the line through $0$ and $w$, and $x_3$ on the line
+through $1$ and $w$, exactly if
+\[
+s=e_1\ell,\quad 1-t=e_2\ell,\qquad e_1=\Ima\alpha\,(\cot\omega_1-\cot\theta_1)>0,\quad e_2=\Ima\beta\,(\cot\omega_2-\cot\theta_2)>0 .
+\]
+Adding $\ell=t-s$ gives $\ell(1+e_1+e_2)=1$. So the affine map $G$ has exactly one zero, it is invertible, and at the zero
+$0<s<t<1$. We show that $x_3$ and $x_4$ lie on the open sides of $T$; then the zero is in $\operatorname{int}\Pi$ and the degree is
+$\pm1$. Both points have positive height, so $x_4$ is on the open ray from $0$ through $w$ and $x_3$ on the open ray from $1$ through $w$. It remains to show that both are lower than $w$.
+
+Suppose that neither is lower than $w$. They are not both equal to $w$, since $x_3\ne x_4$. Then the lines $0x_4$ and $1x_3$ cross in $w$, and $0,1,x_4,x_3$ are, in this order, the corners of a convex
+quadrilateral, in which $x_3$ or $x_4$ may be equal to $w$ and the angle there $180^\circ$. The line through $x_4$ and the point $x_1\in(0,1)$ leaves
+$x_2$ on the side of $1$ and $x_3$ on the side of $0$. So the segment $x_2x_3$ crosses this line, inside the quadrilateral
+$0,1,x_4,x_3$, which the line meets only in the segment $x_1x_4$. So the segments $x_2x_3$ and $x_1x_4$ meet. But opposite sides of the convex
+quadrilateral $x_1x_2x_3x_4$ do not meet.
+
+Suppose that $x_4$ is not lower than $w$ but $x_3$ is. Then $x_1$, $x_3$ and $1$ lie on the same side of the line $0x_4$. The angle
+$\varphi_1=\angle0x_4x_1$ is positive and less than $\angle0x_41\le\omega_3$. The angle $\varphi_3=\angle0x_4x_3$ is $\omega_3$ if $x_4=w$; otherwise it
+is an angle of the triangle $x_4wx_3$, whose angle at $w$ is $180^\circ-\omega_3$. So $0<\varphi_3\le\omega_3$, and
+$\theta_4=\angle x_1x_4x_3=|\varphi_1-\varphi_3|<\omega_3$, against the hypothesis. The case in which $x_3$ is not lower than $w$ but
+$x_4$ is, is the mirror image.
+\end{proof}
+
+For instance, a Jordan curve whose convex hull is an equilateral triangle contains the corners of a copy of every
+convex quadrilateral whose four angles are larger than $60^\circ$. Greene and Lobb proved that smooth Jordan curves inscribe every
+quadrilateral that has a circumscribed circle~\cite{gl-cyclic}. Akopyan and Avvakumov~\cite[Theorem~1]{aa} proved this for closed convex $C^1$ curves. Here the quadrilateral need not have such a circle.
+\section{Two acute corners}\label{s:two}
+
+Now the convex hull has only two acute corners $P$, $P'$ that we use. They cut $J$ into two arcs $F$ and $B$, and we look
+for rectangles with two adjacent corners on each arc. A corner at $P$ or $P'$ is excluded as before. But rectangles may now shrink
+into $P$ or $P'$, because these two points lie on both arcs. A condition at $P$ and $P'$ must prevent this.
+
+\subsection{Setting}
+
+Throughout this section $P\ne P'$, $C$ and $C'$ are cones with apex $P$ and $P'$ and angles less than $90^\circ$, with
+$P'\in\operatorname{int}C$ and $P\in\operatorname{int}C'$, and
+\[
+K=C\cap C'.
+\]
+This is a convex quadrilateral with opposite corners $P$, $P'$ (Figure~\ref{f:lens}). We draw $P$ on the left and $P'$ on the
+right of it. The line $PP'$ cuts $\partial K$ into a lower part $L$ and an upper part $U$, each consisting of two sides. The open segment $PP'$ lies in
+$\operatorname{int}K$. Directions at $P$ and at $P'$ that point into $\operatorname{int}C$ and $\operatorname{int}C'$ are ordered from $L$ to $U$, and we say \emph{lower} and
+\emph{higher} for this order.
+
+\begin{figure}[ht]\centering
+\newcommand{\quadK}{(0,0)--(4,-2.6)--(8,0)--(4,2.9)--cycle}
+\newcommand{\quadnames}{\fill (0,0) circle[radius=2pt] (8,0) circle[radius=2pt]; \node[left] at (0,0) {$P$};\node[right] at (8,0) {$P'$};}
+\begin{tikzpicture}[scale=0.8,line join=round,every node/.style={font=\footnotesize}]
+\fill[gray!12] \quadK; \draw[gray,dashed] \quadK;
+\draw[discC,line width=1.2pt] (0,0)--(0.6,-0.12)--(1.1,-0.3)--(1.5,0.1)--(2.0,-0.9)--(2.6,-0.5)--(2.9,0.7)--(3.4,0.3)--(3.3,-1.2)--(4.1,-1.7)--(4.6,-0.6)--(5.0,-0.9)--(5.4,0.2)--(5.9,-0.7)--(6.5,-0.4)--(7.2,-0.25)--(8,0);
+\draw[line width=1.2pt] (0,0)--(0.6,0.25)--(1.2,0.6)--(1.7,0.9)--(2.1,0.5)--(2.4,1.4)--(3.0,1.2)--(3.5,1.9)--(3.9,1.1)--(4.1,0.1)--(4.4,0.2)--(4.6,1.5)--(5.0,1.7)--(5.6,0.9)--(6.2,1.0)--(6.7,0.5)--(7.3,0.3)--(8,0);
+\quadnames \node[discC] at (2.8,-0.95) {$F$};\node at (4.95,1.2) {$B$};\node[gray] at (1.7,-1.6) {$L$};\node[gray] at (1.7,1.75) {$U$};\node[gray] at (4,2.4) {$K$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=0.8,line join=round,every node/.style={font=\footnotesize}]
+\fill[gray!12] \quadK; \draw[gray,dashed] \quadK;
+\fill[squareC!12] (3.451,0) rectangle (5.1765,1.7255);
+\draw[discC,dashed,line width=0.8pt] (0,0)--(4,-2.2)--(8,0); \draw[discC,line width=1.2pt] (0,0)--(8,0);
+\draw[line width=1.2pt] (0,0)--(4.4,2.2)--(8,0);
+\draw[squareC,line width=1.1pt] (3.451,0) rectangle (5.1765,1.7255);
+\fill[squareC] (3.451,0) circle[radius=2.2pt] (5.1765,0) circle[radius=2.2pt] (5.1765,1.7255) circle[radius=2.2pt] (3.451,1.7255) circle[radius=2.2pt];
+\fill (4,-2.2) circle[radius=1.6pt] (4.4,2.2) circle[radius=1.6pt];
+\quadnames \node[above] at (4,-2.2) {$v$};\node[above] at (4.4,2.15) {$w$};
+\node[below] at (3.451,0) {$a'$};\node[below] at (5.1765,0) {$a$};\node[left] at (3.451,1.78) {$b'$};\node[right] at (5.2,1.8) {$b$};
+\end{tikzpicture}
+\caption{The two arcs in the quadrilateral $K$ (left), and the end of the deformation (right, sketches). First $F$ moves to the polygon $PvP'$, then $B$ to $PwP'$, then $v$ moves up to the line $PP'$.
+There is exactly one square between the segment and the polygon $PwP'$.}\label{f:lens}
+\end{figure}
+
+\begin{definition}[Pair of paths]\label{d:pair}
+A \emph{pair} $(F,B)$ consists of two paths $F,B$ from $P$ to $P'$ with $F(s),B(s)\in\operatorname{int}K$ for $0<s<1$ and
+$F(s)=B(s')$ only for $s=s'\in\{0,1\}$. A \emph{rectangle between $F$ and $B$ of ratio $r>0$} is a quadruple $(a,b,b',a')$ with
+$a,a'\in F$, $b,b'\in B$, $a\ne b$ and
+\begin{equation}\label{e:rect2}
+a'-a=b'-b=\mathrm i\,r\,(b-a).
+\end{equation}
+\end{definition}
+
+So $a,b,b',a'$ are the corners of a rectangle in counterclockwise order; the sides $aa'$ and $bb'$, whose ends lie on the same path, are
+$r$ times as long as the sides $ab$ and $a'b'$. The paths need not be injective. The rectangles are zeros of
+\[
+G_r\colon[0,1]^4\to\C^2,\qquad G_r(s_1,s_2,s_3,s_4)=\bigl(a'-a-\mathrm ir(b-a),\ b'-b-\mathrm ir(b-a)\bigr),
+\]
+where $a=F(s_1)$, $b=B(s_2)$, $a'=F(s_3)$, $b'=B(s_4)$. If $a=b$ at a zero, then $a'=a$ and $b'=b$, and by the definition of a pair
+the zero is $(0,0,0,0)$ or $(1,1,1,1)$. We call these two the \emph{trivial zeros}. All other zeros are rectangles.
+
+\begin{lemma}[No corner at an end]\label{l:noend}
+No rectangle between $F$ and $B$ has a corner at $P$ or $P'$. So every zero of $G_r$ on the boundary of $[0,1]^4$ is trivial.
+\end{lemma}
+
+\begin{proof}
+The neighbours of a corner at $P$ would be two points of $C$, other than $P$, seen from $P$ under a right angle; but the angle of $C$ is less
+than $90^\circ$. The same holds at $P'$. On the boundary of the cube one of the corners is $P$ or $P'$.
+\end{proof}
+
+\begin{lemma}[Rectangles in two thin sectors]\label{l:thin}
+Let $\Theta$ be a compact set of pairs $(\varphi,\psi)$ of unit vectors that make an angle in $(0^\circ,90^\circ)$, and let $0<r_1<r_2$. There
+is $\eta>0$ such that for $(\varphi,\psi)\in\Theta$ and $r\in[r_1,r_2]$ no four points with $a\ne b$ and~\eqref{e:rect2} have
+$a-P,a'-P$ in the closed sector of half-opening $\eta$ about the ray $\R_{\ge0}\varphi$ and $b-P,b'-P$ in that
+about $\R_{\ge0}\psi$.
+\end{lemma}
+
+\begin{proof}
+Let $P=0$. If the lemma fails, there are such quadruples for $\eta=1/n$, $n=1,2,\dots$, with $(\varphi_n,\psi_n)\in\Theta$ and $r_n\in[r_1,r_2]$. Divide each by the largest
+modulus of its four points and pass to a convergent subsequence. In the limit
+$a,a'\in\R_{\ge0}\varphi$ and $b,b'\in\R_{\ge0}\psi$ with $(\varphi,\psi)\in\Theta$,~\eqref{e:rect2} holds with some $r\in[r_1,r_2]$, and the largest modulus is~$1$. If $a=b$, all
+four points are equal, of modulus~$1$, and lie on both rays, so $\varphi=\psi$. If $a\ne b$, then $a'-a=b'-b\ne0$ is a real multiple of
+$\varphi$ and of $\psi$, so $\varphi=\pm\psi$. Both are excluded.
+\end{proof}
+
+A path $X$ from $P$ has the \emph{tangent ray} $\R_{\ge0}\varphi$ at $P$ if $X(s)\ne P$ for $s>0$ and $(X(s)-P)/|X(s)-P|\to\varphi$ as
+$s\to0$; likewise at $P'$. If $X$ is a path of a pair, the points of $X$ close to $P$ have parameters close to $0$, by compactness. So they lie in any given sector about
+the tangent ray once they are close enough to $P$.
+
+\subsection{The degree of a pair}
+
+We say that the pair $(F,B)$ \emph{has no small rectangles} for a set $I$ of ratios if there is $\varrho>0$ such that no rectangle
+between $F$ and $B$ with a ratio in $I$ has all corners at distance less than $\varrho$ from $P$, or all at distance less than $\varrho$ from $P'$. By
+Lemma~\ref{l:thin} this holds for every compact $I\subset(0,\infty)$ if at $P$, and also at $P'$, the paths $F$ and $B$ have different tangent rays in $\operatorname{int}C$ and $\operatorname{int}C'$.
+
+Let $(F,B)$ have no small rectangles for the ratio $r$. Then the set $Z$ of the non-trivial zeros of $G_r$ is compact: a limit of non-trivial zeros is a zero, and
+it is not trivial, since otherwise all corners would tend to $P$ or all to $P'$. By Lemma~\ref{l:noend}, $Z\subset(0,1)^4$. Choose an open
+set $V$ with $Z\subset V$ and $\cl V\subset(0,1)^4$, and put
+\[
+d_r(F,B)=\deg(G_r,V,0)\in\Z .
+\]
+By (D2) this does not depend on $V$. If $d_r(F,B)\ne0$, there is a rectangle between $F$ and $B$ of ratio~$r$.
+
+\begin{lemma}[Invariance]\label{l:inv2}
+Let $F_\tau(s)$, $B_\tau(s)$ and $r_\tau>0$ be continuous in $(\tau,s)\in[0,1]^2$, let each $(F_\tau,B_\tau)$ be a pair (with the same $C$, $C'$), and suppose that
+one $\varrho>0$ as above serves for all $\tau$, with the ratio $r_\tau$. Then $d_{r_\tau}(F_\tau,B_\tau)$ does not depend on $\tau$.
+\end{lemma}
+
+\begin{proof}
+The set of all $(\tau,x)$, $x$ a non-trivial zero for $\tau$, is compact by the argument just given, now with $\tau$ as a further variable, and it lies in
+$[0,1]\times(0,1)^4$. So one open set $V$ with $\cl V\subset(0,1)^4$ contains the non-trivial zeros for all $\tau$. Use (D3).
+\end{proof}
+
+We say that $(F,B)$ \emph{can be deformed} to $(F_1,B_1)$ if there is a family of pairs as in Lemma~\ref{l:inv2} from one to the other for every constant ratio
+$r_\tau=r$. A change of the parametrisation of $F$ by an increasing homeomorphism $\sigma$ of $[0,1]$ is such a deformation (use
+$F((1-\tau)s+\tau\sigma(s))$); so we need not fix parametrisations.
+
+\subsection{The model: a segment and two sides of a triangle}
+
+\begin{lemma}\label{l:model}
+Let $F$ be the segment $[P,P']$ and $B$ the polygon $[P,w]\cup[w,P']$ with $w\in\operatorname{int}K$ above the line $PP'$. Then
+$d_r(F,B)=\pm1$ for every $r>0$.
+\end{lemma}
+
+\begin{proof}
+This is a pair with different tangent rays at $P$ and at $P'$, so the degree is defined. Let $P=0$, $P'=1$ and
+$w=c+\mathrm ih$ after a similarity, $h>0$. The angles of the triangle $0,1,w$ at $0$ and $1$ are less than $90^\circ$, so
+$0<c<1$. Let $(a,b,b',a')$ be a rectangle between $F$ and $B$. Then $a'-a$ is real and not $0$, so $b-a$ is purely imaginary by~\eqref{e:rect2}. As $b$ is not below the
+line, $b-a=\mathrm iy$ with $y>0$, and $a'-a=-ry<0$. So $b$ and $b'$ are two points of $B$ at the same height $y$, with $b'$ on the left.
+Hence $b\in[w,1]$ and $b'\in[0,w]$. With $x_1=a'$, $x_2=a$, $x_3=b$, $x_4=b'$ this is the system solved in the proof of
+Lemma~\ref{l:triangle}: there is exactly one solution, all its parameters are interior to the sides, and $G_r$ is affine and invertible near it, since it differs from
+the map there by an invertible linear change of the two components and an affine change of parameters. So the
+degree is $\pm1$ by (D2) and (D4).
+\end{proof}
+
+\subsection{Moving one path}
+
+\begin{lemma}[Moving one path to a polygon]\label{l:move}
+Let $(F,B)$ be a pair such that $F$ and $B$ have tangent rays at $P$ and at $P'$, in $\operatorname{int}C$ and $\operatorname{int}C'$, and the two rays are different at each of
+the two points. Let $v\in\operatorname{int}K$ be such that the polygon $F^\circ=[P,v]\cup[v,P']$ meets $B$ only in $P$ and $P'$. Suppose that at
+$P$, and also at $P'$, the direction to $v$ and the direction of $F$ are both lower than the direction of $B$, or both higher. Then
+$(F,B)$ can be deformed to $(F^\circ,B)$ with $B$ fixed. The same holds with the roles of $F$ and $B$ exchanged.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi,\psi$ be the directions of $F$ and $B$ at $P$, $\varphi^*$ the direction from $P$ to $v$, and say that $\varphi$ and $\varphi^*$ are
+lower than $\psi$. We fix a ratio $r$; it will be used only through Lemma~\ref{l:thin}. (All constants can be chosen the same for $r$ in a compact set.)
+
+\emph{Step 1: a straight start.} Let $\eta$ be as in Lemma~\ref{l:thin} for $\Theta=\{(\varphi,\psi)\}$, and make it so small that the closed sectors
+$S_F$, $S_B$ with apex $P$ and half-opening $\eta$ about $\varphi$, $\psi$ lie in $\operatorname{int}C\cup\{P\}$, meet only in $P$, and $S_B$ does not contain the
+direction $\varphi^*$. Let $\varrho<\frac12|P-P'|$ be so small that for the closed disc $D_\varrho$ of radius $\varrho$ about $P$
+\[
+F\cap D_\varrho\subset S_F,\qquad B\cap D_\varrho\subset S_B,\qquad C\cap D_{2\varrho}\subset K .
+\]
+Let $s_1$ be the first parameter with $|F(s_1)-P|=\varrho$, and replace $F(s)$ on $[0,s_1]$ by
+$(1-\tau)F(s)+\tau\bigl(P+\tfrac s{s_1}(F(s_1)-P)\bigr)$. For $s>0$ this is a point of the convex set $S_F\cap D_\varrho$ other than
+$P$, since $S_F$ is a cone of angle less than $180^\circ$ and both points that are combined are in $S_F\setminus\{P\}$. So it is in $\operatorname{int}K$ and not on $B$, and we have a pair
+for every $\tau$. Inside $D_\varrho$ the paths stay in $S_F$ and $S_B$, so there are no rectangles within $\varrho$ of $P$, by the choice of
+$\eta$. Near $P'$ nothing has changed. At the end $F$ starts with the segment from $P$ to $F(s_1)$.
+
+\emph{Step 2: turning the start.} For a direction $\theta$ between the direction $\theta_0$ of $F(s_1)$ and $\varphi^*$ put
+$z_\theta=P+\frac\varrho2\theta$, and replace the segment $[P,F(s_1)]$ by $[P,z_\theta]\cup[z_\theta,F(s_1)]$; for $\theta=\theta_0$
+nothing changes. Both $\theta_0$ and $\varphi^*$ are lower than all directions of $S_B$. So the new piece lies in the convex
+sector of $D_\varrho$ between $\theta_0$ and $\varphi^*$, which meets $B$ only in $P$ and lies in $\operatorname{int}K\cup\{P\}$; the rest of $F$ is unchanged. So we have pairs. The part of the path $F$ after $z_\theta$ is a compact set
+that depends continuously on $\theta$ and does not contain $P$. So there is $\varrho_1>0$ such that within $\varrho_1$ of $P$ the path $F$ is, for every
+$\theta$, a segment in the direction $\theta$. The pairs $(\theta,\psi)$ form a compact set $\Theta$ as in Lemma~\ref{l:thin}, and close enough to
+$P$ the path $B$ lies in every given sector about $\psi$. So one radius serves for all $\theta$.
+
+After Steps 1 and 2, done at $P$ and in the same way at $P'$, the path $F$ consists of a segment $[P,p]$ with $p$ on the open segment $Pv$, a path $F_1$ from $p$ to $p'$ in
+$\operatorname{int}K\setminus B$, and a segment $[p',P']$ with $p'$ on the open segment $vP'$. (Take $\varrho<|v-P|$ and $\varrho<|v-P'|$.)
+
+\emph{Step 3: the middle.} Let $\Omega$ be the component of the open set $\operatorname{int}K\setminus B$ that contains $p$. Then
+$\Omega$ is simply connected. Indeed, the complement of $\operatorname{int}K$ in the sphere $\C\cup\{\infty\}$ is connected, $B$ is connected, and
+both contain $P$; so the complement of $\operatorname{int}K\setminus B$ is connected. Each other component of $\operatorname{int}K\setminus B$ has boundary points in
+this complement, so the complement of $\Omega$ is connected too, and a domain with connected complement in the sphere is simply connected. The path $F_1$ lies in $\Omega$, and so does
+the polygon $[p,v]\cup[v,p']$, since it does not meet $B$ and contains $p$. So $F_1$ can be deformed in $\Omega$, with fixed ends, to this polygon. This is a
+deformation of pairs. The image of the homotopy is a compact subset of $\operatorname{int}K$, so it has a positive distance from $P$ and $P'$. Closer than this distance, $F$ is a
+segment in the direction $\varphi^*$, or its analogue at $P'$, and Lemma~\ref{l:thin} gives one radius for the whole homotopy.
+
+At the end $F$ is $F^\circ$ up to the parametrisation. In Lemma~\ref{l:thin} and in the construction the two paths may exchange their roles, and ``lower'' and
+``higher'' too.
+\end{proof}
+
+\begin{lemma}[The same order at both ends]\label{l:order}
+Let $J$ be a Jordan curve through $P$ and $P'$ whose two arcs $F$, $B$ between these points form a pair. Suppose that close to $P$ the arc $F$
+lies in a closed sector $S_F$ and $B$ in a closed sector $S_B$ with apex $P$, that the two sectors lie in $\operatorname{int}C\cup\{P\}$ and meet only in $P$, and that the
+same holds at $P'$ with sectors $S_F'$, $S_B'$. If $S_F$ is lower than $S_B$, then $S'_F$ is lower than $S'_B$.
+\end{lemma}
+
+\begin{proof}
+The curves $L$, $U$ and $B$ are three arcs that meet only in their common ends $P$, $P'$. So they divide the sphere $\C\cup\{\infty\}$ into three
+components, with boundaries $L\cup U$, $L\cup B$ and $U\cup B$ (\cite[Lemma~64.1]{munkres}). The first is the outside of $K$; let $\Omega_L$ and $\Omega_U$ be the
+second and the third. So $\operatorname{int}K\setminus B=\Omega_L\cup\Omega_U$. Let $D$ be a small disc about $P$, and $W$ the part of $D\cap\operatorname{int}K$ that is lower than $S_B$. It is
+convex and does not meet $B$, so it lies in one of the two components. Its closure contains points of $L$ other than $P$, which do not lie on the boundary $U\cup B$ of $\Omega_U$.
+So $W\subset\Omega_L$. The points of $F$ close to $P$, other than $P$, lie in $W$. As
+$F\setminus\{P,P'\}$ is connected and does not meet $B$, it lies in $\Omega_L$. In the same way the part of $\operatorname{int}K$ near $P'$ that is higher than $S'_B$ lies in $\Omega_U$. So $F$ does not meet it, and $S'_F$ is
+lower than~$S'_B$.
+\end{proof}
+
+\begin{proposition}[Pairs with different tangent rays]\label{p:pair}
+Let $(F,B)$ be a pair such that $F$ and $B$ have tangent rays at $P$ and at $P'$, in $\operatorname{int}C$ and $\operatorname{int}C'$, and that at both points the ray of $F$ is lower than that of
+$B$. Then $d_r(F,B)=\pm1$ for every $r>0$.
+\end{proposition}
+
+\begin{proof}
+\emph{First move: $F$.} Let $v_0$ be the corner of $K$ on $L$ between $P$ and $P'$, and let $v_n\in\operatorname{int}K$ be points below the line $PP'$ with $v_n\to v_0$. The direction
+from $P$ to $v_n$ tends to the lowest direction of $C$. So for large $n$ it is lower than the direction $\psi$ of $B$ at $P$, which is in $\operatorname{int}C$; the
+same holds at $P'$. We claim that for large $n$ the polygon $[P,v_n]\cup[v_n,P']$ meets $B$ only in $P$ and $P'$. Otherwise there are, for infinitely many $n$, points $z_n\ne P,P'$ of $B$ on it, and a
+subsequence converges to a point $z\in B\cap L$. As $B$ meets $\partial K$ only in its ends, $z$ is $P$ or $P'$, say $P$. Then for large $n$ the direction from $P$ to $z_n$ is the direction to $v_n$, which tends
+to the lowest direction of $C$; but it also tends to $\psi$, because $z_n\in B$ and $z_n\to P$. This is a contradiction. So take $v=v_n$ with $n$ large. By
+Lemma~\ref{l:move}, $(F,B)$ can be deformed to $(F^\circ,B)$ with $F^\circ=[P,v]\cup[v,P']$.
+
+\emph{Second move: $B$.} Let $w\in\operatorname{int}K$ be a point above the line $PP'$. The polygon $B^\circ=[P,w]\cup[w,P']$ is above this line and
+$F^\circ$ below it, except for the ends. At $P$ and at $P'$ the directions of $B$ and of $w$ are higher than that of $v$. So by
+Lemma~\ref{l:move}, with the roles exchanged, $(F^\circ,B)$ can be deformed to $(F^\circ,B^\circ)$.
+
+\emph{Third move: $v$ to the line.} Let $m$ be the midpoint of $PP'$ and $v_\tau=(1-\tau)v+\tau m$. For every $\tau$ the polygon
+$[P,v_\tau]\cup[v_\tau,P']$ is in $K$, not above the line $PP'$, and meets $B^\circ$ only in $P$ and $P'$. Near $P$ both paths are segments, of lengths
+bounded from below, in directions that form a compact set as in Lemma~\ref{l:thin}; the same holds at $P'$. So this is a deformation, and at its end $F$ is the segment
+$[P,P']$. By Lemma~\ref{l:inv2} the degree has not changed in the three moves, and by Lemma~\ref{l:model} it is $\pm1$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{B}}\label{s:proofB}
+
+\begin{proof}[Proof of Theorem~\ref{B}]
+Let $\widehat C$ be a cone with apex $P$ and angle less than $90^\circ$ that contains $J$, and $C$ a cone with the same apex and axis and a slightly
+larger angle, still less than $90^\circ$; choose $C'$ at $P'$ in the same way. Then every point of $J$ other than $P$ is in $\operatorname{int}C$, and every point other than $P'$ is in
+$\operatorname{int}C'$. So the two arcs of $J$ between $P$ and $P'$ form a pair. The tangent rays of the branches at $P$ are in $\widehat C\setminus\{P\}\subset\operatorname{int}C$, and those at $P'$ in
+$\operatorname{int}C'$. Let $F$ be the arc whose tangent ray at $P$ is the lower one, and $B$ the other. Take thin sectors about the tangent rays. By
+Lemma~\ref{l:order}, the tangent ray of $F$ at $P'$ is also the lower one. By Proposition~\ref{p:pair}, $d_r(F,B)=\pm1$ for every
+$r>0$, so there is a rectangle between $F$ and $B$ of every ratio~$r$. This is~(a).
+
+(b) Let $0<r_1<r_2$. By Lemma~\ref{l:thin}, one $\varrho$ serves for all $r\in[r_1,r_2]$. So the set $Z$ of the $(r,x)$ with
+$r\in[r_1,r_2]$ and $x$ a non-trivial zero of $G_r$ is compact and lies in $[r_1,r_2]\times(0,1)^4$, and the degree of $G_r$ on a neighbourhood of the zeros is
+$\pm1$ for every $r$. The proof of Proposition~\ref{p:family} applies without change.
+\end{proof}
+
+The conclusion does not depend on which arc is called $F$: the sides on the arcs are $r$ times as long as the sides that join the arcs, and
+Definition~\ref{d:pair} with the counterclockwise order only fixes the names of the corners.
+\section{One Lipschitz branch}\label{s:lip}
+
+This section proves Theorem~\ref{C}. We keep the notation of Section~\ref{s:two}. First we show that long narrow rectangles between the two arcs exist as soon as
+the two branches at $P$, and at $P'$, lie in two separate sectors. Then we follow them down to the square.
+
+\subsection{Long narrow rectangles}
+
+\begin{lemma}\label{l:sep}
+Let $S_1,S_2$ be sets in the plane and $\kappa>0$ with $|z-w|\ge \kappa|z|$ for all $z\in S_1$, $w\in S_2$. If~\eqref{e:rect2} holds with $a\ne b$,
+$a-P,a'-P\in S_1$ and $b-P,b'-P\in S_2$, then $r\le2/\kappa$.
+\end{lemma}
+
+\begin{proof}
+$|b-a|\ge \kappa|a-P|$, and $|b-a|=|b'-a'|\ge \kappa|a'-P|$. So $r|b-a|=|a'-a|\le|a-P|+|a'-P|\le2|b-a|/\kappa$.
+\end{proof}
+
+If $S_1,S_2$ are closed sectors with apex $0$ in one cone of angle less than $90^\circ$ that meet only in $0$, let $\omega$ be the angle
+between them. The point of $S_2$ nearest to a point $z\in S_1$ is on the boundary ray of $S_2$ next to $S_1$. So the
+lemma holds with $\kappa=\sin\omega$.
+
+\begin{proposition}\label{p:sectors}
+Let $J$ be a Jordan curve whose arcs $F,B$ between $P$ and $P'$ form a pair. Suppose that close to $P$ they lie in closed sectors $S_F$, $S_B$ with apex $P$ that lie in $\operatorname{int}C\cup\{P\}$ and meet only
+in $P$, with $S_F$ lower than $S_B$, and that the same holds at $P'$ with sectors $S'_F$, $S'_B$, in any order. Let $\omega,\omega'>0$ be the angles between the two sectors
+at $P$ and $P'$, and $r_0=\max(2/\sin\omega,2/\sin\omega')$. Then for every $r>r_0$ the degree $d_r(F,B)$ is defined and equal to $\pm1$.
+\end{proposition}
+
+\begin{proof}
+Let $\varrho>0$ be such that within $2\varrho$ of $P$ the arcs lie in $S_F$ and $S_B$ and $C$ agrees with $K$, and the same at $P'$; let $2\varrho<\frac12|P-P'|$. By
+Lemma~\ref{l:sep} there are no rectangles between $F$ and $B$ with ratio $r>r_0$ within $\varrho$ of $P$ or of $P'$. So $d_r(F,B)$ is defined.
+Straighten the start of $F$ and of $B$ as in Step~1 of the proof of Lemma~\ref{l:move}, at $P$ and at $P'$, now with the given sectors. This uses only
+that the sectors are convex, have angle less than $180^\circ$ and meet only in $P$. So we have pairs, and by Lemma~\ref{l:sep} the same $\varrho$ serves during the whole deformation. At the end both paths are
+segments near $P$ and $P'$, with different directions. By Lemma~\ref{l:order}, applied to $J$, $S'_F$ is lower than $S'_B$. So at both
+points the direction of $F$ is lower than that of $B$, and Proposition~\ref{p:pair} gives $\pm1$.
+\end{proof}
+
+Nothing is assumed of the branches inside their sectors. They need not have tangent rays.
+
+\subsection{From narrow rectangles to squares}
+
+\begin{lemma}[Continuation]\label{l:cont}
+Let $(F,B)$ be a pair without small rectangles for the ratio $R$, and let $d_R(F,B)\ne0$. If there is no rectangle between $F$ and $B$ with some ratio $r_1<R$, then
+there is a connected set of zeros $(r,x)$ of $(r,x)\mapsto G_r(x)$ in $[r_1,R]\times[0,1]^4$ that contains a rectangle of ratio $R$ and a trivial zero.
+\end{lemma}
+
+\begin{proof}
+Let $Z$ be the compact set of all zeros in $[r_1,R]\times[0,1]^4$, $Z_R$ the set of its rectangles of ratio $R$, and $T$ the set of its trivial zeros, which consists of two segments. $Z_R$ is compact because there are no small rectangles for $R$. If no
+connected subset of $Z$ meets both $Z_R$ and $T$, then $Z$ is the union of two disjoint compact sets $Z_1\supset Z_R$ and $Z_2\supset T$, by Whyburn's lemma~\cite[Theorem~5.2]{nadler}.
+$Z_1$ consists of rectangles, so by Lemma~\ref{l:noend} it lies in $[r_1,R]\times(0,1)^4$, and it has no member of ratio $r_1$. Let $O$ be open in $[r_1,R]\times(0,1)^4$ with
+$Z_1\subset O$ and closure in $[r_1,R]\times(0,1)^4$ disjoint from $Z_2$. By (D3) the degree of $G_r$ on the slice $O_r$ does not depend on $r$. It is $d_R(F,B)\ne0$ for $r=R$ and $0$ for $r=r_1$, a contradiction.
+\end{proof}
+
+We now show that such a connected set does not exist if one of the branches is a Lipschitz graph and the other keeps an angle from it.
+Take coordinates with $P=0$, and let $f$ be a function on $[0,X]$ with $f(0)=0$ and Lipschitz constant $m<1$. Put
+\begin{equation}\label{e:lambda}
+\lambda(m)=m+2m^2 .
+\end{equation}
+For a point $z=x+\mathrm iy$ with $0\le x\le X$ let $\psi(z)=y-f(x)$ be its height above the graph. Figure~\ref{f:lip} shows the situation.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.15,line join=round,every node/.style={font=\footnotesize}]
+\fill[gray!12] (0,0)--(7.6,3.8)--(7.6,4.4)--(0,4.4)--cycle; \draw[gray,dashed] (0,0)--(7.6,3.8) node[right] {$y=\lambda x$};
+\draw[discC,line width=1.3pt] (0,0)--(1.5,0.45)--(3,0)--(5,0.6)--(6.5,0.15)--(7.6,0.48) node[right] {$F$: $y=f(x)$};
+\fill[squareC!12] (3,0)--(5,0.6)--(4.4,2.6)--(2.4,2.0)--cycle; 
+\draw[line width=1.3pt] (0,0)--(0.3,0.35)--(0.7,0.5)--(1,0.95)--(1.5,0.9)--(1.7,1.5)--(2.1,1.3)--(2.4,2.0)--(2.9,1.9)--(3.2,2.4)--(3.7,2.1)--(4.0,2.9)--(4.4,2.6)--(5,3.2)--(5.5,2.95)--(6,3.7)--(6.8,3.6)--(7.3,4.2) node[above] {$B$};
+\draw[squareC,line width=1.2pt] (3,0)--(5,0.6)--(4.4,2.6)--(2.4,2.0)--cycle;
+\foreach \x/\y in {3/0,5/0.6,4.4/2.6,2.4/2.0} \fill[squareC] (\x,\y) circle[radius=1.8pt];
+\fill (0,0) circle[radius=1.6pt]; \node[left] at (0,0) {$P$};
+\node[below] at (3,0) {$a'$};\node[below=1pt] at (5.05,0.58) {$a$};\node[above=2pt] at (4.45,2.62) {$b$};\node[above left=-1pt] at (2.4,2.0) {$b'$};
+\end{tikzpicture}
+\caption{A square between a Lipschitz graph (here $m=0.3$) and a path in the wedge $y\ge\lambda x$ (here $\lambda=\frac12$). Going from $b$ to $b'$, the function $\Phi=y-f(x)-2m^2x$ does not decrease (proof of Lemma~\ref{l:chain}). So a chain of such rectangles, each starting where the last one ended, cannot run into $P$.}\label{f:lip}
+\end{figure}
+
+\begin{lemma}[No small rectangles at a Lipschitz branch]\label{l:chain}
+Let $(F,B)$ be a pair. Let $\varrho>0$ be such that within $\varrho$ of $P=0$ the path $F$ is an initial piece of the graph of $f$ and $B\setminus\{P\}$ lies in the wedge
+$\{x>0,\ y\ge\lambda x\}$ with $\lambda>\lambda(m)$; let $\varrho\le X$ and $\varrho<|P-P'|$. Let $\mathcal K$ be a connected set of zeros $(r,x)$ of $(r,x)\mapsto G_r(x)$ with $1\le r\le R$ and
+all corners in the closed disc of radius $\varrho$ about $P$. If $\mathcal K$ contains a trivial zero, all its members are trivial.
+\end{lemma}
+
+\begin{proof}
+On $B\setminus\{P\}$, within $\varrho$ of $P$, we have $x>0$ and $\psi\ge(\lambda-m)x>0$.
+
+\emph{Small rectangles stand on the graph.} Let $(a,b,b',a')$ be a rectangle of ratio $r\in[1,R]$ with corners in the disc. Put $\mu=1/r\le1$ and
+$a-a'=\ell+\mathrm i\delta$; then $|\delta|\le m|\ell|$, so $\ell\ne0$, and by~\eqref{e:rect2} $b=a+\mu\mathrm i(a-a')$ and $b'=a'+\mu\mathrm i(a-a')$. Let $x_1,x_2$ be the abscissae of $a,a'$; so $\ell=x_1-x_2$ and
+$\delta=f(x_1)-f(x_2)$. Then
+\[
+\psi(b)=\mu\ell+f(x_1)-f(x_1-\mu\delta),\qquad \psi(b')=\mu\ell+f(x_2)-f(x_2-\mu\delta).
+\]
+If $\ell<0$, then $\psi(b)\le-\mu|\ell|+m\mu|\delta|\le-\mu|\ell|(1-m^2)<0$, which is impossible for a point of $B$. So $\ell>0$: $a'$, $b'$ are the
+left corners and $a$, $b$ the right ones, with abscissae $x_2-\mu\delta$ and $x_1-\mu\delta$ of $b'$ and $b$.
+
+\emph{One step.} We have $x(b)-x(b')=\ell$ and
+\[
+\psi(b)-\psi(b')\le2m\mu|\delta|\le2m^2\ell ,\qquad \psi(b)\le\mu\ell+m\mu|\delta|\le(1+m^2)\ell .
+\]
+So the function $\Phi=\psi-2m^2x$ satisfies $\Phi(b')\ge\Phi(b)$.
+
+\emph{Two intervals.} Suppose that $\mathcal K$ contains a trivial zero and a rectangle. The closure of $\mathcal K$ is connected, and again all its members are zeros with corners in the closed disc; a trivial zero
+among them has all corners at $P$. The parameters $s_2$ of $b$ and $s_4$ of $b'$ take on this closure compact connected sets of values that contain $0$, that is, intervals
+$[0,\sigma]$ and $[0,\sigma']$. No rectangle has a corner at $P$, so $\sigma,\sigma'>0$. For every $s\in(0,\sigma]$ the point $B(s)$ is the right upper corner $b$ of a rectangle in the closure, and for every
+$s\in(0,\sigma']$ the point $B(s)$ is the left upper corner $b'$ of one.
+
+\emph{Case $\sigma'\le\sigma$.} Start with $z_0=B(\sigma)$. Given $z_k=B(s)$ with $s\in(0,\sigma]$, let $z_{k+1}$ be the left upper corner of a rectangle in the closure whose right upper corner is $z_k$; it is $B(s')$ with
+$s'\in(0,\sigma']\subset(0,\sigma]$, so we can go on for ever. By the step above, $\Phi(z_k)\ge\Phi(z_0)\ge(\lambda-m-2m^2)x(z_0)>0$ for all $k$, since $\lambda>\lambda(m)$. The length $\ell_k=x(z_k)-x(z_{k+1})$ of the step satisfies
+$\ell_k\ge\psi(z_k)/(1+m^2)\ge\Phi(z_k)/(1+m^2)\ge\Phi(z_0)/(1+m^2)$. So the abscissae decrease by at least a fixed amount in each step, but they stay positive. This is a contradiction.
+
+\emph{Case $\sigma<\sigma'$.} Start with $z_0=B(\sigma')$ and let $z_{k+1}$ be the right upper corner of a rectangle in the closure whose left upper corner is $z_k$; it is $B(s)$ with
+$s\in(0,\sigma]\subset(0,\sigma']$, so again we can go on for ever. The abscissae increase and are at most $\varrho$, so the steps $\ell_k=x(z_{k+1})-x(z_k)$ tend to $0$, and
+$0<\psi(z_{k+1})\le(1+m^2)\ell_k\to0$. A limit point $z$ of the $z_k$ lies on $B$, within $\varrho$ of $P$, has positive abscissa and $\psi(z)=0$. But on $B\setminus\{P\}$, within $\varrho$ of $P$, $\psi>0$. This is a contradiction.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{C}}\label{s:proofC}
+
+\begin{proof}[Proof of Theorem~\ref{C}]
+We take the function~\eqref{e:lambda}. Choose the cones $C$, $C'$ as in the proof of Theorem~\ref{B}. So the two arcs of $J$ form a pair.
+
+\emph{Sectors.} At $P$ the two branches lie, close to $P$, in two closed sectors with apex $P$ that lie in $\operatorname{int}C\cup\{P\}$ and meet only in $P$. If the branches have different tangent rays, take thin
+sectors about them. In the other case take, in the coordinates of the condition, the sectors $\{|y|\le mx\}$ and $\{x\ge0,\ y\ge\lambda x\}$, each intersected with $\widehat C$; they meet only
+in $P$, since $\lambda>m$. The same holds at $P'$. Let $F$ be the arc whose sector at $P$ is the lower one, and $B$ the other. By Proposition~\ref{p:sectors} there is $r_0$ such that $d_r(F,B)=\pm1$ for $r>r_0$. So there are
+rectangles between $F$ and $B$ of every ratio $r>r_0$.
+
+\emph{Down to ratio $1$.} Let $R>\max(r_0,1)$ and suppose that there is no rectangle between $F$ and $B$ of some ratio $r_1\in[1,R)$. Lemma~\ref{l:cont} gives a connected set $\mathcal C$ of zeros in $[r_1,R]\times[0,1]^4$ that contains a rectangle of
+ratio $R$ and a trivial zero, say one with all corners at $P$. The closure $\cl{\mathcal C}$ is a compact connected set of zeros. Choose $\varrho\in(0,|P-P'|)$ so small that no rectangle of ratio $R$ has all corners within $\varrho$ of $P$, and that $\varrho$ is as in Lemma~\ref{l:chain} if the
+second condition holds at $P$, or that no rectangle with a ratio in $[r_1,R]$ has all corners within $\varrho$ of $P$ (Lemma~\ref{l:thin}) if the branches have different tangent rays at $P$. Let $N$ be the set of those members of $\cl{\mathcal C}$ whose corners all have distance
+at most $\varrho$ from $P$, and $\mathcal K$ the component of $N$ that contains the trivial zero. As $N\ne\cl{\mathcal C}$, the set $\mathcal K$ contains a member with a corner at distance exactly $\varrho$ from $P$, by the boundary bumping theorem~\cite[Theorem~5.4]{nadler}.
+This member is a rectangle. If the branches have different tangent rays at $P$, this contradicts the choice of $\varrho$.
+
+In the other case we use Lemma~\ref{l:chain}. If the Lipschitz branch belongs to $F$, the coordinates of the condition keep the orientation, because $B$ is higher than $F$ and the wedge lies above the graph; so
+the lemma gives a contradiction. If the Lipschitz branch belongs to $B$, the coordinates reverse the orientation. A reflection $\iota$ maps $(F,B)$ to the pair $(\iota B,\iota F)$, and if $(a,b,b',a')$ is a rectangle between $F$ and $B$ of ratio $r$, then
+$(\iota b,\iota a,\iota a',\iota b')$ is one between $\iota B$ and $\iota F$ of ratio $r$. So the lemma applies after a reflection. If the trivial zero has its corners at $P'$, we first apply the half-turn $\chi$ that
+exchanges $P$ and $P'$, and reverse the paths: if $(a,b,b',a')$ is a rectangle between $F$ and $B$ of ratio $r$, then $(\chi b',\chi a',\chi a,\chi b)$ is one between $\chi B$ and $\chi F$.
+\end{proof}
+
+\begin{remark}\label{r:lip}
+The proof gives $\lambda(m)=m+2m^2$; we did not try to optimise it. The restriction $r\ge1$ is used in Lemma~\ref{l:chain}, where $\mu=1/r\le1$. Two cases are not covered: a branch without tangent ray that comes too close to the Lipschitz branch, and two branches in separate sectors without tangent rays, of which neither is a Lipschitz graph. In the second case
+Proposition~\ref{p:sectors} still gives the narrow rectangles, but we cannot exclude that the family that starts from them ends in $P$ or~$P'$.
+\end{remark}
+\section{Remarks and a question}\label{s:end}
+
+\begin{remark}[The class of Theorem~\ref{B} is large]
+Every Jordan arc $A$ is, up to a similarity, a part of a curve to which Theorem~\ref{B} applies. Take a thin rhombus with acute corners $P$ and $P'$, and a small copy $A'$ of $A$ in its interior. The complement of a planar arc is connected, and the ends of the arc are accessible from it~\cite{moise}; so an
+end can be joined to every point of the complement by an arc that meets $A'$ only in that end. So we can continue $A'$, first at one end and then, as the result is again an arc, at the other, inside the rhombus, to an arc $B$ from $P$ to $P'$ that
+begins and ends with straight segments strictly inside the angles of the rhombus. Let $F$ be two sides of the rhombus. Then $J=F\cup B$ satisfies the hypotheses. The square of Theorem~\ref{B} has two corners on $F$; the theorem does not say where on $B$ the other two are.
+\end{remark}
+
+\begin{remark}[The angles in Theorem~\ref{B}]
+The angles in Theorem~\ref{B} cannot be arbitrary. For $P=(0,0)$, $P'=(3,0)$ and the paths $P,(1,-1),P'$ and $P,(2,3),P'$ the hull angles are about $101^\circ$ and $98^\circ$, all tangent rays exist and are different, and there is no
+square with two adjacent corners on each path.
+\end{remark}
+
+\begin{remark}[Two corners without a condition]
+Let $\conv J$ have two corners of angle less than $90^\circ$, at $P$ and $P'$, and let $F$, $B$ be the arcs between them. If there are arbitrarily small squares with two adjacent corners on each arc close to $P$ or $P'$, then there is nothing to prove. Otherwise the degree $d_1(F,B)$ is
+defined. So the only way in which $J$ could have no inscribed square with two corners on each arc is that $d_1(F,B)=0$. Under the hypotheses of Theorem~\ref{B} this does not happen. We do not know whether it can happen when the branches at $P$ or $P'$ have no tangent rays, or have the same one.
+\end{remark}
+
+\paragraph{Question.} Does every Jordan curve whose convex hull has two corners of angle less than $90^\circ$ have an inscribed square?
+
+\par\bigskip\noindent\textbf{How this paper was produced.}
+This paper was written with AI assistance: its statements and proofs were developed with AI systems, and the proofs were checked by AI referees. No theorem of this paper depends on a computation. Corrections are welcome.
+
+{\footnotesize\begin{thebibliography}{99}\setlength{\itemsep}{0pt plus 1pt}
+\bibitem{aa} A.~Akopyan and S.~Avvakumov, Any cyclic quadrilateral can be inscribed in any closed convex smooth curve, Forum Math.\ Sigma 6 (2018), e7,
+\href{https://doi.org/10.1017/fms.2018.7}{doi:10.1017/fms.2018.7}, \href{https://arxiv.org/abs/1712.10205}{arXiv:1712.10205} (theorem numbers are those of arXiv version~2).
+\bibitem{ai-rect} T.~Asano and Y.~Ike, \emph{The Rectifiable Rectangular Peg
+Problem}, preprint, \href{https://arxiv.org/abs/2412.21057}{arXiv:2412.21057} (2024; theorem
+numbers are those of version~5, 2026).
+\bibitem{ai-liouville} T.~Asano and Y.~Ike, \emph{Liouville regular Jordan
+curves}, preprint, \href{https://arxiv.org/abs/2609.11598}{arXiv:2609.11598} (2026; theorem numbers are those of version~3).
+\bibitem{bfps} P.~Benevieri, M.~Furi, M.~P.~Pera and M.~Spadini, \emph{An introduction to topological degree in Euclidean spaces}, preprint (2023),
+\href{https://arxiv.org/abs/2304.06463}{arXiv:2304.06463}.
+\bibitem{chambers} G.~R.~Chambers, \emph{On the square peg problem}, preprint,
+\href{https://arxiv.org/abs/2203.02613}{arXiv:2203.02613} (2022).
+\bibitem{deimling} K.~Deimling, \emph{Nonlinear functional analysis}, Springer, 1985,
+\href{https://doi.org/10.1007/978-3-662-00547-7}{doi:10.1007/978-3-662-00547-7}.
+\bibitem{emch} A.~Emch, Some properties of closed convex curves in a plane,
+Amer.\ J.\ Math.\ 35 (1913), 407--412.
+\bibitem{emch16} A.~Emch, On some properties of the medians of closed continuous
+curves formed by analytic arcs, Amer.\ J.\ Math.\ 38 (1916), no.~1, 6--18.
+\bibitem{fi} S.~Friedl and K.~Ince, When does the Table Theorem imply a solution to the square
+peg problem?, preprint (2023), \href{https://arxiv.org/abs/2303.17711}{arXiv:2303.17711}.
+\bibitem{gl-rect} J.~E.~Greene and A.~Lobb, The rectangular peg problem,
+Ann.\ of Math.\ (2) 194 (2021), no.~2, 509--517,
+\href{https://arxiv.org/abs/2005.09193}{arXiv:2005.09193}.
+\bibitem{gl-cyclic} J.~E.~Greene and A.~Lobb, Cyclic quadrilaterals and smooth
+Jordan curves, Invent.\ Math.\ 234 (2023), no.~3, 931--935,
+\href{https://arxiv.org/abs/2011.05216}{arXiv:2011.05216}.
+\bibitem{gl-graphs} J.~E.~Greene and A.~Lobb, Square pegs between two
+graphs, Comment.\ Math.\ Helv.\ (2026), \href{https://doi.org/10.4171/CMH/619}{doi:10.4171/CMH/619},
+\href{https://arxiv.org/abs/2407.07798}{arXiv:2407.07798} (statement numbers are the same in version~1 and in the journal version).
+\bibitem{hugelmeyer-periodic} C.~Hugelmeyer, A solution to the periodic square peg problem,
+preprint (2024), \href{https://arxiv.org/abs/2407.20412}{arXiv:2407.20412}.
+\bibitem{li-pan} X.~Li and Y.~Pan, \emph{Rectangular pegs on Jordan curves of finite
+$p$-variation}, preprint, \href{https://arxiv.org/abs/2609.04918}{arXiv:2609.04918} (2026;
+version~1).
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
+Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352,
+\href{https://doi.org/10.1090/noti1100}{doi:10.1090/noti1100}.
+\bibitem{matschke} B.~Matschke, On the square peg problem and its relatives,
+Trans.\ Amer.\ Math.\ Soc.\ 375 (2022), 6255--6280,
+\href{https://arxiv.org/abs/1001.0186}{arXiv:1001.0186} (theorem numbers are those of version~2).
+\bibitem{meyerson} M.~D.~Meyerson, Balancing acts, Topology Proc.\ 6 (1981),
+59--75 (contains H.~Vaughan's proof that every Jordan curve has an inscribed
+rectangle).
+\bibitem{moise} E.~E.~Moise, \emph{Geometric topology in dimensions $2$ and $3$}, Graduate Texts
+in Mathematics~47, Springer, 1977,
+\href{https://doi.org/10.1007/978-1-4612-9906-6}{doi:10.1007/978-1-4612-9906-6}.
+\bibitem{munkres} J.~R.~Munkres, \emph{Topology}, 2nd ed., Prentice Hall, Upper Saddle River, NJ, 2000.
+\bibitem{nadler} S.~B.~Nadler,~Jr., \emph{Continuum theory: an introduction},
+Monographs and Textbooks in Pure and Applied Mathematics 158, Marcel Dekker,
+New York, 1992.
+\bibitem{nw} M.~J.~Nielsen and S.~E.~Wright, Rectangles inscribed in symmetric
+continua, Geom.\ Dedicata 56 (1995), 285--297.
+\bibitem{pak-book} I.~Pak, \emph{Lectures on Discrete and Polyhedral Geometry},
+manuscript, version of April 20, 2010,
+\url{https://www.math.ucla.edu/~pak/book.htm}.
+\bibitem{schnirelman} L.~G.~Schnirelman (Shnirel'man), On certain geometrical
+properties of closed curves (in Russian), Uspekhi Mat.\ Nauk 10 (1944),
+34--44.
+\bibitem{stromquist} W.~Stromquist, Inscribed squares and square-like
+quadrilaterals in closed curves, Mathematika 36 (1989), no.~2, 187--197.
+\bibitem{tao} T.~Tao, An integration approach to the Toeplitz square peg
+problem, Forum Math.\ Sigma 5 (2017), e30,
+\href{https://arxiv.org/abs/1611.07441}{arXiv:1611.07441}.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs, in:
+Verhandlungen der Schweizerischen Naturforschenden Gesellschaft,
+94.~Jahresversammlung vom 30.~Juli bis 2.~August 1911 in Solothurn, I.~Teil:
+Vortr\"age und Sitzungsprotokolle, H.~R.~Sauerl\"ander, Aarau, 1911, p.~197
+(abstract of a talk),
+\href{https://archive.org/details/verhandlungender1911schw/page/n215/mode/2up}{archive.org}.
+\end{thebibliography}}
+\end{document}
