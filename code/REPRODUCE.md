@@ -49,6 +49,13 @@ tests. `results/tvcells/records/n214_i8.txt` lists the 100 lattice points of the
     rustc -O -C debug-assertions=on -o figures ../papers/small/figures.rs
     ./figures results/tvcells/records/n214_i8.txt OUTPUT_DIRECTORY
 
+## Inscribed squares near a spiral point
+
+No theorem of this paper needs a computation. The program computes the figures and checks the claims of the caption of Figure 1 in integer arithmetic, in a few seconds:
+
+    rustc -O -o figures ../papers/onearm/figures.rs
+    mkdir pictures && ./figures pictures
+
 ## The midpoint gap and the size of inscribed squares
 
 Three statements rest on computations in rational arithmetic: Proposition 6.1 on the 13-gon, which gives Theorem C (2), and two remarks on polygons with 41 and 51 vertices. Run in `code/`, with `rust/target/release/` in front of the names:

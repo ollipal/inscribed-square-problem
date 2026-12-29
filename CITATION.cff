@@ -43,6 +43,14 @@ references:
     license: CC-BY-NC-4.0
     doi: "10.5281/zenodo.25757699"
   - type: article
+    title: "Inscribed squares near a spiral point"
+    authors:
+      - family-names: "Paloviita"
+        given-names: "Olli"
+    year: 2026
+    license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.25761222"
+  - type: article
     title: "The midpoint gap and the size of inscribed squares"
     authors:
       - family-names: "Paloviita"

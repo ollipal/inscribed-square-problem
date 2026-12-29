@@ -14,6 +14,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 | [Inscribed squares can be small](papers/small/small.pdf) | There are polygons around a disc of radius 1 all of whose inscribed squares are as small as one likes. |
 | [Homothets and translates of a Hölder curve without stable squares](papers/rigidity/rigidity.pdf) | Scaled copies of a closed Hölder curve carry a square that survives small changes, unless the curve is a circle. |
 | [How winding forces an inscribed square](papers/winding/winding.pdf) | An arc of any shape that winds often enough inside a thin ring, and enters and leaves it with few turns, contains the corners of a square. |
+| [Inscribed squares near a spiral point](papers/onearm/onearm.pdf) | A path that winds into a point has squares near that point if its squared distance follows a slowly decreasing function, up to a fixed factor; infinite swept area alone is not enough. |
 | [The midpoint gap and the size of inscribed squares](papers/gap/gap.pdf) | If a curve does not come close to itself, measured by its midpoint gap g ≥ (2/√5)ρ, it has an inscribed square of side at least min(√2 ρ, g). |
 | [The sharp size of a square inscribed between two Lipschitz graphs](papers/strands/strands.pdf) | Between two graphs with Lipschitz constants of mean λ ≤ 1 there is an inscribed square of side at least the greatest distance of the graphs divided by 1 + λ; this is sharp. |
 | [Inscribed squares of curves with sharp hull corners](papers/hull/hull.pdf) | A Jordan curve whose convex hull has three corners of at most 90° has an inscribed square; nothing else is assumed. |
@@ -89,6 +90,18 @@ The arc may turn back and may cross itself.
 
 [PDF](papers/winding/winding.pdf) · doi: [10.5281/zenodo.25757699](https://doi.org/10.5281/zenodo.25757699) ·
 Lean: [the theorem](code/lean/Gap/ParW640.lean), [two rings](code/lean/Gap/ParW303.lean), [four arcs](code/lean/Gap/ParW306.lean)
+
+## Inscribed squares near a spiral point
+
+<img src="papers/onearm/readme-figure.svg" alt="An arc that winds many times around a point and turns back again and again, with two squares whose corners lie on it" width="420">
+
+Let a path wind infinitely often around a point p and end there. **Theorem.** There is a constant κ > 1 with the following property. Suppose that the squared distance from p stays between φ(θ) and κφ(θ), where θ is the angle along the path and
+φ is a non-increasing function with infinite integral. Then there are squares with all four corners on the path arbitrarily close to p. The path may turn back and cross itself as often as it likes.
+Infinite area alone is not enough: a second theorem gives an arc that sweeps out infinite area around its end point and contains no square.
+
+*Before:* for monotone spirals and small deviations from them, zzstoatzz; for monotone spirals and rectangles of every shape, V. Jandhyala. C. Lin and C. Davis (with an AI system) have other conditions for rough paths, both of December 2026.
+
+[PDF](papers/onearm/onearm.pdf) · doi: [10.5281/zenodo.25761222](https://doi.org/10.5281/zenodo.25761222) · no computation, no Lean
 
 ## The midpoint gap and the size of inscribed squares
 
