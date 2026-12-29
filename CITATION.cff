@@ -50,6 +50,13 @@ references:
     year: 2026
     license: CC-BY-NC-4.0
   - type: article
+    title: "Inscribed rhombi of a Jordan curve"
+    authors:
+      - family-names: "Paloviita"
+        given-names: "Olli"
+    year: 2026
+    license: CC-BY-NC-4.0
+  - type: article
     title: "Folded arcs in thin strips contain small squares"
     authors:
       - family-names: "Paloviita"

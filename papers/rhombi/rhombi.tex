@@ -1,0 +1,1062 @@
+% Build: tectonic rhombi.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,microtype,placeins}
+\usetikzlibrary{calc}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\emergencystretch=2em
+\definecolor{squareC}{HTML}{D1342F}\definecolor{discC}{HTML}{2A7DE1}\definecolor{famC}{HTML}{7A3DB8}\definecolor{thirdC}{HTML}{B9770E}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Rz}{\mathcal R_0}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\inte}{\operatorname{int}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dk}{\tilde r}
+\newcommand{\nlong}{N_{\mathrm{long}}}
+\newcommand{\nshort}{N_{\mathrm{short}}}
+\newcommand{\msckeywords}[3]{\par\medskip\noindent{\small\textbf{MSC 2020:} #1 (primary); #2
+  (secondary).\quad\textbf{Keywords:} #3.\par}}
+\hypersetup{pdftitle={Inscribed rhombi of a Jordan curve},pdfauthor={Olli Paloviita}}
+\title{\vspace*{-1.6cm}Inscribed rhombi of a Jordan curve}
+\author{Olli Paloviita}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that every Jordan curve carries a connected compact family of inscribed
+rhombi whose closed regions cover the whole interior. The vertices of each rhombus
+lie on the curve in their cyclic order, single points of the curve are allowed as degenerate
+members, and no regularity is assumed. The family contains an inscribed square or a point
+of the curve. If it contains no square, then every interior point lies on a side of one of its
+rhombi, and the sides take every value up to the diameter of the largest inscribed disc. The
+family is a limit of families on polygons: on a simple polygon in general position the inscribed
+rhombi form finitely many circles, each circle has an integer degree, which is the number of
+quarter turns that the diagonals make along it, and the degrees add up to one. A circle of odd
+degree carries an odd number of squares, and its rhombi cover the interior because the winding
+numbers about an interior point do not fit together otherwise. We also count the rhombi with
+a vertex at a given point, separately for the longer and the shorter diagonal.
+\msckeywords{51M04}{55M25, 57N05, 52A10}{inscribed rhombus, inscribed square, Jordan curve, square peg problem,
+degree, winding number}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A rhombus is \emph{inscribed} in a Jordan curve $J$ if its four vertices lie on $J$ and $J$ meets
+them in the order in which they follow each other round the rhombus, in one of the two senses.
+A square is a rhombus with equal diagonals, and whether every Jordan curve has an inscribed
+square, in any order of the corners, is an open question of Toeplitz
+\cite{toeplitz,matschke-survey}. Rhombi are easier. Four equal sides are three equations for four points
+of the curve, so one expects a one-parameter family. If one follows it until the two diagonals have
+changed places, one passes a square; this is how Emch \cite{emch,emch16} found
+inscribed squares, and Schnirelman \cite{schnirelman} and Stromquist \cite{stromquist} also work with
+families of rhombi. We show that a connected family of this kind exists on every Jordan curve,
+and that it sweeps the whole interior.
+
+A point of $J$ counts as a degenerate rhombus of side $0$. A set of rhombi and points is regarded as a set of quadruples of points of $J$, up to cyclic
+relabelling, and compact and connected are meant in this space. The \emph{inradius}
+$\rho$ of $J$ is the largest radius of an open disc inside $J$.
+
+\begin{mainthm}\label{thm:A}
+Every Jordan curve $J$ carries a connected compact set $\cK$ of inscribed rhombi and points of
+$J$ with the following properties.
+\begin{itemize}
+\item[\textup{(a)}] The closed regions of the rhombi in $\cK$ cover the interior of $J$. More precisely, every
+point $c$ inside $J$ lies on a diagonal of a rhombus in $\cK$, of side at least
+$\sqrt2\,\dist(c,J)$.
+\item[\textup{(b)}] $\cK$ contains an inscribed square of $J$ or a point of $J$.
+\item[\textup{(c)}] If $\cK$ contains no inscribed square, then every point inside $J$ lies on a side of a
+rhombus in $\cK$, and $\cK$ contains rhombi of every side in $(0,2\rho]$.
+\item[\textup{(d)}] For every point $c$ inside $J$ at least one of the following holds: some rhombus in $\cK$
+has $c$ on one of its sides, and then that rhombus has side at least $2\dist(c,J)$; or every member of
+$\cK$ is a rhombus with $c$ in its closed region, and one of them is an inscribed square of $J$ of side at least
+$\sqrt2\,\dist(c,J)$.
+\end{itemize}
+\end{mainthm}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[famC!45,line width=.3pt](-3.062,4.218)--(-1.999,0.128)--(1.854,-1.607)--(0.791,2.483)--cycle;
+\draw[famC!45,line width=.3pt](-3.286,4.173)--(-1.995,0.107)--(1.970,-1.467)--(0.679,2.599)--cycle;
+\draw[famC!45,line width=.3pt](-3.478,4.074)--(-1.984,0.049)--(2.082,-1.332)--(0.587,2.693)--cycle;
+\draw[famC!45,line width=.3pt](-3.633,3.934)--(-1.970,-0.020)--(2.162,-1.171)--(0.499,2.783)--cycle;
+\draw[famC!45,line width=.3pt](-3.727,3.716)--(-1.944,-0.154)--(2.226,-1.028)--(0.443,2.841)--cycle;
+\draw[famC!45,line width=.3pt](-3.465,2.818)--(-2.117,-1.130)--(2.049,-1.372)--(0.700,2.577)--cycle;
+\draw[famC!45,line width=.3pt](-3.054,2.103)--(-2.450,-1.934)--(1.632,-1.836)--(1.028,2.202)--cycle;
+\draw[famC!45,line width=.3pt](-2.654,1.449)--(-2.729,-2.527)--(1.232,-2.159)--(1.306,1.818)--cycle;
+\draw[famC!45,line width=.3pt](-2.285,0.807)--(-2.978,-3.022)--(0.867,-2.422)--(1.560,1.406)--cycle;
+\draw[famC!45,line width=.3pt](-1.953,-0.403)--(-3.537,-4.137)--(0.314,-2.865)--(1.898,0.869)--cycle;
+\draw[famC!45,line width=.3pt](-2.049,-0.896)--(-3.794,-4.842)--(0.123,-3.032)--(1.869,0.914)--cycle;
+\draw[famC!45,line width=.3pt](-2.100,-1.076)--(-3.771,-5.175)--(0.109,-3.045)--(1.780,1.053)--cycle;
+\draw[famC!45,line width=.3pt](-2.105,-1.093)--(-3.570,-5.275)--(0.208,-2.958)--(1.673,1.225)--cycle;
+\draw[famC!45,line width=.3pt](-2.083,-1.019)--(-3.269,-5.231)--(0.376,-2.810)--(1.562,1.402)--cycle;
+\draw[famC!45,line width=.3pt](-2.057,-0.927)--(-2.947,-5.147)--(0.568,-2.648)--(1.457,1.572)--cycle;
+\draw[famC!45,line width=.3pt](-2.018,-0.787)--(-2.560,-4.963)--(0.823,-2.455)--(1.365,1.721)--cycle;
+\draw[famC!45,line width=.3pt](-1.981,-0.659)--(-2.179,-4.774)--(1.087,-2.263)--(1.284,1.852)--cycle;
+\draw[famC!45,line width=.3pt](-1.962,-0.518)--(-1.795,-4.536)--(1.370,-2.055)--(1.204,1.962)--cycle;
+\draw[famC!45,line width=.3pt](-1.953,-0.395)--(-1.447,-4.305)--(1.629,-1.838)--(1.123,2.072)--cycle;
+\draw[famC!45,line width=.3pt](-1.945,-0.291)--(-1.133,-4.083)--(1.853,-1.608)--(1.041,2.184)--cycle;
+\draw[famC!45,line width=.3pt](-1.938,-0.193)--(-0.839,-3.850)--(2.057,-1.362)--(0.959,2.296)--cycle;
+\draw[famC!45,line width=.3pt](-1.949,-0.128)--(-0.612,-3.670)--(2.186,-1.119)--(0.849,2.424)--cycle;
+\draw[famC!45,line width=.3pt](-1.959,-0.076)--(-0.400,-3.493)--(2.295,-0.877)--(0.736,2.540)--cycle;
+\draw[famC!45,line width=.3pt](-1.967,-0.034)--(-0.225,-3.339)--(2.346,-0.628)--(0.603,2.677)--cycle;
+\draw[famC!45,line width=.3pt](-1.975,0.002)--(-0.066,-3.199)--(2.370,-0.379)--(0.462,2.822)--cycle;
+\draw[famC!45,line width=.3pt](-1.979,0.024)--(0.069,-3.079)--(2.348,-0.141)--(0.300,2.962)--cycle;
+\draw[famC!45,line width=.3pt](-1.981,0.037)--(0.189,-2.974)--(2.293,0.085)--(0.122,3.096)--cycle;
+\draw[famC!45,line width=.3pt](-1.985,0.054)--(0.299,-2.878)--(2.213,0.308)--(-0.071,3.240)--cycle;
+\draw[famC!45,line width=.3pt](-1.990,0.079)--(0.396,-2.793)--(2.100,0.529)--(-0.286,3.402)--cycle;
+\draw[famC!45,line width=.3pt](-1.991,0.087)--(0.498,-2.704)--(1.990,0.725)--(-0.499,3.516)--cycle;
+\draw[famC!45,line width=.3pt](-1.993,0.098)--(0.599,-2.624)--(1.869,0.914)--(-0.723,3.636)--cycle;
+\draw[famC!45,line width=.3pt](-1.997,0.115)--(0.706,-2.543)--(1.750,1.101)--(-0.953,3.759)--cycle;
+\draw[famC!45,line width=.3pt](-1.999,0.125)--(0.821,-2.457)--(1.640,1.278)--(-1.180,3.860)--cycle;
+\draw[famC!45,line width=.3pt](-2.000,0.132)--(0.941,-2.367)--(1.535,1.446)--(-1.406,3.945)--cycle;
+\draw[famC!45,line width=.3pt](-2.002,0.142)--(1.068,-2.276)--(1.431,1.614)--(-1.639,4.032)--cycle;
+\draw[famC!45,line width=.3pt](-2.003,0.149)--(1.200,-2.181)--(1.330,1.778)--(-1.873,4.108)--cycle;
+\draw[famC!45,line width=.3pt](-2.003,0.145)--(1.334,-2.085)--(1.230,1.927)--(-2.107,4.158)--cycle;
+\draw[famC!45,line width=.3pt](-2.004,0.154)--(1.465,-1.975)--(1.117,2.081)--(-2.353,4.210)--cycle;
+\draw[famC!45,line width=.3pt](-2.003,0.148)--(1.600,-1.862)--(1.013,2.222)--(-2.590,4.232)--cycle;
+\draw[famC!45,line width=.3pt](-2.001,0.135)--(1.738,-1.746)--(0.913,2.357)--(-2.826,4.238)--cycle;
+\draw[line width=1.3pt,line join=round](-2.951,4.241)--(-3.336,4.163)--(-3.599,3.999)--(-3.729,3.748)--(-3.704,3.388)--(-3.522,2.920)--(-3.215,2.365)--(-2.849,1.770)--(-2.495,1.187)--(-2.210,0.673)--(-2.018,0.223)--(-1.938,-0.186)--(-1.968,-0.614)--(-2.111,-1.116)--(-2.356,-1.733)--(-2.697,-2.465)--(-3.097,-3.258)--(-3.497,-4.042)--(-3.782,-4.706)--(-3.822,-5.149)--(-3.525,-5.298)--(-2.908,-5.137)--(-2.080,-4.724)--(-1.234,-4.163)--(-0.499,-3.580)--(0.077,-3.072)--(0.527,-2.678)--(0.930,-2.375)--(1.333,-2.086)--(1.739,-1.745)--(2.099,-1.311)--(2.328,-0.803)--(2.381,-0.273)--(2.260,0.217)--(2.040,0.648)--(1.795,1.029)--(1.553,1.417)--(1.283,1.854)--(0.914,2.356)--(0.394,2.892)--(-0.288,3.404)--(-1.054,3.813)--(-1.798,4.092)--(-2.440,4.228)--cycle;
+\draw[famC,line width=1.1pt,line join=round](-1.997,0.115)--(0.706,-2.543)--(1.750,1.101)--(-0.953,3.759)--cycle;\fill[famC](-1.997,0.115) circle (1.7pt);\fill[famC](0.706,-2.543) circle (1.7pt);\fill[famC](1.750,1.101) circle (1.7pt);\fill[famC](-0.953,3.759) circle (1.7pt);
+\draw[squareC,line width=1.1pt,line join=round](-2.843,1.760)--(-2.601,-2.258)--(1.417,-2.016)--(1.175,2.002)--cycle;\fill[squareC](-2.843,1.760) circle (1.7pt);\fill[squareC](-2.601,-2.258) circle (1.7pt);\fill[squareC](1.417,-2.016) circle (1.7pt);\fill[squareC](1.175,2.002) circle (1.7pt);
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:A}. A curve (drawn as a polygon with 44 vertices) and 40 members of a closed
+family of inscribed rhombi, thin; one of them is drawn thick. The regions of all rhombi of the family together cover the
+interior, also in the two tips. The square of the family is red. The vertices of a rhombus lie on the curve, but its sides may leave the interior.}\label{fig:main}
+\end{figure}
+
+On a circle every inscribed rhombus is a square of side $\sqrt2\rho$. So the
+constant $\sqrt2$ in (a) is the best possible, and in (c) the hypothesis on squares cannot be dropped.
+
+\emph{What the theorem says about squares.} The family $\cK$ comes from polygons that converge to
+$J$. On each of them it has an odd number of squares, and a limit of these squares is an
+inscribed square of $J$ unless their sides tend to $0$. In that case $\cK$ contains a
+point of $J$, although other members remain large. So a Jordan curve without
+an inscribed square would carry one connected family of rhombi that shrinks to a point of the curve,
+contains rhombi of all sides up to $2\rho$, and passes with its sides over every interior
+point. We do not know how to exclude this; to exclude it for all Jordan curves would answer the question of Toeplitz.
+For regular $C^1$ curves small inscribed rhombi do not exist \cite[Lemma~1]{stromquist}, and the family can be chosen such that it contains a square
+(Section~\ref{sec:lost}).
+
+\subsection{Polygons: circles of rhombi with a degree}
+
+Let $P$ be a simple polygon with at least five vertices, in general position. This is a condition on the
+equations for a rhombus (Definition~\ref{def:genpos}); it holds outside a closed set of polygons of measure zero.
+Label the vertices of an inscribed rhombus $x_1,x_2,x_3,x_4$ in the positive order along $P$. There are four labellings, which differ by powers of the rotation
+\[
+r(x_1,x_2,x_3,x_4)=(x_2,x_3,x_4,x_1).
+\]
+
+\begin{mainthm}\label{thm:B}
+Let $P$ be a simple polygon in general position. The inscribed rhombi of $P$ form a finite union of disjoint
+circles. Each of these circles $C$, with the orientation of Section~\ref{sec:orient}, has an integer
+degree $d(C)$: when a labelled rhombus is moved once round $C$, its labelling $x$ comes back as
+$r^{d(C)}x$, and its diagonals turn by $d(C)\cdot90^\circ$. The degrees satisfy
+\[
+\sum_Cd(C)=1 .
+\]
+The number of inscribed squares on $C$ is finite and has the parity of $d(C)$; so every circle of odd degree
+carries a square, and there is such a circle.
+\end{mainthm}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[famC,line width=1pt,line join=round](-1.013,-0.226)--(-0.910,-2.696)--(1.504,-2.167)--(1.401,0.302)--cycle;\fill[famC](-1.013,-0.226) circle (1.4pt);\fill[famC](-0.910,-2.696) circle (1.4pt);\fill[famC](1.504,-2.167) circle (1.4pt);\fill[famC](1.401,0.302) circle (1.4pt);
+\draw[thirdC,line width=1pt,line join=round](-1.506,-0.569)--(1.749,-1.656)--(0.471,1.529)--(-2.784,2.616)--cycle;\fill[thirdC](-1.506,-0.569) circle (1.4pt);\fill[thirdC](1.749,-1.656) circle (1.4pt);\fill[thirdC](0.471,1.529) circle (1.4pt);\fill[thirdC](-2.784,2.616) circle (1.4pt);
+\draw[discC,line width=1pt,line join=round](-1.135,-0.312)--(0.735,0.899)--(-0.518,2.742)--(-2.388,1.531)--cycle;\fill[discC](-1.135,-0.312) circle (1.4pt);\fill[discC](0.735,0.899) circle (1.4pt);\fill[discC](-0.518,2.742) circle (1.4pt);\fill[discC](-2.388,1.531) circle (1.4pt);
+\draw[line width=1.3pt,line join=round](-0.772,-0.059)--(-2.053,-0.948)--(-1.879,-2.174)--(-0.328,-3.010)--(1.459,-2.262)--(2.024,-1.082)--(2.182,-0.268)--(1.393,0.308)--(0.816,0.561)--(0.631,1.333)--(-0.759,3.038)--(-3.082,2.554)--(-1.643,0.433)--cycle;
+\begin{scope}[shift={(3.9,-2.65)}]
+\clip (-1.2,-.6) rectangle (8.3,5.4);
+\draw[gray,line width=.5pt] (0,0) rectangle (7.2,5.2);
+\draw[famC,line width=1pt](2.854,1.629)--(2.936,1.617)--(3.018,1.608)--(3.100,1.601)--(3.182,1.596)--(3.264,1.594)--(3.346,1.595)--(3.428,1.598)--(3.510,1.604)--(3.510,1.604)--(3.585,1.595)--(3.660,1.587)--(3.735,1.582)--(3.810,1.578)--(3.810,1.578)--(3.898,1.568)--(3.985,1.561)--(4.073,1.557)--(4.161,1.554)--(4.248,1.555)--(4.336,1.558)--(4.424,1.563)--(4.512,1.571)--(4.599,1.581)--(4.687,1.594)--(4.775,1.610)--(4.862,1.628)--(4.950,1.649)--(5.038,1.672)--(5.038,1.672)--(5.126,1.736)--(5.215,1.804)--(5.304,1.877)--(5.392,1.954)--(5.481,2.036)--(5.569,2.122)--(5.658,2.214)--(5.658,2.214)--(5.737,2.229)--(5.817,2.246)--(5.896,2.265)--(5.975,2.286)--(6.054,2.309)--(6.054,2.309)--(6.077,2.316)--(6.100,2.323)--(6.100,2.323)--(6.186,2.341)--(6.271,2.361)--(6.357,2.383)--(6.443,2.408)--(6.528,2.435)--(6.614,2.465)--(6.699,2.498)--(6.785,2.534)--(6.871,2.573)--(6.956,2.614)--(7.042,2.658)--(7.127,2.706)--(7.127,2.706)--(7.200,2.702);
+\draw[famC,line width=1pt](0.000,2.702)--(0.015,2.699)--(0.102,2.698)--(0.190,2.701)--(0.277,2.708)--(0.364,2.720)--(0.452,2.737)--(0.539,2.757)--(0.627,2.781)--(0.627,2.781)--(0.713,2.798)--(0.799,2.823)--(0.886,2.855)--(0.886,2.855)--(0.875,2.965)--(0.865,3.078)--(0.865,3.078)--(0.946,3.063)--(1.028,3.051)--(1.109,3.042)--(1.191,3.037)--(1.191,3.037)--(1.274,3.040)--(1.357,3.046)--(1.441,3.055)--(1.524,3.067)--(1.524,3.067)--(1.611,3.109)--(1.698,3.158)--(1.784,3.212)--(1.871,3.273)--(1.958,3.342)--(2.044,3.420)--(2.131,3.507)--(2.218,3.606)--(2.304,3.719)--(2.391,3.849)--(2.478,4.000)--(2.564,4.177)--(2.651,4.389)--(2.738,4.647)--(2.738,4.647)--(2.814,4.718)--(2.891,4.793)--(2.891,4.793)--(2.918,4.818)--(2.946,4.843)--(2.946,4.843)--(3.027,4.857)--(3.108,4.875)--(3.189,4.896)--(3.189,4.896)--(3.179,4.742)--(3.170,4.597)--(3.170,4.597)--(3.148,4.533)--(3.126,4.471)--(3.126,4.471)--(3.052,3.890)--(2.977,3.405)--(2.902,2.997)--(2.902,2.997)--(2.930,2.848)--(2.959,2.723)--(2.959,2.723)--(3.034,2.634)--(3.109,2.549)--(3.184,2.469)--(3.259,2.393)--(3.259,2.393)--(3.212,2.216)--(3.164,2.064)--(3.164,2.064)--(3.087,1.929)--(3.009,1.813)--(2.932,1.714)--(2.854,1.629);
+\fill[squareC](3.232,2.288) circle (1.8pt);
+\draw[thirdC,line width=1pt](2.329,3.077)--(2.418,3.353)--(2.507,3.539)--(2.596,3.667)--(2.686,3.758)--(2.775,3.823)--(2.864,3.870)--(2.953,3.905)--(2.953,3.905)--(3.044,3.953)--(3.135,3.999)--(3.225,4.045)--(3.316,4.092)--(3.407,4.140)--(3.497,4.191)--(3.588,4.243)--(3.679,4.298)--(3.679,4.298)--(3.757,4.195)--(3.836,4.096)--(3.914,3.999)--(3.992,3.906)--(3.992,3.906)--(4.076,3.768)--(4.160,3.637)--(4.243,3.512)--(4.327,3.392)--(4.410,3.277)--(4.494,3.167)--(4.578,3.062)--(4.661,2.962)--(4.745,2.866)--(4.745,2.866)--(4.658,3.016)--(4.571,3.177)--(4.483,3.349)--(4.396,3.534)--(4.396,3.534)--(4.310,3.491)--(4.223,3.451)--(4.137,3.415)--(4.050,3.382)--(3.963,3.352)--(3.877,3.325)--(3.790,3.301)--(3.704,3.280)--(3.617,3.262)--(3.617,3.262)--(3.531,3.227)--(3.445,3.195)--(3.358,3.166)--(3.272,3.140)--(3.186,3.117)--(3.100,3.097)--(3.013,3.080)--(3.013,3.080)--(2.928,3.071)--(2.842,3.063)--(2.757,3.059)--(2.671,3.057)--(2.586,3.058)--(2.500,3.062)--(2.414,3.068)--(2.329,3.077);
+\draw[discC,line width=1pt](4.757,2.836)--(4.848,2.494)--(4.939,2.199)--(5.030,1.946)--(5.121,1.729)--(5.212,1.544)--(5.212,1.544)--(5.279,1.351)--(5.345,1.199)--(5.411,1.084)--(5.411,1.084)--(5.500,1.048)--(5.590,1.016)--(5.679,0.989)--(5.768,0.965)--(5.857,0.946)--(5.946,0.931)--(6.035,0.920)--(6.125,0.913)--(6.214,0.909)--(6.303,0.910)--(6.392,0.914)--(6.481,0.922)--(6.481,0.922)--(6.507,0.905)--(6.533,0.889)--(6.533,0.889)--(6.620,0.819)--(6.706,0.754)--(6.793,0.692)--(6.879,0.633)--(6.966,0.578)--(7.052,0.526)--(7.139,0.477)--(7.200,0.454);
+\draw[discC,line width=1pt](0.000,0.454)--(0.025,0.431)--(0.025,0.431)--(0.000,0.434);
+\draw[discC,line width=1pt](7.200,0.434)--(7.137,0.437)--(7.048,0.446)--(6.960,0.458)--(6.871,0.474)--(6.783,0.494)--(6.695,0.518)--(6.606,0.546)--(6.518,0.578)--(6.429,0.614)--(6.341,0.654)--(6.252,0.699)--(6.164,0.749)--(6.075,0.803)--(5.987,0.863)--(5.987,0.863)--(5.986,0.864)--(5.986,0.864)--(5.986,0.864)--(5.901,0.884)--(5.816,0.908)--(5.731,0.938)--(5.646,0.973)--(5.561,1.013)--(5.476,1.058)--(5.391,1.110)--(5.307,1.167)--(5.222,1.230)--(5.137,1.300)--(5.052,1.377)--(4.967,1.461)--(4.967,1.461)--(4.923,1.513)--(4.878,1.569)--(4.878,1.569)--(4.794,1.573)--(4.710,1.580)--(4.625,1.590)--(4.541,1.603)--(4.541,1.603)--(4.557,1.663)--(4.574,1.726)--(4.574,1.726)--(4.614,1.920)--(4.655,2.132)--(4.655,2.132)--(4.717,2.139)--(4.780,2.146)--(4.780,2.146)--(4.768,2.466)--(4.757,2.836);
+\fill[squareC](6.025,0.921) circle (1.8pt);
+\fill[squareC](6.647,0.532) circle (1.8pt);
+\node[below] at (0,0) {\small $5^\circ$};\node[below] at (7.2,0) {\small $95^\circ$};\node[below] at (3.6,0) {\small direction of the diagonals, modulo $90^\circ$};\node[rotate=90,above] at (0,2.6) {\small length of the side};
+\node[famC,right] at (.1,2.38) {\small degree $1$};\node[thirdC,right] at (4.15,4.1) {\small degree $0$};\node[discC,right] at (4.75,2.55) {\small degree $0$};
+\end{scope}\end{tikzpicture}
+\caption{Theorem~\ref{thm:B}. Left: a polygon with 13 vertices whose inscribed rhombi form three
+circles, and one rhombus of each. Right: the three circles, drawn by the direction of the
+diagonals, which counts modulo $90^\circ$, and the length of the side. The left and the right edge of the strip are the same
+direction, so the strip is a cylinder, and the degree is the number of times that a circle goes round it. The violet circle has degree $1$, the
+other two have degree $0$. Red dots are squares: one on the violet circle, two on the blue one and none on the brown one, with the parity of the degrees.}\label{fig:circles}
+\end{figure}
+
+\subsection{The rhombi with a vertex at a given point}
+
+The proof of $\sum d(C)=1$ counts the rhombi that have a vertex at a given point $z$ of $P$, with
+signs. The count on one circle can be refined by asking whether $z$ is an end of the longer or of the
+shorter diagonal. A point $z$ of $P$ is \emph{regular} if it avoids a certain finite set
+(Section~\ref{sec:orient}). Each rhombus with a vertex at $z$ gets the sign $+1$ or $-1$ according to whether
+this vertex passes $z$ in the positive or in the negative direction when one moves along $C$.
+
+\begin{mainthm}\label{thm:C}
+Let $P$ be a simple polygon in general position, $C$ one of its circles of rhombi and $z$ a regular
+point of $P$. Let $\nlong(C,z)$ and $\nshort(C,z)$ be the numbers of rhombi of $C$ with a vertex at $z$ that is
+an end of the longer, respectively the shorter, diagonal, counted with signs. Then
+\[
+\nlong(C,z)=\tfrac12\Bigl(d(C)-\sum_{Q\in C}\varepsilon_z(Q)\Bigr),\qquad
+\nshort(C,z)=\tfrac12\Bigl(d(C)+\sum_{Q\in C}\varepsilon_z(Q)\Bigr),
+\]
+where the sums run over the squares $Q$ on $C$, and $\varepsilon_z(Q)=\pm1$ is the sign of the derivative along $C$ of
+$|x_1-x_3|^2-|x_2-x_4|^2$ at $Q$, in the labelling in which $x_1$ is the first corner of $Q$ after $z$.
+\end{mainthm}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.15]
+\draw[line width=1.3pt,line join=round](-0.772,-0.059)--(-2.053,-0.948)--(-1.879,-2.174)--(-0.328,-3.010)--(1.459,-2.262)--(2.024,-1.082)--(2.182,-0.268)--(1.393,0.308)--(0.816,0.561)--(0.631,1.333)--(-0.759,3.038)--(-3.082,2.554)--(-1.643,0.433)--cycle;
+\draw[famC,line width=1pt,line join=round,solid](1.261,0.366)--(-1.111,-0.295)--(-0.827,-2.741)--(1.545,-2.080)--cycle;\fill[famC](-1.111,-0.295) circle (1.4pt);\fill[famC](-0.827,-2.741) circle (1.4pt);\fill[famC](1.545,-2.080) circle (1.4pt);
+\draw[famC,line width=.8pt,densely dotted](1.261,0.366)--(-0.827,-2.741);
+\draw[famC,line width=1pt,line join=round,solid](1.261,0.366)--(-0.497,2.716)--(-0.951,-0.184)--(0.807,-2.534)--cycle;\fill[famC](-0.497,2.716) circle (1.4pt);\fill[famC](-0.951,-0.184) circle (1.4pt);\fill[famC](0.807,-2.534) circle (1.4pt);
+\draw[famC,line width=.8pt,densely dotted](1.261,0.366)--(-0.951,-0.184);
+\draw[thirdC,line width=1pt,line join=round,densely dashed](1.261,0.366)--(-1.457,0.328)--(-1.477,-2.390)--(1.241,-2.353)--cycle;\fill[thirdC](-1.457,0.328) circle (1.4pt);\fill[thirdC](-1.477,-2.390) circle (1.4pt);\fill[thirdC](1.241,-2.353) circle (1.4pt);
+\draw[thirdC,line width=.8pt,densely dotted](1.261,0.366)--(-1.477,-2.390);
+\fill(1.261,0.366) circle (2.4pt) node[right=2pt]{$z$};
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:C}, on the polygon of Figure~\ref{fig:circles}. Drawn are all three rhombi of the violet circle, of degree $1$, that have a vertex at the
+point $z$. Two of them have the sign $+$ and one (dashed) has the sign $-$; the sum is the degree. The dotted diagonal is the one that ends at $z$. It is the longer
+one for one rhombus of each sign and the shorter one for the other rhombus of sign $+$, so $\nlong=0$ and $\nshort=1$.
+The circle has one square $Q$, and $\varepsilon_z(Q)=+1$.}\label{fig:point}
+\end{figure}
+
+So the squares on a circle control the types of the rhombi over every point. At a vertex $u$ of the
+convex hull of $P$ with an angle of less than $90^\circ$ only the longer diagonal can end, and Corollary~\ref{cor:hull} gives
+$\sum_Q\varepsilon_u(Q)=-d(C)$ for every circle.
+
+\subsection{Why it is true}
+
+\emph{Circles.} On a polygon the inscribed rhombi are the zeros of three functions of four
+parameters, so for a general polygon they form a curve. The curve has no ends: a
+sequence of inscribed rhombi could only shrink into a corner of the polygon, with two vertices on
+each of the two edges there; but then two opposite sides of the rhombus lie on two edges
+that are not parallel. So the curve is a union of circles.
+
+\emph{Degree one.} Fix a point $z$ of the polygon. The quadrilaterals inscribed in cyclic order with first
+vertex $z$ form a tetrahedron, whose coordinates are the lengths of the four arcs. The squares of the side
+lengths, divided by their sum, give a map into the tetrahedron $\{\sigma_i\ge0,\ \sum\sigma_i=1\}$, and near the boundary this map behaves
+like the identity. So it takes the value $(\frac14,\frac14,\frac14,\frac14)$ with degree one. The rhombi
+over $z$, counted with signs, are therefore one in all, and this number is also $\sum_Cd(C)$. The idea is Stromquist's, modulo two.
+
+\emph{Covering.} Let $c$ be a point inside $P$, and let $C$ be a circle of rhombi of odd
+degree. A rhombus with vertices $x_1,\dots,x_4$ cuts the polygon into four arcs. Close the arc from $x_k$ to $x_{k+1}$
+by the side of the rhombus, and let $n_k$ be the winding number of this loop about $c$ (Figure~\ref{fig:wind}). If $\omega$ is the winding number of the rhombus, then
+\[
+n_1+n_2+n_3+n_4+\omega=1 .
+\]
+As long as no side passes over $c$, these numbers do not change along $C$. After
+one round the labels have moved by an odd number of places, so all four $n_k$ are equal, and $4n_1+\omega=1$ with
+$\omega\in\{-1,0,1\}$. Hence $\omega=1$, and $c$ lies inside every rhombus of $C$. So $c$ is on a side of
+some rhombus of $C$ or inside all of them. A refinement of the same count shows that $c$ lies on a diagonal of some rhombus.
+
+\emph{Limit.} A Jordan curve is a uniform limit of polygons in general position. On each of them take a circle of
+rhombi of odd degree. A limit of these circles in the Hausdorff metric is connected and compact, and the
+covering passes to the limit, since a rhombus round $c$ cannot be small.
+
+\subsection{Relation to earlier work}\label{sec:related}
+
+Inscribed rhombi exist on every Jordan curve; this is the case $n=4$ of a theorem of Milgram
+\cite{milgram}, see Meyerson \cite[Theorem~6]{meyerson80}. Nielsen \cite{nielsen} finds a rhombus
+with a side parallel to a given line and with diameter bounded from below, and asks to what extent his rhombi can be varied continuously.
+Fung \cite{fung} and Wright \cite{wright-monthly} show that there are uncountably many,
+and Wright \cite{wright-aeq} studies rhombi with a diagonal on a line through a given point outside the convex hull. In a
+preprint, El Hassnaoui \cite[Theorem~1.2]{elhassnaoui} shows that all points of the curve except at most two are
+vertices of inscribed rhombi, and that a point which is not a vertex carries a connected family of small rhombi that shrinks to it
+\cite[Theorem~6.2]{elhassnaoui}.
+
+\emph{Families.} Families of rhombi are as old as the subject. For a closed convex curve, Emch \cite[Theorems~V and~VII]{emch} shows that a rhombus is determined by the
+direction of a diagonal, and that a turn by $90^\circ$ exchanges the diagonals and so passes a square. For
+curves made of analytic arcs he follows the inscribed rhombi in closed families and finds that
+their labels return rotated an odd number of times in all \cite[Sections~5 and~6]{emch16}.
+Schnirelman \cite[Theorem~2$_2$]{schnirelman} states that every Jordan curve carries a system of inscribed rhombi such that
+every point of the curve is a vertex, any two members are joined by a continuous family, and not all members
+are points. He uses that, on the smooth curves which he considers first, a complete system of rhombi covers the whole region inside the curve
+(his Lemma~7); for this he only remarks that it follows easily by analytic continuation. An editor's note in \cite[p.~43]{schnirelman} attaches to a closed system of
+rhombi a multiplicity, the number of times that each vertex runs round the curve while the rhombus describes the system.
+A manuscript of Hakimi \cite[Part~XIII, Theorem~I and Corollaries~I.1 and~I.2]{hakimi} of December 2026 states that every Jordan curve carries a compact connected family of
+inscribed rhombi and points in which every point of the curve occurs as a vertex, and which contains a square or a point; if the curve has no inscribed square, the sides of
+these rhombi take all values in an interval $(0,s_0]$ with some $s_0>0$. Points inside the curve are not considered there. These two are the closest predecessors of
+Theorem~\ref{thm:A}, which was obtained independently of Hakimi's manuscript and adds the interior of the curve: a proof of the covering for every Jordan curve, the points on diagonals and on sides, and explicit sizes.
+
+\emph{Degree.} Stromquist \cite{stromquist} introduced the simplex of quadrilaterals with one vertex fixed, and shows that modulo two there is
+one rhombus in it \cite[Lemma~4]{stromquist}. He also distinguishes the rhombi at this vertex by which of the two diagonals is the longer one, and his proof that a square
+exists compares the two numbers modulo two. Theorem~\ref{thm:C} gives both numbers as integers, on each circle. Makeev
+\cite[proof of Theorem~3]{makeev-quad} obtains, for curves whose chord length is uniformly locally rectifiable and after a small perturbation of
+the distance, that the equilateral quadrilaterals inscribed in cyclic order form a closed one-dimensional manifold whose
+projection to the first vertex has degree one, and that one component is carried to itself by an odd power of
+the rotation of the labels. In our terms this is $\sum d(C)=1$ for such curves; polygons are excluded there because of
+their corners. That every point of a simple polygon is a vertex of a rhombus with its corners on the polygon, in any order, is a theorem in Pak's book
+\cite[Theorem~5.7]{pak-book}. Related results for equilateral polygons and for prescribed ratios of the sides are due to
+Wu \cite[Theorem~5]{wu-yq} and to Xu and Zhou \cite[Theorem~1.2]{xu-zhou}.
+
+\emph{Rectangles.} The closest analogue for rectangles is due to Schwartz \cite[Theorem~1.1]{schwartz-tri}. He shows that every Jordan
+curve has a connected family of inscribed rectangles in cyclic order, of one of three kinds, whose
+vertices cover all points of the curve with at most four exceptions. Rectangles of every aspect
+ratio on smooth curves were found by Greene and Lobb \cite{gl-rect}.
+
+\emph{New.} As far as we know, the following is new: in Theorem~\ref{thm:A} the covering of the interior for all Jordan curves, with a complete proof, in the forms (a), (d) and the
+first half of (c), and the explicit bounds for the sides, in particular the range $(0,2\rho]$ in (c); the
+degree of each single circle, as an integer, on polygons, with its meaning as the turning of the diagonals; and
+Theorem~\ref{thm:C}. The connected family itself and (b) are not claimed as new. The winding numbers about an interior point were used in a similar way for squares in our paper
+\cite[Theorem~E]{pL}, and in a related way by Goodman, Pach and Yap \cite[Lemma~2]{gpy}.
+
+\emph{Plan.} Section~\ref{sec:polygon} describes the rhombi of a polygon, Section~\ref{sec:degree}
+defines the degree and proves Theorem~\ref{thm:B}. Section~\ref{sec:interior} contains the
+argument with an interior point, and Section~\ref{sec:proofA} the proof of Theorem~\ref{thm:A}. Section~\ref{sec:count} proves
+Theorem~\ref{thm:C}, and Section~\ref{sec:triangle} works out an acute triangle and lists open questions.
+
+\section{The rhombi of a polygon}\label{sec:polygon}
+
+\subsection{Notation}\label{sec:notation}
+Let $J$ be a Jordan curve, positively oriented, with a parametrisation $\gamma\colon\mathbb R/L\mathbb Z\to J$ which is a
+homeomorphism. If $J$ is a polygon, $L$ is its length and $\gamma$ is the parametrisation by
+arc length. Let $\cQ$ be the space of quadruples $x=(x_1,x_2,x_3,x_4)$ of distinct points of $J$ which
+follow each other in this cyclic order on $J$ in the positive direction. Its closure $\cl\cQ$ in $J^4$ is compact; its members
+are in cyclic order with coincidences allowed. Indices are taken modulo $4$. For $x\in\cQ$ the
+\emph{side} $k$ is the segment $x_kx_{k+1}$, and $\alpha_k$ is the open arc of $J$ from $x_k$ to $x_{k+1}$. Put
+\begin{gather*}
+y_k=|x_{k+1}-x_k|^2,\qquad G_1=y_1-y_2,\quad G_2=y_2-y_3,\quad G_3=y_3-y_4,\qquad \Phi=(G_1,G_2,G_3),\\
+D=|x_1-x_3|^2-|x_2-x_4|^2 .
+\end{gather*}
+Let $\cR=\{x\in\cQ:\Phi(x)=0\}$. Four points with $x_1\ne x_3$, $x_2\neq x_4$ and four equal sides are the vertices of
+a rhombus, because $x_1$ and $x_3$ lie on the perpendicular bisector of $x_2x_4$ and conversely. So $\cR$ is
+the space of inscribed rhombi with labelled vertices. The rotation $r$ of the labels acts freely on
+$\cQ$ and $\cR$, and $\Rz=\cR/\langle r\rangle$ is the space of inscribed rhombi. Four labelled
+rhombi belong to each of them. In a rhombus of side $a$ with angle $\varphi$ at $x_4$ we have
+\begin{equation}\label{eq:D}
+D=-4a^2\cos\varphi,\qquad D\circ r=-D .
+\end{equation}
+The inscribed squares are the zeros of $D$. We use many times that no three vertices of a rhombus are collinear.
+
+\subsection{Small rhombi do not exist on a polygon}
+
+\begin{lemma}\label{lem:compact}
+Let $P$ be a simple polygon. The sides of the inscribed rhombi of $P$ are bounded from below by a positive
+constant, and $\cR$ is compact.
+\end{lemma}
+\begin{proof}
+Suppose that along a sequence in $\cR$ two neighbours $x_k,x_{k+1}$ approach each other. Then the
+side tends to $0$, and all four vertices tend to one point $y$ of $P$. Near $y$ the polygon is a
+segment or consists of two edges at a vertex. Four points of a segment are collinear. If there are two
+edges, each of them contains at most two vertices of the rhombus, so each contains exactly two, and the common
+vertex is not among them. The two points on one edge are neighbours in the order of $P$, so they span a side of the
+rhombus, and the two sides obtained are opposite, hence parallel. But the two edges
+are not parallel. (If the angle at $y$ is straight, the four points are collinear.) So neighbours stay
+apart along $\cR$. In cyclic order two opposite points can coincide only if two neighbours do. Hence $\cR$ is closed in $\cl\cQ$, which is compact.
+\end{proof}
+
+\subsection{General position}
+A \emph{simple $n$-gon} is a point $v=(v_1,\dots,v_n)\in\mathbb R^{2n}$ such that the $v_k$ are distinct and the
+closed polygonal line with the edges $[v_k,v_{k+1}]$ is a Jordan curve; straight angles are allowed.
+The set $\cP_n$ of simple $n$-gons is open in $\mathbb R^{2n}$. The point $(1-s)v_k+sv_{k+1}$ of the
+open edge $k$ has the \emph{edge parameter} $s\in(0,1)$.
+
+\begin{definition}\label{def:genpos}
+A simple $n$-gon $P$, $n\ge5$, is \emph{in general position} if the following holds.
+\begin{itemize}
+\item[\textup{(G1)}] No inscribed rhombus has two vertices at polygon vertices. At an inscribed rhombus with
+one vertex at a polygon vertex, the $3\times3$ matrix of the derivatives of $\Phi$ in the edge parameters of the
+other three vertices is invertible. At an inscribed rhombus with all vertices in open edges, the $3\times4$ matrix of the
+derivatives of $\Phi$ in the four edge parameters has rank $3$.
+\item[\textup{(G2)}] Every inscribed square has its corners in open edges, and there the $4\times4$ matrix of the
+derivatives of $(\Phi,D)$ in the four edge parameters is invertible.
+\end{itemize}
+\end{definition}
+
+\begin{lemma}\label{lem:rank}
+At a rhombus the differential of $\Phi$ in the four points, a linear map
+$(\mathbb R^2)^4\to\mathbb R^3$, is onto. At a square the differential of $(\Phi,D)$ is onto $\mathbb R^4$.
+\end{lemma}
+\begin{proof}
+A linear combination of the differentials of $G_1,G_2,G_3$ and $D$ has the form $\sum_k\mu_k\,dy_k+\nu\,dD$ with
+$\sum\mu_k=0$, and it is the trivial combination exactly when $\mu=0$ and $\nu=0$. Suppose that it vanishes. If $\nu=0$, the part that belongs to $x_k$ is
+$2\mu_{k-1}(x_k-x_{k-1})+2\mu_k(x_k-x_{k+1})$, and since $x_{k-1},x_k,x_{k+1}$ are not collinear,
+all $\mu_k$ are $0$. This proves the first statement. At a square, $x_1-x_3=(x_1-x_2)+(x_1-x_4)$, and the part that belongs to $x_1$ is
+$2(\mu_1+\nu)(x_1-x_2)+2(\mu_4+\nu)(x_1-x_4)$. In the same way the part of $x_2$ is
+$2(\mu_1-\nu)(x_2-x_1)+2(\mu_2-\nu)(x_2-x_3)$. So $\mu_1=-\nu$ and $\mu_1=\nu$. Hence
+$\nu=0$, and the first case applies.
+\end{proof}
+
+\begin{lemma}\label{lem:indep}
+Let $P$ be a simple $n$-gon, $n\ge5$, and $x$ an inscribed rhombus. Write $x_i=\sum_mc_{i,m}v_m$, where the
+row $c_i\in\mathbb R^n$ is $(1-s,s)$ in the places $k,k+1$ if $x_i$ lies in the open edge $k$, and a unit vector if
+$x_i$ is a polygon vertex. Then $c_1,\dots,c_4$ are linearly independent.
+\end{lemma}
+\begin{proof}
+Suppose that $\sum\lambda_ic_i=0$ and that not all $\lambda_i$ are $0$. Let $S$ be the set of places $m$ at which a row with
+$\lambda_i\neq0$ has a non-zero entry. The entries are not negative, and so each $m\in S$ is covered by at
+least two such rows; as each row covers at most two places, $|S|\le4<n$. So $S$ is a union of runs of
+consecutive places with gaps between them. Let $a,\dots,b$ be a run. All points $x_i$ with $\lambda_i\ne0$ that cover $v_a$ lie on
+the closed edge $[v_a,v_{a+1}]$, those that cover $v_b$ on $[v_{b-1},v_b]$, and a closed edge
+contains at most two of the $x_i$. We use that two distinct points of an edge have independent rows.
+
+If $b=a$, two of the $x_i$ are equal to $v_a$, which is impossible. If $b=a+1$, both places are covered by the same two points of one edge and by no
+others, which contradicts the independence of their rows. If $b\ge a+3$, the two points that cover $v_a$ are the only ones that cover
+it, the two points that cover $v_b$ are the other two, and $v_{a+1}$ is covered by the first two only; this is again a contradiction. There remains
+$b=a+2$. Then two points lie on $[v_a,v_{a+1}]$ and two on $[v_{a+1},v_{a+2}]$, and none is
+$v_{a+1}$. As in the proof of Lemma~\ref{lem:compact}, this is impossible for a rhombus.
+\end{proof}
+
+\begin{proposition}\label{prop:generic}
+For $n\ge5$ there is a closed subset $B_n$ of $\cP_n$, contained in a semialgebraic subset of
+$\mathbb R^{2n}$ of dimension at most $2n-1$, such that every simple $n$-gon outside $B_n$ is in general
+position. In particular $B_n$ has measure zero, and $\cP_n\setminus B_n$ is open and dense in $\cP_n$.
+\end{proposition}
+\begin{proof}
+There are finitely many ways to assign to each of the four vertices of a rhombus an open edge or a vertex of the
+polygon. Fix one of them, with $f$ vertices in open edges, and let $X(s,v)\in(\mathbb R^2)^4$ be the quadruple with the edge
+parameters $s\in(0,1)^f$ on the polygon $v\in\cP_n$. Let $W$ be the set of all $(s,v)$ for which the rows $c_i$ of
+Lemma~\ref{lem:indep} are independent and neither $x_4,x_1,x_2$ nor $x_2,x_3,x_4$ are collinear. It is open and
+semialgebraic and contains all inscribed rhombi of this type. On $W$ the map $v\mapsto X(s,v)$
+is linear and onto, and $d\Phi$ is onto; for the last point only the parts of $x_1$ and $x_3$ are needed
+in the proof of Lemma~\ref{lem:rank}. So $\Phi\circ X$ is a submersion on $W$. The open set $W$ is a countable
+union of products $S\times V$ of open boxes $S\subset(0,1)^f$ and $V\subset\cP_n$. On each of them the transversality theorem \cite[Chapter~2, \S3]{gp} applies to $\Phi\circ X$
+with the parameter $v\in V$: for almost all $v\in V$ the map $s\mapsto\Phi(X(s,v))$ on $S$ is transversal to $0$. A countable union of null sets is a null set. So for almost all
+$v\in\cP_n$ this map is transversal to $0$ at every $s$ with $(s,v)\in W$.
+For $f=4$ this means rank $3$, for $f=3$ an invertible matrix, and for $f\le2$ that there is no zero. This is (G1).
+
+For (G2) let $W'\subset W$ be the open set where the differential of $(\Phi,D)$ in the four points is onto. It contains the
+inscribed squares by Lemma~\ref{lem:rank}, and the same argument, with boxes in $W'$, for the map $(\Phi,D)$ into
+$\mathbb R^4$ gives an invertible matrix for $f=4$ and no zero for $f\le3$.
+
+The set of exceptional $v$ is semialgebraic in each of these cases, because it is defined by a formula with polynomial equations and
+inequalities and with quantifiers over real numbers. It has measure zero, so its dimension is at most $2n-1$, and its closure has the
+same dimension \cite[Sections~2.2 and~2.8]{bcr}. Let $B_n$ be the intersection of $\cP_n$ with the union of
+the closures.
+\end{proof}
+
+\begin{proposition}\label{prop:structure}
+Let $P$ be a simple polygon in general position. Then $\cR$ is a compact one-dimensional manifold without
+boundary, and $\Rz$ is a finite union of disjoint circles. At a rhombus with the vertex $x_i$ at a polygon
+vertex, the parameter of $x_i$ is a local coordinate on $\cR$. There are finitely many inscribed squares, and
+$D$ has a simple zero on $\cR$ at each of them.
+\end{proposition}
+\begin{proof}
+At a rhombus with all vertices in open edges, the implicit function theorem and (G1) show that $\cR$ is an analytic
+curve. Let $x\in\cR$ have $x_i$ at a polygon vertex. The derivatives of $\Phi$ with respect to the parameters of the
+other three vertices do not involve the direction of the edge that carries $x_i$. So for each of the two edges at $x_i$ the
+implicit function theorem gives the other three parameters as functions of that of $x_i$, and the two half-arcs together are a
+neighbourhood of $x$ in $\cR$. Compactness is Lemma~\ref{lem:compact}. The group generated by
+$r$ is finite and acts freely, so $\Rz$ is a compact one-dimensional manifold too. At a square the matrix in (G2) is
+invertible, so the derivative of $D$ along $\cR$ is not $0$. Hence the squares are isolated in the compact set
+$\cR$.
+\end{proof}
+
+\subsection{Approximation of a Jordan curve}
+
+\begin{lemma}\label{lem:approx}
+Let $\gamma\colon S^1\to\mathbb R^2$ be continuous and injective. There are simple polygons $P_n$ in general position and
+homeomorphisms $\gamma_n\colon S^1\to P_n$ such that $\gamma_n\to\gamma$ uniformly.
+\end{lemma}
+\begin{proof}
+Let $f$ be a conformal map of the open unit disc onto the interior of $J=\gamma(S^1)$. By Carath\'eodory's theorem
+\cite[Theorem~2.6]{pommerenke} it extends to a homeomorphism of the closed discs. So the regular analytic
+curves $f_\varrho(\theta)=f(\varrho e^{i\theta})$ converge uniformly to a parametrisation $f_1$ of $J$ as $\varrho\to1$.
+
+Let $\beta\colon S^1\to\mathbb R^2$ be a regular $C^1$ embedding, and let $\beta_N$ be the closed polygonal line through
+the points $\beta(k/N)$, $0\le k<N$, affine on each interval $[k/N,(k+1)/N]$. Then $\beta_N\to\beta$ uniformly. We
+claim that $\beta_N$ is injective for large $N$. There is $\delta>0$ such that on every interval of
+length $2\delta$ the tangent of $\beta$ stays within $30^\circ$ of a fixed direction; so $\beta_N$ is a graph over this
+direction there and is injective. Two parameters at distance less than $\delta$ lie in such an interval together with the
+neighbouring break points if $N>2/\delta$. For parameters at distance at least $\delta$ the points on $\beta$ have a distance of
+at least some $\kappa>0$, and $\beta_N$ separates them when $\sup|\beta_N-\beta|<\kappa/2$.
+
+So there are simple polygons with piecewise affine parametrisations $\pi_n$ that converge uniformly to $f_1$. We may declare further points
+of the edges to be vertices, so that there are at least five. By
+Proposition~\ref{prop:generic} we can move the vertices by less than $1/n$ such that the new polygon is simple and in general
+position, and the piecewise affine parametrisation with the same break points moves by less than $1/n$.
+Finally, $\gamma=f_1\circ h$ with a homeomorphism $h$ of $S^1$, and we put $\gamma_n=\pi_n\circ h$.
+\end{proof}
+
+\section{The degree of a circle of rhombi}\label{sec:degree}
+
+\subsection{Definition}
+In this subsection $J$ is any Jordan curve with the notation of Section~\ref{sec:notation}. Let
+\[
+\widetilde\cQ=\{t\in\mathbb R^4:\ t_1<t_2<t_3<t_4<t_1+L\},\quad\ x_i=\gamma(t_i),\quad\ 
+\dk(t_1,t_2,t_3,t_4)=(t_2,t_3,t_4,t_1+L).
+\]
+The set $\widetilde\cQ$ is convex, and $\dk$ induces the rotation $r$ on $\cQ$. The power $\dk^4$ is the translation by $(L,L,L,L)$. So
+$\widetilde\cQ$ is the universal cover of $\cQ/\langle r\rangle$, and the fundamental group of $\cQ/\langle r\rangle$
+is the infinite cyclic group generated by $\dk$. The generator moves each point $x_i$ forward to the place of $x_{i+1}$.
+
+\begin{definition}\label{def:degree}
+The \emph{degree} $d(C)\in\mathbb Z$ of a closed oriented curve $C$ in $\cQ/\langle r\rangle$ is its class in this group: a lift of $C$
+to $\widetilde\cQ$ that starts at $t$ ends at $\dk^{d(C)}t$.
+\end{definition}
+
+It is convenient to extend $t\in\widetilde\cQ$ to a sequence by $t_{i+4}=t_i+L$. Then $(\dk^dt)_i=t_{i+d}$.
+
+\begin{lemma}\label{lem:passages}
+Let $C$ be a closed oriented curve in $\cQ/\langle r\rangle$ of degree $d$.
+\begin{itemize}
+\item[\textup{(a)}] If a labelled quadruple is moved once round $C$ and starts at $x$, it ends at $r^dx$.
+\item[\textup{(b)}] Let $z\in J$ be no vertex of the first quadruple. While the quadruple moves once round $C$, the number of
+passages of its vertices over $z$ is $d$, if passages in the positive direction count $+1$ and those in the negative
+direction $-1$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) is the definition. (b) Let $z=\gamma(\tau)$. The net number of passages of the vertex $x_i$ is the change of
+$a_i=\lfloor(t_i-\tau)/L\rfloor$ along the lift; in this form the statement needs no transversality. For the extended
+sequence $a_{i+4}=a_i+1$, and the final value of $a_i$ is the initial value of $a_{i+d}$. For $d\ge0$ the total change is
+\[
+\sum_{i=1}^4(a_{i+d}-a_i)=\sum_{i=5}^{4+d}a_i-\sum_{i=1}^{d}a_i=\sum_{i=1}^d(a_{i+4}-a_i)=d ,
+\]
+and for $d<0$ one exchanges the two ends.
+\end{proof}
+
+So $d(C)$ is the degree of $C$ over $J$ under the correspondence that sends a rhombus to its vertices.
+
+\subsection{Orientation}\label{sec:orient}
+Let $P$ be a simple polygon in general position. Let $s_i$ be the arc length parameter of $x_i$, and let $T$ be the
+vector field on $\cR$ with
+\begin{equation}\label{eq:T}
+T_i=(-1)^{i+1}\det\frac{\partial(G_1,G_2,G_3)}{\partial(s_j:\,j\ne i)},\quad\text{that is,}\ 
+\langle V,T\rangle=\det(V,\nabla G_1,\nabla G_2,\nabla G_3)\text{ for }V\in\mathbb R^4 .
+\end{equation}
+By (G1) it is a tangent vector of $\cR$ and not zero.
+
+\begin{lemma}\label{lem:T}
+\textup{(a)} $T$ is invariant under $r$, so it orients $\Rz$. \textup{(b)} Where $x_i$ passes a polygon vertex,
+$T_i$ is continuous and not zero; so the orientation is the same on both sides.
+\end{lemma}
+\begin{proof}
+(a) We have $G_1\circ r=G_2$, $G_2\circ r=G_3$ and $G_3\circ r=-(G_1+G_2+G_3)$. So
+$\Phi\circ r=B\Phi$ with a constant matrix $B$ of determinant $-1$. The derivative of $r$ in the parameters is the matrix
+$\Pi$ of a cyclic permutation of four coordinates, also of determinant $-1$. Let $M$ be the $3\times 4$ matrix of $d\Phi$. The chain rule gives
+$M(rx)\,\Pi=B\,M(x)$. By \eqref{eq:T} the vector that belongs to $BM$ is $\det B\cdot T$, and the one that belongs to $M\Pi$
+is $\det\Pi\cdot\Pi^{-1}T$. So $-\Pi^{-1}T(rx)=-T(x)$, that is, $T(rx)=\Pi T(x)$. (b) The $j$-th column of $M$ depends on the direction
+of the edge at $x_j$ only. So $T_i$ does not depend on the edge at $x_i$, and it is not $0$ by (G1).
+\end{proof}
+
+From now on the circles in $\Rz$ are oriented by $T$, and $d(C)$ is the degree with this orientation.
+
+Call a point $z\in P$ \emph{regular} if it is neither a polygon vertex nor a corner of an inscribed square,
+if no rhombus with a vertex at $z$ has another vertex at a polygon vertex, and if $T_1\ne0$ at each
+labelled rhombus with $x_1=z$. All but finitely many points are regular. Indeed, the finitely many points of $\cR$ with a vertex at a polygon vertex
+cut $\cR$ into finitely many analytic arcs; on each of them $T_1$ has finitely many zeros, or it
+vanishes identically and $x_1$ is constant. By Lemma~\ref{lem:passages}(b), for a regular $z$
+\begin{equation}\label{eq:sign}
+d(C)=\sum\sign T_1=\sum\sign\det\frac{\partial(G_1,G_2,G_3)}{\partial(s_2,s_3,s_4)},
+\end{equation}
+where the sum runs over the finitely many rhombi of $C$ with a vertex at $z$, each with the labelling $x_1=z$.
+
+\subsection{The rhombi with a vertex at a given point count one}
+
+Fix a point $z=\gamma(0)$ in an open edge of the simple polygon $P$. The quadruples in cyclic order with $x_1=z$ form the simplex
+\[
+\Delta=\Bigl\{t=(t_1,\dots,t_4):\ t_i\ge0,\ \sum t_i=L\Bigr\},\quad
+x_2=\gamma(t_1),\ \ x_3=\gamma(t_1+t_2),\ \ x_4=\gamma(t_1+t_2+t_3);
+\]
+$t_i$ is the length of the arc from $x_i$ to $x_{i+1}$ (Figure~\ref{fig:slice}). The four points coincide exactly at the four corners of $\Delta$. Elsewhere let
+\[
+\sigma(t)=\frac{(y_1,y_2,y_3,y_4)}{y_1+y_2+y_3+y_4}\in\Delta'=\Bigl\{\sigma_i\ge0,\ \sum\sigma_i=1\Bigr\},\qquad
+b=(\tfrac14,\tfrac14,\tfrac14,\tfrac14).
+\]
+Orient $\Delta$ by $(t_1,t_2,t_3)$ and $\Delta'$ by $(\sigma_1,\sigma_2,\sigma_3)$. In the interior of $\Delta$ the points of
+$\sigma^{-1}(b)$ are the inscribed rhombi with $x_1=z$.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=.92,>=stealth,line join=round]
+\coordinate (A) at (0,0); \coordinate (B) at (5,0); \coordinate (C) at (6.6,1.7); \coordinate (D) at (3.1,4.3);
+\draw[gray,dashed] (A)--(C);
+\draw[line width=1pt] (A)--(B)--(D)--cycle; \draw[line width=1pt] (B)--(C)--(D);
+\foreach \P/\Q/\R/\S in {A/B/C/D,B/A/C/D,C/A/B/D,D/A/B/C}{
+  \fill[discC,opacity=0.22] ($(\P)!0.16!(\Q)$)--($(\P)!0.16!(\R)$)--($(\P)!0.16!(\S)$)--cycle;
+  \draw[discC] ($(\P)!0.16!(\Q)$)--($(\P)!0.16!(\R)$)--($(\P)!0.16!(\S)$)--cycle;}
+\node[below left] at (A) {$t_1=L$}; \node[below right] at (B) {$t_2=L$};
+\node[right] at (C) {$t_3=L$}; \node[above] at (D) {$t_4=L$};
+\fill[famC] (3.3,1.5) circle (2pt);
+\node[align=left,anchor=west] at (8.3,2.3) {\small a rhombus: all $\sigma_i=\frac14$};
+\draw[->] (8.25,2.3) .. controls (6.5,2.6) and (4.8,2.2) .. (3.42,1.55);
+\node[align=left,anchor=west] at (8.3,4.0) {\small near the corner $t_i=L$:\\\small $\sigma_i\ge\frac12$};
+\draw[->,discC] (8.25,4.0) .. controls (6.5,4.7) and (4.6,4.6) .. (3.5,3.95);
+\node[align=left,anchor=west] at (8.3,0.4) {\small on the face $t_i=0$:\\\small $\sigma_i=0$};
+\draw[->] (8.25,0.4) .. controls (7.2,-0.2) and (5.6,0.2) .. (4.6,0.9);
+\end{tikzpicture}
+\caption{Sketch of the simplex $\Delta$ of all quadruples with $x_1=z$, with its four corners cut off. On the boundary of the remaining body the map $\sigma$ can be deformed into the affine map
+$t\mapsto t/L$ without meeting the point $b$, so the two have the same degree over $b$.}\label{fig:slice}
+\end{figure}
+
+\begin{proposition}\label{prop:slice}
+Let $\delta>0$ be smaller than $L/2$ and than the distance from $z$ to the ends of its edge, and let
+$\Delta_\delta=\{t\in\Delta:t_i\le L-\delta\text{ for all }i\}$. Then $\sigma\neq b$ on $\partial\Delta_\delta$ and outside $\Delta_\delta$, and the Brouwer
+degree of $\sigma$ on $\Delta_\delta$ over $b$ is $+1$. If $P$ is in general position and $z$ is regular, then
+\[
+\sum\sign\det\frac{\partial(G_1,G_2,G_3)}{\partial(s_2,s_3,s_4)}=1 ,
+\]
+where the sum runs over all inscribed rhombi of $P$ with a vertex at $z$, each with the labelling $x_1=z$.
+\end{proposition}
+\begin{proof}
+On the face $t_i=0$ the side $i$ has length $0$, so $\sigma_i=0$. If $t_i\ge L-\delta$ and
+$t$ is not a corner, all four points lie on the edge of $z$, and side $i$ joins the two outer ones. So its length is
+the sum of the other three lengths, $y_i$ is at least the sum of the other three $y_j$, and
+$\sigma_i\ge\frac12$. Let $\psi(t)=t/L$. On $t_i=0$ also $\psi_i=0$, and on
+$t_i=L-\delta$ also $\psi_i=1-\delta/L\ge\frac12$. So $(1-\tau)\sigma+\tau\psi$, $0\le\tau\le1$, does not take
+the value $b$ on $\partial\Delta_\delta$, and $\sigma$ and $\psi$ have the same degree over $b$. The map $\psi$ is affine,
+preserves the orientation and takes the value $b$ at the centre of $\Delta$, which lies in the interior of $\Delta_\delta$. So the degree is $+1$.
+
+If $P$ is in general position and $z$ is regular, $\sigma$ is differentiable at the points of $\sigma^{-1}(b)$, and the degree is the sum of the signs of
+the Jacobians if these do not vanish. We compare the signs. Let $u_i=y_i-y_4$ for $i=1,2,3$. Then
+$(G_1,G_2,G_3)=(u_1-u_2,u_2-u_3,u_3)$, a linear map of determinant $1$. At a point of $\sigma^{-1}(b)$ we have
+$d\sigma_i=(du_i-\frac14\sum_{j\le3}du_j)/\sum_ky_k$, and the matrix $I-\frac14(1)_{ij}$ has determinant
+$\frac14>0$. The change from $(s_2,s_3,s_4)$ to $(t_1,t_2,t_3)=(s_2,s_3-s_2,s_4-s_3)$ has determinant $1$. So the Jacobian of $\sigma$ has the
+sign of $\det\partial(G_1,G_2,G_3)/\partial(s_2,s_3,s_4)$, which is $\sign T_1\ne0$.
+\end{proof}
+
+The simplex and the behaviour on its faces are Stromquist's, who counts modulo two \cite[Sections~2 and~3]{stromquist}. In particular
+every point in an open edge of a simple polygon is a vertex of an inscribed rhombus.
+
+\subsection{The turning of the diagonals}\label{sec:turn}
+
+Let $P$ be a positively oriented simple polygon. Since $x_1\neq x_3$ on the convex set $\widetilde\cQ$, the direction of
+$x_3-x_1$ has a continuous angle $\theta\colon\widetilde\cQ\to\mathbb R$.
+
+\begin{lemma}\label{lem:turn}
+\textup{(a)} $\theta\circ\dk^2=\theta+\pi$.
+\textup{(b)} Let $C$ be a closed curve in $\Rz$. When a labelled rhombus moves once round $C$, the direction of its diagonal
+from $x_1$ to $x_3$ turns by $d(C)\,\frac\pi2$.
+\end{lemma}
+\begin{proof}
+(a) The power $\dk^4$ does not move the four points, so $\theta\circ\dk^4-\theta$ is a constant $2\pi k$. To find $k$,
+move all four parameters from $t_i$ to $t_i+L$ at the same speed. Then $k$ is the winding number about $0$ of
+the closed curve $\tau\mapsto\gamma(\tau+h)-\gamma(\tau)$, $0\le\tau\le L$, with $h=t_3-t_1\in(0,L)$. This curve avoids $0$ for all $h$ in $(0,L)$, so
+$k$ does not depend on $h$. If $h$ is smaller than all edges, the vector $\gamma(\tau+h)-\gamma(\tau)$ is $h$ times the unit vector
+of an edge or, near a polygon vertex, a combination with non-negative coefficients of the unit vectors of the two edges there. So at each polygon vertex
+it turns by the exterior angle, which lies in $(-\pi,\pi)$, and in all by the sum of the exterior angles, which is $2\pi$. Hence $k=1$.
+
+The vector $x_3-x_1$ changes its sign under $\dk^2$, so $\theta\circ\dk^2=\theta+\pi+2\pi l$ with a constant integer $l$. Applying this
+twice we get $2\pi=2\pi+4\pi l$, so $l=0$.
+
+(b) For even $d=d(C)$ this follows from (a). Let $d$ be odd, and let $\beta=\theta\circ\dk-\theta$, which is an angle from
+$x_3-x_1$ to $x_4-x_2$. By (a), $\beta+\beta\circ\dk=\pi$, so $\beta\circ\dk^d=\pi-\beta$. The diagonals of a rhombus are perpendicular. So along a lift of $C$
+the continuous function $\beta$ takes values in the discrete set $\frac\pi2+\pi\mathbb Z$ and is constant. Hence
+$\beta=\pi-\beta$, that is, $\beta=\frac\pi2$ on the lift. If it starts at $t$, then by (a)
+\[
+\theta(\dk^dt)=\theta(\dk t)+(d-1)\tfrac\pi2=\theta(t)+\beta(t)+(d-1)\tfrac\pi2=\theta(t)+d\,\tfrac\pi2 .\qedhere
+\]
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:B}}
+The circles are given by Proposition~\ref{prop:structure}, and the return of the labels and the turning of the diagonals by
+Lemmas~\ref{lem:passages}(a) and~\ref{lem:turn}(b). Take a regular point $z$. By \eqref{eq:sign} the sum of the degrees is the sum over all inscribed rhombi with a vertex
+at $z$, which is $1$ by Proposition~\ref{prop:slice}. Finally let $x$ be a labelled rhombus on $C$ that is not a square, and
+move it once round $C$. By \eqref{eq:D}, $D(r^dx)=(-1)^dD(x)$. The function $D$ changes its sign exactly at the squares of
+$C$, at each of them once, because the zeros are simple. So the number of squares has the parity of $d(C)$. Since the degrees have
+the sum $1$, one of them is odd.\qed
+
+\begin{remark}
+Taken together, the circles carry an odd number of squares. So a simple polygon in general position has an odd number of inscribed
+squares. This is known, see \cite[Proposition~9]{pL} and the references there.
+\end{remark}
+
+\section{A closed curve of rhombi and an interior point}\label{sec:interior}
+
+In this section $J$ is any Jordan curve, $C$ is a closed curve in $\Rz$ whose degree is not divisible by $4$, and $c$ is a point inside $J$. For
+Theorem~\ref{thm:A} we need odd degrees only.
+
+\begin{lemma}\label{lem:size}
+Let $R$ be an inscribed rhombus of $J$ of side $a$.
+\begin{itemize}
+\item[\textup{(a)}] If $c$ lies in the closed region of $R$, then $a\ge\sqrt2\,\dist(c,J)$.
+\item[\textup{(b)}] If $c$ lies on a side of $R$, then $a\ge2\dist(c,J)$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) We show that every point of the closed region is at distance at most $a/\sqrt2$ from a vertex. Let $p\ge q$ be the
+half-diagonals, so $p^2+q^2=a^2$ and $p\ge a/\sqrt2$. The two diagonals cut the region into four right triangles. The hypotenuse of such a
+triangle joins an end $A$ of the longer diagonal to an end $B$ of the shorter one. The perpendicular bisector of $AB$ cuts the triangle into a part
+nearer to $A$ and a part nearer to $B$, and it meets the long leg at a point $w$ with $|w-A|=|w-B|=a^2/(2p)\le a/\sqrt2$. The first part has the corners $A$, $w$ and
+the midpoint of $AB$; the second has the corners $B$, the midpoint of $AB$, $w$ and the centre. The corners of the first part are at distance at most $a/\sqrt2$ from $A$, those
+of the second from $B$, because $a/2\le a/\sqrt2$ and $q\le a/\sqrt2$. The distance to a point is a convex function, so the same bound holds in
+the whole part.
+(b) If $c\in x_kx_{k+1}$, then $a=|x_k-c|+|c-x_{k+1}|$.
+\end{proof}
+
+Let $R$ be an inscribed rhombus with labelled vertices. If $c$ is not on side $k$, let $n_k(R)$ be the winding number about $c$ of the closed
+curve that runs along $J$ from $x_k$ to $x_{k+1}$ and back along side $k$. If $c$ is on no side, let $\omega(R)$ be the winding number about $c$ of the
+closed polygon $x_1x_2x_3x_4$. It is $\pm1$ if $c$ is inside $R$ and $0$ if $c$ is outside.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.0]
+\fill[black!7](-1.461,-0.537)--(-2.053,-0.948)--(-1.879,-2.174)--(-0.328,-3.010)--(-0.188,-2.951)--cycle;
+\fill[black!7](-0.188,-2.951)--(1.459,-2.262)--(1.944,-1.249)--cycle;
+\fill[black!7](1.944,-1.249)--(2.024,-1.082)--(2.182,-0.268)--(1.393,0.308)--(0.816,0.561)--(0.672,1.165)--cycle;
+\fill[discC!22](0.672,1.165)--(0.631,1.333)--(-0.759,3.038)--(-3.082,2.554)--(-1.643,0.433)--(-0.772,-0.059)--(-1.461,-0.537)--cycle;
+\draw[line width=1.3pt,line join=round](-0.772,-0.059)--(-2.053,-0.948)--(-1.879,-2.174)--(-0.328,-3.010)--(1.459,-2.262)--(2.024,-1.082)--(2.182,-0.268)--(1.393,0.308)--(0.816,0.561)--(0.631,1.333)--(-0.759,3.038)--(-3.082,2.554)--(-1.643,0.433)--cycle;\draw[famC,line width=1.1pt,line join=round](-1.461,-0.537)--(-0.188,-2.951)--(1.944,-1.249)--(0.672,1.165)--cycle;\fill[famC](-1.461,-0.537) circle (1.7pt);\fill[famC](-0.188,-2.951) circle (1.7pt);\fill[famC](1.944,-1.249) circle (1.7pt);\fill[famC](0.672,1.165) circle (1.7pt);
+\fill(-1.804,1.672) circle (1.8pt) node[right]{$c$};
+\node[right] at (-1.43,-0.62) {$x_1$};\node[below] at (-0.188,-2.98) {$x_2$};\node[right] at (1.96,-1.249) {$x_3$};\node[right] at (0.69,1.165) {$x_4$};\end{tikzpicture}
+\caption{A rhombus of the polygon of Figure~\ref{fig:circles} and a point $c$ inside the polygon. Each arc of the polygon and the side that joins its ends form a closed curve; two of these four
+curves cross themselves. The winding number about $c$ is $1$ for the blue one and $0$ for the other three, and $c$ is outside the rhombus: $0+0+0+1+0=1$.}\label{fig:wind}
+\end{figure}
+
+\begin{lemma}\label{lem:wind}
+\textup{(a)} If $c$ is on no side of $R$, then $n_1+n_2+n_3+n_4+\omega=1$.
+\textup{(b)} $n_k(rR)=n_{k+1}(R)$ and $\omega(rR)=\omega(R)$.
+\textup{(c)} Along a path of labelled rhombi, $n_k$ is constant as long as $c$ is not on side $k$, and $\omega$ is
+constant as long as $c$ is on no side.
+\end{lemma}
+\begin{proof}
+(a) The four closed curves and the polygon together run once along $J$, and twice along each side of the rhombus, in opposite directions. The curve $J$
+winds once about $c$. (b) is the change of the labels. (c) The closed curves move continuously and do not meet $c$.
+\end{proof}
+
+\begin{theorem}\label{thm:sweep}
+The point $c$ lies on a side of some rhombus of $C$, or it lies in the open region of every rhombus of $C$.
+\end{theorem}
+\begin{proof}
+Suppose that $c$ is on no side of any rhombus of $C$, and let $d=d(C)$. Move a labelled rhombus once round $C$, from $R$ to
+$r^dR$. By Lemma~\ref{lem:wind}(b) and~(c), $n_{k+d}=n_k$ for all $k$. If $d$ is odd, the four numbers are equal, and
+$4n_1=1-\omega$ with $\omega\in\{-1,0,1\}$. So $\omega=1$. If $d\equiv2$ modulo $4$, then $n_1=n_3$ and $n_2=n_4$, and
+$2(n_1+n_2)=1-\omega$, so $\omega\ne0$. Since $\omega$ is constant along $C$, the point $c$ is inside every rhombus.
+\end{proof}
+
+Both cases occur. For a circle $J$ take the family of all inscribed squares. A point near the circle lies on a side of
+some of them, and the centre lies in all of them and on no side.
+
+\begin{proposition}\label{prop:diagonal}
+Some rhombus of $C$ has $c$ on one of its diagonals.
+\end{proposition}
+\begin{proof}
+For a rhombus $R$ with centre $m$ let $\Delta_k=\conv(x_k,x_{k+1},m)$. The four triangles $\Delta_k$ cover the closed region of $R$, and they
+meet each other only on the diagonals. Suppose that $c$ is on no diagonal of $R$. We define integers $\nu_1,\dots,\nu_4$ as follows.
+If $c$ is outside the closed region of $R$, let $\nu_k=n_k$ for all $k$. Otherwise $c$ lies in exactly one triangle $\Delta_k$ and on no
+side other than side $k$. Let $\nu_j=n_j$ for $j\ne k$, and let $\nu_k$ be the winding number about $c$ of the closed curve that runs
+along $J$ from $x_k$ to $x_{k+1}$ and back along the other three sides $k+1,k+2,k+3$ of $R$.
+
+\emph{The sum is one.} We have $\nu_1+\nu_2+\nu_3+\nu_4=1$: if $c$ is outside $R$, this is Lemma~\ref{lem:wind}(a) with
+$\omega=0$. If $c\in\Delta_k$, the four closed curves together run once along $J$ and twice, in opposite directions, along
+the sides other than $k$. A change of the labels gives $\nu_k(rR)=\nu_{k+1}(R)$.
+
+\emph{The $\nu_k$ do not change} along a path of labelled rhombi as long as $c$ is on no diagonal. Near a rhombus
+with $c$ outside its closed region this is Lemma~\ref{lem:wind}(c). Let $c\in\Delta_k$, and write $c=m+u(x_k-m)+w(x_{k+1}-m)$.
+Then $u,w>0$, and this stays true for the neighbouring rhombi $R'$ on the path. A point of the sides $k+1,k+2,k+3$ has
+$u\le0$ or $w\le0$. So $c$ stays away from these three sides, and the winding numbers of the four curves chosen for
+$R$ do not change. For $R'$ the point $c$ is either in $\Delta_k(R')$, and then these are the curves that define $\nu(R')$. Or it has crossed side $k$ and is
+outside the closed region of $R'$. Then $\omega(R')=0$, and since the curve of $\nu_k$ is the sum of the curve of $n_k$ and the polygon
+$x_1x_2x_3x_4$, its winding number is $n_k(R')$. So $\nu(R')=\nu(R)$ in both cases.
+
+Now suppose that $c$ is on no diagonal of any rhombus of $C$, and go once round $C$. Then $\nu_{k+d}=\nu_k$ for all $k$. If $d$ is odd, $4\nu_1=1$. If
+$d\equiv2$ modulo $4$, then $2(\nu_1+\nu_2)=1$. Both are impossible.
+\end{proof}
+
+\section{Every Jordan curve: proof of Theorem~\ref{thm:A}}\label{sec:proofA}
+
+\subsection{The limit}
+Let $\gamma\colon S^1\to J$ be a parametrisation. Take polygons $P_n$ in general position and homeomorphisms
+$\gamma_n\colon S^1\to P_n$ with $\gamma_n\to\gamma$ uniformly (Lemma~\ref{lem:approx}). On $P_n$ take a circle of
+rhombi $C_n$ of odd degree (Theorem~\ref{thm:B}); it carries a square. Let $X$ be the compact space of the quadruples of points of $S^1$ in
+cyclic order, coincidences allowed, modulo the rotation of the labels. By means of $\gamma_n$ we regard $C_n$ as a connected compact subset of $X$. After
+passing to a subsequence, the $C_n$ converge in the Hausdorff metric to a compact set $\cK\subset X$. A Hausdorff limit of connected compact sets is
+connected. The members of $\cK$ are the limits of sequences $q_n\in C_n$ and of their subsequences.
+
+\emph{The members of $\cK$ are inscribed rhombi of $J$ and points of $J$.} By uniform convergence the four points of $J$ that belong to
+$q\in\cK$ have four equal distances between neighbours. If this distance is $0$, the four points coincide. If it is positive, neighbours are distinct.
+In cyclic order opposite points can coincide only if two neighbours coincide, so the four points are distinct and form an inscribed rhombus.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=.92]
+\draw[line width=1.3pt,line join=round](-2.175,-1.261)--(0.449,-1.725)--(2.334,-0.623)--(1.725,1.334)--(-0.275,0.928)--(-1.986,1.638)--cycle;\draw[famC,line width=1.1pt,line join=round](0.754,-1.547)--(0.650,1.116)--(-2.005,1.353)--(-1.901,-1.310)--cycle;\fill[famC](0.754,-1.547) circle (1.5pt);\fill[famC](0.650,1.116) circle (1.5pt);\fill[famC](-2.005,1.353) circle (1.5pt);\fill[famC](-1.901,-1.310) circle (1.5pt);
+\draw[famC,line width=.8pt,densely dotted](0.754,-1.547)--(-2.005,1.353);\fill(-1.145,0.449) circle (1.7pt) node[above]{$c$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=.92]
+\draw[line width=1.1pt,line join=round](-2.175,-1.261)--(-1.440,-1.424)--(-0.922,-2.065)--(-0.264,-1.551)--(0.449,-1.725)--(0.963,-1.385)--(1.092,-0.826)--(1.811,-0.980)--(2.334,-0.623)--(2.120,-0.051)--(2.406,0.539)--(1.841,0.758)--(1.725,1.334)--(1.144,1.238)--(0.857,0.834)--(0.316,1.073)--(-0.275,0.928)--(-0.792,1.128)--(-0.890,1.596)--(-1.441,1.449)--(-1.986,1.638)--(-1.976,0.858)--(-1.595,0.318)--(-2.101,-0.458)--cycle;\draw[famC,line width=1.1pt,line join=round](0.433,-1.722)--(0.604,0.946)--(-1.986,1.605)--(-2.157,-1.062)--cycle;\fill[famC](0.433,-1.722) circle (1.5pt);\fill[famC](0.604,0.946) circle (1.5pt);\fill[famC](-1.986,1.605) circle (1.5pt);\fill[famC](-2.157,-1.062) circle (1.5pt);
+\draw[famC,line width=.8pt,densely dotted](0.433,-1.722)--(-1.986,1.605);\fill(-1.145,0.449) circle (1.7pt) node[above]{$c$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[scale=.92]
+\draw[line width=0.9pt,line join=round](-2.175,-1.261)--(-1.950,-1.331)--(-1.849,-1.512)--(-1.672,-1.392)--(-1.440,-1.424)--(-1.302,-1.599)--(-1.029,-1.660)--(-1.090,-1.894)--(-0.922,-2.065)--(-0.731,-1.924)--(-0.465,-1.933)--(-0.464,-1.701)--(-0.264,-1.551)--(-0.070,-1.579)--(0.097,-1.520)--(0.233,-1.670)--(0.449,-1.725)--(0.600,-1.636)--(0.780,-1.666)--(0.802,-1.499)--(0.963,-1.385)--(1.009,-1.238)--(0.940,-1.077)--(1.043,-0.973)--(1.092,-0.826)--(1.315,-0.893)--(1.430,-1.072)--(1.615,-0.941)--(1.811,-0.980)--(1.969,-0.863)--(1.981,-0.683)--(2.194,-0.721)--(2.334,-0.623)--(2.274,-0.464)--(2.346,-0.273)--(2.194,-0.220)--(2.120,-0.051)--(2.200,0.126)--(2.159,0.316)--(2.314,0.377)--(2.406,0.539)--(2.250,0.612)--(2.134,0.757)--(2.008,0.681)--(1.841,0.758)--(1.807,0.915)--(1.640,1.048)--(1.766,1.179)--(1.725,1.334)--(1.543,1.308)--(1.435,1.399)--(1.312,1.275)--(1.144,1.238)--(1.072,1.118)--(1.077,0.995)--(0.928,0.951)--(0.857,0.834)--(0.712,0.900)--(0.609,1.054)--(0.477,0.995)--(0.316,1.073)--(0.148,1.021)--(0.074,0.896)--(-0.113,0.963)--(-0.275,0.928)--(-0.431,0.992)--(-0.521,1.127)--(-0.644,1.070)--(-0.792,1.128)--(-0.818,1.260)--(-0.944,1.317)--(-0.873,1.470)--(-0.890,1.596)--(-1.044,1.544)--(-1.185,1.650)--(-1.267,1.499)--(-1.441,1.449)--(-1.617,1.504)--(-1.720,1.446)--(-1.830,1.598)--(-1.986,1.638)--(-1.979,1.421)--(-2.168,1.279)--(-1.982,1.079)--(-1.976,0.858)--(-1.863,0.702)--(-1.662,0.644)--(-1.710,0.477)--(-1.595,0.318)--(-1.744,0.110)--(-2.011,0.059)--(-1.950,-0.248)--(-2.101,-0.458)--(-2.103,-0.710)--(-1.979,-0.831)--(-2.150,-1.008)--cycle;\draw[famC,line width=1.1pt,line join=round](-1.984,1.566)--(-2.162,-1.130)--(0.476,-1.709)--(0.655,0.986)--cycle;\fill[famC](-1.984,1.566) circle (1.5pt);\fill[famC](-2.162,-1.130) circle (1.5pt);\fill[famC](0.476,-1.709) circle (1.5pt);\fill[famC](0.655,0.986) circle (1.5pt);
+\draw[famC,line width=.8pt,densely dotted](-1.984,1.566)--(0.476,-1.709);\fill(-1.145,0.449) circle (1.7pt) node[above]{$c$};
+\end{tikzpicture}
+\caption{From polygons to a general curve. Three successive approximations of a curve by polygons, with
+$6$, $24$ and $96$ vertices. On each of them the drawn rhombus belongs to a circle of rhombi of odd degree and has the same
+point $c$ on a diagonal. By Lemma~\ref{lem:size} its side is at least $\sqrt2$ times the distance from $c$ to the curve, so that
+the rhombi cannot shrink in the limit.}\label{fig:limit}
+\end{figure}
+
+\emph{Two remarks on limits.} Let $c$ be a point inside $J$. For large $n$ it is inside $P_n$, and $\dist(c,P_n)\to\dist(c,J)$. Let
+$R_n\in C_n$ be rhombi whose sides are bounded from below by a positive constant. Then a subsequence converges to a rhombus $R\in\cK$. If $c$
+is on side $1$ of $R_n$, on the diagonal $x_1x_3$ of $R_n$, or in the closed region of $R_n$ for all $n$, then the same holds for $R$, and the bounds of
+Lemma~\ref{lem:size} pass to the limit.
+
+\subsection{Proof of the four statements}
+(a) By Proposition~\ref{prop:diagonal} there is a rhombus $R_n\in C_n$ with $c$ on a diagonal, which we label $x_1x_3$. Its side is at least
+$\sqrt2\,\dist(c,P_n)$ by Lemma~\ref{lem:size}(a). A limit $R\in\cK$ of a subsequence has $c$ on a diagonal and a side of length at least
+$\sqrt2\,\dist(c,J)$.
+
+(b) Suppose that $\cK$ contains no point of $J$. Then the sides are bounded from below on the compact set $\cK$ by some $a_0>0$, and so by
+$a_0/2$ on $C_n$ for all large $n$. A limit of squares on the $C_n$ is a rhombus in $\cK$ with equal diagonals.
+
+(d) By Theorem~\ref{thm:sweep}, for each large $n$ the point $c$ is on a side of some $R_n\in C_n$, or in the open region of every
+rhombus of $C_n$. Suppose that the first case occurs for infinitely many $n$. We label $R_n$ such that $c$ is on side $1$. The side has length at
+least $2\dist(c,P_n)$, and a limit of the $R_n$ is a rhombus in $\cK$ with $c$ on a side. Otherwise, for all large $n$, every rhombus
+of $C_n$ contains $c$ and has side at least $\sqrt2\,\dist(c,P_n)$. Every member of $\cK$ is a limit of such rhombi, so it is
+a rhombus with $c$ in its closed region and of side at least $\sqrt2\,\dist(c,J)$. A limit of squares on the $C_n$ is a square in $\cK$.
+
+(c) If $\cK$ contains no inscribed square, the second case in (d) is excluded for every $c$. So every point inside $J$ is on a side
+of a rhombus in $\cK$. For the centre $c$ of a disc of radius $\rho$ inside $J$, this rhombus has a side of length at least $2\rho$. By (b), $\cK$ contains
+a point of $J$, of side $0$. The side is a continuous function on the connected set $\cK$, so it takes every value in $[0,2\rho]$.\qed
+
+\subsection{How the square can be lost}\label{sec:lost}
+Each $C_n$ carries an odd number of squares, and the family $\cK$ contains a square unless the sides of these squares tend to
+$0$. The other rhombi cannot all become small, because one of them has a diagonal through a given point $c$. For a square on
+$C_n$ we have no such argument, and this is where the method stops short of the question of Toeplitz. For regular
+curves nothing is lost:
+
+\begin{proposition}\label{prop:smooth}
+If $J$ is a regular $C^1$ curve, the polygons in the construction can be chosen such that $\cK$ contains no point of $J$. Then $\cK$ contains
+an inscribed square.
+\end{proposition}
+\begin{proof}
+Let $\beta=\gamma$ be a regular $C^1$ parametrisation and $\delta>0$ as in the proof of Lemma~\ref{lem:approx}: on each interval of length $2\delta$ the tangent
+of $\beta$ stays within $30^\circ$ of a fixed direction $e$. Take $P_n$ close to the polygon $\beta_n$ of that proof, with vertices moved by so little that on
+each interval of length $\delta$ all edges of $P_n$, for large $n$, have directions within $45^\circ$ of such a direction $e$. Suppose that there are rhombi $R_n\in C_n$
+whose sides tend to $0$ for a subsequence. Since $\gamma$ is injective and $\gamma_n\to\gamma$ uniformly, the parameters of the four vertices converge to one point,
+so for large $n$ they lie in one interval of length $\delta$. After a rotation of the labels the vertices follow each other as $x_1,x_2,x_3,x_4$ in this interval. Then $x_2-x_1$ and
+$x_4-x_3$ both have a positive scalar product with $e$. But $x_4-x_3=-(x_2-x_1)$ in a rhombus, a contradiction. So $\cK$ contains no point
+of $J$, and (b) applies.
+\end{proof}
+That $C^1$ curves have inscribed squares is well known; see \cite{matschke-survey} for the history.
+
+\begin{remark}
+(1) The set $\cK$ is not unique. It depends on the polygons and on the subsequence.
+(2) A square-free Jordan curve, if there is one, carries by Theorem~\ref{thm:A} a connected family that contains a point of the curve and rhombi of every side in
+$(0,2\rho]$. The theorem gives no contradiction here, and we do not expect
+one from the rhombi alone.
+\end{remark}
+
+\section{Rhombi with a vertex at a given point: proof of Theorem~\ref{thm:C}}\label{sec:count}
+
+\subsection{Signs of squares}
+Let $P$ be a simple polygon in general position. For a labelled square $q\in\cR$ let $\varepsilon(q)=\pm1$ be the sign of the
+derivative of $D$ at $q$ in the direction $T$; it is not $0$ by Proposition~\ref{prop:structure}. By \eqref{eq:D}
+and Lemma~\ref{lem:T}, $\varepsilon(rq)=-\varepsilon(q)$. So the four labellings of a square alternate in sign. Let $z\in P$ be no corner of the square
+$Q$. Then $\varepsilon_z(Q)$ is $\varepsilon(q)$ for the labelling $q$ of $Q$ in which $x_1$ is the first corner after $z$, that is, $z\in\alpha_4$. For any other
+labelling $q$ with $z\in\alpha_k$ we have
+\begin{equation}\label{eq:eps}
+\varepsilon_z(Q)=(-1)^k\varepsilon(q).
+\end{equation}
+
+\subsection{Proof}
+Let $z$ be a regular point and $d=d(C)$. By \eqref{eq:sign}, $\nlong+\nshort=d$. So we have to show that
+\begin{equation}\label{eq:diff}
+\nlong(C,z)-\nshort(C,z)=-\sum_{Q\in C}\varepsilon_z(Q).
+\end{equation}
+Move a labelled rhombus once round $C$ in the direction $T$, from $x$ to $r^dx$, starting at a rhombus that is no square and has no vertex at $z$. Lift the
+path to $\widetilde\cQ$, fix a parameter $\tau$ of $z$, and let $\kappa$ be the integer with $t_\kappa<\tau<t_{\kappa+1}$ in the extended
+sequence. So $z$ lies in the arc $\alpha_\kappa$, with the index modulo $4$. Consider
+\[
+\Lambda=(-1)^\kappa\sign D,
+\]
+which is defined except at squares and when a vertex is at $z$. Its values are $\pm1$.
+
+\emph{$\Lambda$ returns to its value.} At the end $\kappa$ has decreased by $d$, and $D(r^dx)=(-1)^dD(x)$.
+
+\emph{Passages.} Let the vertex $x_i$ pass $z$ in the positive direction. Then $\kappa$ goes from $i$ to $i-1$, and $\Lambda$ goes from
+$(-1)^i\sign D$ to $-(-1)^i\sign D$. The vertex $x_i$ is an end of the longer diagonal exactly if $(-1)^i\sign D=-1$. So $\Lambda$ increases by $2$ if $x_i$ is
+an end of the longer diagonal, and decreases by $2$ if it is an end of the shorter one. For a passage in the negative direction the
+signs are reversed. Hence all passages together change $\Lambda$ by $2(\nlong-\nshort)$.
+
+\emph{Squares.} At a square with the labelling $q$, $\sign D$ changes from $-\varepsilon(q)$ to $\varepsilon(q)$, so
+$\Lambda$ changes by $2(-1)^\kappa\varepsilon(q)=2\varepsilon_z(Q)$ by \eqref{eq:eps}.
+
+The sum of all changes is $0$, which is \eqref{eq:diff}.\qed
+
+\begin{corollary}\label{cor:hull}
+Let $P$ be a simple polygon in general position and $C$ a circle of inscribed rhombi.
+\begin{itemize}
+\item[\textup{(a)}] If $C$ carries no square, then $\nlong(C,z)=\nshort(C,z)=\frac12d(C)$ for every regular point $z$.
+\item[\textup{(b)}] Let $u$ be a vertex of the convex hull of $P$ at which the hull has an angle of less than $90^\circ$. Then
+every inscribed rhombus with a vertex at $u$ has there an end of its longer diagonal, and
+\[
+\sum_{Q\in C}\varepsilon_u(Q)=-d(C).
+\]
+In particular $C$ carries at least $|d(C)|$ squares.
+\end{itemize}
+\end{corollary}
+\begin{proof}
+(a) is Theorem~\ref{thm:C}. (b) The two neighbours of $u$ in the rhombus lie in the hull, so the angle of the rhombus at $u$ is less than
+$90^\circ$, and the diagonal from $u$ is the longer one. In particular no inscribed square has a corner at $u$. A vertex of a rhombus of $C$
+passes $u$ always in a definite direction, because $T_i\ne0$ there by Lemma~\ref{lem:T}(b). So the proof above works for $z=u$. All
+passages are of the first kind and their signs add up to $d(C)$ by Lemma~\ref{lem:passages}(b). So the change of $\Lambda$ is
+$2d(C)+2\sum_Q\varepsilon_u(Q)=0$.
+\end{proof}
+
+\section{An acute triangle, and open questions}\label{sec:triangle}
+
+\subsection{All inscribed rhombi of a triangle}
+Let $P$ be the triangle with the vertices $A=(5,12)$, $B=(0,0)$, $E=(14,0)$. It has the sides $|BE|=14$, $|EA|=15$, $|AB|=13$, the
+incentre $(6,4)$ and the inradius $\rho=4$. We find all its inscribed rhombi (Figure~\ref{fig:tri}). A triangle has too few vertices for Definition~\ref{def:genpos}, so we work directly.
+
+Of four points on three edges two lie on one closed edge. They are neighbours, since a third vertex between them would be collinear
+with them. So every inscribed rhombus has a side on an edge. Suppose that $x_1x_2$ is on $BE$, with $x_1$ nearer to $B$. The opposite side is a chord parallel
+to $BE$ at some height $y$, with $x_4\in AB$ and $x_3\in EA$. This chord has the length $\ell=14(1-\frac y{12})$, and the rhombus is
+\[
+x_4=(\tfrac5{12}y,\,y),\quad x_3=x_4+(\ell,0),\quad x_1=(\tfrac5{12}y-\tau,\,0),\quad x_2=x_1+(\ell,0),\qquad \tau^2+y^2=\ell^2.
+\]
+For $\tau=0$ it is a square, of side $\frac{14\cdot12}{14+12}=\frac{84}{13}$. When $\tau$ increases from $0$, $\ell$ increases and the lower side slides
+towards $B$. It reaches $B$ when $\ell=|x_4-B|=\frac{14\cdot13}{14+13}=\frac{182}{27}$. When $\tau$ decreases from $0$, the lower side
+reaches $E$ for $\ell=\frac{14\cdot15}{14+15}=\frac{210}{29}$. So the rhombi with a side on $BE$ form an arc. Its ends are the \emph{corner rhombi} at $B$ and at $E$, which have two sides along
+the two edges of the triangle there, and it contains one square. The other two edges give two more arcs. The corner rhombus at $B$ belongs to the arc of $BE$ and to that of $AB$, and likewise at the other two vertices.
+So the three arcs form one circle.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.35]
+\draw[famC!50,line width=.3pt](0.189,0.000)--(2.850,0.000)--(3.711,2.519)--(1.049,2.519)--cycle;
+\draw[famC!50,line width=.3pt](0.552,0.000)--(3.164,0.000)--(3.679,2.561)--(1.067,2.561)--cycle;
+\draw[famC!50,line width=.3pt](0.901,0.000)--(3.489,0.000)--(3.664,2.582)--(1.076,2.582)--cycle;
+\draw[famC!50,line width=.3pt](1.240,0.000)--(3.827,0.000)--(3.663,2.582)--(1.076,2.582)--cycle;
+\draw[famC!50,line width=.3pt](1.572,0.000)--(4.183,0.000)--(3.679,2.562)--(1.067,2.562)--cycle;
+\draw[famC!50,line width=.3pt](1.900,0.000)--(4.559,0.000)--(3.710,2.520)--(1.050,2.520)--cycle;
+\draw[famC!50,line width=.3pt](2.228,0.000)--(4.963,0.000)--(3.758,2.456)--(1.023,2.456)--cycle;
+\draw[famC!50,line width=.3pt](2.559,0.000)--(5.399,0.000)--(3.826,2.365)--(0.985,2.365)--cycle;
+\draw[famC!50,line width=.3pt](2.631,0.000)--(5.443,0.209)--(3.751,2.465)--(0.940,2.255)--cycle;
+\draw[famC!50,line width=.3pt](2.531,0.000)--(5.185,0.553)--(3.559,2.722)--(0.904,2.169)--cycle;
+\draw[famC!50,line width=.3pt](2.460,0.000)--(4.948,0.869)--(3.367,2.978)--(0.879,2.108)--cycle;
+\draw[famC!50,line width=.3pt](2.415,0.000)--(4.726,1.165)--(3.173,3.236)--(0.863,2.070)--cycle;
+\draw[famC!50,line width=.3pt](2.395,0.000)--(4.516,1.445)--(2.977,3.498)--(0.855,2.053)--cycle;
+\draw[famC!50,line width=.3pt](2.399,0.000)--(4.316,1.712)--(2.774,3.768)--(0.857,2.056)--cycle;
+\draw[famC!50,line width=.3pt](2.426,0.000)--(4.123,1.970)--(2.563,4.049)--(0.867,2.080)--cycle;
+\draw[famC!50,line width=.3pt](2.479,0.000)--(3.934,2.221)--(2.341,4.346)--(0.885,2.124)--cycle;
+\draw[famC!50,line width=.3pt](2.558,0.000)--(3.748,2.469)--(2.104,4.661)--(0.914,2.193)--cycle;
+\draw[famC!50,line width=.3pt](2.657,0.000)--(3.708,2.522)--(1.907,4.576)--(0.856,2.054)--cycle;
+\draw[famC!50,line width=.3pt](2.733,0.000)--(3.757,2.457)--(1.755,4.213)--(0.731,1.755)--cycle;
+\draw[famC!50,line width=.3pt](2.782,0.000)--(3.788,2.416)--(1.612,3.870)--(0.606,1.454)--cycle;
+\draw[famC!50,line width=.3pt](2.805,0.000)--(3.804,2.395)--(1.476,3.543)--(0.478,1.148)--cycle;
+\draw[famC!50,line width=.3pt](2.805,0.000)--(3.803,2.396)--(1.346,3.230)--(0.348,0.834)--cycle;
+\draw[famC!50,line width=.3pt](2.781,0.000)--(3.788,2.417)--(1.220,2.927)--(0.213,0.511)--cycle;
+\draw[famC!50,line width=.3pt](2.731,0.000)--(3.756,2.459)--(1.097,2.633)--(0.073,0.174)--cycle;
+\draw[squareC,line width=1pt,line join=round](1.077,0.000)--(3.662,0.000)--(3.662,2.585)--(1.077,2.585)--cycle;\fill[squareC](1.077,0.000) circle (1.4pt);\fill[squareC](3.662,0.000) circle (1.4pt);\fill[squareC](3.662,2.585) circle (1.4pt);\fill[squareC](1.077,2.585) circle (1.4pt);
+\draw[squareC,line width=1pt,line join=round](2.394,0.000)--(4.446,1.539)--(2.907,3.591)--(0.855,2.052)--cycle;\fill[squareC](2.394,0.000) circle (1.4pt);\fill[squareC](4.446,1.539) circle (1.4pt);\fill[squareC](2.907,3.591) circle (1.4pt);\fill[squareC](0.855,2.052) circle (1.4pt);
+\draw[squareC,line width=1pt,line join=round](2.808,0.000)--(3.805,2.393)--(1.412,3.390)--(0.415,0.997)--cycle;\fill[squareC](2.808,0.000) circle (1.4pt);\fill[squareC](3.805,2.393) circle (1.4pt);\fill[squareC](1.412,3.390) circle (1.4pt);\fill[squareC](0.415,0.997) circle (1.4pt);
+\draw[line width=1.3pt,line join=round](0.000,0.000)--(5.600,0.000)--(2.000,4.800)--cycle;
+\end{tikzpicture}
+\caption{Rhombi inscribed in the triangle with the vertices $(0,0)$, $(14,0)$, $(5,12)$. They form one circle, of degree
+$1$, with three squares, red.}\label{fig:tri}
+\end{figure}
+
+\emph{Degree.} Follow a rhombus along the arc of $BE$ from the corner rhombus at $B$ to that at $E$. There $x_2$ passes $E$, and $x_2,x_3$ lie on $EA$. Then
+$x_3$ passes $A$, and $x_4$ passes $B$. Now $x_4,x_1$ lie on $BE$, $x_2$ on $EA$ and $x_3$ on $AB$. Each vertex has moved to the place of the next, so
+the degree is $1$. The circle has three squares, of the sides $\frac{84}{13}$, $\frac{840}{131}$ and $\frac{2184}{337}$, an odd number, as it must be.
+
+\emph{The interior.} All sides are at most $\frac{210}{29}<8=2\rho$. So by Lemma~\ref{lem:size}(b) the incentre is on no side of an inscribed rhombus,
+and by Theorem~\ref{thm:sweep} it lies in the open region of all of them. This is the second case of Theorem~\ref{thm:A}(d). The diagonal
+of Proposition~\ref{prop:diagonal} is seen on the corner rhombi: their diagonals from the corner are the bisectors of the triangle and
+pass through the incentre.
+
+\subsection{Open questions}
+
+\begin{question}\label{q:deg}
+Is the degree of every circle of inscribed rhombi, on every simple polygon in general position, $0$ or $1$?
+\end{question}
+By Theorem~\ref{thm:B} the answer is yes for a polygon exactly if one circle has degree $1$ and the others have degree $0$. This
+is so if some regular point is a vertex of one inscribed rhombus only: then \eqref{eq:sign} leaves one circle with a non-zero degree.
+The exact program that computed the figures found no other degrees on some two thousand random star-shaped polygons with eight or nine vertices. This is no
+evidence about polygons with many vertices.
+
+\begin{question}
+Can the family $\cK$ of Theorem~\ref{thm:A} always be chosen such that it contains no point of $J$? By (b) it would then contain an inscribed square, so this
+asks for more than Toeplitz did.
+\end{question}
+
+
+\FloatBarrier
+\par\bigskip\noindent\textbf{How this paper was produced.}
+This paper was written with AI assistance: its statements and proofs were developed with AI systems, and
+the proofs were checked by AI referees. No theorem of this paper depends on a computation. The rhombi in
+Figures~\ref{fig:main} to~\ref{fig:point}, \ref{fig:wind}, \ref{fig:limit} and~\ref{fig:tri} were computed on the drawn polygons by the program \texttt{rhombi\_figs.rs} that accompanies the paper. It decides in integer
+arithmetic which rhombi exist, and it checks its circles against Theorems~\ref{thm:B} and~\ref{thm:C}. The repository is
+\url{https://github.com/ollipal/inscribed-square-problem}. Corrections are welcome.\par\bigskip
+
+{\small\raggedright\begin{thebibliography}{99}
+\bibitem{bcr} J.~Bochnak, M.~Coste and M.-F.~Roy, \emph{Real algebraic geometry},
+Ergebnisse der Mathematik 36, Springer, 1998, \href{https://doi.org/10.1007/978-3-662-03718-8}{doi:10.1007/978-3-662-03718-8}.
+\bibitem{elhassnaoui} Y.~El Hassnaoui, \emph{Quadrilaterals inscribed in a Jordan curve: missing
+points, arc balancing, and collapses}, preprint, Zenodo (9 October 2026, not refereed),
+\href{https://doi.org/10.5281/zenodo.23263137}{doi:10.5281/zenodo.23263137}.
+\bibitem{emch} A.~Emch, Some properties of closed convex curves in a plane,
+Amer.\ J.\ Math.\ 35 (1913), 407--412, \href{https://doi.org/10.2307/2370404}{doi:10.2307/2370404}.
+\bibitem{emch16} A.~Emch, On some properties of the medians of closed continuous
+curves formed by analytic arcs, Amer.\ J.\ Math.\ 38 (1916), no.~1, 6--18.
+\bibitem{fung} A.~T.~H.~Fung, Every Jordan curve inscribes uncountably many rhombi,
+Geom.\ Dedicata 215 (2021), no.~1, 421--441,
+\href{https://doi.org/10.1007/s10711-021-00659-2}{doi:10.1007/s10711-021-00659-2},
+\href{https://arxiv.org/abs/2010.05101}{arXiv:2010.05101}.
+\bibitem{gl-rect} J.~E.~Greene and A.~Lobb, The rectangular peg problem,
+Ann.\ of Math.\ (2) 194 (2021), no.~2, 509--517,
+\href{https://arxiv.org/abs/2005.09193}{arXiv:2005.09193}.
+\bibitem{gpy} J.~E.~Goodman, J.~Pach and C.~K.~Yap, Mountain climbing, ladder moving, and the
+ring-width of a polygon, Amer.\ Math.\ Monthly 96 (1989), 494--510,
+\href{https://doi.org/10.1080/00029890.1989.11972228}{doi:10.1080/00029890.1989.11972228}.
+\bibitem{gp} V.~Guillemin and A.~Pollack, \emph{Differential topology},
+Prentice-Hall, 1974.
+\bibitem{hakimi} W.~A.~Hakimi, \emph{Inscribed rectangles, parallelograms, and finite patterns on Jordan curves}, manuscript, figshare, 22 December 2026,
+\href{https://doi.org/10.6084/m9.figshare.35465101}{doi:10.6084/m9.figshare.35465101}.
+\bibitem{makeev-quad} V.~V.~Makeev, Quadrangles inscribed in a closed curve and the vertices of a curve,
+J.\ Math.\ Sci.\ (N.Y.) 131 (2005), no.~1, 5395--5400,
+\href{https://doi.org/10.1007/s10958-005-0412-8}{doi:10.1007/s10958-005-0412-8}
+(translated from Zap.\ Nauchn.\ Sem.\ POMI 299 (2003), 241--251).
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
+Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352,
+\href{https://doi.org/10.1090/noti1100}{doi:10.1090/noti1100}.
+\bibitem{meyerson80} M.~D.~Meyerson, Equilateral triangles and continuous curves, Fund.\ Math.\
+110 (1980), no.~1, 1--9, \href{https://doi.org/10.4064/fm-110-1-1-9}{doi:10.4064/fm-110-1-1-9}.
+\bibitem{milgram} A.~N.~Milgram, Some topologically invariant metric properties, Proc.\ Nat.\ Acad.\
+Sci.\ USA 29 (1943), 193--195, \href{https://doi.org/10.1073/pnas.29.6.193}{doi:10.1073/pnas.29.6.193}.
+\bibitem{nielsen} M.~J.~Nielsen, Rhombi inscribed in simple closed curves, Geom.\ Dedicata
+54 (1995), no.~3, 245--254,
+\href{https://doi.org/10.1007/BF01265340}{doi:10.1007/BF01265340}.
+\bibitem{pak-book} I.~Pak, \emph{Lectures on Discrete and Polyhedral Geometry},
+manuscript, version of April 20, 2010,
+\url{https://www.math.ucla.edu/~pak/book.htm}.
+\bibitem{pL} O.~Paloviita, \emph{A local degree for arcs of Jordan curves, and an odd number of inscribed squares}, preprint, Zenodo, 2026,
+\href{https://doi.org/10.5281/zenodo.24784976}{doi:10.5281/zenodo.24784976}.
+\bibitem{pommerenke} Ch.~Pommerenke, \emph{Boundary Behaviour of Conformal Maps}, Grundlehren der
+mathematischen Wissenschaften 299, Springer, Berlin, 1992,
+\href{https://doi.org/10.1007/978-3-662-02770-7}{doi:10.1007/978-3-662-02770-7}.
+\bibitem{schnirelman} L.~G.~Schnirelman (Shnirel'man), On certain geometrical
+properties of closed curves (in Russian), Uspekhi Mat.\ Nauk 10 (1944),
+34--44.
+\bibitem{schwartz-tri} R.~E.~Schwartz, A trichotomy for rectangles inscribed in
+Jordan loops, Geom.\ Dedicata 208 (2020), 177--196, \href{https://doi.org/10.1007/s10711-020-00516-8}{doi:10.1007/s10711-020-00516-8},
+\href{https://arxiv.org/abs/1804.00740}{arXiv:1804.00740}.
+\bibitem{stromquist} W.~Stromquist, Inscribed squares and square-like
+quadrilaterals in closed curves, Mathematika 36 (1989), no.~2, 187--197.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs, in:
+Verhandlungen der Schweizerischen Naturforschenden Gesellschaft,
+94.~Jahresversammlung vom 30.~Juli bis 2.~August 1911 in Solothurn, I.~Teil:
+Vortr\"age und Sitzungsprotokolle, H.~R.~Sauerl\"ander, Aarau, 1911, p.~197
+(abstract of a talk),
+\href{https://archive.org/details/verhandlungender1911schw/page/n215/mode/2up}{archive.org}.
+\bibitem{wright-aeq} S.~E.~Wright, Inscribed rhombi having diagonals collinear with specified
+points, Aequationes Math.\ 100 (2026), no.~4, Paper No.~58,
+\href{https://doi.org/10.1007/s00010-026-01307-4}{doi:10.1007/s00010-026-01307-4}.
+\bibitem{wright-monthly} S.~E.~Wright, Every Jordan curve contains all vertices of uncountably
+many rhombi---a short proof, Amer.\ Math.\ Monthly 133 (2026), no.~7, 686--690,
+\href{https://doi.org/10.1080/00029890.2025.2556357}{doi:10.1080/00029890.2025.2556357}.
+\bibitem{wu-yq} Y.-Q.~Wu, Inscribing smooth knots with regular polygons, Bull.\ London Math.\
+Soc.\ 36 (2004), 176--180, \href{https://doi.org/10.1112/S0024609303002662}{doi:10.1112/S0024609303002662}, \href{https://arxiv.org/abs/math/0610867}{arXiv:math/0610867}
+(theorem numbers of the arXiv version).
+\bibitem{xu-zhou} Y.~Xu and Z.~Zhou, Polygons inscribed in Jordan curves with prescribed edge
+ratios, Topology Appl.\ 354 (2024), 108971,
+\href{https://doi.org/10.1016/j.topol.2024.108971}{doi:10.1016/j.topol.2024.108971};
+theorem numbers of \href{https://arxiv.org/abs/2211.05515v3}{arXiv:2211.05515v3}.
+\end{thebibliography}}
+\end{document}

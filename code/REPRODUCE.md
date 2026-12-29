@@ -74,3 +74,14 @@ No result of this paper depends on a computation. The program of the pictures (f
 
     rustc -O -o figures ../papers/spectral/figures.rs
     mkdir pictures && ./figures pictures
+
+## Inscribed rhombi of a Jordan curve
+
+No theorem depends on a computation. `rhombi_figs` computes all inscribed rhombi of the drawn polygons; whether a rhombus exists is decided in integer arithmetic. It needs no library.
+In `code/`, with `rust/target/release/` in front of the name:
+
+    rhombi_figs check
+    rhombi_figs draw OUTPUT_DIRECTORY
+    rhombi_figs limit OUTPUT_DIRECTORY
+
+The first command tests polygons with a known answer (two triangles; a rectangle must be refused) and Theorem C at 1088 pairs of a circle and a point on other polygons. Expected output: [`results/rhombi_figs_check.txt`](results/rhombi_figs_check.txt). Time: 2 s. The other two write the figures; `draw` takes 10 s, `limit` 6 minutes. If the arithmetic cannot decide a case, the program says so and draws another random polygon; this happens once in `limit`, and for the polygons in the figures everything is decided.

@@ -15,6 +15,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 | [A local degree for arcs of Jordan curves, and an odd number of inscribed squares](papers/index/index.pdf) | A Jordan curve has an inscribed square if it can be cut into arcs that are locally monotone, symmetric, or similar in pairs. |
 | [Inscribed squares on Jordan curves with singular points](papers/singular/singular.pdf) | If short pieces of a Jordan curve sweep out little area, compared with the area of the curve, it has an inscribed square. |
 | [The spectral invariants of Greene and Lobb: construction and bounds](papers/spectral/spectral.pdf) | A complete construction of two area numbers of Greene and Lobb, for every Jordan curve; they lie strictly between 0 and the area of the curve. |
+| [Inscribed rhombi of a Jordan curve](papers/rhombi/rhombi.pdf) | Every Jordan curve carries a connected family of inscribed rhombi that covers its interior. |
 | [Folded arcs in thin strips contain small squares](papers/folds/folds.pdf) | An S-shaped arc in a thin strip has an inscribed square if the two regions between its branches are not too small. |
 | [The turning of a curve along a moving square](papers/turns/turns.pdf) | If a square moves with its corners on four smooth curves, the four tangents turn alike, up to less than 180°, unless three of them, suitably rotated, become parallel. |
 
@@ -92,6 +93,17 @@ For convex curves they are the smallest and the largest area that belongs to an 
 *Before:* the numbers, their definition and most of their properties are due to Greene and Lobb; new are the strict bounds, the limit for small angles, and the results on images of a circle and on convex curves.
 
 [PDF](papers/spectral/spectral.pdf) · doi: to be assigned · no computation, no Lean
+
+## Inscribed rhombi of a Jordan curve
+
+<img src="papers/rhombi/readme-figure.svg" alt="A closed curve and a family of inscribed rhombi that together cover its interior; one rhombus is drawn thick, and the square of the family is red" width="420">
+
+Rhombi are easier to inscribe than squares, and they come in families. **Theorem.** Every Jordan curve carries a connected compact family of inscribed rhombi and points of the curve whose closed regions cover the whole interior.
+The family contains an inscribed square or a point of the curve; if it contains no square, every interior point lies on a side of one of its rhombi. On polygons the rhombi form circles with an integer degree, and the degrees add up to one.
+
+*Before:* families of rhombi go back to Emch and Schnirelman; connected families that reach every point of the curve are in a manuscript of Hakimi (December 2026). New are the interior points, the sizes, and the integer degree of each circle.
+
+[PDF](papers/rhombi/rhombi.pdf) · doi: to be assigned · [program of the figures](code/rust/src/bin/rhombi_figs.rs), no Lean
 
 ## Folded arcs in thin strips contain small squares
 

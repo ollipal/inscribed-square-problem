@@ -1,0 +1,12 @@
+triangle: n = 3, simple = true, area = 168/2, arcs = 12, undecided cells = 0
+   circle: degree 1, squares 3, pieces 3
+   sum of degrees 1
+obtuse triangle: n = 3, simple = true, area = 100/2, arcs = 12, undecided cells = 0
+   circle: degree 1, squares 1, pieces 3
+   sum of degrees 1
+rectangle: n = 4, simple = true, area = 24/2, arcs = 0, undecided cells = 64
+   degenerate form in cell [0, 0, 1, 2]
+   parallel edges in cell [0, 0, 2, 2]
+   degenerate form in cell [0, 0, 2, 3]
+Theorem C checked at 1088 pairs (circle, point)
+checks passed
