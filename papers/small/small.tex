@@ -1,0 +1,1744 @@
+% Build: tectonic small.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,longtable,float,tikz,microtype}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{sqC}{HTML}{D1342F}\definecolor{famC}{HTML}{7A3DB8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}\newtheorem{problem}{Problem}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\docdoi}[1]{{\small\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}}
+\newcommand{\msckeywords}[3]{\par\medskip\noindent{\small\textbf{MSC 2020:} #1 (primary); #2
+  (secondary).\quad\textbf{Keywords:} #3.\par}}
+\newcommand{\file}[1]{\texttt{\small\hspace{0pt}#1}}
+\newcommand{\repourl}{\url{https://github.com/ollipal/inscribed-square-problem}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdftitle={Inscribed squares can be small},pdfauthor={Olli Paloviita}}
+\title{\vspace{-1.8cm}Inscribed squares can be small}
+\author{Olli Paloviita}
+\date{December 2026\\[2pt]\docdoi{24784937}}
+\usepackage{needspace}
+\begin{document}
+\maketitle
+\begin{abstract}
+How large a square must a closed curve inscribe if a disc of radius~$1$ fits inside it? A positive lower bound for polygons is
+known as the big peg conjecture; it would solve Toeplitz' problem, whether every Jordan curve
+has an inscribed square. We show that there is no such bound: for every $\varepsilon>0$ there
+is a simple polygon whose interior contains a disc of radius~$1$ and all of whose inscribed squares
+have side less than $\varepsilon$. The polygons are explicit, and the proof is by hand. A bound does hold,
+by a theorem of Matschke, for curves that wind once around an annulus with radii $1$ and $\sigma$ if
+$\sigma\le1+\sqrt2$: they have an inscribed square of side at least $\sqrt2$. We show that the number $1+\sqrt2$ cannot be increased, answering a question
+of Matschke; this proof uses a computation in exact arithmetic. For the region between
+concentric squares the exact ratio is~$3$, and beyond it there is no positive lower bound. We also give
+smooth curves with a disc inside and only small inscribed squares, and curves in the integer grid that
+refute a conjecture of Pettersson, Tverberg and \"Osterg\aa rd with every positive constant.
+\msckeywords{51M04}{52C05, 52A10, 68V05}{inscribed square problem, square peg problem,
+Toeplitz' conjecture, big peg conjecture, inradius, annulus, grid curves}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A \emph{Jordan curve} is the image of an injective continuous map of the circle
+into the plane, and its \emph{interior} is the bounded component of its
+complement. A square is \emph{inscribed} in a set $X\subset\mathbb R^2$ if its four
+corners lie on $X$; the corners may occur in any order along a curve, the side is
+positive, and the rest of the square may lie anywhere. Toeplitz \cite{toeplitz} asked in
+1911 whether every Jordan curve has an inscribed square. The problem is open; see
+\cite{matschke-survey,matschke} for what is known.
+
+A polygon is \emph{simple} if it is a Jordan curve. Every simple polygon has an
+inscribed square \cite[Theorem~5.12]{pak-book}, and a limit of inscribed
+squares is an inscribed square unless the squares shrink to a point. So the
+problem would be solved by a lower bound for the side of an inscribed square
+of a polygon in terms of a quantity that stays away from zero along the
+polygons that approximate a given Jordan curve. The first candidate is the
+\emph{inradius}, the radius of a largest disc in the interior of the curve.
+Matschke's survey says that a bound of this kind for smooth or piecewise linear
+curves would solve the problem \cite[p.~346]{matschke-survey}. Schwartz
+\cite[Conjecture~3.5]{schwartz} records it as the \emph{big peg conjecture}: there
+is a universal $\varepsilon_0>0$ such that every polygon whose interior contains a disc
+of radius~$1$ has an inscribed square of side at least $\varepsilon_0$.
+
+This paper has two main results. The first says that the inradius alone gives no bound; the second gives the exact
+constant for curves that also have a fixed outer boundary.
+
+\begin{theorem}\label{thm:main}
+For every $\varepsilon>0$ there is a simple polygon whose interior contains a closed
+disc of radius~$1$ and all of whose inscribed squares have side less than
+$\varepsilon$. It can be chosen with all sides parallel to the coordinate axes and
+with a number of sides that does not depend on~$\varepsilon$.
+\end{theorem}
+
+\begin{corollary}\label{cor:bigpeg}
+The big peg conjecture \cite[Conjecture~3.5]{schwartz} is false.
+\end{corollary}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[x=0.0283cm,y=0.0283cm,line join=round]
+\draw[discC,line width=0.9pt,fill=discC,fill opacity=0.10] (-76,71) circle[radius=70];
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.12] (3,-16)--(18,1)--(1,16)--(-14,-1)--cycle;
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.12] (-22,-2)--(-19,-2)--(-19,1)--(-22,1)--cycle;
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.12] (3,-22)--(10,-22)--(10,-15)--(3,-15)--cycle;
+\draw[line width=1.2pt] (150,1)--(14,1)--(14,14)--(1,14)--(1,141)--(-153,141)--(-153,1)--(-14,1)--(-14,-2)--(-143,-2)--(-143,-140)--(3,-140)--(3,-13)--(10,-13)--(10,-149)--(150,-149)--cycle;
+\draw[black!55,densely dashed,line width=0.5pt] (-24,-24) rectangle (24,24);
+\node at (-76,71) {$R_3$};\node at (-70,-71) {$R_1$};\node at (80,-74) {$R_2$};
+\begin{scope}[shift={(262,-4)},x=0.108cm,y=0.108cm]
+\begin{scope}\clip (-24,-24) rectangle (24,24);
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.12] (3,-16)--(18,1)--(1,16)--(-14,-1)--cycle;
+\fill[sqC] (3,-16) circle[radius=1.7pt];
+\fill[sqC] (18,1) circle[radius=1.7pt];
+\fill[sqC] (1,16) circle[radius=1.7pt];
+\fill[sqC] (-14,-1) circle[radius=1.7pt];
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.12] (-22,-2)--(-19,-2)--(-19,1)--(-22,1)--cycle;
+\fill[sqC] (-22,-2) circle[radius=1.4pt];
+\fill[sqC] (-19,-2) circle[radius=1.4pt];
+\fill[sqC] (-19,1) circle[radius=1.4pt];
+\fill[sqC] (-22,1) circle[radius=1.4pt];
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.12] (3,-22)--(10,-22)--(10,-15)--(3,-15)--cycle;
+\fill[sqC] (3,-22) circle[radius=1.4pt];
+\fill[sqC] (10,-22) circle[radius=1.4pt];
+\fill[sqC] (10,-15) circle[radius=1.4pt];
+\fill[sqC] (3,-15) circle[radius=1.4pt];
+\draw[line width=1.4pt] (150,1)--(14,1)--(14,14)--(1,14)--(1,141)--(-153,141)--(-153,1)--(-14,1)--(-14,-2)--(-143,-2)--(-143,-140)--(3,-140)--(3,-13)--(10,-13)--(10,-149)--(150,-149)--cycle;
+\end{scope}
+\draw[black!55,densely dashed,line width=0.5pt] (-24,-24) rectangle (24,24);
+\end{scope}
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:main}. Left: the polygon $Q(m)$ of Section~\ref{sec:Q} for
+$m=150$, to scale, with a disc of radius $(m-10)/2$ in its interior (blue) and three of
+its inscribed squares (red). Right: the part with $|x|,|y|\le24$,
+enlarged; for every $m\ge35$ it is the same. The large red square, of side
+$\sqrt{514}$, is inscribed in every $Q(m)$. As $m$ grows, the disc grows with it
+and the inscribed squares do not.}\label{fig:Q}
+\end{figure}
+
+The disc alone gives no bound. An outer boundary close enough to it does, and here the exact constant can be given. For $\sigma>1$ let
+$A_\sigma=\{x\in\mathbb R^2:1\le|x|\le\sigma\}$. Matschke \cite[Theorem~1.3]{matschke} proved
+that every closed curve in $A_{1+\sqrt2}$ that represents a generator of
+$\pi_1(A_{1+\sqrt2})$ has an inscribed square of side at least $\sqrt2$. He remarks
+that it is open whether the same holds in $A_\sigma$ for any $\sigma>1+\sqrt2$
+\cite[Remark~2.6]{matschke}, and asks this also in his survey \cite[after
+Theorem~5]{matschke-survey}. For $[-3,3]^2\setminus(-1,1)^2$, the region between two concentric
+squares, he proved the same bound \cite[Theorem~2.3]{matschke}.
+
+\needspace{7\baselineskip}
+\begin{theorem}[Annuli]\label{thm:annuli}\mbox{}\nopagebreak
+\begin{enumerate}
+\item[(a)] For every $\sigma>1+\sqrt2$ there is a simple closed curve in $A_\sigma$, winding once
+around the origin, all of whose inscribed squares have side less than $\sqrt2$.
+\item[(b)] For every $\sigma>3$ and every $\varepsilon>0$ there is a simple polygon in
+$[-\sigma,\sigma]^2\setminus(-1,1)^2$, winding once around the origin, all of whose inscribed squares
+have side less than $\varepsilon$.
+\end{enumerate}
+\end{theorem}
+
+So the radius $1+\sqrt2$ in Matschke's theorem cannot be increased at all. Nor can
+the side $\sqrt2$, since the unit circle lies in every $A_\sigma$. By (b) and
+\cite[Theorem~2.3]{matschke} the ratio $3$ is exact for squares: at ratio $3$ there
+is a lower bound, and above it there is none. For round annuli the polygons of
+Theorem~\ref{thm:main} show that there is no positive lower bound once
+$\sigma>\sqrt{10}$ (Proposition~\ref{prop:wide}). The later $16$-gons of Yu \cite{yu16} do better: about the centre of the disc in
+\cite[Theorem~1.2]{yu16} they lie in annuli whose ratio of radii tends to a number less than $2.8887$, so there is no positive lower bound for any
+$\sigma\ge2.8887$ (Remark~\ref{rem:yu}). Whether there is one for $1+\sqrt2<\sigma\le2.888$ is open.
+
+Theorem~\ref{thm:main} passes to smooth curves and to curves in the integer grid.
+A \emph{grid curve} is a simple closed polygon made of unit edges of the
+integer grid. For a grid curve $J$ let $i(J)$ be the side of the largest open
+axis-parallel square in its interior. Conjecture~C of Pettersson, Tverberg and
+\"Osterg\aa rd \cite{pto} says that $J$ has an inscribed square with corners in the
+integer lattice and side at least $i(J)/\sqrt2$.
+
+\needspace{7\baselineskip}
+\begin{theorem}[Smooth curves and grid curves]\label{thm:smooth}\mbox{}\nopagebreak
+\begin{enumerate}
+\item[(a)] For every $\varepsilon>0$ there is a $C^\infty$ Jordan curve (the image of an injective
+$C^\infty$ map of the circle with nowhere vanishing derivative) whose interior
+contains a closed disc of radius~$1$ and all of whose inscribed squares have side less
+than~$\varepsilon$.
+\item[(b)] For every $c>0$ there is a grid curve $J$ all of whose inscribed squares have side
+less than $c\,i(J)$. So Conjecture~C of \cite{pto} fails with every positive constant in
+place of $1/\sqrt2$, even for squares with arbitrary real corners.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:main}, Theorem~\ref{thm:annuli}\,(b) and Theorem~\ref{thm:smooth} are proved by
+hand. Theorem~\ref{thm:annuli}\,(a) is the only one of these statements that rests on a computer:
+an elementary lemma reduces it to finitely many comparisons of rational numbers, which a
+program carries out exactly (Section~\ref{sec:annuli}). We do not have a proof of it by hand.
+Appendix~\ref{app:checked} describes the computation and lists what has been checked in the
+proof assistant Lean.
+
+\subsection*{The idea of the polygons}
+
+The polygons are explicit; Figure~\ref{fig:Q} shows one. They have sixteen sides
+and depend on a parameter $m$. As $m$ grows, three nearly square rectangles
+$R_1,R_2,R_3$ grow with it, while the central region in which they meet stays
+the same. All inscribed squares stay below a fixed size
+(Proposition~\ref{prop:Q}), and Theorem~\ref{thm:main} follows by scaling.
+The proof is by hand.
+
+\emph{Why it is true.} Take a square about as large as the rectangle $R_3$, with three
+corners on the sides of~$R_3$. If $R_3$ were closed, the fourth
+corner could be brought onto the closing segment, and the square would be inscribed.
+In $Q(m)$ the rectangle is open at its corner near the origin, and there the fourth corner moves along a
+path that runs between the sides of the polygon and never meets them
+(Figure~\ref{fig:paths}). The other two rectangles are there to keep this
+path away from the curve: the fourth corner passes from the interior of the
+polygon into the interior again. To turn this into a proof, one has to exclude
+all large squares, also those with corners on several of the rectangles. All
+sides of $Q(m)$ are parallel to the axes, so every choice of four sides gives a
+linear system with coefficients $0$ and $\pm1$. This has three consequences. An
+axis-parallel square that circumscribes an inscribed square has a side near $0$, near $m$ or near $2m$. A
+large inscribed square for one large $m$ gives one for every larger~$m$. And after division by $m$ the large
+squares converge to squares with corners on a simple limit set, the
+boundaries of three unit squares; only five kinds of squares fit there, and each is
+excluded by a few equations.
+
+\subsection*{Relation to other work}
+
+\emph{Before.} That the largest inscribed square of a polygon can have a side less than $\sqrt2$
+times the inradius, the value for a circle, was first shown by Z.~Szab\'o and
+R.~E.~Schwartz, in unpublished correspondence with J.~Greene and
+A.~Lobb~\cite{ss}, which asks whether the ratio can tend to zero and leaves it
+open. Independently, G.~Pochuev~\cite{pochuev} refuted the same guess, posed as a
+challenge by D.~Bernier, and Schulz's research log~\cite{schulz} proves a bound of this kind for several
+families of polygons and names the existence of some universal positive constant
+as the remaining question.
+
+\emph{Earlier versions.} Theorem~\ref{thm:main}, without the condition on the directions of the sides, was first made public in November
+2026 in a public repository~\cite{small-repo}, archived on 1~December 2026. Theorem~\ref{thm:annuli}\,(a) is in the same archive, from commits of 30~November. Theorem~\ref{thm:annuli}\,(b)
+and Theorem~\ref{thm:smooth} are in version~2 of this paper~\cite{small-v2}, and Theorem~\ref{thm:annuli}\,(a) is also in~\cite{annulus-v2}, both of
+3~December 2026. We know of no earlier
+counterexample to the big peg conjecture. The polygons there were $16$-gons with exactly seven inscribed squares, the largest of which is the same for all
+members of the family, and $13$-gons with exactly one. An exact computation lists all their inscribed squares; they are not repeated here, because the polygons $Q(m)$ allow a
+proof by hand.
+
+\emph{Later work.} Other constructions for Theorem~\ref{thm:main} have appeared since. D.~Bernier \cite{bernier}, 25~December 2026, gives
+$115$-gons, found independently, that contain a fixed disc and have exactly $53$ inscribed squares, all with sides tending to zero. The paper \cite{mbp}, of 25--26 December 2026, gives a $16$-gon that encloses a
+disc of radius~$1$ and has exactly one inscribed square, of side as small as one likes. It has four large parts and is
+centrally symmetric. The proof, by hand, is shorter than ours, and it gives uniqueness of the square. The same paper refutes Conjecture~C of \cite{pto} with every positive
+constant and proves the statement of Theorem~\ref{thm:smooth}\,(a) with real analytic curves, which is stronger; it also has an analogue for regular crosspolytopes in every dimension.
+The repository of \cite{mbp} also contains families of $10$-gons and $12$-gons, with exact computations.
+Z.~Yu \cite{yu12,yu16}, 26--27 December 2026, gives $12$-gons, and $16$-gons whose diameter is less than
+$4.84$ times the inradius; both families have an arbitrarily large disc inside, exactly one inscribed square, and a fixed bound for its side.
+The existence of a square and the bound for the side are checked in Lean, and for the $16$-gons also the uniqueness. These works do not
+consider whether the numbers $1+\sqrt2$ and $3$ in Matschke's theorems are optimal.
+
+Devigili refuted Conjecture~C of \cite{pto} as stated, with a grid curve whose shape comes from the $13$-gons of the earlier versions, reduced by a computer
+search \cite{devigili-grid}. The consequences for annuli, smooth
+curves and grid curves follow observations in a note that B.~Matschke communicated
+to the author (personal communication, 27~November~2026)\footnote{The note was
+produced, as he informs us, with an AI system that he ran.}; he made them for a
+$13$-gon family of the same kind. The compactness argument
+behind Theorem~\ref{thm:smooth} is the one he used there. The lemma behind
+Theorem~\ref{thm:annuli}\,(a) is the computation in Matschke's proof of
+\cite[Theorem~1.3]{matschke}.
+
+On the polygons $Q(m)$ the distance between points in the narrow passages stays bounded;
+a conjectural lower bound for inscribed squares in terms of such distances, the
+midpoint gap, is the subject of~\cite{gap-v2}.
+
+\section{Polygons with a large disc and small inscribed squares}\label{sec:Q}
+
+\subsection{The polygons \texorpdfstring{$Q(m)$}{Q(m)}}\label{sec:Qdef}
+
+For real $m\ge30$ let $Q(m)$ be the closed polygon with the sixteen vertices
+$v_0,\dots,v_{15}$, in this order,
+\begin{equation}\label{eq:vert}
+\setlength{\arraycolsep}{2pt}\begin{array}{llll}
+v_0=(m,1),\;&v_1=(14,1),\;&v_2=(14,14),\;&v_3=(1,14),\\
+v_4=(1,m-9),\;&v_5=(-m-3,m-9),\;&v_6=(-m-3,1),\;&v_7=(-14,1),\\
+v_8=(-14,-2),\;&v_9=(-m+7,-2),\;&v_{10}=(-m+7,-m+10),\;&v_{11}=(3,-m+10),\\
+v_{12}=(3,-13),\;&v_{13}=(10,-13),\;&v_{14}=(10,-m+1),\;&v_{15}=(m,-m+1).
+\end{array}
+\end{equation}
+
+\begin{proposition}\label{prop:Q}
+For every real $m\ge1566$:
+\begin{enumerate}
+\item[(i)] $Q(m)$ is a simple polygon;
+\item[(ii)] the open disc of radius $(m-10)/2$ about $(-\frac m2-1,\frac m2-4)$
+lies in the interior of $Q(m)$;
+\item[(iii)] every inscribed square of $Q(m)$ lies in an axis-parallel square
+of side $56$. In particular it has side at most $56$.
+\end{enumerate}
+Parts \textup{(i)} and \textup{(ii)} hold for every real $m\ge30$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:bigpeg}]
+Take $m\ge1566$ with $112/(m-12)<\varepsilon$. By (ii) the closed disc of radius $(m-12)/2$
+about $(-\frac m2-1,\frac m2-4)$ lies in the interior of $Q(m)$. So $Q(m)$ scaled by
+$2/(m-12)$ contains a closed disc of radius $1$ in its interior, and by (iii) all its inscribed squares
+have side at most $112/(m-12)<\varepsilon$. It has sixteen sides, all parallel to the axes. This is
+Theorem~\ref{thm:main}, and the corollary is the case $\varepsilon=\varepsilon_0$.
+\end{proof}
+
+We did not try to optimise the numbers $1566$ and $56$. A machine-checked proof by cases gives more:
+for every real $m\ge35$ the axis-parallel square in (iii) can be taken of side $32$ (Appendix~\ref{app:lean}).
+In the other direction, the points $(3,-16)$, $(18,1)$, $(1,16)$, $(-14,-1)$ lie on $Q(m)$ for every
+$m\ge30$. Their consecutive differences are $(15,17)$, $(-17,15)$, $(-15,-17)$, $(17,-15)$, each the
+quarter turn of the one before, so they are the corners of an inscribed square of side
+$\sqrt{15^2+17^2}=\sqrt{514}$. The smallest axis-parallel square that contains it has side $32$.
+
+The rest of this section proves Proposition~\ref{prop:Q}. Let $E_i$ be the side from $v_i$ to
+$v_{i+1}$ (indices modulo $16$). The sides are alternately horizontal and vertical, so consecutive sides
+are perpendicular. Table~\ref{tab:sides} lists them.
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lll@{\qquad\quad}lll}\toprule
+side&line&range&side&line&range\\\midrule
+$E_0$&$y=1$&$[14,\,m]$&$E_8$&$y=-2$&$[-m+7,\,-14]$\\
+$E_1$&$x=14$&$[1,\,14]$&$E_9$&$x=-m+7$&$[-m+10,\,-2]$\\
+$E_2$&$y=14$&$[1,\,14]$&$E_{10}$&$y=-m+10$&$[-m+7,\,3]$\\
+$E_3$&$x=1$&$[14,\,m-9]$&$E_{11}$&$x=3$&$[-m+10,\,-13]$\\
+$E_4$&$y=m-9$&$[-m-3,\,1]$&$E_{12}$&$y=-13$&$[3,\,10]$\\
+$E_5$&$x=-m-3$&$[1,\,m-9]$&$E_{13}$&$x=10$&$[-m+1,\,-13]$\\
+$E_6$&$y=1$&$[-m-3,\,-14]$&$E_{14}$&$y=-m+1$&$[10,\,m]$\\
+$E_7$&$x=-14$&$[-2,\,1]$&$E_{15}$&$x=m$&$[-m+1,\,1]$\\\bottomrule
+\end{tabular}
+\caption{The sides of $Q(m)$: the line of each side and the range of the
+other coordinate on it.}\label{tab:sides}
+\end{table}
+
+The polygon runs counterclockwise round the three rectangles
+\[
+\begin{gathered}
+R_1=[-m+7,3]\times[-m+10,-2],\qquad
+R_2=[10,m]\times[-m+1,1],\\
+R_3=[-m-3,1]\times[1,m-9],
+\end{gathered}
+\]
+of sides between $m-12$ and $m+4$, which are joined by the region
+$[1,14]^2\cup[-14,10]\times[-2,1]\cup[3,10]\times[-13,-2]$ near the origin. The strip $\{x<-14,\ -2<y<1\}$, of width $3$,
+separates $R_3$ from $R_1$, and the strip $\{3<x<10,\ y<-13\}$, of width $7$, separates $R_1$ from
+$R_2$. The polygon lies in the rectangle
+\[
+\Omega=[-m-3,\,m]\times[-m+1,\,m-9].
+\]
+
+The line of a horizontal side has an equation $y=\lambda$ and that of a vertical side an equation
+$x=\lambda$; we call $\lambda$ the \emph{constant} of the side. The constants are
+\[
+\begin{aligned}
+\mathcal Y&=\{1,\ 14,\ -2,\ -13,\ m-9,\ -m+10,\ -m+1\}&&\text{(horizontal sides)},\\
+\mathcal X&=\{14,\ 1,\ -14,\ 3,\ 10,\ -m-3,\ -m+7,\ m\}&&\text{(vertical sides)}.
+\end{aligned}
+\]
+Every constant is $am+\beta$ with $a\in\{-1,0,1\}$ and $|\beta|\le14$. The ends of a
+horizontal side are at abscissae in $\mathcal X$, the ends of a vertical side
+at ordinates in $\mathcal Y$.
+
+\begin{definition}\label{def:inner}
+The ten sides whose lines do not depend on $m$ (those with $a=0$), $E_0$, $E_1$, $E_2$, $E_3$, $E_6$, $E_7$, $E_8$, $E_{11}$, $E_{12}$,
+$E_{13}$, are the \emph{inner sides}. The other six, $E_4$, $E_5$, $E_9$, $E_{10}$, $E_{14}$, $E_{15}$, are the
+\emph{outer sides}.
+\end{definition}
+
+Two different constants in $\mathcal Y$ differ by at least $3$. Two different
+constants in $\mathcal X$ differ by at least $4$, except $1$ and $3$, which
+differ by $2$. (Among inner sides the least differences are $3$ in $\mathcal Y$
+and $2$, then $4$, in $\mathcal X$; the constant of an outer side differs from that of an inner side by at
+least $m-23\ge7$, and those of two outer sides differ by $9$, by $10$ or by more than $m$.)
+
+We use two facts about a simple polygon. Its interior lies in its convex hull. And a ray from a point off the
+polygon that meets the polygon in exactly one point, an interior point of a side not parallel to the ray,
+starts in the interior, since it crosses the polygon once.
+
+\subsection{Parts (i) and (ii)}
+
+\begin{lemma}[Separation of the sides]\label{lem:sep}
+Let $m\ge30$. Two sides of $Q(m)$ that are neither equal nor consecutive are at distance at
+least $3$ from each other. In particular $Q(m)$ is a simple polygon.
+\end{lemma}
+
+\begin{proof}
+Let $p\in E_i$, $q\in E_j$ with $|p-q|<3$; we show that $E_i$, $E_j$ are equal
+or consecutive.
+
+\emph{Both horizontal.} Their constants differ by less than $3$, so they are
+equal. Only $E_0$ and $E_6$ have the same constant, and their ranges $[14,m]$ and
+$[-m-3,-14]$ are $28$ apart. So $i=j$.
+
+\emph{Both vertical.} The eight vertical lines are different. So $i=j$, or
+the constants are $1$ and $3$, the sides are $E_3$ and $E_{11}$, and their
+ranges $[14,m-9]$ and $[-m+10,-13]$ are $27$ apart.
+
+\emph{One horizontal, on $y=\eta$ with range $[a,b]$, one vertical, on $x=\xi$
+with range $[c,d]$.} Then $\eta$ is within less than $3$ of $[c,d]$, whose
+ends are in $\mathcal Y$; so $\eta\in[c,d]$. And $\xi$ is within less than $3$
+of $[a,b]$, whose ends are in $\mathcal X$; so $\xi\in[a,b]$, or $\xi=3$ and
+an end of the horizontal side is at $1$, or $\xi=1$ and an end of the
+horizontal side is at $3$. In the second case the vertical side is $E_{11}$
+and the horizontal side is $E_2$ or $E_4$, with $\eta\in\{14,m-9\}$ outside
+$[c,d]=[-m+10,-13]$. In the third case the vertical side is $E_3$ and the
+horizontal side is $E_{10}$ or $E_{12}$, with $\eta\in\{-m+10,-13\}$ outside
+$[c,d]=[14,m-9]$. There remains $\xi\in[a,b]$ and $\eta\in[c,d]$. Going
+through Table~\ref{tab:sides}, for each horizontal side the vertical sides
+with $\xi\in[a,b]$ are its two neighbours and those in the following list,
+for which $\eta\notin[c,d]$:
+\[
+\begin{array}{llll}
+E_0:\ \text{none};&E_2:\ E_{11},E_{13};&E_4:\ E_7,E_9;&E_6:\ E_9;\\
+E_8:\ \text{none};&E_{10}:\ E_3,E_7;&E_{12}:\ \text{none};&E_{14}:\ E_1.
+\end{array}
+\]
+So the two sides are consecutive.
+
+Consecutive sides are perpendicular and meet only in their common vertex, and
+the other pairs of different sides are disjoint. So $Q(m)$ is simple.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:Q} \textup{(i), (ii)}]
+(i) is Lemma~\ref{lem:sep}. For (ii): by Table~\ref{tab:sides} no side of
+$Q(m)$ meets the open rectangle $(-m-3,1)\times(1,m-9)$, the interior of $R_3$
+(the only sides with a point in the strip $1<y<m-9$ are $E_1$, $E_2$,
+$E_3$, $E_5$, on which $x\ge1$ or $x=-m-3$). The vertical ray upwards from a
+point of this rectangle meets $Q(m)$ once, in an interior point of $E_4$, which
+is the only side on the line $y=m-9$ and the highest. So the open rectangle lies in the interior of
+$Q(m)$. It contains the open disc of radius $(m-10)/2$ about $(-\frac m2-1,\frac m2-4)$,
+since its height is $m-10$ and its width $m+4$.
+\end{proof}
+
+\subsection{Inscribed squares and their bounding boxes}\label{sec:box}
+
+Every square in the plane has a \emph{bounding box}, the smallest axis-parallel rectangle that contains it.
+It is a square $B=[x_1,x_2]\times[y_1,y_2]$ of side $s=x_2-x_1=y_2-y_1$, and there is
+exactly one number $t\in[0,s)$ such that the corners, counterclockwise, are
+\begin{equation}\label{eq:corners}
+C_0=(x_2,\,y_2-t),\qquad C_1=(x_1+t,\,y_2),\qquad C_2=(x_1,\,y_1+t),\qquad
+C_3=(x_2-t,\,y_1).
+\end{equation}
+(Let $U(x,y)=(-y,x)$ be the quarter turn. If the centre is $z$ and the corners are $z\pm w$, $z\pm Uw$, exactly one
+of the four vectors $\pm w$, $\pm Uw$ has the form $(w_1,w_2)$ with $w_1>0$
+and $-w_1<w_2\le w_1$; put $s=2w_1$ and $t=w_1-w_2$.) The numbers
+$(x_1,y_1,s,t)$ are the \emph{parameters} of the square. With $t'=s-t\in(0,s]$ the
+corners are also
+\begin{equation}\label{eq:cornersp}
+C_0=(x_2,\,y_1+t'),\qquad C_1=(x_2-t',\,y_2),\qquad C_2=(x_1,\,y_2-t'),\qquad
+C_3=(x_1+t',\,y_1).
+\end{equation}
+The side of the square is $\sqrt{t^2+(s-t)^2}\le s$. We also allow $t=s$
+in~\eqref{eq:corners}; the corners are then the four vertices of $B$, the
+same square as for $t=0$ with the labels turned. If the square is inscribed
+in $Q(m)$, then $B\subset\Omega$, so $s\le2m-10$. Part (iii) of Proposition~\ref{prop:Q} says that $s\le56$.
+
+\begin{definition}\label{def:tang}
+Let $C_k$ be a corner of an inscribed square of $Q(m)$ and $E$ a side of $Q(m)$ with $C_k\in E$. The corner
+is \emph{tangential} on $E$ if $E$ is parallel to the side of $B$ that carries $C_k$
+(vertical for $C_0,C_2$, horizontal for $C_1,C_3$), and \emph{transversal} on
+$E$ if $E$ is perpendicular to it.
+\end{definition}
+
+If $\lambda_k$ is the constant of $E$, this reads
+\begin{equation}\label{eq:TX}
+\begin{aligned}
+\text{tangential:}\quad& x_2=\lambda_0,& y_2&=\lambda_1,& x_1&=\lambda_2,& y_1&=\lambda_3;\\
+\text{transversal:}\quad& y_2-t=\lambda_0,& x_1+t&=\lambda_1,& y_1+t&=\lambda_2,& x_2-t&=\lambda_3.
+\end{aligned}
+\end{equation}
+
+A point at distance less than $m/2$ from the origin lies on no outer side
+(the outer sides are on lines at distance at least $m-10\ge m/2$ from the
+origin). So it lies on $Q(m)$ only if it is on the following list of the inner sides without their outer ends:
+\begin{equation}\label{eq:list}\tag{$\ast$}
+\begin{array}{ll}
+y=1\ \text{and}\ |x|\ge14;&x=1\ \text{and}\ y\ge14;\\
+y=14\ \text{and}\ 1\le x\le14;&x=14\ \text{and}\ 1\le y\le14;\\
+y=-2\ \text{and}\ x\le-14;&x=-14\ \text{and}\ -2\le y\le1;\\
+y=-13\ \text{and}\ 3\le x\le10;&x\in\{3,10\}\ \text{and}\ y\le-13.
+\end{array}
+\end{equation}
+
+\subsection{The size of an inscribed square is near \texorpdfstring{$0$, $m$ or $2m$}{0, m or 2m}}\label{sec:scales}
+
+\begin{lemma}[Three scales]\label{lem:scales}
+Let $m\ge57$. The bounding box of every inscribed square of $Q(m)$ has side
+$s\le56$, or $|s-m|\le56$, or $|s-2m|\le56$. If each corner is transversal on
+an inner side, then $s\le56$.
+\end{lemma}
+
+\begin{proof}
+Choose for each corner $C_k$ a side that contains it, with constant
+$\lambda_k$; the corner is tangential or transversal on it. Put $p_0=x_2$, $p_1=y_2$, $p_2=-x_1$,
+$p_3=-y_1$, so that $s=p_0+p_2=p_1+p_3$. By~\eqref{eq:TX} the equations are
+$p_k=\pm\lambda_k$ if $C_k$ is tangential, and $p_{k+1}-t=\pm\lambda_k$ if it is transversal (indices modulo
+$4$). This form is not changed by turning the labels (the equations are
+permuted cyclically).
+
+(a) \emph{Two opposite corners are tangential.} Then
+$s=p_k+p_{k+2}=\pm\lambda_k\pm\lambda_{k+2}$.
+
+(b) \emph{Not (a), and some corner is tangential.} Turn the labels so that $C_0$
+is tangential; then $C_2$ is transversal: $p_0=\pm\lambda_0$ and
+$p_3-t=\pm\lambda_2$. If $C_3$ is tangential, then $C_1$ is transversal, since
+(a) does not hold. The three cases give, with independent signs,
+{\small\setlength{\arraycolsep}{3pt}\[
+\begin{array}{lll}
+C_3\ \text{transv.},\ C_1\ \text{tang.}:&t=p_0\mp\lambda_3,\quad p_3=t\pm\lambda_2,&s=p_1+p_3=\pm\lambda_1\pm\lambda_0\mp\lambda_3\pm\lambda_2;\\
+C_3\ \text{transv.},\ C_1\ \text{transv.}:&t=p_0\mp\lambda_3,\quad p_2=t\pm\lambda_1,&s=p_0+p_2=2p_0\mp\lambda_3\pm\lambda_1;\\
+C_3\ \text{tang.},\ C_1\ \text{transv.}:&t=p_3\mp\lambda_2=\pm\lambda_3\mp\lambda_2,\quad p_2=t\pm\lambda_1,&s=p_0+p_2=\pm\lambda_0\pm\lambda_3\mp\lambda_2\pm\lambda_1.
+\end{array}
+\]}
+
+In (a) and (b), $s$ is a sum of at most four signed constants (in the second case
+$\lambda_0$ counted twice), so $s=km+\beta$
+with an integer $k$ and $|\beta|\le56$. Since $0<s\le2m-10$ and $m\ge57$,
+$k\in\{0,1,2\}$.
+
+(c) \emph{All four corners are transversal}: $C_0=(x_2,h_0)$, $C_1=(u_1,y_2)$,
+$C_2=(x_1,h_2)$, $C_3=(u_3,y_1)$ with constants $h_0,h_2$ of horizontal sides and
+$u_1,u_3$ of vertical sides. By~\eqref{eq:TX},
+\[
+s-2t=h_0-h_2=u_3-u_1,\qquad
+\text{and the centre of the square is }\bigl(\tfrac12(u_1+u_3),\,\tfrac12(h_0+h_2)\bigr).
+\]
+\emph{Four inner sides.} Suppose $s>56$. The centre has both coordinates in
+$[-14,14]$, so $x_2>14$, $y_2>14$, $x_1<-14$, $y_1<-14$. The inner sides
+that reach there are: for $C_0$ (a horizontal side with a point of
+abscissa above $14$) only $E_0$, so $h_0=1$; for $C_1$ (vertical, ordinate
+above $14$) only $E_3$, so $u_1=1$; for $C_2$ (horizontal, abscissa below
+$-14$) $E_6$ or $E_8$, so $h_2\in\{1,-2\}$; for $C_3$ (vertical, ordinate
+below $-14$) $E_{11}$ or $E_{13}$, so $u_3\in\{3,10\}$. Then
+$h_0-h_2\in\{0,3\}$ and $u_3-u_1\in\{2,9\}$, a contradiction. This proves the
+last sentence of the lemma.
+
+\emph{Some outer side.} Then $\min(t,s-t)\le10$, by $B\subset\Omega$ and
+$0\le t<s$:
+{\small\[
+\begin{array}{ll}
+h_0=m-9:\ y_2-t=m-9\ge y_2,\ \text{so}\ t=0;&
+h_0\in\{-m+10,-m+1\}:\ s-t=h_0-y_1\le9;\\
+h_2=m-9:\ y_1+t\ge y_2,\ \text{impossible};&
+h_2\in\{-m+10,-m+1\}:\ t=h_2-y_1\le9;\\
+u_1=m:\ x_1+t\ge x_2,\ \text{impossible};&
+u_1\in\{-m-3,-m+7\}:\ t=u_1-x_1\le10;\\
+u_3=m:\ x_2-t=m\ge x_2,\ \text{so}\ t=0;&
+u_3\in\{-m-3,-m+7\}:\ s-t=u_3-x_1\le10.
+\end{array}
+\]}%
+Since $|s-2t|=|h_0-h_2|$, we get $\bigl|s-|h_0-h_2|\bigr|=2\min(t,s-t)\le20$;
+and $h_0-h_2=km+\beta$ with $|\beta|\le28$. So $s$ is within $48$ of $0$, $m$
+or $2m$.
+\end{proof}
+
+\subsection{A large square for one \texorpdfstring{$m$}{m} gives large squares for all larger \texorpdfstring{$m$}{m}}\label{sec:prop}
+
+This step serves only the explicit number $1566$. Without it, the following steps, applied to a
+sequence $m_j\to\infty$, prove (iii) for every sufficiently large $m$, and that is all that
+Theorems~\ref{thm:main}, \ref{thm:annuli} and~\ref{thm:smooth} need.
+
+\begin{lemma}[Propagation]\label{lem:prop}
+If $Q(m)$ has an inscribed square whose bounding box has side $s>56$, for
+some $m\ge1566$, then for every $m'\ge m$ the polygon $Q(m')$ has an
+inscribed square, with its corners on the same four sides, whose bounding box
+has side $s\ge m'-56$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:scales} the square has $s\ge m-56$. Choose sides
+$E_{i(0)},\dots,E_{i(3)}$ that contain its corners $C_0,\dots,C_3$. Let
+$\Pi\subset\mathbb R^5$ be the set of $(x_1,y_1,s,t,m')$ with $m'\ge57$,
+$0\le t\le s$, $s\ge m'-56$, such that for each $k$ the point $C_k$
+of~\eqref{eq:corners} lies on the closed side $E_{i(k)}$ of $Q(m')$. On $\Pi$,
+$s\ge m'-56\ge1$, so every point of $\Pi$ is an inscribed square of $Q(m')$,
+with its corners on the sides $E_{i(k)}$, and $s\ge m'-56$. In the
+coordinates of $\mathbb R^5$ the corners are $(x_1+s,\,y_1+s-t)$,
+$(x_1+t,\,y_1+s)$, $(x_1,\,y_1+t)$, $(x_1+s-t,\,y_1)$, and the lines and the
+ends of the sides have constants $am'+\beta$. So $\Pi$ is the polyhedron given
+by four equations (corner on the line of its side), eight inequalities
+(corner between the ends of its side), and
+\[
+t\ge0,\qquad s-t\ge0,\qquad s-m'\ge-56,\qquad m'\ge57.
+\]
+In each of these the coefficients of $x_1,y_1,s,t,m'$ are $0$ or $\pm1$, and
+the constant term has absolute value at most $14$, except for the last two.
+
+For fixed $m'$ the set $\Pi$ is bounded, because $B\subset\Omega$; and
+$m'\ge57$ on $\Pi$. So $\Pi$ contains no line. Hence, if $m'$ is bounded
+above on $\Pi$, its maximum is taken at a vertex of $\Pi$ (a linear function
+bounded above on a non-empty polyhedron without lines attains its maximum at
+a vertex \cite{schrijver}), which is the solution of a system $Az=b$ of five
+linearly independent equations, each of them one of the constraints with
+equality. If $m'=57$ is among them, the maximum is $57$. Otherwise, by
+Cramer's rule, $m'=\det A'/\det A$, where $A'$ is $A$ with its last column,
+the coefficients of $m'$, replaced by $b$. The entries of $A$ are $0$ and
+$\pm1$, so $\det A$ is a non-zero integer and the first four columns of $A'$
+have length at most $\sqrt5$. At most one entry of $b$ is $\pm56$, and the
+others have absolute value at most $14$. By Hadamard's inequality
+\[
+m'\le|\det A'|\le(\sqrt5)^4\sqrt{56^2+4\cdot14^2}=25\sqrt{3920}<25\cdot62.61<1566,
+\]
+since $62.61^2=3920.0121$. So if $m'$ is bounded above on $\Pi$, then
+$m'<1566$ on $\Pi$. But the given square is a point of $\Pi$ with
+$m'=m\ge1566$. So $m'$ is unbounded on $\Pi$, and since $\Pi$ is convex, it
+has a point over every $m'\ge m$.
+\end{proof}
+
+\subsection{The limit set and its squares}\label{sec:limit}
+
+Scaled by $1/m$, the side $E_i$ of $Q(m)$ converges, as $m\to\infty$, to its
+\emph{limit segment}, a segment or the origin:
+\[
+\begin{array}{lll}
+E_0:\ [0,1]\times\{0\};&E_3:\ \{0\}\times[0,1];&E_4:\ [-1,0]\times\{1\};\\
+E_5:\ \{-1\}\times[0,1];&E_6,E_8:\ [-1,0]\times\{0\};&E_9:\ \{-1\}\times[-1,0];\\
+E_{10}:\ [-1,0]\times\{-1\};&E_{11},E_{13}:\ \{0\}\times[-1,0];&E_{14}:\ [0,1]\times\{-1\};\\
+E_{15}:\ \{1\}\times[-1,0];&E_1,E_2,E_7,E_{12}:\ (0,0).
+\end{array}
+\]
+Let $F$ be the union of the limit segments. It is the union of the boundaries of the three unit squares
+\[
+K_1=[-1,0]^2,\qquad K_2=[0,1]\times[-1,0],\qquad K_3=[-1,0]\times[0,1],
+\]
+the limits of $R_1$, $R_2$, $R_3$ (Figure~\ref{fig:limit}). Every
+point of $F$ has a coordinate in $\{-1,0,1\}$; $F\subset[-1,1]^2$; and $F$
+has no point with $x>0$ and $y>0$. Let $D$ be the square with corners $(1,0)$, $(0,1)$, $(-1,0)$,
+$(0,-1)$, and $\frac12D$ the square with half these corners.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=1.3cm,y=1.3cm,line join=round]
+\begin{scope}[shift={(0,0)}]
+\draw[line width=1.2pt] (1,0)--(-1,0) (0,1)--(0,-1) (0,1)--(-1,1)--(-1,-1)--(1,-1)--(1,0);
+\draw[sqC,line width=1pt,fill=sqC,fill opacity=0.12] (1,0)--(0,1)--(-1,0)--(0,-1)--cycle;
+\fill[sqC] (1,0) circle[radius=1.6pt];
+\fill[sqC] (0,1) circle[radius=1.6pt];
+\fill[sqC] (-1,0) circle[radius=1.6pt];
+\fill[sqC] (0,-1) circle[radius=1.6pt];
+\node[below] at (0,-1.05) {(1)};
+\end{scope}
+\begin{scope}[shift={(2.45,0)}]
+\draw[line width=1.2pt] (1,0)--(-1,0) (0,1)--(0,-1) (0,1)--(-1,1)--(-1,-1)--(1,-1)--(1,0);
+\draw[sqC,line width=1pt,fill=sqC,fill opacity=0.12] (0.5,0)--(0,0.5)--(-0.5,0)--(0,-0.5)--cycle;
+\fill[sqC] (0.5,0) circle[radius=1.6pt];
+\fill[sqC] (0,0.5) circle[radius=1.6pt];
+\fill[sqC] (-0.5,0) circle[radius=1.6pt];
+\fill[sqC] (0,-0.5) circle[radius=1.6pt];
+\node[below] at (0,-1.05) {(2)};
+\end{scope}
+\begin{scope}[shift={(4.9,0)}]
+\draw[line width=1.2pt] (1,0)--(-1,0) (0,1)--(0,-1) (0,1)--(-1,1)--(-1,-1)--(1,-1)--(1,0);
+\draw[sqC,line width=1pt,fill=sqC,fill opacity=0.12] (0,0.7)--(-0.7,1)--(-1,0.3)--(-0.3,0)--cycle;
+\fill[sqC] (0,0.7) circle[radius=1.6pt];
+\fill[sqC] (-0.7,1) circle[radius=1.6pt];
+\fill[sqC] (-1,0.3) circle[radius=1.6pt];
+\fill[sqC] (-0.3,0) circle[radius=1.6pt];
+\node[below] at (0,-1.05) {(3)};
+\end{scope}
+\begin{scope}[shift={(7.3500000000000005,0)}]
+\draw[line width=1.2pt] (1,0)--(-1,0) (0,1)--(0,-1) (0,1)--(-1,1)--(-1,-1)--(1,-1)--(1,0);
+\draw[sqC,line width=1pt,fill=sqC,fill opacity=0.12] (-0.4,0)--(-0.4,-1)--(0.6,-1)--(0.6,0)--cycle;
+\fill[sqC] (-0.4,0) circle[radius=1.6pt];
+\fill[sqC] (-0.4,-1) circle[radius=1.6pt];
+\fill[sqC] (0.6,-1) circle[radius=1.6pt];
+\fill[sqC] (0.6,0) circle[radius=1.6pt];
+\node[below] at (0,-1.05) {(4)};
+\end{scope}
+\begin{scope}[shift={(9.8,0)}]
+\draw[line width=1.2pt] (1,0)--(-1,0) (0,1)--(0,-1) (0,1)--(-1,1)--(-1,-1)--(1,-1)--(1,0);
+\draw[sqC,line width=1pt,fill=sqC,fill opacity=0.12] (0,0)--(0,1)--(-1,1)--(-1,0)--cycle;
+\fill[sqC] (0,0) circle[radius=1.6pt];
+\fill[sqC] (0,1) circle[radius=1.6pt];
+\fill[sqC] (-1,1) circle[radius=1.6pt];
+\fill[sqC] (-1,0) circle[radius=1.6pt];
+\node[below] at (0,-1.05) {(5)};
+\end{scope}
+\end{tikzpicture}
+\caption{The limit set $F$ (black), the union of the boundaries of the unit squares $K_1$ (lower
+left), $K_2$ (lower right) and $K_3$ (upper left), and the five kinds of squares with corners on it that can be
+limits of large inscribed squares of $Q(m)$ (Lemma~\ref{lem:limF}): (1)~$D$; (2)~$\frac12D$; (3)~a rotated square with
+one corner on each side of some $K_i$; (4)~an axis-parallel unit square between two of the $K_i$; (5)~some
+$K_i$ itself.}\label{fig:limit}
+\end{figure}
+
+\begin{lemma}[Squares with corners on $F$]\label{lem:limF}
+Let a square with parameters $(x_1,y_1,s,t)$, $0\le t\le s$, have its four corners
+on $F$.
+\begin{enumerate}
+\item[(a)] If $s=2$, it is $D$.
+\item[(b)] If $s=1$ and $0<t<1$, then $B$ is one of $K_1,K_2,K_3$, or the square is $\frac12D$.
+\item[(c)] If $s=1$ and $t\in\{0,1\}$, then $B=[x_1,x_1+1]\times[-1,0]$ with
+$-1\le x_1\le0$, or $B=[-1,0]\times[y_1,y_1+1]$ with $-1\le y_1\le0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $B=[-1,1]^2$. $C_0=(1,1-t)\in F$ needs $1-t\le0$, and $C_1=(-1+t,1)\in F$
+needs $-1+t\le0$. So $t=1$.
+
+In (b) and (c), $B\subset[-1,1]^2$ gives $x_1,y_1\in[-1,0]$.
+
+(b) Suppose $x_1\notin\{-1,0\}$. The abscissae of $C_0=(x_1+1,\,y_1+1-t)$
+and $C_2=(x_1,\,y_1+t)$ are not integers, so their ordinates are; then $1-2t$
+is an integer, $t=\frac12$ and $y_1=-\frac12$; then
+$C_1=(x_1+\frac12,\frac12)$ gives $x_1=-\frac12$, and the square is $\frac12D$. Suppose
+$x_1\in\{-1,0\}$ and $y_1\notin\{-1,0\}$. Then neither coordinate of
+$C_1=(x_1+t,\,y_1+1)$ is an integer, which is impossible. If both are in
+$\{-1,0\}$, then $B$ is some $K_i$ or $B=[0,1]^2$, and in the last case the
+corner $(1,1-t)$ has $x>0$, $y>0$.
+
+(c) The corners are the vertices of $B$. If $y_1=-1$, this is the first
+form. If $y_1=0$, the vertices $(x_1,1)$ and $(x_1+1,1)$ need $x_1+1\le0$, so
+$B=K_3$, of the second form. If $y_1\notin\{-1,0\}$, all abscissae are
+integers, so $x_1\in\{-1,0\}$, and $x_1=0$ gives the vertex $(1,y_1+1)$ with
+$x>0$, $y>0$; so $x_1=-1$.
+\end{proof}
+
+\begin{lemma}[Passage to the limit]\label{lem:limit}
+Suppose that Proposition~\ref{prop:Q}\,\textup{(iii)} fails for some $m\ge1566$.
+Then there are numbers $m_j\to\infty$ and squares $Z_j$ inscribed in
+$Q(m_j)$, with parameters $(x_1,y_1,s,t)_j$, $0\le t<s$, such that
+\begin{enumerate}
+\item[(a)] $s\ge m_j-56$;
+\item[(b)] corner $C_k$ of $Z_j$ lies on a side $E_{i(k)}$ whose index does
+not depend on $j$;
+\item[(c)] the parameters divided by $m_j$ converge to $(\bar x,\bar y,\bar s,\bar t)$
+with $\bar s\in\{1,2\}$ and $0\le\bar t\le\bar s$, and these are the parameters of a
+square $Z$ with corners on $F$, whose corner $k$ lies on the limit segment of
+$E_{i(k)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If (iii) fails, some inscribed square of $Q(m)$ has a bounding box of side
+$s>56$. By Lemma~\ref{lem:prop} there is, for every integer $m_j\ge m$, a
+square inscribed in $Q(m_j)$ with $s\ge m_j-56>56$; write it with
+$0\le t<s$. By Lemma~\ref{lem:scales}, $|s-km_j|\le56$ with $k\in\{1,2\}$.
+The parameters divided by $m_j$ are bounded. Pass to a subsequence on which $k$
+and the four sides are constant and the scaled parameters converge. The sides
+$E_i(m_j)$ scaled by $1/m_j$ converge to their limit segments, which are
+closed.
+\end{proof}
+
+By (c), a corner of $Z_j$ whose limit, after scaling, is the point $p$ of $F$
+lies on a side whose limit segment contains $p$. Table~\ref{tab:carry} is read off the list of limit
+segments. A corner with limit $(0,0)$ is at distance $o(m_j)$ from the origin, so for
+large $j$ it is on the list~\eqref{eq:list}.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{ll@{\qquad\quad}ll}\toprule
+$p$&sides&$p$&sides\\\midrule
+$(1,0)$&$E_0$, $E_{15}$&$(-1,-1)$&$E_9$, $E_{10}$\\
+$(0,1)$&$E_3$, $E_4$&$(0,-1)$&$E_{10}$, $E_{11}$, $E_{13}$, $E_{14}$\\
+$(-1,1)$&$E_4$, $E_5$&$(1,-1)$&$E_{14}$, $E_{15}$\\
+$(-1,0)$&$E_5$, $E_6$, $E_8$, $E_9$&$(0,0)$&an inner side\\
+$(x,0)$, $0<x<1$&$E_0$&$(x,0)$, $-1<x<0$&$E_6$, $E_8$\\
+$(0,y)$, $0<y<1$&$E_3$&$(0,y)$, $-1<y<0$&$E_{11}$, $E_{13}$\\\midrule
+\multicolumn{4}{l}{$p$ in the relative interior of the limit segment of an outer side: that outer side}\\\bottomrule
+\end{tabular}
+\caption{The sides of $Q(m_j)$ that can carry a corner of $Z_j$ with limit
+$p$.}\label{tab:carry}
+\end{table}
+
+By Lemma~\ref{lem:limF} the limit square $Z$, with bounding box $B$, is of one of five kinds:
+\begin{enumerate}
+\item[(1)] $Z=D$ ($\bar s=2$);
+\item[(2)] $Z=\frac12D$;
+\item[(3)] $B$ is one of $K_1,K_2,K_3$ and $0<\bar t<1$;
+\item[(4)] $\bar t\in\{0,1\}$ and $B$ is none of the $K_i$; then $B=[\bar x,\bar x+1]\times[-1,0]$ with $-1<\bar x<0$, or
+$B=[-1,0]\times[\bar y,\bar y+1]$ with $-1<\bar y<0$;
+\item[(5)] $\bar t\in\{0,1\}$ and $B$ is one of $K_1,K_2,K_3$.
+\end{enumerate}
+Kind (2) is excluded at once: by Table~\ref{tab:carry} the corners $C_0$, $C_1$,
+$C_2$, $C_3$ of $Z_j$ are on $E_0$, on $E_3$, on $E_6$ or $E_8$, and on
+$E_{11}$ or $E_{13}$, so each is transversal on an inner side, and
+$s\le56$ by Lemma~\ref{lem:scales}, against $s\ge m_j-56$. The other four
+kinds are excluded by the next three lemmas.
+
+\subsection{No square near \texorpdfstring{$D$}{D}, no rotated square, no square between two rectangles}\label{sec:three}
+
+\begin{lemma}[Kind (1)]\label{lem:D}
+For no $m\ge30$ is there a square with corners $C_0,C_1,C_2,C_3$ in
+counterclockwise order and
+\[
+C_0\in E_0\cup E_{15},\qquad C_1\in E_3\cup E_4,\qquad
+C_2\in E_5\cup E_6\cup E_8\cup E_9,\qquad
+C_3\in E_{10}\cup E_{11}\cup E_{13}\cup E_{14}.
+\]
+\end{lemma}
+
+By Table~\ref{tab:carry} this excludes kind (1).
+
+\begin{proof}
+Each of the six pairs of sides $E_{15},E_0$; $E_3,E_4$; $E_5,E_6$; $E_8,E_9$;
+$E_{10},E_{11}$; $E_{13},E_{14}$ has a common vertex. So with numbers
+$a_k,b_k\ge0$, $a_kb_k=0$,
+\[
+\begin{aligned}
+C_0&=(m-a_0,\ 1-b_0),\\
+C_1&=(1-a_1,\ m-9-b_1),\\
+C_2&=(-m-3+a_2,\ 1+b_2)\ \ \text{(upper case)}\quad\text{or}\quad(-m+7+a_2,\ -2-b_2)\ \ \text{(lower case)},\\
+C_3&=(3-a_3,\ -m+10+b_3)\ \ \text{(left case)}\quad\text{or}\quad(10+a_3,\ -m+1+b_3)\ \ \text{(right case)}.
+\end{aligned}
+\]
+Here $C_2\in E_5\cup E_6$ in the upper case and $C_2\in E_8\cup E_9$ in the lower case,
+$C_3\in E_{10}\cup E_{11}$ in the left case and $C_3\in E_{13}\cup E_{14}$ in the right case.
+With $C_k=(X_k,Y_k)$, a counterclockwise square has $C_1-C_3=U(C_0-C_2)$ and
+$C_0+C_2=C_1+C_3$, that is,
+\[
+\begin{gathered}\text{(i)}\ X_3-X_1=Y_0-Y_2,\qquad\text{(ii)}\ Y_1-Y_3=X_0-X_2,\\
+\text{(iii)}\ X_0+X_2=X_1+X_3,\qquad\text{(iv)}\ Y_0+Y_2=Y_1+Y_3.\end{gathered}
+\]
+\emph{Upper right.} (i) reads $9+a_1+a_3=-b_0-b_2$. Impossible.
+
+\emph{Upper left.} (i): $a_3=2+a_1+b_0+b_2>0$, so $b_3=0$. (iv):
+$b_0=1+b_1+b_2>0$, so $a_0=0$. (ii): $a_2=22+b_1$. (iii): $a_2=7-a_1-a_3\le7$.
+Contradiction.
+
+\emph{Lower left.} (iv): $b_1=2+b_0+b_2+b_3>0$, so $a_1=0$. (iii):
+$a_0=3+a_2+a_3>0$, so $b_0=0$. (i): $2-a_3=3+b_2$, so $a_3<0$.
+Contradiction.
+
+\emph{Lower right.} (i): $b_2=6+a_1+a_3+b_0>0$, so $a_2=0$. (ii):
+$a_0=3+b_1+b_3>0$, so $b_0=0$. (iii): $a_1=4+a_0+a_3>0$, so $b_1=0$. (iv):
+$b_3=7-b_2=1-a_1-a_3\le-3$. Contradiction.
+\end{proof}
+
+\begin{lemma}[Kinds (3) and (4)]\label{lem:slide}
+The limit square $Z$ is not of kind \textup{(3)} and not of kind
+\textup{(4)}.
+\end{lemma}
+
+\begin{proof}
+\emph{Kind (3).} Each corner of $Z$ is an interior point of a side of $K_i$. By
+Table~\ref{tab:carry} each corner of $Z_j$ is then tangential, on the sides
+listed below, and $x_2-x_1=y_2-y_1$ would have to hold:
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+&$K_3$&$K_1$&$K_2$\\\midrule
+$x_2$&$1$ ($E_3$)&$3$ or $10$ ($E_{11}$, $E_{13}$)&$m$ ($E_{15}$)\\
+$x_1$&$-m-3$ ($E_5$)&$-m+7$ ($E_9$)&$3$ or $10$ ($E_{11}$, $E_{13}$)\\
+$y_2$&$m-9$ ($E_4$)&$1$ or $-2$ ($E_6$, $E_8$)&$1$ ($E_0$)\\
+$y_1$&$1$ or $-2$ ($E_6$, $E_8$)&$-m+10$ ($E_{10}$)&$-m+1$ ($E_{14}$)\\\midrule
+$x_2-x_1$&$m+4$&$m-4$ or $m+3$&$m-3$ or $m-10$\\
+$y_2-y_1$&$m-10$ or $m-7$&$m-9$ or $m-12$&$m$\\\bottomrule
+\end{tabular}
+\end{center}
+In no column are the two differences equal.
+
+\emph{Kind (4).} The corners of $Z$ are the vertices of $B$, and the two pairs of
+opposite corners of a square have the same sum of ordinates and the same sum
+of abscissae. If $B=[\bar x,\bar x+1]\times[-1,0]$ with $-1<\bar x<0$, the
+corners of $Z_j$ lie on $E_6$ or $E_8$ (limit $(\bar x,0)$), $E_0$ (limit
+$(\bar x+1,0)$), $E_{10}$ (limit $(\bar x,-1)$) and $E_{14}$ (limit
+$(\bar x+1,-1)$), four horizontal sides. The sums of the ordinates of
+opposite corners are $(1\text{ or }-2)+(-m+1)$ and $1+(-m+10)$, which differ.
+If $B=[-1,0]\times[\bar y,\bar y+1]$ with $-1<\bar y<0$, the corners lie on
+$E_9$ (limit $(-1,\bar y)$), $E_5$ (limit $(-1,\bar y+1)$), $E_{11}$ or
+$E_{13}$ (limit $(0,\bar y)$) and $E_3$ (limit $(0,\bar y+1)$), four vertical
+sides, and the sums of the abscissae of opposite corners are $(-m+7)+1$ and
+$(-m-3)+(3\text{ or }10)$, which differ.
+\end{proof}
+
+\subsection{No nearly axis-parallel square that fills a rectangle}\label{sec:fill}
+
+\begin{lemma}[Kind (5)]\label{lem:fill}
+The limit square $Z$ is not of kind \textup{(5)}.
+\end{lemma}
+
+This is the case described in the introduction. In kind (5) three corners of $Z_j$ tend, after scaling, to the three
+vertices of $K_i$ other than the origin; they lie on the sides given by
+Table~\ref{tab:carry}. The fourth corner tends to the origin,
+so for large $j$ it is on the list~\eqref{eq:list}. For each $K_i$ there are
+three cases:
+\[
+\textbf{(+)}\ \ \bar t=0\text{ and }t>0;\qquad
+\textbf{(0)}\ \ t=0;\qquad
+\textbf{($-$)}\ \ \bar t=1,\text{ so that }t'=s-t>0\text{ is small}.
+\]
+In each case the first three corners determine the fourth up to one
+parameter: it is a point, or runs on a segment or a ray. Figure~\ref{fig:paths} shows all its positions near the
+origin. None of them is on~\eqref{eq:list}, so $Z_j$ is not inscribed for large $j$, a contradiction. For each choice of the three
+sides this is a comparison of a few explicit points with~\eqref{eq:list}; the $41$ choices are in Appendix~\ref{app:cases}, which
+completes the proof of the lemma. We show one of them here.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=0.113cm,y=0.113cm,line join=round,line cap=round]
+\begin{scope}[shift={(0,0)}]
+\begin{scope}\clip (-21,-21) rectangle (21,21);
+\fill[black!7] (1566,1)--(14,1)--(14,14)--(1,14)--(1,1557)--(-1569,1557)--(-1569,1)--(-14,1)--(-14,-2)--(-1559,-2)--(-1559,-1556)--(3,-1556)--(3,-13)--(10,-13)--(10,-1565)--(1566,-1565)--cycle;
+\draw[line width=1.4pt] (1566,1)--(14,1)--(14,14)--(1,14)--(1,1557)--(-1569,1557)--(-1569,1)--(-14,1)--(-14,-2)--(-1559,-2)--(-1559,-1556)--(3,-1556)--(3,-13)--(10,-13)--(10,-1565)--(1566,-1565)--cycle;
+\draw[famC,line width=0.9pt] (-13,-13)--(-22,-13);
+\draw[famC,line width=0.9pt] (-13,1)--(-22,10);
+\draw[famC,line width=0.9pt] (-13,1)--(1,1);
+\draw[famC,line width=0.9pt] (-13,22)--(-13,1);
+\draw[famC,line width=0.9pt] (-10,22)--(-10,8);
+\draw[famC,line width=0.9pt] (0,-2)--(1,-2);
+\draw[famC,line width=0.9pt] (1,1)--(-13,-13);
+\draw[famC,line width=0.9pt] (1,-2)--(0,-3);
+\draw[famC,line width=0.9pt] (1,-3)--(0,-3);
+\draw[famC,line width=0.9pt] (1,-3)--(0,-2);
+\draw[famC,line width=0.9pt] (11,-22)--(11,-13);
+\draw[famC,line width=0.9pt] (11,-13)--(-10,8);
+\draw[sqC,densely dashed,line width=0.9pt] (-4,30)--(-4,-4)--(-30,-4);
+\draw[sqC,fill=white,line width=0.9pt] (-4,-4) circle[radius=1.8pt];
+\end{scope}
+\draw[black!55,densely dashed,line width=0.5pt] (-21,-21) rectangle (21,21);
+\node[below] at (0,-21) {$R_3$};
+\end{scope}
+\begin{scope}[shift={(46,0)}]
+\begin{scope}\clip (-21,-21) rectangle (21,21);
+\fill[black!7] (1566,1)--(14,1)--(14,14)--(1,14)--(1,1557)--(-1569,1557)--(-1569,1)--(-14,1)--(-14,-2)--(-1559,-2)--(-1559,-1556)--(3,-1556)--(3,-13)--(10,-13)--(10,-1565)--(1566,-1565)--cycle;
+\draw[line width=1.4pt] (1566,1)--(14,1)--(14,14)--(1,14)--(1,1557)--(-1569,1557)--(-1569,1)--(-14,1)--(-14,-2)--(-1559,-2)--(-1559,-1556)--(3,-1556)--(3,-13)--(10,-13)--(10,-1565)--(1566,-1565)--cycle;
+\draw[famC,line width=0.9pt] (-7,16)--(-7,22);
+\draw[famC,line width=0.9pt] (-7,16)--(-12,16);
+\draw[famC,line width=0.9pt] (-5,-2)--(-5,-22);
+\draw[famC,line width=0.9pt] (-5,-2)--(3,-2);
+\draw[famC,line width=0.9pt] (-5,-2)--(-22,-19);
+\draw[famC,line width=0.9pt] (-5,6)--(-22,6);
+\draw[famC,line width=0.9pt] (-5,13)--(-22,13);
+\draw[famC,line width=0.9pt] (-2,1)--(-2,-22);
+\draw[famC,line width=0.9pt] (-2,1)--(3,1);
+\draw[famC,line width=0.9pt] (3,1)--(-12,16);
+\draw[famC,line width=0.9pt] (3,-2)--(-5,6);
+\draw[famC,line width=0.9pt] (19,-8)--(-11,22);
+\draw[famC,line width=0.9pt] (19,-8)--(22,-8);
+\draw[famC,line width=0.9pt] (19,-11)--(-5,13);
+\draw[famC,line width=0.9pt] (19,-11)--(22,-11);
+\end{scope}
+\draw[black!55,densely dashed,line width=0.5pt] (-21,-21) rectangle (21,21);
+\node[below] at (0,-21) {$R_1$};
+\end{scope}
+\begin{scope}[shift={(92,0)}]
+\begin{scope}\clip (-21,-21) rectangle (21,21);
+\fill[black!7] (1566,1)--(14,1)--(14,14)--(1,14)--(1,1557)--(-1569,1557)--(-1569,1)--(-14,1)--(-14,-2)--(-1559,-2)--(-1559,-1556)--(3,-1556)--(3,-13)--(10,-13)--(10,-1565)--(1566,-1565)--cycle;
+\draw[line width=1.4pt] (1566,1)--(14,1)--(14,14)--(1,14)--(1,1557)--(-1569,1557)--(-1569,1)--(-14,1)--(-14,-2)--(-1559,-2)--(-1559,-1556)--(3,-1556)--(3,-13)--(10,-13)--(10,-1565)--(1566,-1565)--cycle;
+\draw[famC,line width=0.9pt] (-22,10)--(0,10);
+\draw[famC,line width=0.9pt] (0,-9)--(0,-22);
+\draw[famC,line width=0.9pt] (10,1)--(0,-9);
+\draw[famC,line width=0.9pt] (10,-9)--(10,1);
+\draw[famC,line width=0.9pt] (12,-2)--(0,10);
+\draw[famC,line width=0.9pt] (22,-2)--(12,-2);
+\draw[famC,line width=0.9pt] (22,-9)--(10,-9);
+\draw[famC,line width=0.9pt] (22,-21)--(10,-9);
+\end{scope}
+\draw[black!55,densely dashed,line width=0.5pt] (-21,-21) rectangle (21,21);
+\node[below] at (0,-21) {$R_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:fill} in one picture: the part of $Q(m)$ near the origin (black, interior grey) and, for $R_3$, $R_1$ and
+$R_2$ from left to right, all positions of the fourth corner of a square whose other three corners lie on
+the sides near the other three corners of that rectangle (violet), as computed in Table~\ref{tab:cases}.
+The violet lines never meet the polygon, so none of these
+squares is inscribed. Dashed red: the corner of one such square.}\label{fig:paths}
+\end{figure}
+
+\emph{Case 7} ($K_3$, ($-$)). Here $x_1=-m-3$, $y_2=m-9$, $t'=10$, so the
+fourth corner $C_0=(-12-y_1,\,y_1+10)$ runs on the line $x+y=-2$, and $y_1\le-2$
+gives $x\ge-10$ and $y\le8$. This line meets the lines $y=1$, $y=-2$,
+$y=-13$, $x=1$, $x=3$, $x=10$, $x=14$ of~\eqref{eq:list} in the seven points
+listed in the table (the lines $y=14$ and $x=-14$ are met outside the range), and none of
+them satisfies the condition that~\eqref{eq:list} attaches to its line; for
+example $(11,-13)$ would need $3\le x\le10$ and $(10,-12)$ would need
+$y\le-13$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:Q} \textup{(iii)}]
+If (iii) fails for some $m\ge1566$, Lemma~\ref{lem:limit} gives the squares
+$Z_j$ and their limit $Z$, which by Lemma~\ref{lem:limF} is of one of the
+kinds (1) to (5). Kind (1) is excluded by Lemma~\ref{lem:D}, kind (2) by
+Lemma~\ref{lem:scales}, kinds (3) and (4) by Lemma~\ref{lem:slide}, and kind (5) by
+Lemma~\ref{lem:fill}. So the bounding box of every inscribed square has
+side $s\le56$, and the side of the square is at most $s$.
+\end{proof}
+
+\begin{remark}[No fourfold symmetry]\label{rem:four}
+A curve with a fourfold symmetry cannot have only small inscribed squares. Let $J$ be a Jordan curve that the quarter
+turn $U_c$ about a point $c$ maps onto itself, and $\rho$ its inradius. Then $c\notin J$. Otherwise $U_c$ would map
+$J\setminus\{c\}$, a homeomorphic image of $\mathbb R$, onto itself, and a homeomorphism of $\mathbb R$ of finite order
+is the identity or has order~$2$; so the half turn $U_c^2$ would fix
+every point of $J\setminus\{c\}$, whereas it fixes only $c$. Hence for every $p\in J$ the points $U_c^k(p)$,
+$k=0,1,2,3$, are the corners of an inscribed square of side $\sqrt2\,|p-c|>0$. Moreover $J$ is not contained in the open disc
+of radius $\rho$ about $c$: otherwise, being compact, it would lie in a smaller concentric disc, and so would its
+interior, which contains discs of radius arbitrarily close to $\rho$. So $J$ has an inscribed square of side
+at least $\sqrt2\,\rho$, as large as that of a circle of the same inradius.
+Symmetry under a half turn is possible: the $16$-gons of \cite{mbp} have four large parts and are centrally symmetric.
+\end{remark}
+
+\section{Curves in annuli}\label{sec:annuli}
+
+For a closed curve $\gamma$ and a point $z$ not on it let $w(\gamma,z)$ be the winding number. We use its standard
+properties: it is constant on each component of the complement of $\gamma$ and zero on the unbounded one; it does not
+change under a homotopy of closed curves that avoids $z$, nor under a monotone reparametrisation; and for a Jordan
+curve it is $+1$ or $-1$ in the interior. A closed curve \emph{winds once} around the origin if its winding number about
+the origin is $1$, for a suitable orientation.
+
+\subsection{Two corners on the unit circle}\label{sec:circle}
+
+\begin{lemma}\label{lem:circle}
+If two neighbouring corners of a square lie on the unit circle, then the other
+two corners are at distance at most $1+\sqrt2$ from the centre of the circle.
+Equality holds exactly when the side is $\sqrt{2+\sqrt2}$ and the square lies on
+the far side of its chord from the centre.
+\end{lemma}
+
+\begin{proof}
+Let the side be $s=2\sin\varphi$ with $0<\varphi\le\pi/2$. The two corners on the
+circle span a chord of length $s$, whose midpoint is at distance $\cos\varphi$
+from the centre. The opposite side is parallel to the chord at distance $s$ from
+it, on one side or the other, so its midpoint is at distance
+$|\cos\varphi\pm2\sin\varphi|$ from the centre, and its ends are $\sin\varphi$
+away from that midpoint along the direction of the chord. Hence the squared
+distance of either of the two other corners from the centre is
+\[
+(\cos\varphi\pm2\sin\varphi)^2+\sin^2\varphi
+ \;=\;3-2\cos2\varphi\pm2\sin2\varphi\;\le\;3+2\sqrt2\;=\;(1+\sqrt2)^2 ,
+\]
+with equality only for the sign $+$ and $2\varphi=3\pi/4$, that is,
+$s=2\sin(3\pi/8)=\sqrt{2+\sqrt2}$.
+\end{proof}
+
+The computation is Matschke's: in the proof of \cite[Theorem~1.3]{matschke}
+he follows the squares with corners $e^{\pm i\alpha}$ and
+$e^{\pm i\alpha}+2\sin\alpha$, $0\le\alpha\le3\pi/4$, and finds that the largest
+distance of a corner from the centre along this path is $1+\sqrt2$, attained
+at $\alpha_0=\arctan(1+\sqrt2)=3\pi/8$.
+
+The extremal square has side $\sqrt{2+\sqrt2}>\sqrt2$. Its two corners on the unit circle are $135^\circ$
+apart, and the other two, at distance $1+\sqrt2$, are $45^\circ$ apart (Figure~\ref{fig:arcs}). Suppose that a curve in $A_\sigma$ follows the
+unit circle near the first two corners, and the circle of radius $\sigma>1+\sqrt2$ where the other two would be.
+Then these squares are not inscribed, by the lemma, and the margin does not matter. The curves of
+Theorem~\ref{thm:annuli}\,(a) are built on that.
+
+\subsection{The curves \texorpdfstring{$J_\sigma$}{J sigma}}\label{sec:J}
+
+Let $\sigma>1+\sqrt2$. The curve $J_\sigma$ (Figure~\ref{fig:arcs}) consists of nine
+pieces, met in this order when it is run through counterclockwise:
+\begin{itemize}
+\item an arc of the unit circle from $(1,0)$ to $(-\tfrac35,\tfrac45)$, of about $127^\circ$;
+\item the segment from $(-\tfrac35,\tfrac45)$ along the tangent of the unit
+circle to $(-\tfrac{11}5,-\tfrac25)$, and the segment from there to
+$(-\tfrac45,-\tfrac35)$;
+\item an arc of the unit circle from $(-\tfrac45,-\tfrac35)$ to
+$(\tfrac8{17},-\tfrac{15}{17})$, of about $81^\circ$;
+\item the segment from $(\tfrac8{17},-\tfrac{15}{17})$ to
+$(-\tfrac35,-\tfrac{11}5)$, and the segment from there to $\sigma\,(\tfrac7{25},-\tfrac{24}{25})$;
+\item an arc of the circle of radius $\sigma$ about the origin from $\sigma\,(\tfrac7{25},-\tfrac{24}{25})$ to
+$\sigma\,(\tfrac{12}{13},-\tfrac5{13})$, of about $51^\circ$;
+\item the segment from $\sigma\,(\tfrac{12}{13},-\tfrac5{13})$ to
+$(\tfrac{11}{10},-\tfrac12)$, and the segment from there to $(1,0)$.
+\end{itemize}
+So $J_\sigma$ is made of two arcs of the unit circle, one arc of the circle of radius $\sigma$ and six segments. Only
+the arc of radius $\sigma$ and the two segments that end on it depend on $\sigma$.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=1.58cm,y=1.58cm,line join=round,line cap=round]
+\fill[discC,fill opacity=0.10,even odd rule] (0,0) circle[radius=2.415] (0,0) circle[radius=1];
+\draw[discC,line width=0.5pt] (0,0) circle[radius=2.415] (0,0) circle[radius=1];
+\draw[black!60,dashed,line width=0.8pt] (0.943801,0.330514)--(-0.433659,-0.901077)--(0.797932,-2.278537)--(2.175392,-1.046946)--cycle;
+\draw[line width=1.5pt] (1,0) arc[start angle=0,end angle=126.86990,radius=1] -- (-2.2,-0.4) -- (-0.8,-0.6) arc[start angle=-143.13010,end angle=-61.92751,radius=1] -- (-0.6,-2.2) -- (0.676200,-2.318400) arc[start angle=-73.73980,end angle=-22.61986,radius=2.415] -- (1.1,-0.5) -- cycle;
+\fill[black!70] (0.943801,0.330514) circle[radius=1.9pt];
+\fill[black!70] (-0.433659,-0.901077) circle[radius=1.9pt];
+\draw[black!70,fill=white,line width=0.7pt] (0.797932,-2.278537) circle[radius=1.9pt];
+\draw[black!70,fill=white,line width=0.7pt] (2.175392,-1.046946) circle[radius=1.9pt];
+\fill (0,0) circle[radius=1pt];
+\node[above right] at (0,0) {$0$};
+\node at (-1.35,0.85) {$J_\sigma$};
+\begin{scope}[shift={(4.9,0)}]
+\begin{scope}\clip (-1.55,-1.55) rectangle (1.55,1.55);
+\fill[discC,fill opacity=0.10] (-2.7719,-1.4671)--(3.0816,0.5827)--(3,3)--(-3,3)--cycle;
+\draw[discC,dashed,line width=0.8pt] (-2.9269,-1.0215)--(2.9247,1.0277);
+\draw[line width=1.5pt] (-2.7719,-1.4671)--(3.0816,0.5827);
+\draw[black!60,dashed,line width=0.8pt] (0,0)--(-1.9996,2.2364);
+\draw[black!60,dashed,line width=0.8pt] (0,0)--(2.2364,1.9996);
+\draw[black!70,fill=white,line width=0.7pt] (0,0) circle[radius=1.9pt];
+\end{scope}
+\draw[black!55,densely dashed,line width=0.5pt] (-1.55,-1.55) rectangle (1.55,1.55);
+\node[anchor=west,font=\small] at (1.6,0.546) {$1+\sqrt2$};
+\node[anchor=west,font=\small] at (1.6,0.046) {$\sigma$};
+\end{scope}
+\draw[black!55,line width=0.4pt] (0.79793,-2.27854) circle[radius=3.6pt];
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:annuli}\,(a). Left: the curve $J_\sigma$ for $\sigma=2.415$, just above $1+\sqrt2=2.41421\ldots$, in the annulus
+$A_\sigma$ (blue). Dashed: an extremal square of Lemma~\ref{lem:circle}, with two corners on $J_\sigma$ and two that miss it.
+Right: the neighbourhood of the lowest corner of this square, enlarged $600$ times. The corner is at
+distance exactly $1+\sqrt2$ from the origin (dashed circle), and the curve is at distance $\sigma$.}\label{fig:arcs}
+\end{figure}
+
+\subsection{Proof of Theorem~\ref{thm:annuli}\,(a)}\label{sec:proofa}
+
+Fix the rational numbers $\sigma_1=483/200$ and $\delta=1/1000$; then
+$\sigma_1-\delta<1+\sqrt2<\sigma_1$. We prove:
+
+\begin{proposition}\label{prop:J}
+For every $\sigma$ with $1+\sqrt2<\sigma\le\sigma_1$, the curve $J_\sigma$ is a simple closed curve
+in $A_\sigma$, winds once around the origin, and has no inscribed square of side at
+least $\sqrt2$.
+\end{proposition}
+
+This gives Theorem~\ref{thm:annuli}\,(a): for $\sigma\le\sigma_1$ take $J_\sigma$, and for $\sigma>\sigma_1$ take
+$J_{\sigma_1}$, which lies in $A_{\sigma_1}\subset A_\sigma$.
+
+The proof reduces the statement to finitely many comparisons of rational
+numbers, which are carried out by a program in exact rational arithmetic
+(Appendix~\ref{app:cert}). All comparisons are made on $J_{\sigma_1}$.
+For $\sigma<\sigma_1$ the curve $J_\sigma$ differs from $J_{\sigma_1}$ only in the three pieces that
+depend on $\sigma$, and points of those pieces with the same parameter are at most $\sigma_1-\sigma$ apart, and
+$\sigma_1-\sigma<\sigma_1-(1+\sqrt2)<\delta$. So every statement below is proved for all $\sigma$ in the
+range at once, by two rules. A disc that is to contain a point of one of these
+three pieces is taken on $J_{\sigma_1}$ and its radius is increased by $\delta$. And a
+disc of radius $r$ is declared disjoint from one of these three pieces only if it
+is at distance more than $r+\delta$ from that piece of $J_{\sigma_1}$.
+
+\emph{The curve.} For the comparisons the first arc is cut at
+$(\tfrac35,\tfrac45)$, so that $J_\sigma$ has ten pieces. The program
+checks that consecutive pieces share an end point; that each arc runs
+counterclockwise through less than a quarter turn; that no segment is
+degenerate; that every segment is at distance at least $1$ from the origin, and
+the two segments depending on $\sigma$ at distance more than $1+\delta$; that every
+corner other than the ends of the arc of radius $\sigma$ is at distance less than
+$1+\sqrt2$; that neighbouring pieces meet only in their common end point; that
+pieces which are not neighbours are disjoint (both for every $\sigma$ in the range, by
+the rules above); and that the ray from the origin in the direction $(0,1)$
+crosses the curve exactly once, in a piece that does not depend on $\sigma$. So $J_\sigma$
+is a simple closed curve in $A_\sigma$ with the origin inside, and therefore winds
+once around it.
+
+\emph{The squares.} A square with corners $P_0,P_1,P_2,P_3$ in
+counterclockwise order is determined by $(P_0,P_1)$:
+\[
+P_2=P_1+U(P_1-P_0),\qquad P_3=P_0+U(P_1-P_0).
+\]
+If the square is inscribed in $J_\sigma$, then
+$(P_0,P_1)\in J_\sigma\times J_\sigma$. We cover $J_\sigma\times J_\sigma$ by products of two sub-arcs, which we call
+\emph{boxes}: each factor is a sub-arc of one of the ten pieces. A sub-arc is enclosed in a disc with
+rational centre $z$ and rational radius $r$. If $P_0$ is within $r_0$ of $z_0$
+and $P_1$ within $r_1$ of $z_1$, then $P_2$ is within $2r_1+r_0$ of
+$z_1+U(z_1-z_0)$ and $P_3$ within $2r_0+r_1$ of $z_0+U(z_1-z_0)$. For each box
+the program proves that no inscribed square of side at least $\sqrt2$ has
+$(P_0,P_1)$ in the box, by one of three arguments.
+\begin{enumerate}
+\item[(1)] \emph{The side is small:} $|P_1-P_0|\le|z_1-z_0|+r_0+r_1<\sqrt2$.
+\item[(2)] \emph{A corner misses the curve:} the disc that contains $P_2$, or the one that contains
+$P_3$, is disjoint from the curve.
+\item[(3)] \emph{Lemma~\ref{lem:circle}:} two neighbouring corners of the square must lie
+on the unit circle, and one of the other two on the circle of radius $\sigma$. Here $P_0$ or $P_1$ must lie on
+a circle if its piece is an arc of that circle, and $P_2$ or $P_3$ if
+its disc is disjoint from every piece that is not such an arc. This is impossible by
+Lemma~\ref{lem:circle}, because $\sigma>1+\sqrt2$.
+\end{enumerate}
+If none applies, the box is cut in two and both halves are treated in the same
+way. The subdivision ends with every box excluded. So $J_\sigma$ has no inscribed square of side
+at least $\sqrt2$, and Proposition~\ref{prop:J} and Theorem~\ref{thm:annuli}\,(a) are proved. \qed
+
+\begin{remark}
+The arguments (1) and (2) are carried out with the tolerance $\delta$ and so hold for all $\sigma$ in
+the range at once, while (3) needs only $\sigma>1+\sqrt2$. This is why one run
+covers a whole interval of radii that reaches down to the limit. Without the lemma
+the boxes near the square of Figure~\ref{fig:arcs} could not be excluded, since
+there the corners miss the curve by only $\sigma-(1+\sqrt2)$.
+\end{remark}
+
+\subsection{Wide annuli, and proof of Theorem~\ref{thm:annuli}\,(b)}\label{sec:wide}
+
+We look at $Q(m)$ from the centre $o(m)=(-\frac m2+5,-\frac m2+4)$ of the rectangle $R_1$. Let $r(m)=(m-12)/2$.
+
+\begin{lemma}\label{lem:Qann}
+For every real $m\ge30$ the open square of centre $o(m)$ and side $2r(m)$ lies in the interior of $Q(m)$.
+Every point $(x,y)$ of $Q(m)$ satisfies $|x-o_1|\le\frac{3m}2-5$ and $|y-o_2|\le\frac{3m}2-13$, where
+$o(m)=(o_1,o_2)$, and lies in the closed disc of centre $o(m)$ and radius $\bar r(m)$, where
+\[
+\bar r(m)^2=\frac{5m^2-24m+68}2,\qquad
+\frac{\bar r(m)^2}{r(m)^2}=10+\frac{192m-1304}{(m-12)^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $o=o(m)$, $r=r(m)$. The rectangle $R_1=[-m+7,3]\times[-m+10,-2]$ has centre $o$, height $m-12=2r$ and width
+$m-4$; so the open square of side $2r$ about $o$ lies in the open rectangle
+$(-m+7,3)\times(-m+10,-2)$. No side of $Q(m)$ meets this open rectangle (the
+only sides with a point in the strip $-m+10<y<-2$ are $E_9$, $E_{11}$,
+$E_{12}$, $E_{13}$, $E_{15}$, on which $x=-m+7$ or $x\ge3$), and the vertical
+ray downwards from a point of it meets $Q(m)$ once, in an interior point of
+$E_{10}$ (below the line $y=-m+10$ there are only $E_{14}$ and the lower parts
+of $E_{13}$, $E_{15}$, on which $x\ge10$). So the open rectangle is in the
+interior of $Q(m)$.
+
+A point of $Q(m)$ with $x>14$ has $y\le1$ (it is on $E_0$, $E_{14}$ or
+$E_{15}$). So $Q(m)$ lies in the union of the rectangles
+$[-m-3,14]\times[-m+1,m-9]$ and $[-m-3,m]\times[-m+1,1]$, and the largest
+distance from $o$ to a point of a rectangle is taken at a vertex of the
+rectangle. With $d_x=x+\frac m2-5$ and $d_y=y+\frac m2-4$, the vertices of
+the first rectangle have $|d_x|\le\frac m2+9$ and $|d_y|\le\frac{3m}2-13$,
+and those of the second $|d_x|\le\frac{3m}2-5$ and $|d_y|\le\frac m2+3$. This gives the two bounds for the
+coordinates. Now
+\[
+4\bigl(\tfrac{3m}2-5\bigr)^2+4\bigl(\tfrac m2+3\bigr)^2=10m^2-48m+136,\qquad
+4\bigl(\tfrac m2+9\bigr)^2+4\bigl(\tfrac{3m}2-13\bigr)^2=10m^2-120m+1000,
+\]
+and the first exceeds the second by $72m-864>0$. So the squared distance
+from $o$ to a point of $Q(m)$ is at most $(10m^2-48m+136)/4=\bar r(m)^2$, and
+$10m^2-48m+136=10(m-12)^2+192m-1304$.
+\end{proof}
+
+\begin{proposition}[Wide annuli]\label{prop:wide}
+For every $\sigma>\sqrt{10}$ and every $\varepsilon>0$ there is a simple polygon in $A_\sigma$, winding
+once around the origin, all of whose inscribed squares have side less than $\varepsilon$.
+\end{proposition}
+
+\begin{proof}
+Take $m\ge1566$ with
+$(192m-1304)/(m-12)^2<\sigma^2-10$ and $112/(m-12)<\varepsilon$, translate
+$o(m)$ to the origin and scale by $1/r(m)$. By Lemma~\ref{lem:Qann} the image of $Q(m)$ lies
+in $\{1\le|x|\le\sigma\}$ and has the origin in its interior, so, being
+simple, it winds once around the origin; and by Proposition~\ref{prop:Q} its
+inscribed squares have side at most $56/r(m)=112/(m-12)$.
+\end{proof}
+
+\begin{remark}\label{rem:yu}
+The number $\sqrt{10}$ comes from the shape of $Q(m)$ and is not optimal. For $m\ge256$ all inscribed squares of the $16$-gon $P_m$ of
+Yu \cite[Theorem~1.2]{yu16} have side less than $52$, and the open disc of radius $169.003m-14$ about $c=(-169.003m,-169.003m)$ lies in its
+interior. For large $m$ its vertex farthest from $c$ is $(3,289m+5)$, and the square of its distance from $c$, divided by the square of the radius, tends to
+$(458.003^2+169.003^2)/169.003^2<2.8887^2$. So, by Yu's theorem, Proposition~\ref{prop:wide} holds for every $\sigma\ge2.8887$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:annuli}\,\textup{(b)}]
+Given $\sigma>3$ and $\varepsilon>0$, take $m\ge1566$ with $26/(m-12)<\sigma-3$ and
+$112/(m-12)<\varepsilon$, translate $o(m)$ to the origin and scale by $1/r(m)$. Since
+$(\frac{3m}2-5)/r(m)=3+26/(m-12)$ and $(\frac{3m}2-13)/r(m)=3+10/(m-12)$, Lemma~\ref{lem:Qann} shows that the
+image of $Q(m)$ is a simple polygon in $[-\sigma,\sigma]^2\setminus(-1,1)^2$ with the origin in its interior,
+which it winds once around, and by Proposition~\ref{prop:Q} its inscribed squares have side at most
+$112/(m-12)<\varepsilon$.
+\end{proof}
+
+Theorem~\ref{thm:annuli}\,(b) can be proved in the same way with the polygons of \cite{mbp}.
+
+\section{Smooth curves and grid curves}\label{sec:smooth}
+
+Theorem~\ref{thm:smooth} follows from Proposition~\ref{prop:Q} by a compactness argument.
+
+\subsection{Two lemmas on approximation}\label{sec:approx}
+
+\begin{lemma}[Limits of squares]\label{lem:limsq}
+Let $X\subset\mathbb R^2$ be compact, $s>0$, and let $X_1,X_2,\dots$ be subsets
+of the plane with $\sup_{x\in X_n}\dist(x,X)\to0$. If every $X_n$
+has an inscribed square of side at least $s$, then $X$ has an inscribed square
+of side at least $s$.
+\end{lemma}
+
+\begin{proof}
+Label the corners of the square in $X_n$
+counterclockwise, $q_n^0$, $q_n^1=q_n^0+v_n$, $q_n^2=q_n^1+Uv_n$,
+$q_n^3=q_n^0+Uv_n$, with $|v_n|\ge s$. The corners lie in a bounded set,
+because their distances from the compact set $X$ tend to zero. So along a
+subsequence $q_n^j\to q^j$ for $j=0,\dots,3$, and $q^j\in X$ because $X$ is
+closed. The three equations pass to the limit with $v=q^1-q^0$, and
+$|v|=\lim|v_n|\ge s>0$. So $q^0,\dots,q^3$ are the corners of a square of side
+at least $s$.
+\end{proof}
+
+\begin{lemma}[Rounding the corners]\label{lem:round}
+Let $P$ be a simple closed polygon, $c$ a point of its interior, $0\le\varrho<\dist(c,P)$ and $\eta>0$. Then there
+are a number $T>0$, a parametrisation $\pi\colon\mathbb R/T\mathbb Z\to P$ of
+the polygon, and an injective $C^\infty$ map
+$J\colon\mathbb R/T\mathbb Z\to\mathbb R^2$ with nowhere vanishing derivative
+(a $C^\infty$ Jordan curve), such that
+\begin{enumerate}
+\item[(a)] $|J(\tau)-\pi(\tau)|\le\eta$ for every $\tau$, and $J(\tau)=\pi(\tau)$
+unless $\pi(\tau)$ is within $\eta$ of a vertex of $P$;
+\item[(b)] the closed disc of radius $\varrho$ about $c$ lies in the interior of $J$.
+\end{enumerate}
+\end{lemma}
+
+The curve $J$ replaces each corner of $P$ by a smooth arc inside a small disc
+about the vertex. This is well known; an explicit construction with a proof is in
+Appendix~\ref{app:round}.
+
+\subsection{Proof of Theorem~\ref{thm:smooth}}
+
+In both parts $m\ge1566$ is fixed, $Q=Q(m)$, and $z=(-\frac m2-1,\frac m2-4)$ is the centre of the disc of
+Proposition~\ref{prop:Q}\,(ii), so that $z$ is in the interior of $Q$ and $\dist(z,Q)\ge(m-10)/2$. The bound of
+Proposition~\ref{prop:Q}\,(iii) enters in the form that $Q$ has no inscribed square of side at least $57$. (A
+strict inequality is needed, because a limit keeps only a non-strict one.)
+
+\begin{proof}[Proof of Theorem~\ref{thm:smooth}\,\textup{(a)}]
+Choose $m$ with $114/(m-12)<\varepsilon$. By Lemma~\ref{lem:round} there are
+$C^\infty$ Jordan curves $J_k$, $k=2,3,\dots$, every point of which is within
+$1/k$ of $Q$ and whose interior contains the closed disc of radius $(m-12)/2$
+about $z$. Suppose that for infinitely many $k$ the curve $J_k$ has
+an inscribed square of side at least $57$. By Lemma~\ref{lem:limsq}, with
+$X=Q$, the polygon $Q$ has an inscribed square of side at least $57$,
+a contradiction. So for some $k$ every inscribed square
+of $J_k$ has side less than $57$, and $J_k$ scaled by $2/(m-12)$ is the curve.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:smooth}\,\textup{(b)}]
+Choose $m$ with $c\,(m-10)/(2\sqrt2)\ge57$, and let $D'$ be the closed disc of radius
+$(m-10)/4$ about $z$; so $\dist(D',Q)\ge(m-10)/4$.
+Let $0<h<(m-10)/4$.
+
+\emph{The grid.} Take the square grid of mesh $h$ with lines $x=\alpha+kh$ and
+$y=\beta+kh$, $k\in\mathbb Z$, where $\alpha$ and $\beta$ are chosen so that no
+vertex of $Q$ lies on a grid line and no grid vertex lies on $Q$. This is
+possible: first choose $\alpha$ different modulo $h$ from the abscissae
+of the vertices of $Q$; then no side of $Q$ lies on a vertical grid line, the
+vertical grid lines meet $Q$ in finitely many points, and $\beta$ is chosen
+different modulo $h$ from the ordinates of these points and of the
+vertices. Then no side of $Q$ lies on a grid line, so $Q$ meets the grid
+lines in finitely many points $x_1,\dots,x_N$, in this cyclic order along
+$Q$; and $N\ge1$, since $Q$ has diameter more than $2h$. Each $x_j$ is an
+interior point of a side of $Q$ and of exactly one grid edge, and the side
+crosses the grid line there. Let $\alpha_j$ be the arc of $Q$ from $x_j$ to
+$x_{j+1}$ (indices modulo $N$). Without its ends it meets no grid line, so it
+lies in one open cell $G_j$ of the grid, and $G_j$ and $G_{j+1}$ are the two cells on the
+two sides of the grid edge through $x_{j+1}$. Let $z_j$ be the centre of
+$G_j$. Then $z_0,z_1,\dots,z_{N-1},z_0$ is a closed walk $W$ in the lattice of
+cell centres: consecutive points are at distance $h$ in a coordinate
+direction.
+
+\emph{The walk winds around $D'$.} Parametrise $Q$ and $W$ on the same
+circle, in $2N$ intervals: on the interval $2j$ the first curve runs along
+$\alpha_j$ and the second rests at $z_j$; on the interval $2j+1$ the first
+rests at $x_{j+1}$ and the second runs along the segment from $z_j$ to
+$z_{j+1}$. On the interval $2j$ both points are in the closed cell of $G_j$,
+one of them its centre; on the interval $2j+1$ one point is on the common edge
+of two cells and the other on the segment joining their centres, which meets
+that edge at its midpoint at a right angle. In both cases the two points are
+at distance at most $h/\sqrt2$. So the straight-line homotopy between the two
+parametrised curves stays within $h/\sqrt2<(m-10)/4$ of $Q$ and avoids $D'$. The
+first is a monotone reparametrisation of $Q$, so $w(W,z)=w(Q,z)=\pm1$, and
+every point of $W$ is within $h$ of $Q$.
+
+\emph{A simple cycle.} A closed walk $w_0,w_1,\dots,w_{M-1},w_0$ in the lattice
+with a repeated vertex, $w_i=w_j$ with $0\le i<j<M$, splits into the closed
+walks $w_i,\dots,w_{j-1},w_i$ and $w_0,\dots,w_i,w_{j+1},\dots,w_{M-1},w_0$,
+which are shorter, and whose winding numbers about a point off the walk add up
+to that of the walk. Repeating this, $W$ is cut into closed walks without
+repeated vertices, whose winding numbers about $z$ add up to $\pm1$. A closed
+walk without repeated vertices has at least two steps. With two steps it runs
+along one edge and back, and its winding number is $0$. With more it uses no
+edge twice, and since two different lattice edges meet at most in a common end,
+it is a simple closed polygon. So one of the pieces is a simple closed lattice
+polygon $J_h$ with $w(J_h,z)\ne0$. As a set $J_h$ is part of $W$, so it lies
+within $h$ of $Q$ and misses $D'$; hence $D'$ lies in the interior of $J_h$,
+and so does the closed axis-parallel square of side $(m-10)/(2\sqrt2)$
+inscribed in $D'$. Write $i(J_h)$ for the side of the largest open axis-parallel square in the interior of $J_h$; then $i(J_h)\ge(m-10)/(2\sqrt2)$. Scaled by $1/h$ and
+translated, $J_h$ is a grid curve; scaling multiplies $i$ and the sides
+of the inscribed squares by the same factor.
+
+\emph{The limit.} Suppose that for every $h=1/n$, $n>4/(m-10)$, the curve
+$J_h$ had an inscribed square of side at least
+$c\,i(J_h)\ge c\,(m-10)/(2\sqrt2)\ge57$. Since
+$\sup_{x\in J_h}\dist(x,Q)\le h$, Lemma~\ref{lem:limsq} would give
+an inscribed square of $Q$ of side at least $57$, a contradiction. So for some $h$ every inscribed square of $J_h$ has
+side less than $c\,i(J_h)$.
+\end{proof}
+
+\subsection{A small grid curve}\label{sec:grid}
+
+The proof gives no bound for the size of the grid curve. For the constant $1/\sqrt2$ of
+Conjecture~C itself there are small examples. Pettersson, Tverberg and \"Osterg\aa rd checked the conjecture for
+all grid curves in a $13\times13$ box \cite[Theorem~4]{pto}. Devigili's curve \cite{devigili-grid}, which
+refuted the conjecture, encloses $319$ cells of the grid and lies in a $22\times23$ box. The following one is smaller.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=0.34cm,y=0.34cm,line join=round]
+\draw[black!14,line width=0.3pt] (0,0) grid[step=1] (19,20);
+\draw[discC,line width=0.9pt,fill=discC,fill opacity=0.12] (11,2) rectangle (19,10);
+\draw[line width=1.4pt] (0,17)--(1,17)--(1,15)--(7,15)--(7,13)--(2,13)--(2,12)--(1,12)--(1,8)--(2,8)--(2,7)--(5,7)--(5,6)--(9,6)--(9,9)--(11,9)--(11,5)--(10,5)--(10,3)--(11,3)--(11,2)--(10,2)--(10,0)--(12,0)--(12,1)--(15,1)--(15,2)--(19,2)--(19,10)--(18,10)--(18,11)--(17,11)--(17,12)--(14,12)--(14,14)--(13,14)--(13,15)--(12,15)--(12,16)--(11,16)--(11,20)--(0,20)--cycle;
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.12] (2,12)--(4,7)--(9,9)--(7,14)--cycle;
+\fill[sqC] (2,12) circle[radius=1.9pt];
+\fill[sqC] (4,7) circle[radius=1.9pt];
+\fill[sqC] (9,9) circle[radius=1.9pt];
+\fill[sqC] (7,14) circle[radius=1.9pt];
+\draw[sqC,line width=0.9pt,fill=sqC,fill opacity=0.12] (0,18)--(2,13)--(7,15)--(5,20)--cycle;
+\fill[sqC] (0,18) circle[radius=1.9pt];
+\fill[sqC] (2,13) circle[radius=1.9pt];
+\fill[sqC] (7,15) circle[radius=1.9pt];
+\fill[sqC] (5,20) circle[radius=1.9pt];
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:grid}: a grid curve that encloses $214$ cells. Blue: the only $8\times8$ square of cells in
+its interior. Red: its two largest inscribed squares with corners in the integer lattice, of side~$\sqrt{29}$.}\label{fig:grid}
+\end{figure}
+
+\needspace{6\baselineskip}
+\begin{proposition}\label{prop:grid}
+The grid curve $J$ of Figure~\ref{fig:grid} encloses $214$ cells and lies in a $19\times20$ box. The largest open
+axis-parallel square in its interior has side $i(J)=8$, and its largest inscribed square with corners in the integer lattice has side
+$\sqrt{29}$. Since $\sqrt{29}<8/\sqrt2=\sqrt{32}$, it is a counterexample to Conjecture~C of \cite{pto}.
+\end{proposition}
+
+
+\begin{proof}
+The interior of $J$ is a union of cells of the grid. If an open axis-parallel square of side $s$ lies in it, then so do all
+cells that the square meets, and these contain a square of $k\times k$ cells with $k\ge s$. So $i(J)$ is the largest $k$ for which a square of $k\times k$ cells
+lies in the interior.
+This is a finite check on the $100$ lattice points of the curve. No square of $9\times9$ cells fits into the interior, and among the
+pairs of lattice points of $J$ those that are neighbouring corners of an inscribed square have distance at most $\sqrt{29}$. The check is
+carried out by the kernel of the proof assistant Lean (Appendix~\ref{app:lean}).
+\end{proof}
+
+By \cite[Theorem~2]{pto} at least one inscribed square of maximum size of a grid curve has its corners in the lattice, so
+$\sqrt{29}$ is the side of the largest inscribed square of $J$ with arbitrary real corners, too. The curve was found by a computer search; we do not know the
+least number of cells of a counterexample.
+
+\section{Open problems}\label{sec:open}
+
+\begin{problem}[Annuli]\label{prob:ann}
+For $1+\sqrt2<\sigma\le2.888$, is there a constant $c(\sigma)>0$ such that
+every closed curve in $A_\sigma$ winding once around the origin has an
+inscribed square of side at least $c(\sigma)$? For the region between concentric squares of ratio $3$: is the side
+$\sqrt2$ of \cite[Theorem~2.3]{matschke} optimal?
+\end{problem}
+
+\begin{problem}[Polygons near Matschke's constant]\label{prob:poly}
+Can the curves of Theorem~\ref{thm:annuli}\,(a) be taken to be polygons for every $\sigma>1+\sqrt2$?
+The argument (3) of Section~\ref{sec:proofa} does not
+apply directly to polygons, because a corner on a short edge near the unit
+circle is not on the circle.
+\end{problem}
+
+\begin{problem}[Small grid curves]\label{prob:grid}
+What is the least number of cells enclosed by a counterexample to Conjecture~C?
+\end{problem}
+
+\appendix
+\section{The forty-one cases of Lemma~\ref{lem:fill}}\label{app:cases}
+
+\begin{proof}[Proof of Lemma~\ref{lem:fill}]
+The cases are in Table~\ref{tab:cases}, in nine blocks, one for each $K_i$ and each of (+), ($-$), (0). For each block we first
+say which sides are forced and give the fourth corner; a row then names the side of the
+one of the three corners that is still free. The proof of a row uses only the sides of the three
+corners with their ranges, the sign of $t$ or $t'$, $B\subset\Omega$,
+and~\eqref{eq:list}. In the last column ``impossible'' means that the conditions
+of the row contradict each other. Otherwise the column lists the points where the fourth corner could meet a line
+of~\eqref{eq:list} and why they fail; lines of~\eqref{eq:list} that are not
+mentioned do not meet the stated range of the fourth corner. In case (+) the
+corners are given by~\eqref{eq:corners}, in case ($-$)
+by~\eqref{eq:cornersp}, and in case (0) they are the vertices of $B$.
+
+\emph{The square $K_3$}. The three vertices are $(0,1)$,
+with sides $E_3,E_4$; $(-1,1)$, with $E_4,E_5$; and $(-1,0)$, with
+$E_5,E_6,E_8,E_9$.
+
+(+) The three corners are $C_0,C_1,C_2$, the fourth corner is $C_3$.
+$C_0=(x_2,y_2-t)$ is not on $E_4$ ($y_2-t=m-9\ge y_2$ contradicts $t>0$), so
+it is on $E_3$ and $x_2=1$. $C_1=(x_1+t,y_2)$ is not on $E_5$
+($x_1+t=-m-3\le x_1$), so it is on $E_4$ and $y_2=m-9$. With $u=s-(m-10)$:
+$C_2=(-m+11-u,\ 1-u+t)$ and $C_3=(1-t,\ 1-u)$.
+
+($-$) The three corners are $C_1,C_2,C_3$, the fourth corner is $C_0$.
+$C_2=(x_1,y_2-t')$ is not on $E_4$ ($y_2-t'=m-9\ge y_2$), so it is on $E_5$
+and $x_1=-m-3$. $C_3=(-m-3+t',\,y_1)$ is not on $E_5$; it is on $E_6$
+($y_1=1$), on $E_8$ ($y_1=-2$ and $t'\ge10$) or on $E_9$ ($t'=10$ and
+$y_1\le-2$). $C_1=(x_2-t',y_2)$ is on $E_4$ or on $E_3$. If $C_1\in E_4$:
+$y_2=m-9$, $x_2=-12-y_1$ and $C_0=(-12-y_1,\ y_1+t')$; cases 5 to 7. If
+$C_1\in E_3$: $x_2=1+t'$, $s=m+4+t'$ and $y_1=y_2-s\le-13-t'$; case 8.
+
+(0) The fourth corner is $(x_2,y_1)$. If $y_2<m-9$, then $(x_2,y_2)\in E_3$ and
+$(x_1,y_2)\in E_5$; case 9. Otherwise $y_2=m-9$ and $x_2\le1$; cases 10 to
+13 name the side of $(x_1,y_1)$.
+
+\emph{The square $K_2$}. The three vertices are $(1,0)$,
+with sides $E_0,E_{15}$; $(1,-1)$, with $E_{14},E_{15}$; and $(0,-1)$, with
+$E_{10},E_{11},E_{13},E_{14}$.
+
+(+) The three corners are $C_0,C_2,C_3$, the fourth corner is $C_1$.
+$C_3=(x_2-t,y_1)$ is not on $E_{15}$ ($x_2-t=m\ge x_2$), so it is on $E_{14}$
+and $y_1=-m+1$. $C_2=(x_1,\,-m+1+t)$ is not on $E_{14}$; it is on $E_{13}$
+($x_1=10$), on $E_{11}$ ($x_1=3$ and $t\ge9$) or on $E_{10}$ ($t=9$ and
+$x_1\le3$). $C_0=(x_2,y_2-t)$ is on $E_{15}$ or on $E_0$. If $C_0\in E_{15}$:
+$x_2=m$, $y_2=1-x_1$ and $C_1=(x_1+t,\ 1-x_1)$; cases 14 to 16. If
+$C_0\in E_0$: $y_2=1+t$, $s=m+t$ and $x_1=x_2-s\le-t<0$; case 17.
+
+($-$) The three corners are $C_0,C_1,C_3$, the fourth corner is $C_2$.
+$C_0=(x_2,y_1+t')$ is not on $E_{14}$ ($y_1+t'=-m+1\le y_1$), so it is on
+$E_{15}$ and $x_2=m$. $C_1=(m-t',y_2)$ is not on $E_{15}$, so it is on $E_0$
+and $y_2=1$. With $\ell=m-s$, which is $\ge0$ because $y_1=1-s\ge-m+1$:
+$C_3=(\ell+t',\ -m+1+\ell)$ and $C_2=(\ell,\ 1-t')$.
+
+(0) The fourth corner is $(x_1,y_2)$. If $x_2<m$, then $(x_2,y_2)\in E_0$ and
+$(x_2,y_1)\in E_{14}$; case 22. Otherwise $x_2=m$ and $y_2\le1$; cases 23 to
+25 name the side of $(x_1,y_1)$.
+
+\emph{The square $K_1$}. The three vertices are
+$(-1,0)$, with sides $E_5,E_6,E_8,E_9$; $(-1,-1)$, with $E_9,E_{10}$; and
+$(0,-1)$, with $E_{10},E_{11},E_{13},E_{14}$. Below, $e\in\{1,-2\}$ and
+$q\in\{3,10\}$.
+
+(+) The three corners are $C_1,C_2,C_3$, the fourth corner is $C_0$.
+$C_2\in E_9\cup E_{10}$ gives $x_1\ge-m+7$. So $C_1=(x_1+t,y_2)$ has abscissa
+above $-m+7$ and is not on $E_5$ or $E_9$: it is on $E_6$ or $E_8$, and
+$y_2=e$. The fourth corner is $C_0=(x_2,\ e-t)$. If $C_2\in E_9$: $x_1=-m+7$,
+$y_1=e-s$ and $C_3=(-m+7+s-t,\ e-s)$; cases 26 to 29. If $C_2\in E_{10}$:
+$y_1=-m+10-t<-m+10$, so $C_3$ is on $E_{13}$ or $E_{14}$, $t\le9$ and
+$s=m+e-10+t$; cases 30, 31.
+
+($-$) The three corners are $C_0,C_2,C_3$, the fourth corner is $C_1$.
+$C_3\in E_9\cup E_{10}$ gives $y_1\ge-m+10$. So $C_0=(x_2,y_1+t')$ has
+ordinate above $-m+10$ and is not on $E_{10}$ or $E_{14}$: it is on $E_{11}$
+or $E_{13}$, and $x_2=q$. The fourth corner is $C_1=(q-t',\ y_2)$. If
+$C_3\in E_{10}$: $y_1=-m+10$, $x_1+t'\ge-m+7$ and
+$C_2=(q-s,\ -m+10+s-t')$; cases 32 to 35. If $C_3\in E_9$:
+$x_1=-m+7-t'<-m+7$, so $C_2$ is on $E_5$ or $E_6$, and $s=m+q-7+t'$; cases
+36, 37.
+
+(0) The fourth corner is $(x_2,y_2)$. $(x_1,y_1)\in E_9\cup E_{10}$ gives
+$x_1\ge-m+7$ and $y_1\ge-m+10$. So $(x_1,y_2)$ is on $E_6$, $E_8$ or $E_9$,
+and $(x_2,y_1)$ is on $E_{10}$, $E_{11}$ or $E_{13}$. If $y_1=-m+10$, then
+$x_2\le3$ or $x_2=10$; cases 38 to 40 name the side of $(x_1,y_2)$. If
+$y_1>-m+10$; case 41.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{rl>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5.8cm}}
+\caption{Lemma~\ref{lem:fill}. For $K_1$, $e\in\{1,-2\}$ and $q\in\{3,10\}$.}\label{tab:cases}\\\toprule
+&side&conditions&fourth corner&not on \eqref{eq:list} because\\\midrule\endfirsthead
+\toprule&side&conditions&fourth corner&not on \eqref{eq:list} because\\\midrule\endhead
+\bottomrule\endfoot
+\multicolumn{5}{l}{\textbf{$K_3$, (+)}: $C_2$ on}\\
+1&$E_5$&$u=14$, $t\ge14$&$(1-t,\,-13)$, $x\le-13$&$y=-13$ needs $3\le x\le10$; $(-14,-13)$ fails\\
+2&$E_6$&$u=t\le14$&$(1-t,\,1-t)$, $0<t\le14$&on $y=x$, $-13\le x<1$: $(-2,-2)$, $(-13,-13)$ fail\\
+3&$E_8$&$u=t+3\le4$&$(1-t,\,-2-t)$, $0<t\le1$&$0\le x<1$, $-3\le y<-2$\\
+4&$E_9$&$u=4$, $t\le1$&$(1-t,\,-3)$&$0\le x<1$, $y=-3$\\\midrule
+\multicolumn{5}{l}{\textbf{$K_3$, ($-$)}: $C_1$ on $E_4$ and $C_3$ on (5--7); $C_1$ on $E_3$ (8)}\\
+5&$E_6$&$y_1=1$&$(-13,\,1+t')$&$x=-13$, $y>1$: $y=14$ needs $x\ge1$\\
+6&$E_8$&$y_1=-2$, $t'\ge10$&$(-10,\,t'-2)$, $y\ge8$&$x=-10$: $y=14$ needs $x\ge1$\\
+7&$E_9$&$t'=10$, $y_1\le-2$&on $x+y=-2$, $x\ge-10$&$(-3,1)$, $(0,-2)$, $(11,-13)$, $(1,-3)$, $(3,-5)$, $(10,-12)$, $(14,-16)$ fail\\
+8&$E_3$&$y_1<-2$, so $C_3\in E_9$, $t'=10$&$(11,\,y_1+10)$, $y\le-13$&$x=11$: $y=-13$ needs $x\le10$\\\midrule
+\multicolumn{5}{l}{\textbf{$K_3$, (0)}: $y_2<m-9$ (9); $y_2=m-9$ and $(x_1,y_1)$ on (10--13)}\\
+9&&$x_2=1$, $x_1=-m-3$, $s=m+4$, $y_1<-13$&&impossible: $(-m-3,y_1)$ is on none of $E_5,E_6,E_8,E_9$\\
+10&$E_5$&$x_1=-m-3$, $y_1\ge1$&$(-12-y_1,\,y_1)$&on $x+y=-12$, $y\ge1$: $(-13,1)$, $(-14,2)$, $(-26,14)$ fail\\
+11&$E_6$&$y_1=1$, $s=m-10$&$(x_2,\,1)$, $-13\le x_2\le1$&$y=1$ needs $|x|\ge14$; $(1,1)$ fails\\
+12&$E_8$&$y_1=-2$, $x_1\ge-m+7$&$(x_2,\,-2)$, $0\le x_2\le1$&$y=-2$ needs $x\le-14$; $(1,-2)$ fails\\
+13&$E_9$&$x_1=-m+7$, $y_1\le-2$&$(-2-y_1,\,y_1)$&in $[0,1]\times[-3,-2]$: $(0,-2)$, $(1,-3)$ fail\\
+\midrule
+\multicolumn{5}{l}{\textbf{$K_2$, (+)}: $C_0$ on $E_{15}$ and $C_2$ on (14--16); $C_0$ on $E_0$ (17)}\\
+14&$E_{13}$&$x_1=10$&$(10+t,\,-9)$&$y=-9$, $x>10$: $(14,-9)$ fails\\
+15&$E_{11}$&$x_1=3$, $t\ge9$&$(3+t,\,-2)$, $x\ge12$&$y=-2$ needs $x\le-14$; $(14,-2)$ fails\\
+16&$E_{10}$&$t=9$, $x_1\le3$&on $x+y=10$, $y\ge-2$&$(9,1)$, $(-4,14)$, $(12,-2)$, $(1,9)$, $(3,7)$, $(10,0)$, $(-14,24)$ fail\\
+17&$E_0$&$x_1<0$, so $C_2\in E_{10}$, $t=9$&$(x_1+9,\,10)$, $x\le0$&$y=10$, $x\le0$: $(-14,10)$ fails\\\midrule
+\multicolumn{5}{l}{\textbf{$K_2$, ($-$)}: $C_3$ on}\\
+18&$E_{14}$&$\ell=0$, $t'\ge10$&$(0,\,1-t')$&$x=0$: $(0,-13)$ fails\\
+19&$E_{13}$&$\ell+t'=10$&$(\ell,\,\ell-9)$, $0\le \ell<10$&$(1,-8)$, $(3,-6)$, $(7,-2)$ fail\\
+20&$E_{11}$&$\ell+t'=3$ and $\ell\ge9$&&impossible\\
+21&$E_{10}$&$\ell=9$ and $9+t'\le3$&&impossible\\\midrule
+\multicolumn{5}{l}{\textbf{$K_2$, (0)}: $x_2<m$ (22); $x_2=m$ and $(x_1,y_1)$ on (23--25)}\\
+22&&$y_2=1$, $y_1=-m+1$, $s=m$, $x_1<0$&&impossible: $(x_1,-m+1)$ is on none of $E_{10},E_{11},E_{13},E_{14}$\\
+23&$E_{14}$&$y_1=-m+1$, $x_1\ge10$&$(x_1,\,1-x_1)$&on $x+y=1$, $x\ge10$: $(10,-9)$, $(14,-13)$ fail\\
+24&$E_{13}$&$x_1=10$, $s=m-10$&$(10,\,y_2)$, $-9\le y_2\le1$&$x=10$ needs $y\le-13$; $(10,1)$, $(10,-2)$ fail\\
+25&$E_{11}$, $E_{10}$&$y_1\ge-m+10$, $x_1\le3$&&impossible: $y_2=y_1+m-x_1\ge7$\\
+\midrule
+\multicolumn{5}{l}{\textbf{$K_1$, (+)}: $C_2$ on $E_9$ and $C_3$ on (26--29); $C_2$ on $E_{10}$ and $C_3$ on (30, 31)}\\
+26&$E_{10}$&$s=m+e-10$&$(-2,\,1-t)$ or $(-5,\,-2-t)$&$x\in\{-2,-5\}$, $y<e$: $y=-2$ needs $x\le-14$, $y=-13$ needs $x\ge3$\\
+27&$E_{11}$&$s=m-4+t$; $y_1\ge-m+10$ gives $t\le e-6$&&impossible\\
+28&$E_{13}$&$s=m+3+t$; $y_1\ge-m+1$ gives $t\le e-4$&&impossible\\
+29&$E_{14}$&$s=m+e-1$; $x_2-t\ge10$ gives $t\le e-4$&&impossible\\
+30&$E_{13}$&$x_2=10+t$, $0<t\le9$&$(10+t,\,e-t)$&$10<x\le19$: $(14,e-4)$, $(13,-2)$ fail\\
+31&$E_{14}$&$t=9$, $x_2\ge19$&$(x_2,\,e-9)$&$x\ge19$, $y\in\{-8,-11\}$\\\midrule
+\multicolumn{5}{l}{\textbf{$K_1$, ($-$)}: $C_3$ on $E_{10}$ and $C_2$ on (32--35); $C_3$ on $E_9$ and $C_2$ on (36, 37)}\\
+32&$E_5$&$s=m+q+3$, $10\le t'\le q+12$&$(q-t',\,q+13)$&$-12\le x\le0$, $y\in\{16,23\}$\\
+33&$E_6$&$y_2=1+t'$&on $x+y=q+1$, $x<q$&$q=3$: $(-10,14)$, $(1,3)$, $(-14,18)$ fail; $q=10$: $(-3,14)$, $(1,10)$, $(3,8)$, $(-14,25)$ fail\\
+34&$E_8$&$y_2=t'-2$&on $x+y=q-2$, $x<q$&$q=3$: $(0,1)$, $(-13,14)$, $(1,0)$, $(-14,15)$ fail; $q=10$: $(7,1)$, $(-6,14)$, $(1,7)$, $(3,5)$, $(-14,22)$ fail\\
+35&$E_9$&$s=m+q-7$, $t'\ge q+5$&$(q-t',\,q+3)$&$x\le-5$, $y\in\{6,13\}$: $x=-14$ needs $y\le1$\\
+36&$E_6$&$y_2=1+t'$, $y_1=-m+8-q$&&impossible: $y_1\ge-m+10$\\
+37&$E_5$&$t'=10$, $y_2\ge q+13$&$(q-10,\,y_2)$&$(-7,y)$ with $y\ge16$, or $(0,y)$ with $y\ge23$\\\midrule
+\multicolumn{5}{l}{\textbf{$K_1$, (0)}: $y_1=-m+10$ and $(x_1,y_2)$ on (38--40); $y_1>-m+10$ (41)}\\
+38&$E_6$&$y_2=1$, $s=m-9$, $x_2\ge-2$&$(x_2,\,1)$&$-2\le x_2\le3$ or $x_2=10$: $y=1$ needs $|x|\ge14$; $(1,1)$, $(3,1)$, $(10,1)$ fail\\
+39&$E_8$&$y_2=-2$, $s=m-12$, $x_2\ge-5$&$(x_2,\,-2)$&$y=-2$ needs $x\le-14$; $(1,-2)$, $(3,-2)$, $(10,-2)$ fail\\
+40&$E_9$&$x_1=-m+7$, $y_2\le-2$&$(y_2-3,\,y_2)$&on $y=x+3$, $x\le-5$: $(-5,-2)$, $(-16,-13)$, $(-14,-11)$ fail\\
+41&&$x_1=-m+7$, $x_2=q$, $s=m+q-7$, $y_2>q+3\ge6$&&impossible: $(-m+7,y_2)$ on $E_6$, $E_8$ or $E_9$ needs $y_2\le1$\\
+\end{longtable}}
+In none of the $41$ cases is the fourth corner on~\eqref{eq:list}. So $Z$ is not of kind (5).
+\end{proof}
+
+
+\section{Proof of the rounding lemma}\label{app:round}
+
+\begin{proof}[Proof of Lemma~\ref{lem:round}]
+\emph{A function.} Let $f(x)=e^{-1/x}$ for $x>0$ and $f(x)=0$ for $x\le0$, and
+\[
+\chi(u)=\frac{f(\tfrac12+u)}{f(\tfrac12+u)+f(\tfrac12-u)},\qquad
+\psi(u)=\int_{-1/2}^{u}\chi\quad(u\ge-\tfrac12),\qquad\psi(u)=0\quad(u\le-\tfrac12).
+\]
+The denominator is positive, so $\chi$ is $C^\infty$; $\chi=0$ on
+$(-\infty,-\frac12]$, $\chi>0$ on $(-\frac12,\infty)$, $\chi=1$ on
+$[\frac12,\infty)$, and $\chi(u)+\chi(-u)=1$. Hence $\psi$ is $C^\infty$,
+$\psi'=\chi$, $\psi$ is strictly increasing on $[-\frac12,\infty)$,
+$\psi(\frac12)=\int_{-1/2}^{1/2}\chi=\frac12$ by the symmetry of $\chi$, and so
+$\psi(u)=u$ for $u\ge\frac12$. In particular $0\le\psi\le\frac12$ on
+$(-\infty,\frac12]$.
+
+\emph{The polygon.} Let $v_0,\dots,v_{n-1}$ be the vertices of $P$ in order,
+indices modulo $n$; vertices at which the two sides are collinear are left
+out, which does not change the set $P$. Let $\ell_i=|v_{i+1}-v_i|$ and
+$e_i=(v_{i+1}-v_i)/\ell_i$, the direction of side $i$. For every $i$ the
+vectors $e_{i-1}$ and $e_i$ are linearly independent: they are not opposite
+because $P$ is simple, and not equal by the choice of the vertices. Fix
+$\delta>0$ so small that
+\begin{enumerate}
+\item[(i)] $2\delta<|v_i-v_j|$ for all $i\ne j$;
+\item[(ii)] the closed disc $D_i$ of radius $\delta$ about $v_i$ meets no side
+of $P$ other than the sides $i-1$ and $i$, for every $i$;
+\item[(iii)] $\tfrac32\delta\le\eta$ and
+$\tfrac32\delta<\dist(c,P)-\varrho$.
+\end{enumerate}
+Condition (ii) can be met because $P$ is simple, so every other side has a
+positive distance from $v_i$. By (i) the discs $D_i$ are pairwise disjoint and
+$\ell_i>2\delta$. Let $t_0=0$, $t_{i+1}=t_i+\ell_i/\delta$ and $T=t_n$, and let
+$\pi$ be the parametrisation of $P$ with speed $\delta$:
+$\pi(\tau)=v_i+\delta(\tau-t_i)e_i$ for $t_i\le\tau\le t_{i+1}$, continued with
+period $T$. It is injective on $\mathbb R/T\mathbb Z$. As
+$t_{i+1}-t_i>2$, the intervals $I_i=[t_i-\frac12,\,t_i+\frac12]$ are
+pairwise disjoint modulo $T$.
+
+\emph{The curve.} For $u\in[-1,1]$ put
+\[
+c_i(u)=v_i-\delta\,\psi(-u)\,e_{i-1}+\delta\,\psi(u)\,e_i .
+\]
+For $-1\le u\le-\frac12$ this is $v_i+\delta u\,e_{i-1}=\pi(t_i+u)$, and for
+$\frac12\le u\le1$ it is $v_i+\delta u\,e_i=\pi(t_i+u)$. So the map
+\[
+J(\tau)=c_i(\tau-t_i)\ \text{ for }|\tau-t_i|\le1,\qquad
+J(\tau)=\pi(\tau)\ \text{ for $\tau$ in no open interval }(t_i-\tfrac12,t_i+\tfrac12)
+\]
+is well defined on $\mathbb R/T\mathbb Z$. Every $\tau$ has a neighbourhood on
+which $J$ is one of the maps $c_i(\cdot-t_i)$ or an affine map with derivative
+$\delta e_i$, so $J$ is $C^\infty$. Its derivative does not vanish: 
+$c_i'(u)=\delta\chi(-u)e_{i-1}+\delta\chi(u)e_i$, the vectors $e_{i-1}$, $e_i$
+are independent, and $\chi(-u)+\chi(u)=1$.
+
+\emph{Part (a).} Outside the intervals $I_i$ we have $J=\pi$. For $\tau=t_i+u$ in the interval
+$I_i$ we have $|J(\tau)-v_i|\le\delta(\psi(-u)+\psi(u))\le\delta$ and
+$|\pi(\tau)-v_i|=\delta|u|\le\delta/2$. So $J(I_i)\subset D_i$,
+$|J-\pi|\le\frac32\delta\le\eta$, and $J(\tau)\ne\pi(\tau)$ only where
+$|\pi(\tau)-v_i|\le\delta/2<\eta$.
+
+\emph{$J$ is injective.} Let $J(\tau)=J(\tau')$. If $\tau$ and $\tau'$ lie in
+the same interval $I_i$, they are equal, because the coefficient
+$\delta\psi(u)$ of $e_i$ is strictly increasing on $[-\frac12,\frac12]$. If they
+lie in different intervals, the two points lie in disjoint discs, which is
+impossible. If neither lies in an open interval $I_i$, they are equal because $\pi$ is
+injective. Let finally $\tau=t_i+u\in I_i$ and $\tau'$ in no open interval $(t_i-\frac12,t_i+\frac12)$. Then
+$\pi(\tau')=J(\tau)$ is a point of $P$ in $D_i$, so by (ii) it lies on side
+$i-1$ or on side $i$. If it lies on side $i$, then
+$\pi(\tau')=v_i+\sigma e_i$ with $\sigma=\delta(\tau'-t_i)$, and
+$\sigma\ge\delta/2$ because $\tau'$ is in no open interval. Comparing the
+coefficients of $e_{i-1}$ and $e_i$ in $J(\tau)=\pi(\tau')$ gives $\psi(-u)=0$,
+so $u=\frac12$, and $\sigma=\delta\psi(\frac12)=\delta/2$, so
+$\tau'=t_i+\frac12=\tau$. If it lies on side $i-1$, then
+$\pi(\tau')=v_i-\sigma e_{i-1}$ with $\sigma=\delta(t_i-\tau')\ge\delta/2$, and
+in the same way $\psi(u)=0$, $u=-\frac12$, $\sigma=\delta/2$ and $\tau'=\tau$.
+
+\emph{Part (b).} Let $D$ be the closed disc of radius $\varrho$ about $c$. Every
+point $(1-\lambda)\pi(\tau)+\lambda J(\tau)$, $0\le\lambda\le1$, is within
+$\frac32\delta$ of the point $\pi(\tau)$ of $P$, so by (iii) its distance from
+$c$ is more than $\varrho$. So the straight-line homotopy from $\pi$ to $J$
+avoids $D$, and $w(J,z)=w(\pi,z)=\pm1$ for every $z\in D$, since $D$ is
+connected, misses $P$ and contains the point $c$ of the bounded component of
+the complement of $P$. As the winding number of $J$ is zero on the unbounded
+component of its complement, $D$ lies in the bounded one.
+\end{proof}
+
+
+{\emergencystretch=6em
+\section{What a computer has checked}\label{app:checked}
+
+The programs and files named here are in the directory \file{code/} of the repository \repourl{} (branch \file{main}); paths are relative
+to it.
+
+\subsection{The computation for Theorem~\ref{thm:annuli}\,(a)}\label{app:cert}
+
+This computation is part of the proof of Proposition~\ref{prop:J}, and so of Theorem~\ref{thm:annuli}\,(a). No other
+statement of this paper depends on it. The program \file{ringnice} uses rational numbers
+only; its source is \file{rust/src/bin/ringnice.rs}. It reads $\sigma_1$, $\delta$ and the pieces of $J_\sigma$ from \file{results/ringnice/final\_B.spec}. The arcs are given by the
+parameters of their ends under $d(t)=(1-t^2,\,2t)/(1+t^2)$, where
+\[
+\begin{gathered}
+d(0)=(1,0),\quad d(\tfrac12)=(\tfrac35,\tfrac45),\quad d(2)=(-\tfrac35,\tfrac45),\quad
+d(-3)=(-\tfrac45,-\tfrac35),\\ d(-\tfrac35)=(\tfrac8{17},-\tfrac{15}{17}),\quad
+d(-\tfrac34)=(\tfrac7{25},-\tfrac{24}{25}),\quad
+d(-\tfrac15)=(\tfrac{12}{13},-\tfrac5{13}),
+\end{gathered}
+\]
+so all corners are rational when $\sigma$ is. The output is \file{final\_B.certificate.txt} in the same directory, with every
+check of Section~\ref{sec:proofa}. It has $9032$ boxes: $379$ are excluded by argument (1), $4035$ by
+(2) and $152$ by (3); the other $4466$ are cut, at most $16$ times in a row, and no box is left open. The run takes a few seconds.
+
+The program is also run where it must fail (\file{results/ringnice/validation.txt}). On the unit circle, which has inscribed squares of side
+exactly $\sqrt2$, boxes stay open. On another curve of the same kind, taken with $\sigma=2.41<1+\sqrt2$ and without argument (3), boxes stay open too, as they must by Matschke's theorem.
+
+\subsection{Statements checked in Lean}\label{app:lean}
+
+The following statements are checked in the proof assistant Lean~4 with its library Mathlib; the files are in
+\file{lean/Gap/}.
+
+\emph{Proposition~\ref{prop:Q}\,(iii)}, in the file \file{CloverQ.lean}. The theorem \file{handproof\_iii} says that for every real
+$m\ge1566$ every inscribed square of $Q(m)$ has a bounding box of side at most $56$. The theorem \file{bbox\_le} is stronger: for
+every real $m\ge35$ the bounding box of every inscribed square of $Q(m)$ has side at most $32$, and by
+\file{bbox\_le\_sharp} the number $32$ is attained for every real $m\ge26$. The proof
+is a case distinction over the sides that carry the four corners, each case a linear system. It is independent of the argument of
+Section~\ref{sec:Q}. Of that argument, the case (c) of Lemma~\ref{lem:scales} with four inner sides, the equations of Lemmas~\ref{lem:D} and~\ref{lem:slide} and all $41$ cases of
+Lemma~\ref{lem:fill} are checked as well (\file{lemma1c\_hub}, \file{lemma4}, \file{lemma5a\_II} to \file{lemma5b\_cols}, \file{room3\_plus} to
+\file{room1\_zero}); the passage to the limit is not. In Lemma~\ref{lem:sep} the separation is checked (\file{sep3}), and in
+Proposition~\ref{prop:Q}\,(ii) that the disc meets no side (\file{big\_disc\_misses}); that $Q(m)$ is a Jordan curve and that the disc is in
+its interior is proved only in the text.
+
+\emph{Lemma~\ref{lem:circle}}, in \file{Annulus.lean} (\file{norm\_far\_corner\_le}) and, for the case of equality, \file{AnnulusEq.lean}
+(\file{norm\_far\_corner\_eq\_iff}).
+
+\emph{Proposition~\ref{prop:grid}}, in \file{GridJ214.lean}: the $100$ points of Figure~\ref{fig:grid} (there translated by $(2,4)$) form a grid curve in a $19\times20$ box (\file{J214\_gridCurve}, \file{J214\_box}), $214$ cells are
+inside (\file{J214\_cells}), an $8\times8$ square of cells is inside and no larger one (\file{J214\_block\_8}, \file{J214\_no\_block}), and the largest inscribed
+square with lattice corners has side $\sqrt{29}$ (\file{J214\_square\_29}, \file{J214\_squares\_le}). There ``inside'' means that a horizontal ray from
+the centre of the cell crosses the curve an odd number of times; that this is the interior is the usual ray criterion, which is not part of the formal proof.
+
+\par}
+\par\bigskip\noindent\textbf{How this paper was produced.}
+This paper was written with AI assistance: its
+statements, proofs and computations were developed with AI systems, and the proofs were checked
+by AI referees. Theorem~\ref{thm:annuli}\,(a) is computer-assisted; the computation uses exact rational
+arithmetic and can be reproduced from the repository \repourl. Corrections are welcome.\par
+
+{\footnotesize\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{bernier} D.~Bernier, \emph{How a family of 115-gons disproves the Big Peg Conjecture}, blog post, 25~December 2026,
+\url{https://dbernier.ca/2026/12/25/how-a-family-of-115-gons-disproves-the-big-peg-conjecture/}.
+\bibitem{devigili-grid} F.~Devigili, \emph{A counterexample to Conjecture~C of
+Pettersson, Tverberg and \"Osterg\aa rd} (2026),
+\url{https://github.com/fededevi/grid-square-peg-counterexample}.
+\bibitem{mbp} Master-Big-Peg (GitHub account joshrocket08; the paper names no author), \emph{The size of inscribed squares and
+crosspolytopes} (2026), \url{https://github.com/joshrocket08/Master-Big-Peg}.
+\bibitem{matschke} B.~Matschke, On the square peg problem and its relatives,
+Trans.\ Amer.\ Math.\ Soc.\ 375 (2022), 6255--6280,
+\href{https://arxiv.org/abs/1001.0186}{arXiv:1001.0186} (theorem numbers are those of version~2 of the preprint).
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
+Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352,
+\href{https://doi.org/10.1090/noti1100}{doi:10.1090/noti1100}.
+\bibitem{pak-book} I.~Pak, \emph{Lectures on Discrete and Polyhedral Geometry},
+manuscript, version of April 20, 2010,
+\url{https://www.math.ucla.edu/~pak/book.htm}.
+\bibitem{small-repo} O.~Paloviita, \emph{Inscribed squares: how large must they be?}, software repository (GitHub, \file{ollipal/small-inscribed-squares}), version 2.0.1, archived 1~December 2026,
+\href{https://doi.org/10.5281/zenodo.24729879}{doi:10.5281/zenodo.24729879}.
+\bibitem{small-v2} O.~Paloviita, \emph{Inscribed squares can be small}, version~2, 3~December 2026,
+\href{https://doi.org/10.5281/zenodo.24790560}{doi:10.5281/zenodo.24790560}.
+\bibitem{annulus-v2} O.~Paloviita, \emph{The constant in Matschke's annulus theorem is optimal}, 3~December 2026,
+\href{https://doi.org/10.5281/zenodo.24790577}{doi:10.5281/zenodo.24790577}.
+\bibitem{gap-v2} O.~Paloviita, \emph{A gap conjecture for inscribed squares}, version~2, 2026,
+\href{https://doi.org/10.5281/zenodo.24790563}{doi:10.5281/zenodo.24790563}.
+\bibitem{pto} V.~H.~Pettersson, H.~A.~Tverberg and P.~R.~J.~\"Osterg\aa rd,
+A note on Toeplitz' conjecture, Discrete Comput.\ Geom.\ 51 (2014), no.~3,
+722--728, \href{https://doi.org/10.1007/s00454-014-9578-5}{doi:10.1007/s00454-014-9578-5}.
+\bibitem{pochuev} G.~Pochuev, \emph{A 10-vertex counterexample to the sharp
+polygonal big peg conjecture}, preprint, Zenodo (2026),
+\href{https://doi.org/10.5281/zenodo.21969792}{doi:10.5281/zenodo.21969792}.
+\bibitem{schrijver} A.~Schrijver, \emph{Theory of Linear and Integer Programming}, Wiley,
+Chichester, 1986.
+\bibitem{schulz} B.~J.~Schulz, \emph{Toeplitz square-peg research}, software repository (2026),
+\url{https://github.com/HiroSakuraba/Toeplitz.-Round-peg}.
+\bibitem{schwartz} R.~E.~Schwartz, Rectangles, curves, and Klein bottles,
+Bull.\ Amer.\ Math.\ Soc.\ 59 (2022), no.~1, 1--17.
+\bibitem{ss} R.~E.~Schwartz and Z.~Szab\'o, with J.~Greene and A.~Lobb,
+correspondence of 31 May -- 2 June 2026, communicated by R.~E.~Schwartz,
+26 November 2026, and cited with his permission.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs, in:
+Verhandlungen der Schweizerischen Naturforschenden Gesellschaft,
+94.~Jahresversammlung vom 30.~Juli bis 2.~August 1911 in Solothurn, I.~Teil:
+Vortr\"age und Sitzungsprotokolle, H.~R.~Sauerl\"ander, Aarau, 1911, p.~197
+(abstract of a talk),
+\href{https://archive.org/details/verhandlungender1911schw/page/n215/mode/2up}{archive.org}.
+\bibitem{yu12} Z.~Yu, \emph{Scale collapse for inscribed squares in twelve-gons} (December 2026),
+\url{https://github.com/ergou-yu/inscribed-square-bounds}.
+\bibitem{yu16} Z.~Yu, \emph{Scale collapse below diameter ratio five: a sixteen-gon family proving
+$\Phi(4.8367)=\Phi(5)=0$} (December 2026), in the same repository.
+\end{thebibliography}}
+\end{document}

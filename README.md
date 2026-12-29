@@ -1,0 +1,57 @@
+# Inscribed squares
+
+In 1911 Otto Toeplitz asked whether every closed curve in the plane that does not cross itself, a
+*Jordan curve*, passes through the four corners of some square. The answer is yes for smooth curves,
+for polygons and for many rougher curves. For arbitrary continuous curves the question is open.
+
+**The problem is not solved here, in either direction.** This repository holds papers on questions
+around it, each with one main theorem, and the programs and formal proofs that belong to them. A square is
+*inscribed* in a curve if its four corners lie on the curve; its sides may cross the curve.
+
+| paper | main result |
+|---|---|
+| [Inscribed squares can be small](papers/small/small.pdf) | There are polygons around a disc of radius 1 all of whose inscribed squares are as small as one likes. |
+
+## Inscribed squares can be small
+
+<img src="papers/small/readme-figure.svg" alt="A closed curve around a large disc, with a small inscribed square" width="420">
+
+If a disc of radius 1 fits inside a polygon, must the polygon have an inscribed square of at least a certain size? This
+was known as the big peg conjecture, and it would have solved Toeplitz' problem. **Theorem.** The answer is no: for every
+ε > 0 there is a polygon around a disc of radius 1 all of whose inscribed squares have side less than ε. The proof is by
+hand. The paper also shows that the constant 1 + √2 in a theorem of Matschke on curves in an annulus cannot be
+increased; this proof uses exact computer arithmetic.
+
+*Before:* polygons whose largest inscribed square is smaller than that of the circle around the same disc, by Szabó and
+Schwartz and by Pochuev.
+
+*Since:* other constructions by D. Bernier, by the repository Master-Big-Peg and by Z. Yu, all of December 2026; the paper
+describes them.
+
+[PDF](papers/small/small.pdf) · doi: [10.5281/zenodo.24784937](https://doi.org/10.5281/zenodo.24784937) ·
+[program](code/rust/src/bin/ringnice.rs) and [data](code/results/ringnice) ·
+Lean: [the polygons with small squares](code/lean/Gap/CloverQ.lean),
+[the annulus](code/lean/Gap/Annulus.lean), [equality](code/lean/Gap/AnnulusEq.lean),
+[a curve in the integer grid](code/lean/Gap/GridJ214.lean)
+
+## How to check
+
+* **Lean.** `code/lean` contains the formal proofs, with Lean 4 and Mathlib. [`code/lean/README.md`](code/lean/README.md)
+  says which formal theorem belongs to which statement of the papers, and where the two differ.
+* **Programs.** [`code/REPRODUCE.md`](code/REPRODUCE.md) gives the command, the expected output and the running time of
+  every computation that a theorem depends on. They use rational arithmetic, or interval arithmetic with outward rounding.
+
+The papers were written with AI assistance; each paper says at its end how it was produced and checked. Corrections are
+welcome: please open an issue.
+
+## Earlier versions
+
+The papers here replace part of an earlier collection of December 2026. That collection, with all of its documents, programs and
+result files, is unchanged on the branch
+[`revision-2`](https://github.com/ollipal/inscribed-square-problem/tree/revision-2); the first manuscript is at the commit
+[`1850c980a`](https://github.com/ollipal/inscribed-square-problem/tree/1850c980ac60f8f108b08517f4d08f6e90dc125c). A file that a paper of that collection names "in the repository" is on the
+branch `revision-2`, not here. All published versions stay available on Zenodo.
+
+## Licence and citation
+
+Papers and figures: [CC BY-NC 4.0](papers/LICENSE). Programs and Lean files: [MIT](LICENSE). To cite a paper, please use its DOI.

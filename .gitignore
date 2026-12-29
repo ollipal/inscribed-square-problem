@@ -1,0 +1,6 @@
+.lake/
+target/
+*.log
+*.aux
+*.out.tmp
+code/figures

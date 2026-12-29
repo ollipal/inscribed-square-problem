@@ -1,0 +1,8 @@
+Copyright (c) 2026 Olli Paloviita
+
+The papers in this directory (LaTeX sources, figures and the documents built from them) are licensed under the
+Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0). To view a copy of this license,
+visit https://creativecommons.org/licenses/by-nc/4.0/
+
+The small programs that compute the figures, and everything in ../code, are licensed under the MIT License
+(see ../LICENSE); ../code/lean/BrouwerExt is by other authors and has its own licence file.

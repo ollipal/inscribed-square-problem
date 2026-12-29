@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the paper that you use, by its DOI. This entry describes the repository as a whole."
+title: "Inscribed squares: papers, programs and formal proofs"
+abstract: "Papers on questions around the inscribed square problem of Toeplitz, with the programs and the Lean files that belong to them. The problem itself is not solved here."
+type: software
+authors:
+  - family-names: "Paloviita"
+    given-names: "Olli"
+license: MIT
+repository-code: "https://github.com/ollipal/inscribed-square-problem"
+version: "3.0"
+references:
+  - type: article
+    title: "Inscribed squares can be small"
+    authors:
+      - family-names: "Paloviita"
+        given-names: "Olli"
+    year: 2026
+    license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.24784937"

@@ -1,0 +1,20 @@
+[package]
+name = "inscribed-squares"
+description = "Exact computations for the papers on inscribed squares in this repository."
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+num-bigint = "0.4"
+num-integer = "0.1"
+num-rational = "0.4"
+num-traits = "0.2"
+
+[lints.rust]
+unsafe_code = "forbid"
+unused = "allow"
+
+[profile.release]
+opt-level = 3

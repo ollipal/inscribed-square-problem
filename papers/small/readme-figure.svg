@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 392" width="944" height="784" font-family="Times New Roman, serif">
+<rect width="100%" height="100%" fill="white"/>
+<defs><clipPath id="c"><rect x="272.4" y="30.4" width="187.2" height="187.2"/></clipPath></defs>
+<circle cx="73.20" cy="64.20" r="56.00" fill="#2A7DE1" fill-opacity="0.10" stroke="#2A7DE1" stroke-width="1.2"/>
+<polygon points="136.40,133.80 148.40,120.20 134.80,108.20 122.80,121.80" fill="#D1342F" fill-opacity="0.12" stroke="#D1342F" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="116.40,122.60 118.80,122.60 118.80,120.20 116.40,120.20" fill="#D1342F" fill-opacity="0.12" stroke="#D1342F" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="136.40,138.60 142.00,138.60 142.00,133.00 136.40,133.00" fill="#D1342F" fill-opacity="0.12" stroke="#D1342F" stroke-width="1" stroke-linejoin="round"/>
+<polygon points="254.00,120.20 145.20,120.20 145.20,109.80 134.80,109.80 134.80,8.20 11.60,8.20 11.60,120.20 122.80,120.20 122.80,122.60 19.60,122.60 19.60,233.00 136.40,233.00 136.40,131.40 142.00,131.40 142.00,240.20 254.00,240.20" fill="none" stroke="black" stroke-width="1.55" stroke-linejoin="round"/>
+<rect x="114.80" y="101.80" width="38.40" height="38.40" fill="none" stroke="#808080" stroke-width="0.85" stroke-dasharray="4 3"/>
+<g clip-path="url(#c)">
+<polygon points="377.70,186.40 436.20,120.10 369.90,61.60 311.40,127.90" fill="#D1342F" fill-opacity="0.12" stroke="#D1342F" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="377.70" cy="186.40" r="2.4" fill="#D1342F"/>
+<circle cx="436.20" cy="120.10" r="2.4" fill="#D1342F"/>
+<circle cx="369.90" cy="61.60" r="2.4" fill="#D1342F"/>
+<circle cx="311.40" cy="127.90" r="2.4" fill="#D1342F"/>
+<polygon points="280.20,131.80 291.90,131.80 291.90,120.10 280.20,120.10" fill="#D1342F" fill-opacity="0.12" stroke="#D1342F" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="280.20" cy="131.80" r="2.4" fill="#D1342F"/>
+<circle cx="291.90" cy="131.80" r="2.4" fill="#D1342F"/>
+<circle cx="291.90" cy="120.10" r="2.4" fill="#D1342F"/>
+<circle cx="280.20" cy="120.10" r="2.4" fill="#D1342F"/>
+<polygon points="377.70,209.80 405.00,209.80 405.00,182.50 377.70,182.50" fill="#D1342F" fill-opacity="0.12" stroke="#D1342F" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="377.70" cy="209.80" r="2.4" fill="#D1342F"/>
+<circle cx="405.00" cy="209.80" r="2.4" fill="#D1342F"/>
+<circle cx="405.00" cy="182.50" r="2.4" fill="#D1342F"/>
+<circle cx="377.70" cy="182.50" r="2.4" fill="#D1342F"/>
+<polygon points="951.00,120.10 420.60,120.10 420.60,69.40 369.90,69.40 369.90,-425.90 -230.70,-425.90 -230.70,120.10 311.40,120.10 311.40,131.80 -191.70,131.80 -191.70,670.00 377.70,670.00 377.70,174.70 405.00,174.70 405.00,705.10 951.00,705.10" fill="none" stroke="black" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+<rect x="272.4" y="30.4" width="187.2" height="187.2" fill="none" stroke="#808080" stroke-width="0.85" stroke-dasharray="5 4"/>
+<line x1="14" y1="270" x2="32" y2="270" stroke="#000000" stroke-width="1.55"/>
+<text x="42" y="270" font-size="13" fill="black" dominant-baseline="central">The curve, a polygon with 16 sides. Right: its centre, enlarged.</text>
+<line x1="14" y1="293" x2="32" y2="293" stroke="#2A7DE1" stroke-width="1.55"/>
+<text x="42" y="293" font-size="13" fill="black" dominant-baseline="central">A disc inside the curve. It can be made as large as one likes,</text>
+<text x="42" y="312" font-size="13" fill="black" dominant-baseline="central">while the centre of the curve stays the same.</text>
+<line x1="14" y1="335" x2="32" y2="335" stroke="#D1342F" stroke-width="1.55"/>
+<text x="42" y="335" font-size="13" fill="black" dominant-baseline="central">Inscribed squares: their corners lie on the curve. However</text>
+<text x="42" y="354" font-size="13" fill="black" dominant-baseline="central">large the disc is, no inscribed square is larger than a fixed</text>
+<text x="42" y="373" font-size="13" fill="black" dominant-baseline="central">size. So a big disc inside does not force a big square.</text>
+</svg>
