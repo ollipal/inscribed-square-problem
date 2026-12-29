@@ -12,6 +12,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 |---|---|
 | [Jordan curves of finite 2-variation are Liouville regular](papers/variation/variation.pdf) | Every Jordan curve of finite 2-variation is Liouville regular, so it has an inscribed rectangle of every shape. |
 | [Inscribed squares can be small](papers/small/small.pdf) | There are polygons around a disc of radius 1 all of whose inscribed squares are as small as one likes. |
+| [The midpoint gap and the size of inscribed squares](papers/gap/gap.pdf) | If a curve does not come close to itself, measured by its midpoint gap g ≥ (2/√5)ρ, it has an inscribed square of side at least min(√2 ρ, g). |
 | [Arcs and spirals without inscribed squares](papers/nosquare/nosquare.pdf) | There is a Jordan arc with no inscribed square that is not Liouville regular at an end point; steep logarithmic spirals and Fermat's spiral have no inscribed squares. |
 | [A local degree for arcs of Jordan curves, and an odd number of inscribed squares](papers/index/index.pdf) | A Jordan curve has an inscribed square if it can be cut into arcs that are locally monotone, symmetric, or similar in pairs. |
 | [Inscribed squares on Jordan curves with singular points](papers/singular/singular.pdf) | If short pieces of a Jordan curve sweep out little area, compared with the area of the curve, it has an inscribed square. |
@@ -58,6 +59,21 @@ describes them.
 Lean: [the polygons with small squares](code/lean/Gap/CloverQ.lean),
 [the annulus](code/lean/Gap/Annulus.lean), [equality](code/lean/Gap/AnnulusEq.lean),
 [a curve in the integer grid](code/lean/Gap/GridJ214.lean)
+
+## The midpoint gap and the size of inscribed squares
+
+<img src="papers/gap/readme-figure.svg" alt="A closed curve with a neck, and the two points that define its midpoint gap" width="420">
+
+Polygons have inscribed squares, and every closed curve is a limit of polygons; so a lower bound for the size of the square would solve
+the problem. Let ρ be the radius of the largest disc inside the curve. The midpoint gap g is the least distance of two points of the curve such that
+both arcs between them leave the disc of radius ρ about their midpoint. **Theorem.** If g ≥ (2/√5)ρ, then the curve has an inscribed square of side at least min(√2 ρ, g).
+We conjecture this bound for all polygons. The conjecture is open; it would give an inscribed square on every Jordan curve.
+
+*Before:* the idea of a bound by the inradius is in Matschke's survey and in Pettersson, Tverberg and Östergård; a similar quantity was proposed by F. Devigili. The polygon that shows that the bound g is attained was found by Z. Yu.
+
+[PDF](papers/gap/gap.pdf) · doi: [10.5281/zenodo.24784965](https://doi.org/10.5281/zenodo.24784965) ·
+programs: [ρ, g and squares of a polygon](code/rust/src/bin/gapmid.rs), [largest square](code/rust/src/bin/maxsq.rs), [the 41-gon](code/rust/src/bin/sharp41.rs) ·
+Lean: [the midpoint gap](code/lean/Gap/Mid.lean), part of the preliminaries only, not the theorem
 
 ## Arcs and spirals without inscribed squares
 

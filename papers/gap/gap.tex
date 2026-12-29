@@ -1,0 +1,1245 @@
+% Build: tectonic gap.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,tikz,microtype}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{sqC}{HTML}{D1342F}\definecolor{famC}{HTML}{7A3DB8}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem*{conj}{The gap conjecture}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\docdoi}[1]{{\small\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}}
+\newcommand{\msckeywords}[3]{\par\medskip\noindent{\small\textbf{MSC 2020:} #1 (primary); #2
+  (secondary).\quad\textbf{Keywords:} #3.\par}}
+\renewcommand{\labelenumi}{(\arabic{enumi})}
+\newcommand{\cl}{\overline}
+\newcommand{\cP}{\mathcal P}
+\hypersetup{pdftitle={The midpoint gap and the size of inscribed squares},pdfauthor={Olli Paloviita}}
+\title{The midpoint gap and the size of inscribed squares}
+\author{Olli Paloviita}
+\date{December 2026\\[2pt]\docdoi{24784965}}
+\begin{document}
+\maketitle
+\begin{abstract}
+It is not known whether every Jordan curve in the plane contains the four corners of a square. Polygons do, and every Jordan curve is a limit of polygons, so a suitable lower bound for the size of the square would settle the question. The radius $\rho$ of the largest disc inside the curve does not give one. We
+introduce the midpoint gap $g>0$: the least distance of two points of the curve such that both arcs between them leave the disc of radius $\rho$ about their midpoint. We prove that every Jordan curve with $g\ge\frac2{\sqrt5}\rho$, the limit of our method, has an inscribed square of side at least $\min(\sqrt2\,\rho,g)$, and we conjecture this
+bound for all polygons; the conjecture would give an inscribed square on every Jordan curve. Both terms are sharp. The conjecture holds for convex and for centrally symmetric curves. The method also gives a square of side at least $c<\rho$ if any two points closer than $c$ are joined by an arc in a strip
+narrower than $c$. So every Jordan curve close enough to a given regular $C^1$ curve has an inscribed square whose side is bounded below in terms of the given curve.
+\msckeywords{51M04}{52A10, 55M20}{inscribed square, square peg problem, Jordan curve, inradius, special trapezoid, width}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Toeplitz asked in 1911 whether every Jordan curve in the plane has an \emph{inscribed square}, that is, four points that are the corners of a square \cite{toeplitz}. The answer is yes for convex curves \cite{emch,zindler21}, for smooth curves \cite{schnirelman}, for polygons, for locally monotone curves \cite{stromquist}, and for many other classes, among them the rectifiable curves
+\cite{ai-rect,ai-liouville}. For arbitrary Jordan curves the question is open; see \cite{matschke-survey}. As every Jordan curve is a uniform limit of polygons, it is a question about size: the squares of the polygons may shrink to a point.
+
+Let $J$ be a Jordan curve. Its \emph{inradius} $\rho$ is the radius of a largest disc inside it, and $S(J)$ is the supremum of the sides of its inscribed squares. There is no bound of the form $S\ge c\rho$ with $c>0$: polygons can have a large inradius and only small squares \cite{small}. In these polygons the curve comes close to itself, and we measure this. The
+\emph{midpoint gap} $g=g(J)$ is the least distance of two points $a,b\in J$ such that neither of the two arcs of $J$ between them lies in the open disc of radius $\rho$ about the midpoint of $a$ and $b$ (Figure~\ref{fig:one}). For every Jordan curve $0<g\le2\rho$. A pair $a,b$ is \emph{marginal} if $|a-b|<\frac2{\sqrt5}\rho$, one of the arcs lies in the
+closed disc of radius $\rho$ about the midpoint, and neither lies in the open one; for $g\ge\frac2{\sqrt5}\rho$ there is no such pair.
+
+\begin{mainthm}\label{thm:A}
+Let $J$ be a Jordan curve with inradius $\rho$ and midpoint gap $g$. If $g\ge\frac2{\sqrt5}\,\rho$, or more generally if $J$ has no
+marginal pair, then $J$ has an inscribed square of side at least
+\[
+\min\bigl(\sqrt2\,\rho,\ g\bigr).
+\]
+\end{mainthm}
+\begin{figure}[t]\centering
+\begin{tikzpicture}[x=0.00245cm,y=0.00245cm,line join=round]
+\fill[discC,fill opacity=0.13] (-1447.6,179.73) circle[radius=1179.1];
+\draw[discC,line width=0.8pt] (-1447.6,179.73) circle[radius=1179.1];
+\draw[black!55,dashed,line width=0.7pt] (239.75,-3.25) circle[radius=1179.1];
+\draw[line width=1.4pt] (633,-655)--(777,-702)--(927,-745)--(1082,-781)--(1240,-803)--(1400,-808)--(1560,-792)--(1717,-755)--(1869,-698)--(2014,-621)--(2150,-525)--(2273,-412)--(2382,-284)--(2472,-145)--(2540,1)--(2583,150)--(2600,299)--(2591,445)--(2558,582)--(2505,707)--(2433,817)--(2346,906)--(2246,975)--(2138,1021)--(2024,1044)--(1908,1042)--(1794,1015)--(1681,968)--(1567,908)--(1452,842)--(1333,775)--(1211,713)--(1086,658)--(957,611)--(826,573)--(692,545)--(556,528)--(419,523)--(283,533)--(148,560)--(17,605)--(-112,669)--(-237,750)--(-363,841)--(-488,938)--(-617,1037)--(-749,1132)--(-886,1221)--(-1030,1298)--(-1181,1359)--(-1342,1400)--(-1511,1418)--(-1685,1410)--(-1860,1377)--(-2030,1315)--(-2192,1225)--(-2339,1106)--(-2467,961)--(-2572,795)--(-2648,612)--(-2692,417)--(-2698,214)--(-2669,9)--(-2606,-191)--(-2513,-379)--(-2392,-550)--(-2245,-698)--(-2078,-820)--(-1898,-917)--(-1712,-985)--(-1525,-1025)--(-1343,-1036)--(-1168,-1021)--(-999,-984)--(-837,-930)--(-683,-863)--(-537,-788)--(-398,-711)--(-264,-640)--(-135,-583)--(-8,-545)--(116,-533)--(240,-543)--(367,-570)--(497,-609)--cycle;
+\draw[sqC,line width=1.1pt] (-253.250,761.736)--(-1945.141,1345.949)--(-2529.353,-345.942)--(-837.463,-930.154)--cycle;
+\foreach \p in {(-253.250,761.736),(-1945.141,1345.949),(-2529.353,-345.942),(-837.463,-930.154)} \fill[sqC] \p circle[radius=1.9pt];
+\draw[famC,line width=1.1pt] (196.51,-539.49)--(283,533);
+\fill[famC] (196.51,-539.49) circle[radius=2pt] node[below=2pt] {$a$} (283,533) circle[radius=2pt] node[above=2pt] {$b$} (239.75,-3.25) circle[radius=1.5pt] node[right=2pt] {$m$};
+\fill[discC] (-1447.6,179.73) circle[radius=1.5pt] node[below=2pt] {$c_0$};
+\draw[discC,line width=0.7pt] (-1447.6,179.73)--node[above=0pt,pos=.42] {$\rho$} (-2608.8,384.5);
+\draw[black!55,line width=0.7pt] (239.75,-3.25)--node[above=1pt,pos=.62] {$\rho$} (1400.9,201.5);
+\end{tikzpicture}
+\caption{A Jordan curve with a largest disc inside it (shaded) and a pair $a,b$ that realises the midpoint gap up to $0.1\,\%$. Neither arc between $a$ and $b$ stays in the disc of radius $\rho$ about their midpoint $m$ (dashed): one goes round the left part of the curve, the other round the right part. Here $g=0.91\ldots\,\rho$%
+. By Theorem~\ref{thm:A} there is an inscribed square of side at least $g$; the largest one is drawn.}\label{fig:one}
+\end{figure}
+
+No regularity is assumed. The square found has its corners in cyclic order along the curve. We conjecture that the condition on $g$ is not needed.
+
+\begin{conj}
+Every simple polygon has an inscribed square of side at least $\min(\sqrt2\,\rho,g)$.
+\end{conj}
+
+\begin{mainthm}\label{thm:B}
+If the gap conjecture holds for simple polygons, then every Jordan curve $J$ has an inscribed square, of side at least
+$\min(\sqrt2\,\rho(J),g(J))>0$. More generally, let $c>0$ and suppose that every simple polygon $P$ has an inscribed square of side
+at least $c\,g(P)$; then every Jordan curve $J$ has an inscribed square of side at least $c\,g(J)$.
+\end{mainthm}
+The point is that $g$ and $\rho$ do not degenerate under uniform limits. The bound of the conjecture cannot be improved in either term.
+
+\begin{mainthm}\label{thm:C}
+\begin{enumerate}
+\item For every $c>1/\sqrt2$ there is a simple polygon $P$ with $S(P)<c\,g(P)$, and for every $C>1$ there is one with $S(P)<C\sqrt2\,\rho(P)$ and $g(P)>\sqrt2\,\rho(P)$.
+\item There is a simple polygon $P$ with $S(P)=g(P)<\sqrt2\,\rho(P)$.
+\end{enumerate}
+\end{mainthm}
+The first part comes from polygons that approximate a circle, where $g=2\rho$ and $S=\sqrt2\,\rho$. So a constant $c$ as in Theorem~\ref{thm:B} is at most $1/\sqrt2$, and the constant $\sqrt2$ cannot be replaced by a larger one. For the second part we use a polygon with $13$ vertices found by Z.~Yu \cite{yu} (Figure~\ref{fig:sharp}); it has $g<\frac2{\sqrt5}\rho$. The conjecture is known in the following cases.
+
+\begin{mainthm}\label{thm:D}
+The bound $S\ge\min(\sqrt2\,\rho,g)$ holds
+\begin{enumerate}
+\item for every convex Jordan curve; there every inscribed square has side at least $\sqrt2\,\rho$;
+\item for every Jordan curve that is symmetric about a point; there every inscribed square centred at this point has side at least $\min(\sqrt2\,\rho,g)$;
+\item for the polygons $Q(m)$ of \cite{small}, for all $m\ge31$; their inradius tends to infinity with $m$, and their inscribed squares stay bounded.
+\end{enumerate}
+\end{mainthm}
+\begin{figure}[t]\centering
+\begin{tikzpicture}[line join=round,baseline=0]
+\begin{scope}[x=0.047cm,y=0.047cm]
+\fill[discC,fill opacity=0.13] (0,0) circle[radius=35.53];
+\draw[line width=1.4pt] (0,0) circle[radius=35.53];
+\draw[sqC,line width=1.1pt] (25.124,25.124)--(-25.124,25.124)--(-25.124,-25.124)--(25.124,-25.124)--cycle;
+\foreach \p in {(25.124,25.124),(-25.124,25.124),(-25.124,-25.124),(25.124,-25.124)} \fill[sqC] \p circle[radius=1.9pt];
+\fill[discC] (0,0) circle[radius=1.4pt]; \draw[discC,line width=0.7pt] (0,0)--node[above=-1pt] {$\rho$} (35.53,0);
+\end{scope}
+\begin{scope}[x=0.047cm,y=0.047cm,shift={(130,-35)}]
+\fill[discC,fill opacity=0.13] (14.12,69.91) circle[radius=35.53];
+\draw[discC,line width=0.8pt] (14.12,69.91) circle[radius=35.53];
+\draw[black!55,dashed,line width=0.7pt] (14,0) circle[radius=35.53];
+\draw[line width=1.4pt] (0,0)--(-21,-48)--(32,-37)--(28,0)--(70,-19)--(68,28)--(28,28)--(57,69)--(34,105)--(-55,107)--(0,28)--(-54,28)--(-48,0)--cycle;
+\draw[sqC,line width=1.1pt,fill=sqC,fill opacity=0.10] (0,0)--(28,0)--(28,28)--(0,28)--cycle;
+\foreach \p in {(0,0),(28,0),(28,28),(0,28)} \fill[sqC] \p circle[radius=1.9pt];
+\fill[famC] (14,0) circle[radius=1.5pt] node[below=1pt] {$m$};
+\fill[discC] (14.12,69.91) circle[radius=1.4pt]; \draw[discC,line width=0.7pt] (14.12,69.91)--node[above=-1pt] {$\rho$} (47.0,83.4);
+\node[below left=-1pt] at (0,0) {$a$}; \node[below right=-1pt] at (28,0) {$b$};
+\end{scope}
+\end{tikzpicture}
+\caption{The bound is attained. Left: for the circle $S=\sqrt2\,\rho$. Right: a polygon with $13$ vertices found by Z.~Yu, with $S=g=28$ and $\rho=35.53\ldots$ (Proposition~\ref{prop:thirteen}). Both lower corners of the square are vertices; they form a pair that realises the midpoint gap.}\label{fig:sharp}
+\end{figure}
+
+A small midpoint gap does not always mean that squares are small: a long thin spike makes $g$ as small as one likes, but should not matter. The next two theorems take this into account. The \emph{width} of a set is the least width of a strip between two parallel lines that contains it.
+
+\begin{mainthm}\label{thm:E}
+\begin{enumerate}
+\item Let $J$ be a Jordan curve with inradius $\rho$ and let $0<c<\rho$. If every two points of $J$ at distance less than $c$ are joined by an
+arc of $J$ of width less than $c$, then $J$ has an inscribed square of side at least $c$.
+\item Let $P$ be a simple polygon with inradius $\rho$, and let $\lambda$ be the least distance between two sides of $P$ without a common vertex
+\textup{(}$\lambda=\infty$ for a triangle\textup{)}. Then $P$ has an inscribed square of side at least $\min(\lambda,\rho)$.
+\item For every regular $C^1$ Jordan curve $K$ there are $s>0$ and $\delta>0$ such that every Jordan curve with a parametrisation at distance at most $\delta$ from a
+parametrisation of $K$, in the supremum norm, has an inscribed square of side at least $s$.
+\end{enumerate}
+\end{mainthm}
+Here a $C^1$ curve is \emph{regular} if it has a $C^1$ parametrisation whose derivative vanishes nowhere. In part~(3) the existence of a square is a theorem of Matschke \cite[Corollary~2.12]{matschke}, who proves it for all curves uniformly close to a locally monotone one. New is the bound for the side, which depends only on $K$. The part applies, for example, when a short
+piece of $K$ is replaced by an arbitrary arc in the same small disc; this arc may have positive area and may spiral around many of its points. Part~(1) uses one way in which an arc between two close points $p,q$ can be harmless: it lies in a narrow strip. A disc about the midpoint is another, and a disc about $p$ or $q$ is a third.
+We call an arc between $p$ and $q$ \emph{confined at the scale $\tau$} if its width is less than $\tau$, or if it lies in the open disc of radius $\frac{\sqrt5}2\tau$ about the midpoint of $p$ and $q$, or in the open disc of radius $\min(\sqrt2\,\tau,\rho)$ about $p$ or about $q$ (Figure~\ref{fig:confined}).
+
+\begin{mainthm}\label{thm:F}
+Let $J$ be a Jordan curve with inradius $\rho$, and let $0<\tau<\frac2{\sqrt5}\,\rho$. If every two points of $J$ at distance less than $\tau$ are joined by an
+arc of $J$ that is confined at the scale $\tau$, then $J$ has an inscribed square of side at least $\tau$.
+\end{mainthm}
+The numbers $1$, $\frac{\sqrt5}2$ and $\sqrt2$ are the width of three sides of the unit square and their largest distances from the midpoint of the fourth side and from one of its ends. Theorem~\ref{thm:F}, read backwards, says that a curve with only small squares has, at every scale between $S$ and $\frac2{\sqrt5}\rho$, a wide part behind a narrow
+opening (Corollary~\ref{cor:open}).
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=1.08,line join=round]
+\begin{scope}
+\fill[famC,fill opacity=0.12] (-0.35,-0.4) rectangle (3.0,0.4);
+\draw[famC,dashed] (-0.35,-0.4)--(3.0,-0.4) (-0.35,0.4)--(3.0,0.4);
+\draw[line width=1.3pt] (0,0.25)--(2.5,0.25) .. controls (2.8,0.25) and (2.8,-0.25) .. (2.5,-0.25)--(0,-0.25);
+\fill (0,0.25) circle (1.5pt) node[left] {$p$} (0,-0.25) circle (1.5pt) node[left] {$q$};
+\node at (1.3,-1.75) {(a)};
+\end{scope}
+\begin{scope}[xshift=4.75cm]
+\fill[famC,fill opacity=0.12] (0,0) circle ({sqrt(2)});
+\draw[famC,dashed] (0,0) circle ({sqrt(2)});
+\draw[line width=1.3pt] (0,0) .. controls (0.6,1.1) and (1.25,0.5) .. (0.9,-0.3) .. controls (0.7,-0.7) and (0.62,0.0) .. (0.7,0.3);
+\fill (0,0) circle (1.5pt) node[left] {$p$} (0.7,0.3) circle (1.5pt) node[left=-1pt] {$q$};
+\node at (0,-1.75) {(b)};
+\end{scope}
+\begin{scope}[xshift=7.75cm]
+\fill[famC,fill opacity=0.12] (0,0) circle ({sqrt(5)/2});
+\draw[famC,dashed] (0,0) circle ({sqrt(5)/2});
+\draw[line width=1.3pt] (-0.35,0) .. controls (-0.8,0.7) and (0.7,0.75) .. (0.65,0.15) .. controls (0.6,-0.4) and (0.45,-0.2) .. (0.35,0);
+\fill (-0.35,0) circle (1.5pt) node[below] {$p$} (0.35,0) circle (1.5pt) node[below left=-1pt] {$q$} (0,0) circle (1.1pt) node[above] {$m$};
+\node at (0,-1.75) {(c)};
+\end{scope}
+\begin{scope}[xshift=10.6cm,yshift=-0.75cm]
+\draw[line width=1.3pt] (-0.35,0)--(-1.1,0)--(-1.1,1.5)--(1.1,1.5)--(1.1,0)--(0.35,0);
+\fill (-0.35,0) circle (1.5pt) node[below] {$p$} (0.35,0) circle (1.5pt) node[below] {$q$};
+\node at (0,-1.0) {(d)};
+\end{scope}
+\draw[|-|] (10.1,1.35)--node[above] {$\tau$} (11.1,1.35);
+\end{tikzpicture}
+\caption{Three arcs from $p$ to $q$ that are confined at the scale $\tau$: (a) in a strip of width less than $\tau$; (b) in the disc of radius $\sqrt2\,\tau$ about the end point $p$; (c) in the disc of radius $\frac{\sqrt5}2\tau$ about the midpoint $m$. (d) An arc that is not confined: a room of the size of $\tau$ behind a narrower opening.}\label{fig:confined}
+\end{figure}
+
+\paragraph{Idea of the proof.} The proof uses Matschke's special trapezoids \cite{matschke}: four points $x_1,x_2,x_3,x_4$ in cyclic order along the curve with $|x_1-x_2|=|x_2-x_3|=|x_3-x_4|=a$, equal diagonals, and a shorter closing side $|x_4-x_1|=b<a$. For a generic polygon they form curves whose end points are the inscribed squares, and the
+number of squares is odd. So if a set $W$ of pairs of points contains all short pairs and no trapezoid has its closing side on the boundary of $W$, the squares with a side in $W$ cancel in pairs, and a square remains that has no side in $W$ (Theorem~\ref{thm:region}).
+
+We take for $W$ the pairs with an arc in the open disc of radius $\rho$, or a little less, about the midpoint. Two elementary facts make this work. The first is about trapezoids. By the theorems of Ptolemy and Apollonius the corner $x_2$ is farther than $\frac{\sqrt5}2b$ from the midpoint of the closing side. So a closing side on the boundary of $W$ is shorter
+than $\frac2{\sqrt5}\rho$, and in the limit its ends are a marginal pair; if there is none, there is a square with no side in $W$. The second fact is about the incentre $c_0$, the centre of a largest disc. An arc in a disc of radius less than $\rho$, or in a strip of width less than $\rho$, lies on one side of a line through $c_0$. If this is so for the short arcs
+between neighbouring corners of a square, the square has the same winding number about $c_0$ as the curve. So it contains $c_0$, and its side is at least $\sqrt2\,\rho$. Otherwise some side of the square is a pair neither of whose arcs lies in the disc about the midpoint, and its length is at least $g$.
+
+The constant $\frac2{\sqrt5}$ is where the first fact stops: three sides of a square of side $\frac2{\sqrt5}\rho$ fit exactly into the disc of radius $\rho$ about the midpoint of the fourth side. The number is the limit of this method; it is open whether it is best possible in Theorem~\ref{thm:A} (Section~\ref{sec:constant}).
+
+\paragraph{Earlier work.} That a lower bound for the inradius would solve the problem is said in Matschke's survey \cite[p.~346]{matschke-survey}; Pettersson, Tverberg and \"Osterg\aa rd carried the idea out for curves in the integer grid \cite{pto}. The \emph{big peg conjecture} $S\ge c\rho$ for polygons, recorded in
+\cite[Conjecture~3.5]{schwartz}, is false \cite{small}. Devigili proposed the \emph{bottleneck width}, the least distance of two points both of whose arcs reach a quarter of the diameter away from the first one, and later withdrew the conjecture \cite{devigili}. The midpoint gap belongs to the same family as this quantity and as the three-point
+condition of Ahlfors for quasicircles, which compares the diameter of an arc with the distance of its ends.
+
+Lower bounds for the side of an inscribed square are rare. Pettersson, Tverberg and \"Osterg\aa rd prove by computer a lower bound for all grid curves in a $13\times13$ box \cite[Theorem~4]{pto}. Stromquist's proof for locally monotone curves \cite[Theorem~3]{stromquist} contains one in terms of the parameter: the corners of the square that is found do not lie on a short parameter arc. Matschke proves $\sqrt2$ for curves that wind once around the annulus with radii $1$ and $1+\sqrt2$ \cite[Theorem~1.3]{matschke}. Kronheimer and Kronheimer bound the squares of convex curves by the minimal width \cite{kronheimer}. For curves whose reach in the sense of Federer is $r>0$
+every inscribed square has side at least $\sqrt2\,r$ \cite[Theorem~4.18]{federer}; we get $\min(\sqrt2\,\rho,2r)$ for the largest one (Corollary~\ref{cor:reach}). Recently Liang \cite{liang} proved that the boundary of a domain between the tubes of radii $r<R$ about an arc has an inscribed square of side at least $\sqrt2\,r$, if $R$ and the
+reach of the arc satisfy an explicit inequality. As $r\le\rho$, that bound is not larger than $\sqrt2\,\rho$, and it needs no condition on pairs of points; neither result contains the other. Cantarella, Denne and McCleary exclude small squares by a condition on the total curvature of short arcs \cite{cdm}, and Chambers bounds from below, for $C^2$ curves, the length of the shortest arc through the corners of
+a square \cite{chambers}. For every curve that is uniformly close to a locally monotone one, in particular to a regular $C^1$ curve, the existence of a square is due to Matschke \cite[Theorem~1.4 and Corollary~2.12]{matschke}; for curves near a $C^2$ curve Matschke \cite[Corollary~2.13]{matschke} and Chambers \cite{chambers} give explicit distances. Theorem~\ref{thm:E}(3) adds a lower bound for the side.
+The region theorem is a variant of \cite[Theorem~2.8]{matschke} (Section~\ref{sec:trap}).
+
+The condition $g>\frac2{\sqrt5}\rho$ is open under uniform convergence, by Lemma~\ref{lem:semi}; so it allows curves of infinite length and of positive area. We do not know whether every curve of Theorem~\ref{thm:A} is covered by an earlier existence theorem.
+
+This paper replaces our earlier papers \cite{gapold,scalesold} on this subject. They contain further criteria, among them one for gaps measured from an end point of the pair.
+
+\paragraph{Terms.} New are the midpoint gap, marginal pairs and confined arcs. We found no standard name for them. A square is \emph{cyclic} if its corners lie in the same order on the square and along the curve.
+
+\paragraph{Contents.} Section~\ref{sec:gap} treats the midpoint gap and Theorem~\ref{thm:B}, Section~\ref{sec:trap} special trapezoids and the region theorem. Section~\ref{sec:arcs} proves Theorem~\ref{thm:A}, Section~\ref{sec:width} Theorems~\ref{thm:E} and~\ref{thm:F}, Section~\ref{sec:cases} Theorems~\ref{thm:C} and~\ref{thm:D}. Section~\ref{sec:open} describes what a
+counterexample must look like. Appendix~\ref{app:generic} contains the parity count for polygons, and Appendix~\ref{app:comp} says what rests on a computation: of the theorems above only Theorem~\ref{thm:C}(2).
+\section{The midpoint gap and the reduction to polygons}\label{sec:gap}
+
+\subsection{Definitions}
+
+A \emph{Jordan curve} is the image $J=\gamma(S^1)$ of an injective continuous map $\gamma\colon S^1=\mathbb R/\mathbb Z\to\mathbb R^2$, a
+\emph{parametrisation} of $J$. Its \emph{interior} $D$ is the bounded component of $\mathbb R^2\setminus J$. The \emph{inradius} is
+\[
+\rho=\rho(J)=\max_{x\in D}\operatorname{dist}(x,J),
+\]
+and a point $c_0\in D$ at which the maximum is attained is an \emph{incentre}. The open disc $B(c_0,\rho)$ lies in $D$. Two points $a\ne b$ of
+$J$ divide $J$ into two closed arcs with end points $a$ and $b$. We write $S(J)$ for the supremum of the sides of the squares inscribed in $J$, and $S(J)=0$ if there
+is none. For $s,u\in S^1$ we write $[s,u]$ for the closed arc of $S^1$ from $s$ in the positive direction to $u$.
+
+For a closed arc $A\subset J$ with different end points $a,b$ put
+\[
+\mu(A)=\max_{x\in A}\Bigl|x-\frac{a+b}2\Bigr| .
+\]
+This is the radius of the least closed disc about the midpoint of the chord that contains the arc. In particular $\mu(A)\ge\frac12|a-b|$.
+
+\begin{definition}[Midpoint gap, marginal pair]\label{def:gap}
+Let $J$ be a Jordan curve with inradius $\rho$. For $0<\sigma\le\rho$ let $g_\sigma(J)$ be the infimum of the distances $|a-b|$ of the pairs of points $a\ne b$ of $J$ such that
+both arcs $A$ of $J$ between $a$ and $b$ have $\mu(A)\ge\sigma$, that is, neither of them lies in the open disc of radius $\sigma$ about the midpoint. The
+\emph{midpoint gap} of $J$ is
+\[
+g(J)=g_\rho(J).
+\]
+A \emph{marginal pair} is a pair of points $a\ne b$ of $J$ with $|a-b|<\frac2{\sqrt5}\,\rho$ such that the smaller of the two numbers $\mu(A)$ is equal to $\rho$.
+\end{definition}
+
+So at a marginal pair one arc reaches the circle of radius $\rho$ about the midpoint and stays in the closed disc, and the other arc does not stay in the open disc.
+A marginal pair is admitted in the definition of $g$; so there is none if $g\ge\frac2{\sqrt5}\rho$.
+
+\begin{lemma}[Discs that contain the curve]\label{lem:disc}
+$J$ does not lie in an open disc of radius $\rho$, nor in a closed disc of radius less than $\rho$. Also $\operatorname{diam}J\ge2\rho$.
+\end{lemma}
+
+\begin{proof}
+A closed disc of radius less than $\rho$ lies in an open one of radius $\rho$. Let $J\subset B(z,\rho)$. The complement of $B(z,\rho)$ is connected and unbounded and does not
+meet $J$, so $D\subset B(z,\rho)$ and $B(c_0,\rho)\subset B(z,\rho)$. Two discs of the same radius, one in the other, are equal. So $z=c_0$ and $J\subset B(c_0,\rho)\subset D$, which is
+impossible. For the diameter, a line through $c_0$ meets $J$ on both sides of $c_0$, at distance at least $\rho$ from $c_0$.
+\end{proof}
+
+\begin{lemma}[Continuity]\label{lem:cont}
+Let $\gamma_n\to\gamma$ uniformly, where $\gamma_n,\gamma$ are parametrisations of Jordan curves, and let $s_n\to s$, $u_n\to u$ in $S^1$ with $s\ne u$. Then
+$\mu(\gamma_n([s_n,u_n]))\to\mu(\gamma([s,u]))$. In particular $\mu$ is continuous on the closed arcs of one curve. Moreover $\mu(A)\le\operatorname{diam}A$.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda_n$ and $\lambda\in(0,1)$ be the lengths of $[s_n,u_n]$ and $[s,u]$. Then $\lambda_n\to\lambda$, and $\gamma_n(s_n+\theta\lambda_n)\to\gamma(s+\theta\lambda)$ uniformly for
+$0\le\theta\le1$; the midpoints of the chords converge as well. So the maxima converge. A point $x$ of $A$ has distance at most
+$\frac12(|x-a|+|x-b|)\le\operatorname{diam}A$ from the midpoint.
+\end{proof}
+
+\begin{lemma}[Basic properties]\label{lem:basic}
+Let $0<\sigma\le\rho$.
+\begin{enumerate}
+\item $0<g_\sigma(J)\le2\sigma$, the infimum is attained, and $g_\sigma$ is nondecreasing in $\sigma$.
+\item If $J$ is scaled by the factor $k$, then $g(J)$ is multiplied by $k$.
+\item For a circle, $g=2\rho$ and $S=\sqrt2\,\rho$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By Lemma~\ref{lem:disc} there are points $p,q\in J$ with $|p-q|\ge2\sigma$, and by connectedness a point $b\in J$ with $|p-b|=2\sigma$. Both arcs between $p$ and $b$ have
+$\mu\ge\frac12|p-b|=\sigma$, so $g_\sigma\le2\sigma$. Let $a_n=\gamma(s_n)$, $b_n=\gamma(u_n)$ be admitted pairs with $|a_n-b_n|\to g_\sigma$, and pass to a subsequence with $s_n\to s$, $u_n\to u$. If $s=u$, one of
+the two arcs between $a_n$ and $b_n$ is the image of a parameter arc whose length tends to $0$; so its diameter tends to $0$, against $\mu\ge\sigma$. So $s\ne u$. By
+Lemma~\ref{lem:cont} the pair $\gamma(s),\gamma(u)$ is admitted, and its distance is $g_\sigma$, which is therefore positive. Monotonicity is clear, and so is~(2).
+
+(3) Let $a,b$ be points of a circle of radius $\rho$ with $|a-b|=d<2\rho$. From a point $x$ of the shorter arc the chord is seen under an angle of at least $90^\circ$, so $x$ lies in the closed disc with
+diameter $[a,b]$, and $\mu=\frac d2<\rho$ for this arc. So $g\ge2\rho$, and equality holds by~(1). The diagonals of an inscribed square are diameters.
+\end{proof}
+
+\begin{lemma}\label{lem:left}
+$g_\sigma(J)\to g(J)$ as $\sigma$ increases to $\rho$.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma_n$ increase to $\rho$. The numbers $g_{\sigma_n}$ increase to a limit $L\le g$. Let $\gamma(s_n),\gamma(u_n)$ be pairs that attain them, and pass to a subsequence with $s_n\to s$, $u_n\to u$. As $|\gamma(s_n)-\gamma(u_n)|\ge
+g_{\sigma_1}>0$, we have $s\ne u$. By Lemma~\ref{lem:cont} both arcs between $\gamma(s)$ and $\gamma(u)$ have $\mu\ge\rho$, so $L=|\gamma(s)-\gamma(u)|\ge g$.
+\end{proof}
+
+A convex curve can have a small midpoint gap, because a sharp corner makes it small: in the triangle with sides $3$, $4$, $5$, where $\rho=1$, the two points at distance
+$\frac{\sqrt{10}}3$ from the vertex of the smallest angle, one on each side, have distance $\frac23$ and are admitted.
+
+\subsection{Limits, and the proof of Theorem~\ref{thm:B}}
+
+\begin{lemma}[Semicontinuity]\label{lem:semi}
+\begin{enumerate}
+\item If two Jordan curves have parametrisations at distance at most $\varepsilon$ from each other in the supremum norm, their inradii differ by at most $\varepsilon$.
+\item If $J_n\to J$ uniformly, that is, $\gamma_n\to\gamma$ uniformly for suitable parametrisations, then $\liminf g(J_n)\ge g(J)$.
+\item If $J_n\to J$ uniformly and $J_n$ has an inscribed square of side $s_n$ with $s_n\to s>0$, then $J$ has an inscribed square of side $s$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $J,J'$ be the curves, $\rho$, $\rho'$ their inradii, and suppose that $\rho>\varepsilon$. Let $c_0$ be an incentre of $J$. The straight homotopy between the two parametrisations does not
+meet $c_0$, so $J'$ has the same winding number about $c_0$ as $J$, which is $\pm1$. So $c_0$ lies in the interior of $J'$, and $\rho'\ge\operatorname{dist}(c_0,J')\ge\rho-\varepsilon$. For $\rho\le\varepsilon$ this
+inequality is trivial. Exchange the two curves.
+
+(2) Pass to a subsequence along which $g(J_n)$ converges to its lower limit $L$, which is finite because $g(J_n)\le2\rho(J_n)$. Let $\gamma_n(s_n),\gamma_n(u_n)$ be pairs that attain $g(J_n)$, and pass to a subsequence with
+$s_n\to s$, $u_n\to u$. If $s=u$, one arc between the two points has diameter tending to $0$, because the maps $\gamma_n$ are equicontinuous; this is impossible, because its $\mu$ is at least $\rho(J_n)\to\rho(J)>0$. So
+$s\ne u$, and by Lemma~\ref{lem:cont} both arcs between $\gamma(s)$ and $\gamma(u)$ have $\mu\ge\lim\rho(J_n)=\rho(J)$. So $L=|\gamma(s)-\gamma(u)|\ge g(J)$.
+
+(3) Along a subsequence the parameters of the corners converge, and a limit of squares of sides tending to $s>0$ is a square of side $s$.
+\end{proof}
+
+\begin{lemma}[Approximation]\label{lem:poly}
+Every Jordan curve is a uniform limit of simple polygons.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be a conformal map of the unit disc onto $D$. By Carath\'eodory's theorem it extends to a homeomorphism of the closed discs, so the analytic curves
+$\theta\mapsto f(re^{i\theta})$ converge uniformly to a parametrisation of $J$ as $r\to1$. It remains to approximate a regular $C^1$ Jordan curve $\beta$. Let $P_N$ be the closed polygon through the points
+$\beta(k/N)$, $0\le k<N$, parametrised linearly on the intervals $[k/N,(k+1)/N]$. Then $P_N\to\beta$ uniformly. There is $\delta>0$ such that on every parameter arc of length $2\delta$ the
+direction of $\beta'$ stays within $30^\circ$ of a fixed one. For $N>2/\delta$ two parameters at distance less than $\delta$ lie, with the break points next to them, in such an arc, on which $P_N$ is a graph;
+so $P_N$ takes different values there. Parameters at distance at least $\delta$ have images under $\beta$ at distance at least some $\kappa>0$, and different images under $P_N$ as soon as $|P_N-\beta|<\kappa/2$. So $P_N$ is
+simple for large $N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Let $\Phi(J)$ be $\min(\sqrt2\,\rho(J),g(J))$ or $c\,g(J)$, and suppose that every simple polygon $P$ has an inscribed square of side at least $\Phi(P)$. Let $J$ be a Jordan curve and $P_n\to J$ simple polygons. By Lemma~\ref{lem:semi}(1),(2),
+$\liminf\Phi(P_n)\ge\Phi(J)$, and $\Phi(J)>0$ by Lemma~\ref{lem:basic}. The sides of such squares in $P_n$ are bounded, so along a subsequence they converge to a number $s\ge\Phi(J)$, and
+Lemma~\ref{lem:semi}(3) gives an inscribed square of $J$ of side $s$.
+\end{proof}
+
+The argument uses three properties of the bound $\Phi$: it is defined by the curve alone, it is positive, and it is lower semicontinuous. The form of the argument is known: it is used for grid curves in
+\cite[Theorem~1]{pto}, for the inradius in \cite[p.~346]{matschke-survey}, and for the bottleneck width in \cite{devigili}.
+
+\paragraph{Lean.} The following statements of this section are proved in the proof assistant Lean~4 with its library Mathlib, in the files \texttt{Mid.lean}, \texttt{MidMore.lean} and
+\texttt{MidSemicont.lean} of the repository named at the end of the paper: Lemma~\ref{lem:basic}(1) for Jordan curves, $g_\sigma=2\sigma$ for a circle, Lemma~\ref{lem:semi}(2) for a given convergence of the inradii,
+and the implication of Theorem~\ref{thm:B}. The last one is conditional: that every Jordan curve is a uniform limit of simple polygons, and that interior points remain interior under small perturbations, are hypotheses there. The theorems of
+Sections~\ref{sec:trap} to~\ref{sec:cases}, among them Theorem~\ref{thm:A}, are not formalised.
+\section{Special trapezoids and regions of pairs}\label{sec:trap}
+
+Matschke \cite{matschke} proved the existence of inscribed squares with the help of a one-parameter family of quadrilaterals, the special trapezoids. This section
+recalls them and proves the theorem that carries the paper, Theorem~\ref{thm:region}: it finds a square whose position with respect to a given set of pairs of points is known.
+
+\subsection{Shape}
+
+For four points $x_1,\dots,x_4$ of the plane put $d_{ij}=|x_i-x_j|$ and
+\[
+F(x_1,\dots,x_4)=(d_{12}^2-d_{23}^2,\ d_{23}^2-d_{34}^2,\ d_{13}^2-d_{24}^2),\qquad \tilde F=(F,\ d_{34}^2-d_{41}^2).
+\]
+So $F=0$ means that $(d_{12},d_{23},d_{34},d_{41},d_{13},d_{24})=(a,a,a,b,e,e)$ for some $a,b,e$.
+
+\begin{definition}[Special trapezoid]\label{def:trap}
+A \emph{special trapezoid} \cite[Definition~2.7]{matschke} of a Jordan curve $J$ consists of four different points $x_1,x_2,x_3,x_4$ of $J$, met in this order in the positive direction along $J$, with distances
+$(a,a,a,b,e,e)$ as above and $a>b$. The side $[x_4,x_1]$ of length $b$ is its \emph{closing side}. It is of \emph{convex type} if $e>a$.
+\end{definition}
+
+\begin{lemma}[Shape]\label{lem:shape}
+Let $x_1,\dots,x_4$ be different points with distances $(a,a,a,b,e,e)$ and $a\ge b$. Then no three of them are on a line, and they lie on a circle, of radius $R$ say, on which they have, for a
+suitable orientation and origin, the angular positions $0,\theta,2\theta,3\theta$ with $\frac\pi2\le\theta<\pi$, $\theta\ne\frac{2\pi}3$. Moreover
+\[
+a=2R\sin\tfrac\theta2,\qquad e=2R\sin\theta,\qquad b=2R\,\bigl|\sin\tfrac{3\theta}2\bigr| ,
+\]
+and $a=b$ exactly for $\theta=\frac\pi2$, when the points are the corners of a square in this order. The reflection in the perpendicular bisector of $x_2x_3$ exchanges $x_1$ and $x_4$.
+\end{lemma}
+
+\begin{proof}
+The triangles $x_1x_2x_3$ and $x_4x_3x_2$ have the same side lengths, so an isometry $\iota$ maps $x_1,x_2,x_3$ to $x_4,x_3,x_2$. If $x_1,x_2,x_3$ are on a line, then $x_2$ is the midpoint of $x_1x_3$ and
+$e=2a$; so $x_4$, at distance $a$ from $x_3$ and $2a$ from $x_2$, is on the same line, and $b=3a$, against $b\le a$. So $\iota$ is determined by the three points. As it exchanges $x_2$ and $x_3$, it is the half-turn about their midpoint or the
+reflection in their perpendicular bisector. For the half-turn $x_1x_2x_4x_3$ is a parallelogram with sides $a,e$ and diagonals $a,b$, and the parallelogram law $a^2+b^2=2a^2+2e^2$ gives $b>a$. So $\iota$ is the
+reflection. The circle through $x_1,x_2,x_3$ has its centre on the axis and contains $x_4$. Put $x_1$ at the angle $0$ and $x_2$ at the angle $\theta\in(0,\pi]$. Then $x_3$, at the same distance from $x_2$ and different from
+$x_1$, is at $2\theta$, and $\theta\ne\pi$; the reflection maps the angle $\alpha$ to $3\theta-\alpha$, so $x_4$ is at $3\theta$. The formulas for $a,e,b$ follow. As
+$\sin\frac{3\theta}2=\sin\frac\theta2\,(3-4\sin^2\frac\theta2)$, we have $b\le a$ exactly for $\sin^2\frac\theta2\ge\frac12$, that is $\theta\ge\frac\pi2$, with equality only for $\theta=\frac\pi2$. And
+$\theta\ne\frac{2\pi}3$ because $x_4\ne x_1$.
+\end{proof}
+
+As $e/a=2\cos\frac\theta2$, the convex type is $\frac\pi2<\theta<\frac{2\pi}3$; then the points follow one another on the circle in their order and are the corners of a convex isosceles trapezoid. For $\theta>\frac{2\pi}3$, where $e<a$,
+the closed polygon $x_1x_2x_3x_4$ crosses itself. Squares are limits of the convex type only.
+
+\begin{lemma}[Ptolemy]\label{lem:ptolemy}
+For a special trapezoid of convex type and for a square, $e^2=a^2+ab$. So $e\ge\sqrt2\,b$, with equality only for the square.
+\end{lemma}
+
+\begin{proof}
+This is Ptolemy's theorem for the convex quadrilateral $x_1x_2x_3x_4$ inscribed in a circle: the product of the diagonals is the sum of the products of the opposite sides. And $a^2+ab\ge2b^2$, with equality only for $a=b$.
+\end{proof}
+
+\begin{lemma}[Two sides of a polygon]\label{lem:twosides}
+Let $x_1,\dots,x_4$ be points met in this order when two consecutive sides of a simple polygon are traversed. Then they are neither the corners of a special trapezoid nor of a square, in this order.
+\end{lemma}
+
+\begin{proof}
+Suppose that their distances are $(a,a,a,b,e,e)$ with $a\ge b$, $a>0$. By Lemma~\ref{lem:shape} no three of them are on a line. So the two sides are not on one line, two of the points are on each side, and none is the common vertex $v$. Let $x_2,x_1$ be at the distances $p$, $p+a$ from $v$ on the first
+side and $x_3,x_4$ at $q$, $q+a$ on the second, and let $\alpha\in(0,\pi)$ be the angle between the sides. Then $|x_1-x_3|^2-|x_2-x_4|^2=2a(p-q)(1+\cos\alpha)$, so $p=q$. Hence $a=|x_2-x_3|=2p\sin\frac\alpha2$ and
+$b=|x_1-x_4|=2(p+a)\sin\frac\alpha2>a$, a contradiction.
+\end{proof}
+
+\subsection{Polygons in general position}
+
+A \emph{simple $n$-gon} is a point $(v_1,\dots,v_n)\in\mathbb R^{2n}$ such that the $v_k$ are different and the closed polygonal line with the \emph{sides} $[v_k,v_{k+1}]$, indices modulo $n$, is a Jordan curve; a straight angle at a vertex is allowed. The set
+$\cP_n$ of simple $n$-gons is open in $\mathbb R^{2n}$. A point of the side $[v_k,v_{k+1}]$ is $(1-s)v_k+sv_{k+1}$ with a \emph{side parameter} $s\in[0,1]$. A \emph{configuration} of a polygon consists of four different points of it, no three on a line, with $F=0$; by
+Lemma~\ref{lem:shape} special trapezoids and squares are configurations. We say that a simple $n$-gon, $n\ge5$, is \emph{in general position} if
+\begin{itemize}
+\item[(Z1)] at every configuration with all corners in open sides the $3\times4$ matrix of the derivatives of $F$ in the four side parameters has rank~$3$;
+\item[(Z2)] no configuration has two corners at vertices, and where one corner is at a vertex the $3\times3$ matrix of the derivatives of $F$ in the other three side parameters is invertible;
+\item[(Z3)] every inscribed square has its corners in open sides, and there the $4\times4$ matrix of the derivatives of $\tilde F$ in the side parameters is invertible.
+\end{itemize}
+
+\begin{theorem}[Generic polygons]\label{thm:generic}
+For every $n\ge5$ the polygons in general position contain an open and dense subset of $\cP_n$. A polygon in general position has a finite and odd number of cyclic inscribed squares.
+\end{theorem}
+
+The odd number goes back to Schnirelman \cite{schnirelman}, for smooth curves; for polygons the argument is due to Pak \cite[Theorem~2.1]{pak-peg}, \cite[Theorem~23.11]{pak-book}, who counts all inscribed squares. We give a complete proof for cyclic squares in
+Appendix~\ref{app:generic}.
+
+Fix a simple $n$-gon $P$ in general position and a parametrisation $\gamma\colon S^1\to P$ in the positive direction. Let $\mathcal C$ be the space of quadruples $(y_1,\dots,y_4)$ of different points of $S^1$ in their positive cyclic order; the lengths $t_i$ of the parameter arcs
+$[y_i,y_{i+1}]$ are positive numbers with sum $1$. Let $Z\subset\mathcal C$ be the set of the special trapezoids, $Z^+$ those of convex type, and $\mathit{Sq}\subset\mathcal C$ the set of the squares. Every cyclic square gives four points of $\mathit{Sq}$, one for each choice of the first
+corner; we call them \emph{marked squares}.
+
+\begin{theorem}[The curve of special trapezoids]\label{thm:structure}
+\begin{enumerate}
+\item $Z\cup\mathit{Sq}$ is a $1$-dimensional manifold with boundary, closed in $\mathcal C$, and its boundary is $\mathit{Sq}$.
+\item $Z^+\cup\mathit{Sq}$ is open and closed in $Z\cup\mathit{Sq}$.
+\item If a sequence in $Z\cup\mathit{Sq}$ leaves every compact subset of $\mathcal C$, then $t_4\to0$ along it.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) By Lemma~\ref{lem:shape}, $Z\cup\mathit{Sq}$ is the set of the points of $\mathcal C$ with $F=0$ and $a\ge b$, which is closed. Let $y\in Z\cup\mathit{Sq}$. If all corners are in open sides, the side parameters are coordinates near $y$, and by (Z1) the set
+$\{F=0\}$ is a smooth curve near $y$. If a corner is at a vertex, it is the only one, by (Z2). Let $w$ be its signed position along $P$, with $w=0$ at the vertex. For $w\ge0$ and for $w\le0$ separately $F$ is a polynomial in $w$ and the other three side parameters. The two
+polynomials agree at $w=0$, together with their derivatives in the three side parameters. So by (Z2) and the implicit function theorem $\{F=0\}$ is near $y$ the graph of a continuous function of $w$. In both cases it is an arc through $y$. At a marked square
+the function $a^2-b^2$ has a non-zero derivative along this arc, by (Z3), so there the part with $a\ge b$ is an arc that ends at the square. Near all other points $\{F=0\}$ and $Z$ are the same.
+
+(2) The function $e/a=2\cos\frac\theta2$ is continuous on $Z\cup\mathit{Sq}$ and does not take the value $1$. On $Z^+\cup\mathit{Sq}$ it is greater than $1$, on the rest less than $1$.
+
+(3) It is enough to find, for every such sequence, a subsequence with $t_4\to0$. Pass to a subsequence along which the $t_i$ and the corners converge. Some $t_i$ tends to $0$. Suppose that $t_4$ does not. Then $a=d_{i,i+1}\to0$ for some $i\le3$, and as
+$b\le a$, the four corners converge to one point $v$ of $P$. As $\gamma$ is injective, three of the $t_i$ tend to $0$ and one, $t_j$, to $1$, and in our case $j=4$. So far along the sequence the four points $x_1,x_2,x_3,x_4$ are met in this order when two consecutive sides
+(or one side) near $v$ are traversed. This contradicts Lemma~\ref{lem:twosides} (for one side, Lemma~\ref{lem:shape}).
+\end{proof}
+\subsection{The region theorem}
+
+We parametrise the closed arcs of a curve with different end points by the annulus
+\[
+\mathcal A=S^1\times(0,1):\qquad (t,\lambda)\ \text{stands for the parameter arc}\ [t,t+\lambda]\ \text{and for its image}\ \gamma([t,t+\lambda]).
+\]
+The \emph{closing pair} of a quadruple $(y_1,\dots,y_4)\in\mathcal C$ is $(y_1,1-t_4)\in\mathcal A$; its arc runs from $y_1$ through $y_2$ and $y_3$ to $y_4$. For a cyclic square with corners at the parameters $y_1,\dots,y_4$ let $a_i$ be the length of the
+parameter arc from $y_i$ through the other corners to $y_{i-1}$. Then $(y_i,a_i)$, $i=1,\dots,4$, are the closing pairs of its four marked squares.
+
+For $W\subset\mathcal A$ let $\cl W$ be the closure in $\mathcal A$ and $\partial W=\cl W\setminus W$.
+
+\begin{theorem}[The region theorem]\label{thm:region}
+Let $\gamma\colon S^1\to\mathbb R^2$ be a parametrisation of a Jordan curve in the positive direction, and let $W$ be an open subset of $\mathcal A$ such that
+\begin{enumerate}
+\item[\textup{(a)}] $S^1\times(0,\varepsilon]\subset W$ for some $\varepsilon>0$;
+\item[\textup{(b)}] no parameter arc of a point of $\cl W$ and parameter arc of a point of $W$ together cover $S^1$;
+\item[\textup{(c)}] no special trapezoid of convex type has its closing pair on $\partial W$.
+\end{enumerate}
+Then the curve has a cyclic inscribed square with $(y_i,a_i)\notin W$ for $i=1,\dots,4$.
+\end{theorem}
+
+The theorem does not ask that $\partial W$ is a curve or that $W$ is connected. It is a variant of Matschke's theorem \cite[Theorem~2.8]{matschke}, in which a loop of pairs takes the place of $\partial W$. For generic curves Matschke also locates the square with respect to a loop of constant length, as a parity, and remarks that the same holds for other loops
+\cite[Remark~1 in Section~2.4.2]{matschke}. Here general regions are allowed, only trapezoids of convex type are excluded, and the curve need not be generic. The size of the square will come from its position.
+
+\begin{proof}
+We begin with two consequences of the hypotheses that do not involve the curve. First, if $(t,\lambda)\in\cl W$ had $1-\lambda\le\varepsilon$, the arc $[t+\lambda,t+1]$ would belong to a point of $W$ by~(a), and with $[t,t+\lambda]$ it would cover $S^1$, against~(b). So
+\begin{equation}\label{eq:strip}
+\cl W\subset S^1\times(0,1-\varepsilon),\qquad \partial W\subset S^1\times(\varepsilon,1-\varepsilon),
+\end{equation}
+and $\partial W$ is compact. Secondly, let $(y_i,a_i)$ and $(y_j,a_j)$, $i\ne j$, belong to one square of any curve. Their parameter arcs are the complements of the open arcs $(y_{i-1},y_i)$ and $(y_{j-1},y_j)$, which are disjoint; so they cover $S^1$, and by~(b)
+\begin{equation}\label{eq:two}
+\text{if }(y_i,a_i)\in\cl W,\text{ then }(y_j,a_j)\notin W\text{ for all }j\ne i .
+\end{equation}
+
+\emph{Step 1: polygons in general position.} Let $\gamma$ parametrise a polygon in general position. If a marked square has its closing pair on $\partial W$, its square has the required property by~\eqref{eq:two}, because $\partial W\cap W=\emptyset$. Otherwise, by~(c), the closing pairs of the points of
+$Z^+\cup\mathit{Sq}$ avoid $\partial W$, so on every connected component of $Z^+\cup\mathit{Sq}$ they are all in $W$ or all outside $W$. Consider a component $X$ that contains a marked square and lies in $W$. By~\eqref{eq:strip}, $t_4=1-\lambda>\varepsilon$ on it. By Theorem~\ref{thm:structure}, $X$ is a
+connected $1$-manifold with non-empty boundary, and by its part~(3) no sequence in $X$ leaves every compact subset of $\mathcal C$; so $X$ is a compact arc, with two end points in $\mathit{Sq}$. Every marked square is an end point of exactly one component. So the number of marked squares with closing pair in $W$ is
+even. By~\eqref{eq:two} a cyclic square has at most one closing pair in $W$; so an even number of cyclic squares have a closing pair in $W$. The number of all cyclic squares is odd (Theorem~\ref{thm:generic}). So there is a cyclic square with no closing pair in $W$.
+
+\emph{Step 2: approximation.} In general let $\gamma_k\to\gamma$ uniformly, where $\gamma_k$ parametrises a polygon in general position. Such maps exist: by Lemma~\ref{lem:poly} there are simple polygons with parametrisations $\pi_k\to\gamma$ (any parametrisation of the limit curve can be reached by a change of the
+parameter in $S^1$); after adding vertices on the sides we may assume that they have at least five, and by Theorem~\ref{thm:generic} the vertices can be moved by less than $\frac1k$ into general position. For large $k$ the curve $\gamma_k$ has the same winding number about an incentre of the limit curve as $\gamma$, so it also runs in the positive direction. We use the same set $W$ for all $k$. Its properties~(a) and~(b) do not depend on the curve.
+
+\emph{Case 1: for infinitely many $k$ the curve $\gamma_k$ has a special trapezoid of convex type with closing pair on $\partial W$.} Let $a_k>b_k$ be its sides. Along a subsequence the four parameters converge, and the closing pairs converge to a point $(t,\lambda)$ of the compact set $\partial W$. As $0<\lambda<1$, the first and the last limit
+corner are different, so $b=\lim b_k>0$ and $a=\lim a_k\ge b$. Consecutive limit corners have distance $a$ or $b$, so they are different, and the parameters of the four limit corners are in the order $y_1<y_2<y_3<y_4=y_1+\lambda<y_1+1$. So the limit is a quadruple of $\mathcal C$ with distances
+$(a,a,a,b,e,e)$ and $e\ge a$, and $e\ne a$ by Lemma~\ref{lem:shape}. By~(c) it is not a special trapezoid of convex type, so $a=b$ and it is a square of $\gamma$, with closing pair on $\partial W$. By~\eqref{eq:two} none of its closing pairs is in $W$.
+
+\emph{Case 2: for all large $k$ there is no such trapezoid.} By Step~1, $\gamma_k$ has a cyclic square with no closing pair in $W$. By~(a) its numbers $a_i$ are greater than $\varepsilon$, so none of the four parameter arcs between consecutive corners is longer than $1-\varepsilon$. Along a subsequence the parameters converge. If two consecutive
+ones had the same limit, the side would tend to $0$, all four corners would converge to one point, and, $\gamma$ being injective, one of the four parameter arcs would have a length tending to $1$. So the limit is a cyclic square of $\gamma$. Its closing pairs are limits of points outside the open set $W$, so they are not in $W$.
+\end{proof}
+\section{Arcs that miss the incentre, and the proof of Theorem~\ref{thm:A}}\label{sec:arcs}
+
+This section proves one general theorem: a real function on the sub-arcs of a Jordan curve gives an
+inscribed square if it satisfies four conditions, and the square comes with a bound for its side
+(Theorem~\ref{thm:arcs}). Theorem~\ref{thm:A} is the case in which the function compares the arc
+with a disc about the midpoint of its chord; Theorems~\ref{thm:E} and~\ref{thm:F} are the cases of
+strips and of three kinds of sets at once (Section~\ref{sec:width}).
+
+Throughout, $J=\gamma(S^1)$ is a Jordan curve with interior $D$ and inradius $\rho$, the
+parametrisation $\gamma$ runs in the positive direction, and $c_0$ is an incentre. The open disc
+$B(c_0,\rho)$ lies in $D$, so
+\begin{equation}\label{eq:far}
+|x-c_0|\ \ge\ \rho\qquad\text{for every }x\in J .
+\end{equation}
+A \emph{sub-arc} of $J$ is a closed arc $A\subset J$ with two different end points. We say that a set
+$X\subset J$ \emph{misses the incentre on one side} if $X$ lies in an open half-plane that does not
+contain $c_0$. Such a half-plane has the form $\{x:n\cdot(x-c_0)>\alpha\}$ with a unit vector $n$
+and $\alpha\ge0$.
+
+\subsection{Half-planes that do not contain the incentre}
+
+\begin{lemma}[Arcs in small discs and narrow strips]\label{lem:half}
+Let $X$ be a non-empty subset of $J$. In each of the following cases $X$ misses the incentre on one side:
+\begin{enumerate}
+\item $X$ lies in a closed disc of radius less than $\rho$ or in an open disc of radius $\rho$;
+\item $X$ lies in a closed disc of radius at most $\rho$ whose centre is a point of $J$;
+\item $X$ is connected and lies in a closed strip of width less than $\rho$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1), (2) Let $z$ be the centre of the disc. Then $z\ne c_0$: in (2) because $z\in J$, and in (1) because a point of $X$ has distance less than
+$\rho$ from $z$ and at least $\rho$ from $c_0$, by \eqref{eq:far}. If a point $x\in J$ has $(x-c_0)\cdot(z-c_0)\le0$, then
+\[
+|x-z|^2=|x-c_0|^2-2\,(x-c_0)\cdot(z-c_0)+|z-c_0|^2\ \ge\ \rho^2+|z-c_0|^2\ >\ \rho^2 ,
+\]
+so $x\notin X$. Hence $X\subset\{x:(x-c_0)\cdot(z-c_0)>0\}$.
+
+(3) Write the strip as $\{x:\alpha\le\nu\cdot(x-c_0)\le\beta\}$ with a unit vector $\nu$ and
+$\beta-\alpha<\rho$. If $\alpha>0$ or $\beta<0$, the strip lies in an open half-plane whose boundary
+passes through $c_0$. Otherwise $\alpha\le0\le\beta$. Let $t$ be a unit vector orthogonal to $\nu$. A point $x$
+of the strip with $t\cdot(x-c_0)=0$ has $|x-c_0|=|\nu\cdot(x-c_0)|\le\beta-\alpha<\rho$, so it is not on
+$J$ by \eqref{eq:far}. So $t\cdot(x-c_0)$ has no zero on the connected set $X$, and $X$ lies on one side of the
+line through $c_0$ in the direction $\nu$.
+\end{proof}
+
+\begin{lemma}[Two such sets do not cover the curve]\label{lem:cover}
+$J$ is not the union of two sets each of which misses the incentre on one side.
+\end{lemma}
+
+\begin{proof}
+Let $J\subset H_1\cup H_2$ with $H_k=\{x:n_k\cdot(x-c_0)>\alpha_k\}$ and $\alpha_k\ge0$. There is a
+vector $v\ne0$ with $n_1\cdot v\le0$ and $n_2\cdot v\le0$: take $v=-(n_1+n_2)$ if $n_2\ne-n_1$, and
+$v$ orthogonal to $n_1$ otherwise. The ray $\{c_0+\lambda v:\lambda\ge0\}$ meets neither $H_1$ nor $H_2$. It
+starts in the bounded open set $D$ and is unbounded, so it meets the boundary of $D$, which is
+$J$: a contradiction.
+\end{proof}
+
+A square is \emph{cyclic} if its corners, in their order round the square, are met in this order along
+$J$. Let $p_1,\dots,p_4$ be the corners of a cyclic square in the positive order along $J$, indices
+modulo $4$. We write $G_i$ for the sub-arc of $J$ from $p_{i-1}$ in the positive direction to $p_i$, which
+contains no other corner, and $T_i$ for the sub-arc from $p_i$ in the positive direction through the other
+corners to $p_{i-1}$. So $G_i\cup T_i=J$, and $G_i$ and $T_i$ are the two arcs of $J$
+between the neighbouring corners $p_{i-1}$ and $p_i$.
+
+\begin{lemma}[Size]\label{lem:size}
+Let a cyclic square of $J$ have side $s$. If each of the four arcs $G_1,\dots,G_4$ misses the incentre on one side, then $c_0$
+lies inside the square, and $s\ge\sqrt2\,\rho$.
+\end{lemma}
+
+\begin{proof}
+For a path $\beta$ in $\mathbb R^2\setminus\{c_0\}$ let $\Delta(\beta)$ be the change of a continuous choice of the
+argument of $x-c_0$ along $\beta$. If $\beta$ lies in an open half-plane that does not contain
+$c_0$, there is a continuous choice of the argument on the whole half-plane; so $\Delta(\beta)$
+depends only on the end points of $\beta$, and it is $0$ if $\beta$ is closed.
+
+Let $H_i$ be an open half-plane with $G_i\subset H_i$ and $c_0\notin H_i$. It is convex, so it contains
+the side $[p_{i-1},p_i]$, and $\Delta(G_i)=\Delta([p_{i-1},p_i])$. The arcs $G_1,\dots,G_4$ in this order
+are the curve $J$, traversed once, and the winding number of a Jordan curve about a point of its interior is $1$ or $-1$
+\cite[Theorem~66.2]{munkres}. So the boundary of the square, which does not pass through $c_0$, has winding number $\pm1$
+about $c_0$. If $c_0$ were outside the closed square, the closed square would lie in an open
+half-plane that does not contain $c_0$, and the winding number would be $0$. So $c_0$ is inside the
+square. Every point of a square of side $s$ is at distance at most $s/\sqrt2$ from one of its corners, as
+one sees by dividing it into four squares of side $s/2$. So $s/\sqrt2\ge\rho$ by \eqref{eq:far}.
+\end{proof}
+
+Equality holds for the circle and its inscribed squares.
+
+\subsection{A square from a function on arcs}
+
+Let $f$ be a real function on the set of sub-arcs of $J$. It is \emph{continuous} if
+$(t,\lambda)\mapsto f\bigl(\gamma([t,t+\lambda])\bigr)$ is continuous on $S^1\times(0,1)$; this does not depend on the choice of
+$\gamma$. For a special trapezoid $(x_1,x_2,x_3,x_4)$ of $J$ (Section~\ref{sec:trap}) the
+\emph{long arc} is the sub-arc of $J$ from $x_1$ through $x_2$ and $x_3$ to $x_4$.
+
+\begin{theorem}[A square from a function on arcs]\label{thm:arcs}
+Let $J$ be a Jordan curve with inradius $\rho$ and incentre $c_0$, and let $f$ be a continuous real
+function on the sub-arcs of $J$ such that
+\begin{enumerate}
+\item[\textup{(i)}] there is $\delta>0$ with $f(A)<0$ for every sub-arc $A$ of diameter less than $\delta$;
+\item[\textup{(ii)}] every sub-arc $A$ with $f(A)\le0$ misses the incentre on one side;
+\item[\textup{(iii)}] no special trapezoid of convex type of $J$ has a long arc $A$ with $f(A)=0$.
+\end{enumerate}
+Then $J$ has a cyclic square with $f(T_i)\ge0$ for $i=1,\dots,4$. Every such square has side at least
+$\sqrt2\,\rho$, or it has two neighbouring corners such that $f\ge0$ on both arcs of $J$ between them.
+\end{theorem}
+
+\begin{proof}
+Let $W$ be the set of all $(t,\lambda)\in S^1\times(0,1)$ with $f\bigl(\gamma([t,t+\lambda])\bigr)<0$. We
+verify the hypotheses of the region theorem, Theorem~\ref{thm:region}. The set $W$ is open. By~(i) and the uniform continuity
+of $\gamma$ it contains $S^1\times(0,\varepsilon]$ for some $\varepsilon>0$, which is hypothesis~(a). By continuity
+$f\le0$ on the closure of $W$ and $f=0$ on its boundary, both taken in $S^1\times(0,1)$.
+
+Let $(t,\lambda)$ be in the closure of $W$ and $(t',\lambda')$ in $W$. The sub-arcs $\gamma([t,t+\lambda])$ and
+$\gamma([t',t'+\lambda'])$ miss the incentre on one side, by~(ii), so they do not cover $J$, by
+Lemma~\ref{lem:cover}; this is hypothesis~(b). Hypothesis~(c), that no special trapezoid of convex type
+has its closing pair on the boundary of $W$, is~(iii).
+
+Theorem~\ref{thm:region} gives a cyclic square none of whose four pairs $(y_i,a_i)$ lies in
+$W$, where $\gamma(y_i)=p_i$ and $\gamma([y_i,y_i+a_i])=T_i$. So $f(T_i)\ge0$ for all $i$.
+
+Now let a cyclic square with $f(T_i)\ge0$ for all $i$ have side less than $\sqrt2\,\rho$. By
+Lemma~\ref{lem:size} some arc $G_i$ does not miss the incentre on one side, so $f(G_i)>0$ by~(ii). The two arcs
+between the neighbouring corners $p_{i-1}$ and $p_i$ are $G_i$ and $T_i$.
+\end{proof}
+
+Hypothesis~(iii) can be replaced by a comparison of lengths.
+
+\begin{corollary}\label{cor:theta}
+Let $f$ be a continuous real function on the sub-arcs of $J$ with \textup{(i)} and
+\textup{(ii)}, and let $\theta>0$ be such that
+\begin{enumerate}
+\item[\textup{(iv)}] every special trapezoid of convex type of $J$ whose long arc $A$ has $f(A)=0$ has a closing side shorter than $\theta$;
+\item[\textup{(v)}] every two points of $J$ at distance less than $\theta$ are joined by a sub-arc $A$ of $J$
+with $f(A)<0$.
+\end{enumerate}
+Then $J$ has a cyclic square with $f(T_i)\ge0$ for $i=1,\dots,4$, and every such square has side at least
+$\min(\sqrt2\,\rho,d)\ge\min(\sqrt2\,\rho,\theta)$, where $d\ge\theta$ is the infimum of the distances $|p-q|$ of the
+pairs of points of $J$ for which $f\ge0$ on both arcs between them \textup{(}$d=\infty$ if there is no such pair\textup{)}.
+\end{corollary}
+
+\begin{proof}
+Let a special trapezoid of convex type have a long arc $A$ with $f(A)=0$. By (iv) and (v) its first and last corner
+are joined by a sub-arc $A'$ with $f(A')<0$, which is not $A$. So $A'$ is the other arc and $J=A\cup A'$, against
+(ii) and Lemma~\ref{lem:cover}. This proves~(iii), and Theorem~\ref{thm:arcs} applies. The statement on the side is its last
+sentence, and $d\ge\theta$ is~(v).
+\end{proof}
+\subsection{Discs about the midpoint: proof of Theorem~\ref{thm:A}}\label{sec:proofA}
+
+For a sub-arc $A$ of $J$ with end points $a,b$ we defined $\mu(A)=\max_{x\in A}|x-\frac12(a+b)|$ in
+Section~\ref{sec:gap}. The number $\mu(A)$ is at most the diameter of $A$, and $\mu$ is
+continuous (Lemma~\ref{lem:cont}).
+
+\begin{lemma}[The second corner is far from the midpoint of the closing side]\label{lem:apoll}
+Let a special trapezoid of convex type of $J$ have three sides $a$ and closing side $b<a$, and let $A$ be its long arc.
+Then
+\[
+\mu(A)^2\ \ge\ a^2+\frac{ab}2-\frac{b^2}4\ >\ \frac54\,b^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $m$ be the midpoint of $x_1x_4$. The segment $x_2m$ is a median of the triangle $x_1x_2x_4$, in which $|x_1-x_2|=a$,
+$|x_2-x_4|=e$ and $|x_1-x_4|=b$, and $e^2=a^2+ab$ by Lemma~\ref{lem:ptolemy}. By the theorem of Apollonius
+\[
+|x_2-m|^2=\frac{a^2+e^2}2-\frac{b^2}4=a^2+\frac{ab}2-\frac{b^2}4 .
+\]
+The right-hand side increases with $a$ for $a\ge b$ and equals $\frac54b^2$ for $a=b$. Finally $x_2\in A$.
+\end{proof}
+
+\begin{theorem}[What a curve with small squares contains]\label{thm:marg}
+Every Jordan curve $J$ with inradius $\rho$ and midpoint gap $g$ has at least one of the following:
+\begin{enumerate}
+\item a cyclic square of side at least $\min(\sqrt2\,\rho,\,g)$;
+\item a special trapezoid of convex type with three sides $a$ and closing side $b$ such that the end points of the closing side
+are a marginal pair, the long arc $A$ has $\mu(A)=\rho$, and
+\[
+g\ \le\ b\ <\ \tfrac2{\sqrt5}\,\rho,\qquad b\ <\ a\ <\ \rho .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $\sigma_1<\sigma_2<\dots$ be positive numbers with limit $\rho$, and put $f_n(A)=\mu(A)-\sigma_n$. This function
+is continuous. It is negative on arcs of diameter less than $\sigma_n$, which is~(i) of
+Theorem~\ref{thm:arcs}. An arc with $f_n\le0$ lies in a closed disc of radius $\sigma_n<\rho$, which is~(ii) by Lemma~\ref{lem:half}(1).
+Two points of $J$ with $f_n\ge0$ on both arcs between them have distance at least $g_{\sigma_n}$, by the
+definition of $g_\sigma$. By Lemma~\ref{lem:basic}, $0<g_{\sigma_1}\le g_{\sigma_n}$ for all $n$, and by Lemma~\ref{lem:left}
+$g_{\sigma_n}\to g$.
+
+\emph{Suppose that for infinitely many $n$ no special trapezoid of convex type has a long arc $A$ with
+$\mu(A)=\sigma_n$.} For these $n$ Theorem~\ref{thm:arcs} gives cyclic squares of sides at least
+$\min(\sqrt2\,\rho,g_{\sigma_n})$. Their sides are bounded away from $0$, so along a subsequence their corners converge to
+four different points, the corners of a cyclic square of side at least $\min(\sqrt2\,\rho,g)$. This is~(1).
+
+\emph{Otherwise} for every large $n$ there is a special trapezoid of convex type with sides $a_n,a_n,a_n,b_n$, diagonals
+$e_n$ and long arc $A_n$ such that $\mu(A_n)=\sigma_n$. The other arc $A_n'$ between its first and
+last corner has $\mu(A_n')\ge\sigma_n$, because otherwise both arcs would miss the incentre on one side, against
+Lemma~\ref{lem:cover}. So $b_n\ge g_{\sigma_n}\ge g_{\sigma_1}$. All six distances between the corners are at least $b_n$. So
+along a subsequence the corners converge to four different points $x_1,\dots,x_4$, met in this order along $J$, with distances
+$a,a,a,b$ of consecutive points and equal diagonals $e$, where
+\[
+a\ge b\ge g,\qquad e^2=a^2+ab .
+\]
+The arcs converge as well, and by the continuity of $\mu$ the arc $A$ from $x_1$ through $x_2,x_3$ to $x_4$ has $\mu(A)=\rho$, and
+the other arc $A'$ has $\mu(A')\ge\rho$.
+
+If $a=b$, the four points are the corners of a cyclic square (Lemma~\ref{lem:shape}) of side $b\ge g$, which is~(1). If $a>b$,
+they form a special trapezoid of convex type, because $e>a$. By Lemma~\ref{lem:apoll}, $b<\frac2{\sqrt5}\rho$; so
+$\{x_1,x_4\}$ is a marginal pair. By the same lemma $a^2<a^2+\frac b4(2a-b)\le\rho^2$. This is~(2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+If $J$ has no marginal pair, alternative~(2) of Theorem~\ref{thm:marg} is excluded. If $g\ge\frac2{\sqrt5}\rho$, there is no
+marginal pair: a marginal pair $\{a,b\}$ is admitted in the definition of $g$, so $|a-b|\ge g$, while
+$|a-b|<\frac2{\sqrt5}\rho$ by Definition~\ref{def:gap}.
+\end{proof}
+
+At a fixed radius below $\rho$ no limit is needed, and one gets a slightly different statement in terms of the numbers $g_\sigma$ of Definition~\ref{def:gap}.
+
+\begin{corollary}[One radius]\label{cor:sigma}
+If $0<\sigma<\rho$ and $g_\sigma\ge\frac2{\sqrt5}\,\sigma$, then $J$ has a cyclic square of side at least
+$\min(\sqrt2\,\rho,\,g_\sigma)$.
+\end{corollary}
+
+\begin{proof}
+Corollary~\ref{cor:theta} with $f(A)=\mu(A)-\sigma$ and $\theta=\frac2{\sqrt5}\sigma$: (iv) is Lemma~\ref{lem:apoll}, (v) is the
+hypothesis, and $d=g_\sigma$.
+\end{proof}
+
+The corollary connects the theorem with a classical quantity. The \emph{reach} of $J$ in the sense of Federer
+\cite{federer} is the supremum of the numbers $t\ge0$ such that every point at distance less than $t$ from $J$ has a unique
+nearest point on $J$. It is positive exactly for the $C^{1,1}$ curves \cite{lytchak,rataj-zajicek}, which have inscribed
+squares by classical theorems; the corollary bounds the side.
+
+\begin{corollary}[Curves of positive reach]\label{cor:reach}
+A Jordan curve $J$ of reach $r>0$ has an inscribed square of side at least $\min(\sqrt2\,\rho,\,2r)$.
+\end{corollary}
+
+\begin{proof}
+Let $a,b\in J$ with $0<|a-b|=d<2r$ and midpoint $m$. We show that one arc between $a$ and $b$ lies in the
+closed disc of radius $\frac d2$ about $m$; this is known \cite[Remark~4.15(1)]{federer}, \cite[proof of Theorem~8.8]{rataj-zajicek}. A point $x$ of the segment
+$[a,b]$ has distance at most $\min(|x-a|,|x-b|)\le\frac d2<r$ from $J$, so it has a unique nearest point $\pi(x)$ on $J$,
+and $\pi$ is continuous on $[a,b]$. Moreover
+$|\pi(x)-m|\le\min(|x-a|,|x-b|)+|x-m|=\frac d2$. So $\pi([a,b])$ is a connected subset of $J$ in the disc that contains $a$ and $b$, and
+it contains one of the two arcs.
+
+Hence neither arc between $a$ and $b$ lies in $B(m,\sigma)$ only if $d\ge2r$ or $d\ge2\sigma$; that is, $g_\sigma\ge\min(2\sigma,2r)$ for every
+$\sigma\le\rho$. If $\sigma<\min(\rho,\sqrt5\,r)$, this is at least $\frac2{\sqrt5}\sigma$, and
+Corollary~\ref{cor:sigma} gives a square of side at least $\min(\sqrt2\,\rho,2\sigma,2r)$. Let $\sigma$ tend to $\min(\rho,\sqrt5\,r)$;
+a limit of squares of sides bounded below is an inscribed square.
+\end{proof}
+
+By Federer's theorem \cite[Theorem~4.18]{federer} every inscribed square of such a curve has side at least $\sqrt2\,r$.
+
+\subsection{Where the constant \texorpdfstring{$2/\sqrt5$}{2/sqrt 5} comes from}\label{sec:constant}
+
+The constant is a property of the square. In a square of side $b$ the two corners that do not lie on a given side are at
+distance $\frac{\sqrt5}2b$ from the midpoint of that side. So the three other sides of the square, read as an arc, just fit into the closed
+disc of radius $\rho$ about this midpoint when $b=\frac2{\sqrt5}\rho$ (Figure~\ref{fig:why}). If $b$ is at least this number, no special trapezoid of convex
+type with closing side $b$ has a long arc in this disc, by Lemma~\ref{lem:apoll}. If $b$ is smaller, there are such trapezoids: the
+numbers $a>b$ with
+\[
+a^2+\frac{ab}2-\frac{b^2}4=\rho^2
+\]
+exist exactly for $b<\frac2{\sqrt5}\rho$, and then the three long sides of the trapezoid lie in the closed disc and touch its boundary circle at two
+corners, because the distance from $m$ is a convex function on each side. A curve that runs along these three sides, behind an
+opening of width $b$, has a special trapezoid with $\mu(A)=\rho$ on its long arc $A$, as in alternative~(2) of Theorem~\ref{thm:marg}.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.75,line join=round]
+\begin{scope}
+\fill[famC,fill opacity=0.10] (0,0) circle (1);
+\draw[black!55,dashed,line width=0.7pt] (0,0) circle (1);
+\draw[line width=1.4pt] (-1.25,-0.25)--(-0.3,0)--(-0.452375,0.891825)--(0.452375,0.891825)--(0.3,0)--(1.25,-0.25);
+\draw[famC,line width=1.1pt] (-0.3,0)--(0.3,0);
+\draw[black!55,line width=0.7pt] (0,0)--node[left=-2pt,pos=.55] {$\rho$} (0.452375,0.891825);
+\fill[famC] (0,0) circle (1pt) node[below] {$m$};
+\foreach \p/\n/\w in {(-0.3,0)/x_1/below,(-0.452375,0.891825)/x_2/above left,(0.452375,0.891825)/x_3/above right,(0.3,0)/x_4/below} \fill \p circle (1.1pt) node[\w] {$\n$};
+\node[left] at (-0.36,0.42) {$a$}; \node[right] at (0.36,0.42) {$a$}; \node[below] at (-0.05,0.9) {$a$};
+\node at (0,-1.25) {$b<\frac2{\sqrt5}\rho$};
+\end{scope}
+\begin{scope}[xshift=3.4cm]
+\fill[famC,fill opacity=0.10] (0,0) circle (1);
+\draw[black!55,dashed,line width=0.7pt] (0,0) circle (1);
+\draw[sqC,line width=1.1pt] (-0.447214,0) rectangle (0.447214,0.894427);
+\draw[black!55,line width=0.7pt] (0,0)--node[left=-2pt,pos=.55] {$\rho$} (0.447214,0.894427);
+\fill[famC] (0,0) circle (1pt) node[below] {$m$};
+\foreach \p in {(-0.447214,0),(-0.447214,0.894427),(0.447214,0.894427),(0.447214,0)} \fill[sqC] \p circle (1.1pt);
+\node at (0,-1.25) {$b=\frac2{\sqrt5}\rho$};
+\end{scope}
+\end{tikzpicture}
+\caption{Where $2/\sqrt5$ comes from. Left: a special trapezoid of convex type with closing side $b=0.6\,\rho$ whose corners $x_2,x_3$ lie on the circle of radius $\rho$ about the midpoint $m$ of the closing side. A curve that runs along its three long sides has a trapezoid that the proof cannot exclude. Right: as $b$ increases to $\frac2{\sqrt5}\rho$, the
+trapezoid becomes a square. For larger $b$ there is none.}\label{fig:why}
+\end{figure}
+
+So $\frac2{\sqrt5}$ is the exact limit of the method. \emph{It is open whether it is best possible in Theorem~\ref{thm:A}.} We
+know no curve with $S<\min(\sqrt2\,\rho,g)$, and the conjecture says that there is none.
+\section{Narrow strips, polygons and curves near a smooth curve}\label{sec:width}
+
+A disc about the midpoint is not the only set in which an arc can be harmless. This section proves Theorem~\ref{thm:E}, in which the arcs
+between close points lie in narrow strips, and Theorem~\ref{thm:F}, in which three kinds of sets are allowed. Both are cases of
+Corollary~\ref{cor:theta}.
+
+\subsection{The width of an arc}
+
+The \emph{width} $w(K)$ of a compact set $K\subset\mathbb R^2$ is the least width of a closed strip between two parallel lines that contains
+$K$; that is, the minimum over the unit vectors $u$ of $b_K(u)=\max_{x\in K}u\cdot x-\min_{x\in K}u\cdot x$. The minimum exists
+because $b_K$ is continuous. For a sub-arc $A$ with end points $p,q$ let
+\[
+E(A)=\min\Bigl(\max_{x\in A}|x-p|,\ \max_{x\in A}|x-q|\Bigr);
+\]
+so $E(A)$ is the radius of the smaller of the two least closed discs about an end point that contain $A$.
+
+\begin{lemma}\label{lem:width}
+\begin{enumerate}
+\item If $K\subset K'$, then $w(K)\le w(K')$; and $w(K)\le\operatorname{diam}K$.
+\item If every point of $K'$ is within $\eta$ of a point of $K$, then $w(K')\le w(K)+2\eta$.
+\item For three points $p,v,q$ the union of the segments $[p,v]$ and $[v,q]$ has width at most $|p-q|$.
+\item The functions $w$ and $E$ on the sub-arcs of $J$ are continuous, and $w(A)\le\operatorname{diam}A$, $E(A)\le\operatorname{diam}A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) and (2) are clear from the definition: in (2) a strip that contains $K$ is widened by $\eta$ on each side. (3) The union lies between the
+line through $p$ and $v$ and the parallel line through $q$, whose distance is at most $|p-q|$. (4) If $(t',\lambda')\to(t,\lambda)$ in
+$S^1\times(0,1)$, then $\gamma(t'+\theta\lambda')\to\gamma(t+\theta\lambda)$ uniformly for $0\le\theta\le1$. So $E$ is continuous, and $w$ is
+continuous by~(2), applied in both directions. The inequalities are clear.
+\end{proof}
+
+\begin{lemma}[Trapezoids against strips and discs]\label{lem:trapwidth}
+Let $A$ be the long arc of a special trapezoid of convex type with closing side $b$. Then $w(A)>b$ and $E(A)>\sqrt2\,b$.
+\end{lemma}
+
+\begin{proof}
+Let the three long sides be $a>b$ and the diagonals $e$. The points $x_3$ and $x_2$ of $A$ are at distance $e$ from the end points $x_1$ and
+$x_4$, respectively, so $E(A)\ge e=\sqrt{a^2+ab}>\sqrt2\,b$ (Lemma~\ref{lem:ptolemy}).
+
+For the width we use coordinates in which $x_1=(-\frac b2,0)$, $x_4=(\frac b2,0)$, $x_2=(-\frac a2,h)$, $x_3=(\frac a2,h)$ with $h>0$
+(Lemma~\ref{lem:shape}). Then
+\[
+h^2=a^2-\frac{(a-b)^2}4,\qquad h^2-b^2=\frac{(a-b)(3a+5b)}4>0 .
+\]
+We show that the set $X$ of the four corners has $b_X(u)>b$ for every unit vector $u=(\cos\vartheta,\sin\vartheta)$. By symmetry we
+may assume that $\cos\vartheta\ge0$ and $\sin\vartheta\ge0$. Then
+\[
+b_X(u)\ge u\cdot(x_3-x_2)=a\cos\vartheta,\qquad
+b_X(u)\ge u\cdot(x_3-x_1)=\psi(\vartheta)=\frac{a+b}2\cos\vartheta+h\sin\vartheta .
+\]
+If $a\cos\vartheta>b$, we are done. Otherwise $0\le\cos\vartheta\le\frac ba$. There $\psi$ is a concave function of $\cos\vartheta$, so it is at
+least the smaller of its values at the two ends. These are $h>b$ at $\cos\vartheta=0$ and
+\[
+\frac b2+\frac{b^2}{2a}+\frac ha\sqrt{a^2-b^2}\ >\ b\qquad\text{at }\cos\vartheta=\tfrac ba,
+\]
+because $h\sqrt{a^2-b^2}>b(a-b)>\frac12b(a-b)$. So $w(A)\ge w(X)>b$.
+\end{proof}
+
+The three long sides of a square of side $b$, read as an arc, have width $b$, $E=\sqrt2\,b$ and $\mu=\frac{\sqrt5}2b$.
+These are the three numbers in Theorem~\ref{thm:F}. By Lemma~\ref{lem:trapwidth} the long arc in alternative~(2) of Theorem~\ref{thm:marg} also has $w(A)>b$ and $E(A)>\sqrt2\,b$; so $J$ has a square of side at least $\min(\sqrt2\,\rho,g)$ already if no marginal pair $p,q$ is joined by an arc $A$ with $\mu(A)=\rho$, $w(A)>|p-q|$ and $E(A)>\sqrt2\,|p-q|$.
+
+\subsection{Proof of Theorem~\ref{thm:E}\textup{(1)} and \textup{(2)}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}\textup{(1)}]
+Let $0<c<\rho$. We use Corollary~\ref{cor:theta} with $f(A)=w(A)-c$ and $\theta=c$. The function is continuous and negative on arcs of diameter less
+than $c$ (Lemma~\ref{lem:width}(4)). An arc with $f(A)\le0$ is connected and lies in a closed strip of width at most $c<\rho$, so it misses the
+incentre on one side (Lemma~\ref{lem:half}(3)). Condition~(iv) is Lemma~\ref{lem:trapwidth}, and (v) is the hypothesis of the theorem. So
+$J$ has a cyclic square of side at least $\min(\sqrt2\,\rho,c)=c$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}\textup{(2)}]
+Let $0<c<\min(\lambda,\rho)$, and let $p\ne q$ be points of $P$ at distance less than $c$. Two sides that contain them have a common vertex, or
+$p$ and $q$ lie on one side. So $p$ and $q$ are joined by a segment of $P$, of width $0$, or by an arc that consists of two segments
+$[p,v]$ and $[v,q]$, of width at most $|p-q|<c$ (Lemma~\ref{lem:width}(3)). By~(1) there is an inscribed square of side at least $c$. Let $c$ tend to
+$\min(\lambda,\rho)$; a limit of inscribed squares of sides bounded below is an inscribed square.
+\end{proof}
+
+For $n\ge4$ sides the number $\lambda$ is at most the length of the shortest side, so the bound does not survive a limit of
+polygons with short sides. Its use is that it holds for every simple polygon, without general position.
+
+\subsection{Curves near a smooth curve: proof of Theorem~\ref{thm:E}\textup{(3)}}
+
+\begin{lemma}[Regular curves]\label{lem:C1}
+Let $K$ be a regular $C^1$ Jordan curve. There is $c_1>0$ such that every two points of $K$ at distance $t<c_1$ are joined by a sub-arc of $K$
+of width at most $\frac35\,t$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma\colon S^1\to K$ be a $C^1$ parametrisation without zeros of $\gamma'$. By uniform continuity there is $0<\delta<\frac12$ such that on every parameter arc of
+length at most $\delta$ the direction of $\gamma'$ stays within $15^\circ$ of a fixed direction. Let $c_1>0$ be the least distance of
+two points of $K$ whose parameters are at distance at least $\delta$. Let $|p-q|=t<c_1$, $p\ne q$. The parameters of $p$ and $q$ are the ends of a parameter
+arc of length less than $\delta$; let $A$ be its image, and $L$ its length. The vector $q-p$ is the integral of $\gamma'$ over this parameter arc, so
+its direction $u$ is also within $15^\circ$ of the fixed direction, and the tangents of $A$ are within $30^\circ$ of $u$. So $t\ge L\cos30^\circ$. The function
+$x\mapsto\nu\cdot(x-p)$, where $\nu$ is a unit vector orthogonal to $u$, vanishes at $p$ and $q$, and along $A$ it changes by at most $\sin30^\circ$ times the
+length. So $|\nu\cdot(x-p)|\le\frac L2\sin30^\circ$ on $A$, and $w(A)\le L\sin30^\circ\le t\tan30^\circ<\frac35t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}\textup{(3)}]
+Let $c_1$ be the number of Lemma~\ref{lem:C1}, let $\rho_K$ be the inradius of $K$, and put
+\[
+s=\min\bigl(\tfrac89c_1,\tfrac12\rho_K\bigr),\qquad\delta=\tfrac1{16}s .
+\]
+Let $\gamma$ be a parametrisation of $K$ and $\beta$ a parametrisation of a Jordan curve $J$ with $|\beta-\gamma|\le\delta$ on $S^1$. By Lemma~\ref{lem:semi}(1) the inradius of $J$ is at least
+$\rho_K-\delta>s$. Let $x\ne y$ be parameters with $|\beta(x)-\beta(y)|<s$. Then
+\[
+0<|\gamma(x)-\gamma(y)|<s+2\delta=\tfrac98\,s\le c_1 ,
+\]
+and by Lemma~\ref{lem:C1} one of the two parameter arcs between $x$ and $y$, say $I$, has $w(\gamma(I))\le\frac35\cdot\frac98\,s$. Every point of $\beta(I)$ is within $\delta$ of a point of $\gamma(I)$. By
+Lemma~\ref{lem:width}(2)
+\[
+w(\beta(I))\ \le\ \tfrac{27}{40}\,s+2\delta\ =\ \tfrac45\,s\ <\ s .
+\]
+So every two points of $J$ at distance less than $s$ are joined by a sub-arc of $J$ of width less than $s$, and Theorem~\ref{thm:E}(1), with $c=s$, gives a square of side at least $s$.
+\end{proof}
+
+We did not try to find good values of $s$ and $\delta$. If a sub-arc of $K$ in a closed disc of radius $\frac\delta2$ is replaced by any Jordan arc in this disc with the same end points, so that the new curve is a Jordan curve, then the theorem applies to
+the new curve. Nothing else is assumed about the new arc: it may have positive area, and it may spiral infinitely often around infinitely many points.
+\subsection{Three kinds of confinement: proof of Theorem~\ref{thm:F}}
+
+\begin{definition}[Confined arcs]\label{def:confined}
+Let $J$ be a Jordan curve with inradius $\rho$, and $\tau>0$. A sub-arc $A$ of $J$ with end points $p,q$ is \emph{confined at the scale $\tau$} if
+at least one of the following holds (Figure~\ref{fig:confined}):
+\begin{enumerate}
+\item[(s)] $A$ has width less than $\tau$;
+\item[(e)] $A$ lies in the open disc of radius $\min(\sqrt2\,\tau,\rho)$ about $p$, or in the one about $q$;
+\item[(m)] $A$ lies in the open disc of radius $\frac{\sqrt5}2\,\tau$ about $\frac12(p+q)$.
+\end{enumerate}
+\end{definition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+Let $0<\tau<\frac2{\sqrt5}\rho$. We use Corollary~\ref{cor:theta} with $\theta=\tau$ and
+\[
+f(A)=\min\Bigl(w(A)-\tau,\ \ E(A)-\min(\sqrt2\,\tau,\rho),\ \ \mu(A)-\tfrac{\sqrt5}2\,\tau\Bigr),
+\]
+so that $A$ is confined at the scale $\tau$ exactly when $f(A)<0$. The function is continuous and negative on arcs of
+diameter less than $\tau$ (note $\tau<\rho$). If $f(A)\le0$, then $A$ lies in a closed strip of width at most $\tau<\rho$, or in
+a closed disc of radius at most $\rho$ about a point of $J$, or in a closed disc of radius $\frac{\sqrt5}2\tau<\rho$; in each case it misses the
+incentre on one side (Lemma~\ref{lem:half}). If the long arc $A$ of a special trapezoid of convex type with closing side $b$ has $f(A)=0$, one of the three
+terms is $0$, and $b<w(A)=\tau$, or $\sqrt2\,b<E(A)\le\sqrt2\,\tau$, or $\frac{\sqrt5}2b<\mu(A)=\frac{\sqrt5}2\tau$, by Lemmas~\ref{lem:trapwidth} and~\ref{lem:apoll}.
+In each case $b<\tau$, which is~(iv). Condition~(v) is the hypothesis of the theorem.
+\end{proof}
+\section{Sharpness, and curves for which the conjecture holds}\label{sec:cases}
+
+\subsection{Both terms are needed: proof of Theorem~\ref{thm:C}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}\textup{(1)}]
+Let $P_n$ be the regular $n$-gon inscribed in the unit circle $C$. Then $P_n\to C$ uniformly. By Lemma~\ref{lem:semi}(1),(2) and Lemma~\ref{lem:basic}(3), $\rho(P_n)\to1$ and $\liminf g(P_n)\ge g(C)=2$. By Lemma~\ref{lem:semi}(3), $\limsup S(P_n)\le S(C)=\sqrt2$. So
+$\limsup S(P_n)/g(P_n)\le1/\sqrt2$, $\limsup S(P_n)/(\sqrt2\,\rho(P_n))\le1$, and $g(P_n)>\sqrt2\,\rho(P_n)$ for large $n$.
+\end{proof}
+
+Part~(2) needs one polygon. The first one we found has $41$ vertices. Z.~Yu \cite{yu} then found one with $13$ vertices and small coordinates, and we use it here (Figure~\ref{fig:sharp}). Yu studies an earlier version of the gap \cite{gapold}, in which the
+distances to the arcs are measured from one end point of the pair and not from the midpoint, and proves for this polygon that the earlier gap and $S$ are both equal to $28$, with a proof in Lean. The following proposition is about the midpoint gap, and it rests on our own computations; the part $S(Y)=28$ is also contained in Yu's Lean proof.
+
+\begin{proposition}\label{prop:thirteen}
+The polygon $Y$ with the vertices
+\begin{gather*}
+(0,0),\ (-21,-48),\ (32,-37),\ (28,0),\ (70,-19),\ (68,28),\ (28,28),\\
+(57,69),\ (34,105),\ (-55,107),\ (0,28),\ (-54,28),\ (-48,0)
+\end{gather*}
+is simple, and
+\[
+S(Y)=g(Y)=28,\qquad 35.53<\rho(Y)<35.54 .
+\]
+\end{proposition}
+
+\begin{proof}
+The points $(0,0),(28,0),(28,28),(0,28)$ are vertices of $Y$ and the corners of a square. So $S(Y)\ge28$. The pair $(0,0)$, $(28,0)$ has the midpoint $(14,0)$, and the two arcs between them contain the vertices $(-21,-48)$ and $(-55,107)$, at distances greater than $59$
+from $(14,0)$. As $59>\rho$, the pair is admitted in the definition of $g$, and $g(Y)\le28$.
+
+The other statements, that $Y$ is simple, the bounds for $\rho$, $S(Y)\le28$ and $g(Y)\ge28$, are proved by a computation in exact rational arithmetic. For $S(Y)\le28$ the squares with corners on four given sides are described by a convex polygon in two side parameters, on which the length of the diagonal is a convex
+function; so it is enough to look at the extreme points of these polygons. For $g(Y)\ge28$ the pairs of points of $Y$ are covered by finitely many products of segments. For each product either all pairs have distance at least $28$, or for all pairs of it one and the same of the two arcs lies in the open disc
+of radius $35.53$ about the midpoint. Appendix~\ref{app:comp} names the programs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}\textup{(2)}]
+Proposition~\ref{prop:thirteen}, as $28<\sqrt2\cdot35$.
+\end{proof}
+
+Here $g/\rho=0.788\ldots$ is less than $2/\sqrt5=0.894\ldots$, so $Y$ is not covered by Theorem~\ref{thm:A}. It has a one-parameter family of squares of side $28$ between two parallel sides. Our $41$-gon, whose vertices are listed in Appendix~\ref{app:comp}, has only seven inscribed squares, and also satisfies $S=g$, with
+$g/\rho$ between $0.7637$ and $0.7639$. In the range of Theorem~\ref{thm:A} we know a polygon with $51$ vertices, $g/\rho$ between $1.086$ and $1.087$ and $1<S/g<1.001$, but none with $S=g$.
+
+\subsection{Convex curves}
+
+\begin{proposition}[Proof of Theorem~\ref{thm:D}\textup{(1)}]\label{prop:convex}
+Every inscribed square of a Jordan curve $J$ whose corners lie on the boundary of the convex hull of $J$ has side at least $\sqrt2\,\rho(J)$. In particular this holds for every inscribed square of a convex curve.
+\end{proposition}
+
+\begin{proof}
+Let $K$ be the convex hull, $o$ the centre and $s$ the side of the square, and $v_i=o+w_i$ its corners, $i=1,\dots,4$. We use coordinates in the directions of the sides, so $w_i=(\pm\frac s2,\pm\frac s2)$. As $v_i$ is a boundary point of $K$, there is a unit vector $n_i$ with
+$(x-v_i)\cdot n_i\le0$ for all $x\in K$. For the two neighbouring corners $x$ of $v_i$ this says that the coordinates of $n_i$ have the same signs as those of $w_i$, or are $0$; so $n_i$ lies in the closed quadrant that contains $w_i$.
+
+The disc $B(c_0,\rho)$ lies in $D\subset K$. So $(c_0+\rho n_i-v_i)\cdot n_i\le0$, that is,
+\[
+\rho\ \le\ (v_i-c_0)\cdot n_i\ =\ w_i\cdot n_i-(c_0-o)\cdot n_i\ \le\ \frac s{\sqrt2}-(c_0-o)\cdot n_i .
+\]
+The vector $c_0-o$ lies in the closed quadrant of some $w_k$, which also contains $n_k$; so $(c_0-o)\cdot n_k\ge0$, and the inequality for $i=k$ gives $\rho\le s/\sqrt2$.
+\end{proof}
+
+A convex curve has an inscribed square \cite[Satz~35]{zindler21}, so $S\ge\sqrt2\,\rho\ge\min(\sqrt2\,\rho,g)$. The bound $S\ge\sqrt2\,\rho$ for convex curves was reported by C.~Boilley in 2026, as recorded in \cite{schulz}; we know no published proof. It is not implied by the bound of
+Kronheimer and Kronheimer, by which every inscribed square of a convex curve has side at least $0.51$ times the minimal width \cite[Lemma~5.2]{kronheimer}, and does not imply it.
+
+\subsection{Centrally symmetric curves}
+
+\begin{proposition}[Proof of Theorem~\ref{thm:D}\textup{(2)}]\label{prop:sym}
+Let the Jordan curve $J$ be symmetric about a point $o$. Then $J$ has an inscribed square with centre $o$, and every such square has side at least $\min(\sqrt2\,\rho,g)$.
+\end{proposition}
+
+\begin{proof}
+Let $o=0$. The map $\varsigma(x)=-x$ is a homeomorphism of $J$ of order two. A homeomorphism of order two of a circle has no fixed point or exactly two, and $0$ is the only possible fixed point of $\varsigma$; so there is none, $0\notin J$, and $\varsigma$ is conjugate to the half-turn of the circle. In particular it preserves the
+direction along $J$ and exchanges the two arcs between $x$ and $-x$, for every $x\in J$. It maps the closed disc $\cl D$ to itself, so by Brouwer's theorem it has a fixed point there; hence $0\in D$.
+
+\emph{Existence} is well known \cite{nw}; here is a short proof. Let $R$ be the quarter-turn about $0$. The curves $J$ and $R(J)$ meet: otherwise one of the open sets $D$ and $R(D)$, which both contain $0$, would contain the closure of the other, and they have the same area. Let $x\in J\cap R(J)$. Then $x$ and $R^{-1}x$ are
+in $J$, and so are $-x$ and $-R^{-1}x=Rx$. These four points are the corners of a square with centre $0$.
+
+\emph{Position.} Let $x,Rx,-x,-Rx$ be the corners of an inscribed square with centre $0$ and side $s$. The points $Rx$ and $-Rx$ lie on different arcs between $x$ and $-x$. So the square is cyclic. Let $p_1,\dots,p_4$ be its corners in the positive order along $J$, and $T_i$, $G_i$ the arcs of
+Section~\ref{sec:arcs}. As $\varsigma$ preserves the direction, $T_{i+2}=-T_i$. Moreover $T_i\cup T_{i+2}=J$, because $T_i$ omits only the inner points of $G_i$, which lies in $T_{i+2}$. Let $m_i$ be the midpoint of the side $[p_{i-1},p_i]$. If $T_i$ were contained in the open disc $B(m_i,\rho)$, then $T_{i+2}$ would be
+contained in $B(-m_i,\rho)$. Both arcs would miss the incentre on one side (Lemma~\ref{lem:half}(1)), against Lemma~\ref{lem:cover}. So $\mu(T_i)\ge\rho$ for all $i$.
+
+\emph{Size.} Let $s<\sqrt2\,\rho$. By Lemma~\ref{lem:size} some $G_i$ does not miss the incentre on one side, so $\mu(G_i)\ge\rho$ by Lemma~\ref{lem:half}(1). So the pair $\{p_{i-1},p_i\}$ is admitted in the definition of $g$, and $s\ge g$.
+\end{proof}
+\subsection{Polygons with a large disc and small squares}\label{sec:lobes}
+
+In \cite{small} we constructed polygons whose inradius is large while all their inscribed squares are small. They show that the inradius alone does not bound $S$ from below. For real $m\ge31$ let $Q(m)$ be the closed polygon with the vertices $v_0,\dots,v_{15}$, in this order,
+\begin{gather*}
+(m,1),\ (14,1),\ (14,14),\ (1,14),\ (1,m-9),\ (-m-3,m-9),\ (-m-3,1),\\
+(-14,1),\ (-14,-2),\ (-m+7,-2),\ (-m+7,-m+10),\ (3,-m+10),\\
+(3,-13),\ (10,-13),\ (10,-m+1),\ (m,-m+1).
+\end{gather*}
+It is simple, and it consists of three large rectangles joined by a small piece in the middle (Figure~\ref{fig:lobes}). Its inradius is at least $\frac{m-10}2$, and for all sufficiently large $m$ its inscribed squares have side at most $56$ \cite[Proposition~5]{small}. The conjecture holds for these polygons, because
+their midpoint gap stays bounded as well.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[x=0.056cm,y=0.056cm,line join=round]
+\fill[discC,fill opacity=0.13] (-31,26) circle[radius=25];
+\draw[discC,line width=0.8pt] (-31,26) circle[radius=25];
+\draw[black!55,dashed,line width=0.7pt] (-6.5,7.5) circle[radius=60];
+\draw[line width=1.4pt] (60,1)--(14,1)--(14,14)--(1,14)--(1,51)--(-63,51)--(-63,1)--(-14,1)--(-14,-2)--(-53,-2)--(-53,-50)--(3,-50)--(3,-13)--(10,-13)--(10,-59)--(60,-59)--cycle;
+\draw[sqC,line width=1.1pt,fill=sqC,fill opacity=0.10] (18,1)--(1,16)--(-14,-1)--(3,-16)--cycle;
+\foreach \p in {(18,1),(1,16),(-14,-1),(3,-16)} \fill[sqC] \p circle[radius=1.9pt];
+\fill[famC] (-6.5,7.5) circle[radius=1.5pt] node[right=0pt] {$p$};
+\node[above left] at (-63,51) {$v_5$}; \node[below right] at (60,-59) {$v_{15}$};
+\end{tikzpicture}
+\caption{The polygon $Q(60)$, to scale, with a disc of radius $\frac{m-10}2=25$ inside it and the inscribed square of side $\sqrt{514}=22.6\ldots$ of Proposition~\ref{prop:lobes}, which is the same for all $m$. The dashed circle about the midpoint $p$ of one side of the square has radius $m=60>\rho$; both arcs between the ends of this side leave it.}\label{fig:lobes}
+\end{figure}
+
+\begin{proposition}[Proof of Theorem~\ref{thm:D}\textup{(3)}]\label{prop:lobes}
+For every real $m\ge31$ the points $(18,1)$, $(1,16)$, $(-14,-1)$, $(3,-16)$ are the corners of an inscribed square of $Q(m)$, and the pair $(1,16)$, $(-14,-1)$ is admitted in the definition of the midpoint gap. So
+\[
+S(Q(m))\ \ge\ \sqrt{514}\ \ge\ g(Q(m)).
+\]
+\end{proposition}
+
+\begin{proof}
+The consecutive differences of the four points are $(-17,15)$, $(-15,-17)$, $(17,-15)$, $(15,17)$, each the quarter-turn of the one before. So the points are the corners of a square of side $\sqrt{17^2+15^2}=\sqrt{514}$. They lie on the sides $v_0v_1$, $v_3v_4$, $v_7v_8$ and $v_{11}v_{12}$.
+
+The area of $Q(m)$ is the sum of the areas $(m-10)m$, $(m+4)(m-10)$ and $(m-4)(m-12)$ of the three large rectangles and of the areas $13\cdot13$, $24\cdot3$ and $7\cdot11$ of three rectangles in the middle, that is, $3m^2-32m+326$. This is less than $3m^2$. A disc inside $Q(m)$ has at most this
+area, so $\pi\rho^2<3m^2$, and $\rho<m$.
+
+The midpoint of $(1,16)$ and $(-14,-1)$ is $p=(-\frac{13}2,\frac{15}2)$. One arc of $Q(m)$ between the two points contains the vertex $v_5=(-m-3,m-9)$, and
+\[
+|v_5-p|^2-m^2=\bigl(m-\tfrac72\bigr)^2+\bigl(m-\tfrac{33}2\bigr)^2-m^2=(m-20)^2-\tfrac{231}2>0 ,
+\]
+because $m\ge31$. The other arc contains $v_{15}=(m,-m+1)$, whose first coordinate differs from that of $p$ by more than $m$. So neither arc lies in the open disc of radius $\rho$ about $p$.
+\end{proof}
+
+The inequality holds here with room to spare. For large $m$ the points $(-m+7,1)$ and $(-m+7,-2)$ are at distance $3$ and are admitted: one arc between them contains $(-14,1)$, at distance more than $m-21$ from their midpoint, the other contains $v_{15}$, and $\rho<\sqrt{3/\pi}\,m<m-21$. So $g(Q(m))\le3$, and $S(Q(m))>7.5\,g(Q(m))$. These
+polygons show that $S$ can be bounded when $\rho$ is large, but they do not test the conjecture. Theorem~\ref{thm:A}, the symmetric curves and the cases of equality are better evidence for it.
+\section{What remains open}\label{sec:open}
+
+The gap conjecture is open for curves with a marginal pair, all of which have $g<\frac2{\sqrt5}\rho$. Theorem~\ref{thm:marg} says what a counterexample contains at the scale of the inradius: a special trapezoid with $g\le b<a<\rho$ whose three long sides fit into a disc of radius
+$\rho$. A marginal pair by itself is common and harmless. Two large rooms joined by a corridor and separated below it by a thin wall that is higher than $\rho$ have one: two opposite points on the two faces of the wall, so far below its top that the arc over the wall just reaches the circle of radius $\rho$ about their midpoint. The same happens at a long thin spike or at a sharp corner. In these examples this arc is confined to a narrow strip, and
+Theorem~\ref{thm:F} applies at many scales. Read backwards, that theorem describes a counterexample at all scales between its largest square and the inradius.
+
+\begin{corollary}[A counterexample at every scale]\label{cor:open}
+Let $J$ be a Jordan curve and let $S(J)<\tau<\frac2{\sqrt5}\,\rho$. Then there are two points $p\ne q$ of $J$ at distance less than $\tau$ such that each of the two arcs of $J$ between them
+\begin{itemize}
+\item has width at least $\tau$,
+\item contains a point at distance at least $\frac{\sqrt5}2\tau$ from $\frac12(p+q)$, and
+\item contains points at distance at least $\min(\sqrt2\,\tau,\rho)$ from $p$ and from $q$.
+\end{itemize}
+If moreover $\tau\le g$, then one of the two arcs lies in the open disc of radius $\rho$ about $\frac12(p+q)$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:F} there are two points at distance less than $\tau$ such that neither arc between them is confined at the scale $\tau$. If $\tau\le g$, the pair is not admitted in the definition of $g$.
+\end{proof}
+
+So a curve with $S<g\le\frac2{\sqrt5}\rho$ has, for every $\tau$ between $S$ and $g$, a part that is at least $\tau$ wide, lies behind an opening narrower than $\tau$, and fits into a disc of radius $\rho$.
+
+\paragraph{Not every curve has a good scale.} One may hope that the hypothesis of Theorem~\ref{thm:F} holds for every Jordan curve at some scale $\tau$; that would solve Toeplitz's problem. The next example shows that this is false, even for curves of finite length.
+
+\begin{proposition}\label{prop:J0}
+There is a Jordan curve of finite length for which the hypothesis of Theorem~\ref{thm:F} fails for every $\tau$ with $0<\tau<\frac2{\sqrt5}\rho$.
+\end{proposition}
+
+\begin{proof}
+Let $B=[0,4]\times[-4,0]$ and $s_n=2\cdot4^{-n}$ for $n\ge0$. We attach to $B$ the squares
+\[
+Q_n=[4^{-n},3\cdot4^{-n}]\times[\tfrac18s_n,\tfrac98s_n]
+\]
+of side $s_n$, each joined to the top side of $B$ by the rectangle $[2\cdot4^{-n}-\frac1{16}s_n,\,2\cdot4^{-n}+\frac1{16}s_n]\times[0,\frac18s_n]$. The squares $Q_n$ are disjoint and shrink to the corner $(0,0)$ of $B$. The boundary $J_0$ of the union is a
+Jordan curve, because the detours of the top side have diameters that tend to $0$, and it has finite length. The disc of radius $2$ about $(2,-2)$ lies in $B$, and no point of the interior is farther than $2$ from $J_0$; so $\rho=2$.
+
+Let $p_n,q_n$ be the ends of the opening of width $\frac18s_n$ in the top side of $B$, and $m_n$ its midpoint. One arc $A_n$ between $p_n$ and $q_n$ contains the corners of $Q_n$; so $w(A_n)\ge s_n$. The two upper corners of $Q_n$ are at distance $\frac{\sqrt{97}}8s_n>1.23\,s_n$ from $m_n$, and one of them is at distance
+$\frac{9\sqrt5}{16}s_n>1.25\,s_n$ from $p_n$, the other from $q_n$. The other arc contains the corners $(4,0),(4,-4),(0,-4)$ of $B$; its width is at least the least altitude $2\sqrt2$ of this triangle, and $(4,-4)$ or $(0,-4)$ is at distance at least $4$ from $p_n$, $q_n$ and $m_n$.
+
+Let $0<\tau<\frac2{\sqrt5}\rho$, so $\tau<1.79$. If $\frac18s_n<\tau\le\frac78s_n$ for some $n$, then $|p_n-q_n|<\tau$, and neither arc is confined at the scale $\tau$: we have $\tau<s_n$, $\sqrt2\,\tau<1.24\,s_n$ and $\frac{\sqrt5}2\tau<s_n$ for $A_n$, and
+$\tau<2\sqrt2$, $\min(\sqrt2\,\tau,\rho)\le2$ and $\frac{\sqrt5}2\tau<2$ for the other arc. As $\frac18s_n<\frac78s_{n+1}$, these intervals cover $(0,\frac74]$. For $\frac74<\tau<1.79$ take $n=0$: here $\frac18s_0=\frac14<\tau<s_0=2$, $\min(\sqrt2\,\tau,\rho)=2<1.25\,s_0$ and
+$\frac{\sqrt5}2\tau<2.01<1.23\,s_0$.
+\end{proof}
+
+The curve $J_0$ has the corners of $B$ as an inscribed square. The conditions of this paper are sufficient conditions for squares of a certain size, and the example shows only that they do not reach all curves with squares.
+
+\paragraph{Open problems.}
+\begin{enumerate}
+\item Is $S\ge\min(\sqrt2\,\rho,g)$ for every simple polygon? Is there a constant $c>0$ with $S\ge c\,g$? Either would give an inscribed square on every Jordan curve, by Theorem~\ref{thm:B}.
+\item Is Theorem~\ref{thm:A} true with a constant smaller than $2/\sqrt5$?
+\item Is there a polygon with $\frac2{\sqrt5}\rho\le g\le\sqrt2\,\rho$ and $S=g$?
+\item The Liouville regular curves of Asano and Ike \cite{ai-liouville} have inscribed squares. Is there a positive lower bound for $S$ on this class, in terms of quantities like $\rho$ and $g$? Their proof does not count squares, and gives no such bound.
+\end{enumerate}
+Every polygon on which we decided the conjecture by an exact computation satisfies it. This is weak evidence, because a counterexample needs the structure of Corollary~\ref{cor:open} at every scale between $S$ and $\min(g,\frac2{\sqrt5}\rho)$.
+\appendix
+\section{General position and the odd number of cyclic squares}\label{app:generic}
+
+This appendix proves Theorem~\ref{thm:generic}. The plan is Pak's \cite{pak-book}: count squares modulo $2$, show that the count does not change under a deformation, and deform the polygon into a triangle. The differences are that general position is an explicit condition, that the deformation is
+handled by transversality, and that only cyclic squares are counted.
+
+Let $O\subset\mathbb R^8$ be the open set of the quadruples of different points, no three on a line. An \emph{incidence type} assigns to each of the four corners a side, on which the corner is an inner point with a free side parameter, or a vertex, at which the corner is then fixed; no
+vertex receives two corners, and no closed side three. For a given type let $X(s,v)$ be the four corners, a function of the free parameters $s$ and of the polygon $v=(v_1,\dots,v_n)$. So $x_i=\sum_mc_{i,m}v_m$, where the row $c_i$ is non-negative, has sum $1$, and is supported on two consecutive
+indices or on one.
+
+\begin{lemma}\label{lem:rank}
+At every $X\in O$ the derivative $dF_X\colon\mathbb R^8\to\mathbb R^3$ is onto. At every square $d\tilde F_X\colon\mathbb R^8\to\mathbb R^4$ is onto.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda\cdot dF_X=0$. The variations of $x_1$ give $\lambda_1(x_1-x_2)+\lambda_3(x_1-x_3)=0$, so $\lambda_1=\lambda_3=0$, because the three points are not on a line. The variations of $x_4$ then give $\lambda_2(x_4-x_3)=0$. Now let $\nu\cdot d\tilde F_X=0$ at a square. The variations of $x_1$ give
+$\nu_1(x_1-x_2)+\nu_3(x_1-x_3)-\nu_4(x_1-x_4)=0$, where $x_1-x_3=(x_1-x_2)+(x_1-x_4)$. So $\nu_1+\nu_3=0$ and $\nu_3=\nu_4$. The variations of $x_4$ give $-\nu_2(x_4-x_3)-\nu_3(x_4-x_2)+\nu_4\bigl((x_4-x_3)-(x_4-x_1)\bigr)=0$ with $x_4-x_2=(x_4-x_3)+(x_4-x_1)$. So
+$-\nu_2-\nu_3+\nu_4=0$ and $\nu_3+\nu_4=0$. Hence $\nu=0$.
+\end{proof}
+
+\begin{lemma}[Transversality]\label{lem:trans}
+Let $n\ge5$ and fix an incidence type. Where $X(s,v)\in O$, the derivative of $(s,v)\mapsto F(X(s,v))$ is onto $\mathbb R^3$. Where $X(s,v)$ is a square, the derivative of $(s,v)\mapsto\tilde F(X(s,v))$ is onto $\mathbb R^4$.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda$ be orthogonal to the image, and $w=(w_1,\dots,w_4)=\lambda\cdot dF_X$ or $\lambda\cdot d\tilde F_X$, with $w_i\in\mathbb R^2$. By Lemma~\ref{lem:rank} it is enough to show that $w=0$. The variations of the vertices give $\sum_ic_{i,m}w_i=0$ for every $m$, and the variation of a free parameter $s_i$
+gives $w_i\cdot e=0$ for the direction $e$ of the side of $x_i$. So the two coordinate vectors of $w$ are in the left kernel of the matrix $C=(c_{i,m})$.
+
+Let $\sum_i\alpha_ic_i=0$, let $A\neq\emptyset$ be the set of the $i$ with $\alpha_i\ne0$, and $U$ the union of the supports of the rows $c_i$, $i\in A$. Every index in $U$ is in the support of at least two of these rows, so $2|U|\le8$ and $|U|\le4<n$. So $U$ is a union of paths in the cycle of the
+indices. Let $m,\dots,m+p$ be one of them. The rows of $A$ whose support contains $m$ belong to corners on the closed side $[v_m,v_{m+1}]$, so there are exactly two of them, not both at $v_m$; the same holds at the other end of the path. If $p=0$, two corners are at one vertex, which is excluded. If $p=1$, the two corners are inner points of one side, and
+their rows are independent. If $p\ge2$, the two rows at $m$ and the two at $m+p$ are all four rows, and $p\le3$, because all indices between are covered by them. If $p=3$, the index $m+1$ is covered only by the two corners of the first side, whose rows would have to cancel in both coordinates, as for $p=1$. So $p=2$, and two corners lie on $[v_m,v_{m+1}]$ and two on
+$[v_{m+1},v_{m+2}]$, none at $v_{m+1}$. In all other cases $C$ has rank $4$ and $w=0$.
+
+In this last case the rows of each of the two sides span a coordinate plane, so $C$ has rank $3$, and its left kernel is spanned by one vector $\alpha$. All $\alpha_i$ are different from $0$, because no single row of a side is a multiple of the coordinate vector of $m+1$. So $w_i=\alpha_iu$ with one $u\in\mathbb R^2$. Each of the two sides
+has an inner point among its two corners, so $u$ is orthogonal to both sides. The sides are not parallel, because the four points are not on a line. So $u=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:generic}, first statement]
+Fix an incidence type with $k$ free parameters. Where $X\in O$, the map $(s,v)\mapsto F(X(s,v))$ has the regular value $0$ by Lemma~\ref{lem:trans}. The same is true for $\tilde F$, and the zeros of $\tilde F$ in $O$ are the squares. By the transversality theorem \cite[Chapter~2, \S3]{gp}, for all $v$ outside a set of measure
+zero $0$ is a regular value of these functions of $s$ alone; if $k$ is smaller than the number of equations, there is no zero. The exceptional set of the $v$ is semialgebraic, as a projection of a semialgebraic set. A semialgebraic set of measure zero in $\mathbb R^{2n}$ has dimension less than $2n$, and so has its closure \cite{bcr}. There are
+finitely many types. So for all $v$ in an open dense subset of $\cP_n$ the regularity holds for every type. For $F$ this is (Z1) if there are four free parameters, and (Z2) if there are fewer. For $\tilde F$ it is (Z3).
+\end{proof}
+
+We denote this open dense set by $\cP_n^*$.
+
+\begin{lemma}[No small squares]\label{lem:nosmall}
+Two rays from a common point contain no four points that are the corners of a square. So for $n\ge4$ and a compact set $K\subset\cP_n$ the sides of all squares inscribed in polygons of $K$ are bounded below by a positive constant.
+\end{lemma}
+
+\begin{proof}
+No three corners of a square are on a line. So if there were such points, the rays would not be on one line, each would contain exactly two corners, and the common point $v$ would not be one. If the two corners on a ray are neighbours, the two rays contain opposite sides of the square, which are parallel: impossible. If they are opposite corners, the
+rays contain the two diagonals, so $v$ is the centre of the square, which lies between the two corners and not at the end of the ray: impossible.
+
+On $K$ the distance of two sides without a common vertex is at least some $\kappa>0$. The corners of a square of diameter less than $\kappa$ would lie on sides that pairwise are equal or have a common vertex; for $n\ge4$ these are at most two sides, on two rays from a point.
+\end{proof}
+
+So along a continuous family of inscribed squares of polygons in $K$ the corners stay different and keep their order along the curve, and limits of cyclic squares are cyclic squares. In particular a polygon with (Z3) has finitely many inscribed squares: they are isolated by (Z3) and cannot accumulate.
+
+\begin{lemma}[Invariance]\label{lem:invariance}
+Let $n\ge5$ and let $P_0,P_1\in\cP_n^*$ lie in a convex open subset of $\cP_n$. Then the numbers of their cyclic squares have the same parity.
+\end{lemma}
+
+\begin{proof}
+For small $u\in\mathbb R^{2n}$ let $P_\tau(u)=(1-\tau)P_0+\tau P_1+\tau(1-\tau)u$, $0\le\tau\le1$; these polygons lie in a compact subset of $\cP_n$. Let $M(u)$ be the set of the pairs $(\tau,q)$ with a cyclic square $q$ of $P_\tau(u)$. For $0<\tau<1$ the derivative of $\tilde F$ in $u$ is $\tau(1-\tau)$ times the one in the vertices. So by Lemma~\ref{lem:trans} and the
+transversality theorem, for almost every $u$ the following holds for $0<\tau<1$. For four free parameters, $0$ is a regular value of $(s,\tau)\mapsto\tilde F$, five variables and four equations, so $M(u)$ is a smooth curve where all corners are in open sides. No point of $M(u)$ has two corners at vertices. Where one corner is at a vertex, the $4\times4$ matrix of
+the derivatives in $\tau$ and in the other three side parameters is invertible. This matrix is the same for the two sides at the vertex; so, by the implicit function theorem on either side, $M(u)$ is near such a point the graph of a continuous function of the position of this corner along the polygon. Fix such a $u$. By (Z3) and Lemma~\ref{lem:nosmall}, for $\tau$ near $0$ or $1$ the set $M(u)$ consists of one arc
+for each cyclic square of $P_0$ or $P_1$, a graph over $\tau$. By Lemma~\ref{lem:nosmall}, $M(u)$ is compact. So it is a compact $1$-manifold whose boundary consists of the cyclic squares of $P_0$ and those of $P_1$, and the number of boundary points is even.
+\end{proof}
+
+\begin{lemma}[Triangles]\label{lem:triangle}
+A triangle without a right angle has exactly three inscribed squares if it is acute and exactly one if it is obtuse. They are cyclic, their corners are in open sides, and the matrix of the derivatives of $\tilde F$ in the side parameters is invertible.
+\end{lemma}
+
+\begin{proof}
+Two corners lie on one side. If they were opposite corners of the square, the other two would lie on different sides of its line, and one of them outside the triangle. So a side of the square lies on a side of the triangle, its base, of length $\ell$, say, with height $h$ of the triangle above it. The other two corners are the ends of the section of the triangle at the height
+$s$, the side of the square; so $s=\ell(1-\frac sh)$, and $s=\ell h/(\ell+h)$. The feet of these two points lie on the base exactly if no angle at the base is obtuse. So there is one square for every side with two acute angles, that is, three or one. They are different, because a square with sides on two sides of the triangle would give a right angle. The
+order along the triangle is the order round the square.
+
+The kernel of $d\tilde F_X$ at a square has dimension $4$ by Lemma~\ref{lem:rank}, so it consists of the infinitesimal similarities $\xi(x)=t+\omega\,Rx+\kappa x$, $R$ the quarter-turn. If the matrix were singular, some $\xi\ne0$ would be tangent at every corner to the side through it. Let the base lie on the first axis. Tangency at the two corners on it gives
+$\omega=0$ and $t=(t_1,0)$. If $\kappa=0$, then $\xi$ is parallel to the base and not to the other two sides, so $t_1=0$. If $\kappa\ne0$, then $\xi(x)=\kappa(x-z)$ with $z$ on the line of the base, and tangency at the upper corners says that $z$ is on the lines of both other sides; so $z$ is the third vertex of the triangle, which is not on the base.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:generic}, second statement]
+Every point of $\cP_n$ has a convex neighbourhood in $\cP_n$, and $\cP_n^*$ is dense. So by Lemma~\ref{lem:invariance} there is a locally constant function $\pi\colon\cP_n\to\mathbb Z/2$ such that $\pi(P)$ is the parity of the number of cyclic squares of all polygons of $\cP_n^*$ near $P$. If $P$ itself satisfies (Z3), then $\pi(P)$ is the parity of the number of
+cyclic squares of $P$: each of them persists, as exactly one square, in the polygons near $P$, by the implicit function theorem, and no others appear, by Lemma~\ref{lem:nosmall}. So it is enough to join $P$ within $\cP_n$ to a polygon with $\pi=1$.
+
+Call a vertex \emph{proper} if its angle is not straight. If there are at least four proper vertices, the polygon of the proper vertices has an ear \cite{meisters}: a proper vertex $y$ with neighbouring proper vertices $y^-,y^+$ such that the triangle $y^-yy^+$ meets $P$ only in the two sides $[y^-,y]$ and $[y,y^+]$. Move $y$ along a segment to the midpoint of
+$[y^-,y^+]$, and move the straight vertices on the two sides with them, so that they divide the sides in the same ratios. This is a path in $\cP_n$, and at its end there are fewer proper vertices, but at least three. Repeating this we reach a triangle with $n-3$ straight vertices. We move it slightly, so that no angle is right and no straight vertex is a corner of
+an inscribed square. It satisfies (Z3) by Lemma~\ref{lem:triangle}, and it has three cyclic squares or one. So $\pi=1$.
+\end{proof}
+\section{The computations}\label{app:comp}
+
+Three statements of this paper and the numbers in the captions of Figures~\ref{fig:one} and~\ref{fig:sharp} rest on a computation. The statements are Proposition~\ref{prop:thirteen} and the two remarks on polygons with $41$ and $51$ vertices after the proof of Theorem~\ref{thm:C}. Of the lettered theorems only Theorem~\ref{thm:C}(2) depends on one of them. The programs use exact rational arithmetic; square roots and the inradius are enclosed between rational
+numbers. Each program first runs a list of cases with known answers, among them cases that must be refused, and stops if one of them fails. They are in the directory \texttt{code/rust} of the repository \url{https://github.com/ollipal/inscribed-square-problem}: \texttt{gapmid} encloses $\rho$ and $g$ and lists the isolated inscribed squares, \texttt{maxsq} finds the
+largest inscribed square, one-parameter families included, and \texttt{sharp41} treats the $41$-gon. The $51$-gon is in the file \texttt{code/results/sharp/sharp\_51.poly}, the polygon of Figure~\ref{fig:one} in \texttt{code/results/sharp/figure1.poly}. The vertices of the $41$-gon are
+\begin{quote}\small\raggedright
+$(8520,-1441)$, $(17459,-4193)$, $(30139,1602)$, $(21612,13029)$, $(10958,16301)$, $(4355,11492)$, $(4206,14777)$, $(8674,16950)$, $(4012,33252)$, $(-5419,27858)$, $(-14962,26447)$, $(-12853,15853)$, $(-10853,11937)$, $(-9463,9051)$, $(-8578,7327)$, $(-12850,7854)$, $(-24104,11256)$,
+$(-28006,12388)$, $(-29796,12453)$, $(-30989,12790)$, $(-34348,9764)$, $(-43770,1122)$, $(-43787,-34682)$, $(-30718,-46792)$, $(-29249,-47797)$, $(-24963,-32803)$, $(-22278,-35428)$, $(-23704,-33123)$, $(-22752,-29458)$, $(-20621,-26211)$, $(-13215,-19965)$, $(-4413,-5606)$,
+$(-3134,-11741)$, $(7122,-28338)$, $(11304,-17428)$, $(10864,-17782)$, $(10409,-18194)$, $(14003,-13943)$, $(11583,-9233)$, $(13766,-11204)$, $(13156,-10186)$.
+\end{quote}
+Its largest inscribed square has corners at the first, sixth, fifteenth and thirty-second of these points, and $S=g=\sqrt{184609714}$.
+\par\bigskip\noindent\textbf{How this paper was produced.}
+This paper was written with AI assistance: its statements, proofs and computations were developed with AI systems, and the proofs were checked by AI referees. The computations use exact rational arithmetic and can be reproduced with the programs in the repository \url{https://github.com/ollipal/inscribed-square-problem}. Corrections are
+welcome.\par\bigskip
+
+{\small\begin{thebibliography}{99}
+\bibitem{ai-rect} T.~Asano and Y.~Ike, \emph{The rectifiable rectangular peg problem}, preprint, \href{https://arxiv.org/abs/2412.21057}{arXiv:2412.21057} (2024).
+\bibitem{ai-liouville} T.~Asano and Y.~Ike, \emph{Liouville regular Jordan curves}, preprint, \href{https://arxiv.org/abs/2609.11598}{arXiv:2609.11598} (2026).
+\bibitem{bcr} J.~Bochnak, M.~Coste and M.-F.~Roy, \emph{Real algebraic geometry}, Ergebnisse der Mathematik 36, Springer, 1998.
+\bibitem{cdm} J.~Cantarella, E.~Denne and J.~McCleary, \emph{Square-like quadrilaterals inscribed in embedded space curves}, preprint, \href{https://arxiv.org/abs/2103.13848}{arXiv:2103.13848} (2021).
+\bibitem{chambers} G.~R.~Chambers, \emph{On the square peg problem}, preprint, \href{https://arxiv.org/abs/2203.02613}{arXiv:2203.02613} (2022).
+\bibitem{devigili} F.~Devigili, \emph{The bottleneck conjecture for inscribed squares} (2026; retracted by its author on 30 November 2026), \url{https://github.com/fededevi/bottleneck-square-peg}.
+\bibitem{emch} A.~Emch, Some properties of closed convex curves in a plane, Amer.\ J.\ Math.\ 35 (1913), 407--412.
+\bibitem{federer} H.~Federer, Curvature measures, Trans.\ Amer.\ Math.\ Soc.\ 93 (1959), 418--491.
+\bibitem{gp} V.~Guillemin and A.~Pollack, \emph{Differential topology}, Prentice-Hall, 1974.
+\bibitem{kronheimer} E.~H.~Kronheimer and P.~B.~Kronheimer, The tripos problem, J.\ London Math.\ Soc.\ (2) 24 (1981), 182--192.
+\bibitem{liang} H.~Liang, \emph{A sharp lower bound for inscribed squares in tubes around arcs of positive reach}, preprint, Hexagon 2612.06954 (24 December 2026).
+\bibitem{lytchak} A.~Lytchak, Almost convex subsets, Geom.\ Dedicata 115 (2005), 201--218.
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem, Notices Amer.\ Math.\ Soc.\ 61 (2014), 346--352.
+\bibitem{matschke} B.~Matschke, On the square peg problem and its relatives, Trans.\ Amer.\ Math.\ Soc.\ 375 (2022), 6255--6280; theorem numbers are those of \href{https://arxiv.org/abs/1001.0186}{arXiv:1001.0186v2}.
+\bibitem{meisters} G.~H.~Meisters, Polygons have ears, Amer.\ Math.\ Monthly 82 (1975), 648--651.
+\bibitem{munkres} J.~R.~Munkres, \emph{Topology}, 2nd ed., Prentice Hall, 2000.
+\bibitem{nw} M.~J.~Nielsen and S.~E.~Wright, Rectangles inscribed in symmetric continua, Geom.\ Dedicata 56 (1995), 285--297.
+\bibitem{pak-peg} I.~Pak, \emph{The discrete square peg problem}, preprint, \href{https://arxiv.org/abs/0804.0657}{arXiv:0804.0657} (2008).
+\bibitem{pak-book} I.~Pak, \emph{Lectures on Discrete and Polyhedral Geometry}, manuscript, version of April 20, 2010, \url{https://www.math.ucla.edu/~pak/book.htm}.
+\bibitem{small} O.~Paloviita, \emph{Inscribed squares can be small}, preprint (2026), \href{https://doi.org/10.5281/zenodo.24784937}{doi:10.5281/zenodo.24784937}.
+\bibitem{gapold} O.~Paloviita, \emph{A gap conjecture for inscribed squares}, preprint (2026), earlier versions of this paper, \href{https://doi.org/10.5281/zenodo.24790563}{doi:10.5281/zenodo.24790563}.
+\bibitem{scalesold} O.~Paloviita, \emph{Confined arcs and the size of inscribed squares}, \href{https://doi.org/10.5281/zenodo.24784991}{doi:10.5281/zenodo.24784991}, and \emph{Position and size of inscribed squares}, \href{https://doi.org/10.5281/zenodo.24784961}{doi:10.5281/zenodo.24784961}, preprints (2026).
+\bibitem{pto} V.~H.~Pettersson, H.~A.~Tverberg and P.~R.~J.~\"Osterg\aa rd, A note on Toeplitz' conjecture, Discrete Comput.\ Geom.\ 51 (2014), 722--728.
+\bibitem{rataj-zajicek} J.~Rataj and L.~Zaj\'{\i}\v{c}ek, On the structure of sets with positive reach, Math.\ Nachr.\ 290 (2017), 1806--1829.
+\bibitem{schnirelman} L.~G.~Schnirelman, On certain geometrical properties of closed curves (in Russian), Uspekhi Mat.\ Nauk 10 (1944), 34--44.
+\bibitem{schulz} B.~J.~Schulz, \emph{Toeplitz square-peg research}, software repository (2026), \url{https://github.com/HiroSakuraba/Toeplitz.-Round-peg}.
+\bibitem{schwartz} R.~E.~Schwartz, Rectangles, curves, and Klein bottles, Bull.\ Amer.\ Math.\ Soc.\ 59 (2022), 1--17.
+\bibitem{stromquist} W.~Stromquist, Inscribed squares and square-like quadrilaterals in closed curves, Mathematika 36 (1989), 187--197.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs, Verhandlungen der Schweizerischen Naturforschenden Gesellschaft 94 (1911), 197.
+\bibitem{yu} Z.~Yu, \emph{Sharpness of the ordered gap constant for inscribed squares}, preprint with a Lean proof (December 2026), \url{https://github.com/ergou-yu/inscribed-square-bounds}.
+\bibitem{zindler21} K.~Zindler, \"Uber konvexe Gebilde.\ II.~Teil, Monatsh.\ Math.\ Phys.\ 31 (1921), 25--56.
+\end{thebibliography}}
+\end{document}

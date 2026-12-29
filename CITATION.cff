@@ -27,6 +27,14 @@ references:
     license: CC-BY-NC-4.0
     doi: "10.5281/zenodo.24784937"
   - type: article
+    title: "The midpoint gap and the size of inscribed squares"
+    authors:
+      - family-names: "Paloviita"
+        given-names: "Olli"
+    year: 2026
+    license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.24784965"
+  - type: article
     title: "Arcs and spirals without inscribed squares"
     authors:
       - family-names: "Paloviita"

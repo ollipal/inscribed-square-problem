@@ -49,6 +49,21 @@ tests. `results/tvcells/records/n214_i8.txt` lists the 100 lattice points of the
     rustc -O -C debug-assertions=on -o figures ../papers/small/figures.rs
     ./figures results/tvcells/records/n214_i8.txt OUTPUT_DIRECTORY
 
+## The midpoint gap and the size of inscribed squares
+
+Three statements rest on computations in rational arithmetic: Proposition 6.1 on the 13-gon, which gives Theorem C (2), and two remarks on polygons with 41 and 51 vertices. Run in `code/`, with `rust/target/release/` in front of the names:
+
+| Command | For | Expected output | Time |
+|---|---|---|---|
+| `maxsq "$(tail -1 results/sharp/gon13.poly)"` | the largest square of the 13-gon: side² = 784 = 28² | [`results/gapmid/maxsq_gon13.txt`](results/gapmid/maxsq_gon13.txt) | 6 s |
+| `gapmid --name gon13 --glo 28 --file results/sharp/gon13.poly` | the same polygon: g = 28 exactly, ρ > 35.5316 | [`results/gapmid/gon13.txt`](results/gapmid/gon13.txt) | 22 s |
+| `sharp41` | the 41-gon: S = g exactly | [`results/sharp41/sharp41.txt`](results/sharp41/sharp41.txt) | 3 s |
+| `gapmid --name gon41 --eps 1/10000 --file results/sharp41/gon41.poly` | the 41-gon: 0.7637 < g/ρ < 0.7639 | [`results/gapmid/gon41.txt`](results/gapmid/gon41.txt) | 24 s |
+| `gapmid --name sharp_51 --eps 1/10000 --file results/sharp/sharp_51.poly` | the 51-gon: 1.086 < g/ρ < 1.087, 1 < S/g < 1.001 | [`results/gapmid/sharp_51.txt`](results/gapmid/sharp_51.txt) | 30 s |
+| `gapmid --file results/sharp/figure1.poly` | the numbers in the caption of Figure 1 | [`results/gapmid/figure1.txt`](results/gapmid/figure1.txt) | 54 s |
+
+`sharp41` reads the polygon from `results/sharp41/gon41.poly` and a certificate from `results/sharp41/gon41.cert`.
+
 ## Arcs and spirals without inscribed squares
 
 These programs use interval arithmetic and no library, and each can be compiled alone, as the paper says. Each first prints a validation and stops if a part of it fails.

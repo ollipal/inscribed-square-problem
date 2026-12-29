@@ -1,0 +1,31 @@
+validation: sharp41: cases with answers known independently, run before anything else
+validation: exact::inscribed_squares, triangle 13-14-15 (acute: one square on each side, side a h/(a+h) = 84/13, 840/131, 2184/337; no sliding family): expected 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0, got 3 squares, side^2 4769856/113569 7056/169 705600/17161, families 0: PASS
+validation: exact::inscribed_squares, right triangle 3-4-5 (square in the right angle 12/7, square on the hypotenuse 60/37), largest first: expected side^2 144/49 3600/1369, got side^2 144/49 3600/1369: PASS
+validation: exact::enclose_rho, triangle 13-14-15 (rho = area / half perimeter = 84/21 = 4), eps 1/1000: expected lo2 <= 16 <= lo2 (1 + eps)^2, got lo2 = 16.000000, hi2 = 16.032016: PASS
+validation: exact::enclose_rho, regular 4-gon of circumradius 1 (rho^2 = 1/2), eps 1/1000: expected lo2 <= 1/2 <= lo2 (1 + eps)^2, got lo2 = 0.500000, hi2 = 0.501000: PASS
+validation: NEGATIVE exact::inscribed_squares, unit square (infinitely many inscribed squares: the list must be reported incomplete): expected sliding families > 0, got sliding families 9: PASS
+validation: NEGATIVE exact::is_simple, bow-tie 0,0;1,1;1,0;0,1 (two sides cross at (1/2, 1/2): must be rejected): expected not simple, got not simple: PASS
+validation: reachm^2 of the opposite corners (0,0), (2,2) of the 2 x 2 square (m = (1,1); both arcs pass a corner at distance sqrt 2): expected 2, got 2: PASS
+validation: reachm^2 of the adjacent corners (0,0), (2,0) of the 2 x 2 square (the straight arc: |a - b|/2 = 1): expected 1, got 1: PASS
+validation: reachm^2 of the corridor ends (4,3/2), (4,5/2) of the dumbbell (m = (4,2); the short arc passes (0,0): 16 + 4): expected 20, got 20: PASS
+validation: inscribed square (0,0), (12/7,0), (12/7,12/7), (0,12/7) in the 3-4-5 triangle (the square in the right angle): expected side^2 144/49, got side^2 144/49: PASS
+validation: NEGATIVE (0,0), (1,0), (1,1), (0,1) in the 3-4-5 triangle ((1,1) is inside, not on the boundary): expected rejected, got rejected: PASS
+validation: NEGATIVE the rectangle (0,0), (2,0), (2,3/2), (0,3/2) in the 3-4-5 triangle (corners on the boundary, not a square): expected rejected, got rejected: PASS
+validation: cover of the dumbbell at T = g^2 = 1 (rho = 2): made, then checked: expected accepted, got Ok("188 closed cells, 56 splits"): PASS
+validation: NEGATIVE the same cover at T = (101/100)^2 > g^2 (the corridor walls are 1 apart): expected rejected, got Err("edges (0, 1), cell s [1/2, 3/4] t [0, 1]: not closed by Some('F')"): PASS
+validation: NEGATIVE the same cover with the tree of the edges (2, 9) removed: expected rejected, got Err("no tree for the edges (2, 9): the cover is incomplete"): PASS
+validation: NEGATIVE no cover can be made at T = (101/100)^2 on the dumbbell: expected no cover, got Err("edges (1, 8): no cover at depth 40"): PASS
+validation: NEGATIVE the certificate of the polygon checked at T + 1 = 184609715: expected rejected, got Err("edges (0, 4), cell s [0, 1] t [0, 1]: not closed by Some('F')"): PASS
+validation: sharp41: 17 of 17 cases PASS
+polygon results/sharp41/gon41.poly: n 41; certificate results/sharp41/gon41.cert; threshold T = 184609714
+1. simple (exact)
+   7 inscribed squares, all checked; the list equals the exact enumeration (no sliding family): complete
+   largest square: side^2 = 184609714; corners (8520,-1441) = v0, (4355,11492) = v5, (-8578,7327) = v14, (-4413,-5606) = v31
+   S^2 = T
+2. rho >= rho_lo = 17785.692307964 (the disc about (-25988.052, -6767.922) lies in the polygon); rho^2 <= 316963828.906157 (enclose_rho)
+   pair (v0, v5): |v0 - v5|^2 = 184609714 = T; reachm^2 = 573481454.500000 >= rho_hi^2: admissible, so g^2 <= T
+   inner products (u = v0 - v5): u.(v1 - v0) = 72822551, u.(v40 - v0) = 132408025, -u.(v4 - v5) = 34693302, -u.(v6 - v5) = 43105490
+   all four positive: true; their cells: (40, 4) F, (4, 40) F, (40, 5) F, (5, 40) F, (0, 4) F, (4, 0) F, (0, 5) F, (5, 0) F
+   T < 2 rho_lo^2, so tau' = min(sqrt2 rho, g) = g
+3. cover: 1640 trees, one for every ordered pair of distinct edges; 1828 cells examined (1734 closed, 94 split); every leaf closed exactly at T: g^2 >= T
+RESULT: S^2 = g^2 = 184609714 exactly; S = g = tau' = sqrt 184609714 = 13587.115735137 PROVED

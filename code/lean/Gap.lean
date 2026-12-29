@@ -2,6 +2,9 @@ import Gap.Annulus
 import Gap.AnnulusEq
 import Gap.CloverQ
 import Gap.GridJ214
+import Gap.Mid
+import Gap.MidMore
+import Gap.MidSemicont
 import Gap.BeadsNum
 import Gap.BeadsCore
 import Gap.CoilW8

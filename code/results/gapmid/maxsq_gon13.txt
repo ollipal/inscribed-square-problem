@@ -1,0 +1,15 @@
+validation: triangle 13-14-15: expected side^2 4769856/113569, got 4769856/113569: PASS
+validation: right triangle 3-4-5: expected side^2 144/49, got 144/49: PASS
+validation: unit square (families): expected side^2 1, got 1: PASS
+validation: rectangle 10 x 1 (families): expected side^2 1, got 1: PASS
+validation: quadrilateral, independent enumerator: 9891025/498002, got 9891025/498002, families 0: PASS
+validation: NEGATIVE bow-tie is refused: PASS
+n 13: largest side^2 = 784  (side 28.000000000), 2824 extreme points
+  square (0,0) (0,28) (28,28) (28,0)
+  square (0,0) (-28,0) (-28,28) (0,28)
+  square (28,0) (0,0) (0,28) (28,28)
+  square (28,28) (28,0) (0,0) (0,28)
+  square (0,28) (0,0) (-28,0) (-28,28)
+  square (-20,28) (-20,0) (-48,0) (-48,28)
+  square (-28,28) (0,28) (0,0) (-28,0)
+  square (-48,28) (-20,28) (-20,0) (-48,0)

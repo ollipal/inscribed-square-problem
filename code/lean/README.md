@@ -34,6 +34,20 @@ There is no `sorry` and no `native_decide`. Every theorem below uses at most the
 Not formalised: that `Q(m)` is a Jordan curve and that the disc lies in its interior; the passage to the limit in
 Section 2; Theorem 3 (a), which rests on the program `ringnice` (see [`../REPRODUCE.md`](../REPRODUCE.md)).
 
+## The midpoint gap and the size of inscribed squares
+
+Only the preliminaries of the paper are formalised, not the main theorem. In the files a closed curve is a continuous function of period 1.
+
+| Paper | Theorem | File | Comparison |
+|---|---|---|---|
+| Definition 2.1, `g_σ` | `gapMid` | `Gap/Mid.lean` | the same; the infimum is over pairs of parameters `s < t < s + 1` |
+| Lemma 2.4 (1) | `gapMid_pos_le_of_le_inradius`, `exists_isMidPair_eq_gapMid_of_le_inradius`, `gapMid_mono` | `Gap/Mid.lean` | the bounds, the attained infimum, monotone in `σ` |
+| Lemma 2.4 (3), the gap of a circle | `gapMid_circle` | `Gap/MidMore.lean` | `g_σ = 2σ` for `σ` up to the radius |
+| Lemma 2.6 (2) | `gapMid_lowerSemicontinuous`, `gapMid_le_of_tendsto` | `Gap/MidSemicont.lean` | the convergence of the radii is a hypothesis |
+| Theorem B | `reductionMid_inradius`, `reductionMid_min_inradius` | `Gap/MidSemicont.lean` | conditional: that the curve is a uniform limit of polygons, and that interior points stay interior under small changes, are hypotheses |
+
+Not formalised: everything from Section 3 on, among it Theorem A.
+
 ## nosquare
 
 *Arcs and spirals without inscribed squares.*

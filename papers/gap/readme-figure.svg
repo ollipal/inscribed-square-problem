@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 412" width="944" height="824" font-family="Times New Roman, serif">
+<rect width="100%" height="100%" fill="white"/>
+<circle cx="117.21" cy="147.58" r="96.10" fill="#2A7DE1" fill-opacity="0.13" stroke="#2A7DE1" stroke-width="1.2"/>
+<circle cx="254.72" cy="162.49" r="96.10" fill="none" stroke="#808080" stroke-width="1" stroke-dasharray="5 4"/>
+<polygon points="286.77,215.61 298.51,219.44 310.74,222.94 323.37,225.88 336.25,227.67 349.29,228.08 362.32,226.77 375.12,223.76 387.51,219.11 399.33,212.84 410.41,205.01 420.43,195.80 429.32,185.37 436.65,174.04 442.20,162.14 445.70,150.00 447.09,137.86 446.35,125.96 443.66,114.79 439.34,104.60 433.47,95.64 426.38,88.39 418.23,82.76 409.43,79.01 400.14,77.14 390.69,77.30 381.40,79.50 372.19,83.33 362.90,88.22 353.52,93.60 343.82,99.06 333.88,104.12 323.69,108.60 313.18,112.43 302.50,115.53 291.58,117.81 280.50,119.19 269.33,119.60 258.25,118.79 247.25,116.59 236.57,112.92 226.06,107.70 215.87,101.10 205.60,93.68 195.41,85.78 184.90,77.71 174.14,69.97 162.98,62.71 151.24,56.44 138.93,51.47 125.81,48.12 112.04,46.66 97.86,47.31 83.59,50.00 69.74,55.05 56.54,62.39 44.56,72.09 34.12,83.90 25.57,97.43 19.37,112.35 15.79,128.24 15.30,144.78 17.66,161.49 22.80,177.79 30.38,193.11 40.24,207.05 52.22,219.11 65.83,229.06 80.50,236.96 95.66,242.50 110.90,245.76 125.73,246.66 139.99,245.44 153.77,242.42 166.97,238.02 179.52,232.56 191.42,226.45 202.75,220.17 213.67,214.38 224.18,209.74 234.53,206.64 244.64,205.66 254.75,206.48 265.10,208.68 275.69,211.86 " fill="none" stroke="black" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="214.55,100.14 76.66,52.53 29.04,190.42 166.93,238.03" fill="none" stroke="#D1342F" stroke-width="1.7"/>
+<circle cx="214.55" cy="100.14" r="2.8" fill="#D1342F"/>
+<circle cx="76.66" cy="52.53" r="2.8" fill="#D1342F"/>
+<circle cx="29.04" cy="190.42" r="2.8" fill="#D1342F"/>
+<circle cx="166.93" cy="238.03" r="2.8" fill="#D1342F"/>
+<line x1="251.20" y1="206.19" x2="258.25" y2="118.79" stroke="#7A3DB8" stroke-width="1.7"/>
+<circle cx="251.20" cy="206.19" r="2.8" fill="#7A3DB8"/>
+<circle cx="258.25" cy="118.79" r="2.8" fill="#7A3DB8"/>
+<circle cx="254.72" cy="162.49" r="2.2" fill="#7A3DB8"/>
+<line x1="117.21" y1="147.58" x2="22.57" y2="130.89" stroke="#2A7DE1" stroke-width="1"/>
+<circle cx="117.21" cy="147.58" r="2.2" fill="#2A7DE1"/>
+<text x="251.16" y="219.28" font-size="15" font-style="italic" fill="#7A3DB8" text-anchor="middle" dominant-baseline="central">a</text>
+<text x="258.82" y="105.17" font-size="15" font-style="italic" fill="#7A3DB8" text-anchor="middle" dominant-baseline="central">b</text>
+<text x="267.79" y="163.85" font-size="15" font-style="italic" fill="#7A3DB8" text-anchor="middle" dominant-baseline="central">m</text>
+<text x="73.81" y="130.44" font-size="15" font-style="italic" fill="#2A7DE1" text-anchor="middle" dominant-baseline="central">ρ</text>
+<text x="14" y="330" font-size="12.5" fill="black">Blue: a largest disc inside the curve, radius ρ. Violet: the closest pair a, b such</text>
+<text x="14" y="350" font-size="12.5" fill="black">that both arcs between them leave the dashed disc of radius ρ about the midpoint m.</text>
+<text x="14" y="370" font-size="12.5" fill="black">Its length is the midpoint gap g, here 0.91 ρ. Theorem: if g ≥ (2/√5) ρ, there is an</text>
+<text x="14" y="390" font-size="12.5" fill="black">inscribed square of side at least min(√2 ρ, g). Red: the largest inscribed square.</text>
+</svg>

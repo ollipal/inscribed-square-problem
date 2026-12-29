@@ -45,6 +45,16 @@ open Gap.Grid
 #print axioms J214_squares_le
 end
 
+-- "The midpoint gap and the size of inscribed squares"
+#print axioms Gap.gapMid_pos_le_of_le_inradius
+#print axioms Gap.exists_isMidPair_eq_gapMid_of_le_inradius
+#print axioms Gap.gapMid_mono
+#print axioms Gap.gapMid_circle
+#print axioms Gap.gapMid_lowerSemicontinuous
+#print axioms Gap.gapMid_le_of_tendsto
+#print axioms Gap.reductionMid_inradius
+#print axioms Gap.reductionMid_min_inradius
+
 -- "Arcs and spirals without inscribed squares"
 #print axioms Gap.FermatW8.fermat_no_square
 #print axioms Gap.bd_core
