@@ -76,6 +76,19 @@ The files `ParW467`, `ParW520` to `ParW523`, `ParW550` to `ParW569`, `ParW590` t
 Not formalised: Theorem B, Corollary 7, Propositions 6 and 10, and Theorem D as it is stated in the paper.
 `Gap/Round40.lean` to `Gap/Round42.lean` hold the theorem of Poincaré and Miranda. It rests on Brouwer's fixed point theorem, proved in `BrouwerExt/`; one plane case uses `JordanExt/`. Both are the work of others.
 
+## Limit shapes of spirals without inscribed squares
+
+| Statement in the paper | Theorem | File | Compared with the paper |
+|---|---|---|---|
+| Theorem A, the list of limits | `corollary1` | `Gap/ParW642.lean` | that the normalised functions converge, uniformly on compact sets, is a hypothesis; the formal theorem allows any filter in place of sequences |
+| Theorem B | `theorem2` | `Gap/ParW641.lean` | the same hypotheses |
+| Theorem C | `theorem3`, `theorem3_inside`, `theorem3_neg` | `Gap/ParW643.lean` | the same hypotheses; outside, inside, and for `−f` |
+| Lemma 4 | `lemma3` | `Gap/ParW643.lean` | the convergence is needed only at the places that the proof uses |
+| Proposition 7, in another form | `profile_coil` | `Gap/ParW642.lean` | for limits of functions that need not be monotone |
+
+The formal proofs of Theorem C and of the list of limits differ from those in the paper. Not formalised: Propositions 6, 8 and 9, so also not that a convergent subsequence exists in Theorem A and that both cases occur.
+From `Gap/ParW133.lean` only the definition `IsSq` of a square is used.
+
 ## The midpoint gap and the size of inscribed squares
 
 Only the preliminaries of the paper are formalised, not the main theorem. In the files a closed curve is a continuous function of period 1.

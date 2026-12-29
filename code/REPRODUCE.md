@@ -63,6 +63,13 @@ No theorem of this paper needs a computation. The program computes the figures a
     rustc -O -o figures ../papers/onearm/figures.rs
     mkdir pictures && ./figures pictures
 
+## Limit shapes of spirals without inscribed squares
+
+No theorem of this paper needs a computation. The program draws the figures and finds squares on the spirals of the examples. The search is in floating point; every square that is counted is then verified in interval arithmetic, so the counts in the paper are lower bounds:
+
+    rustc -O -o figures ../papers/limits/figures.rs
+    mkdir pictures && ./figures pictures 4 1
+
 ## The midpoint gap and the size of inscribed squares
 
 Three statements rest on computations in rational arithmetic: Proposition 6.1 on the 13-gon, which gives Theorem C (2), and two remarks on polygons with 41 and 51 vertices. Run in `code/`, with `rust/target/release/` in front of the names:

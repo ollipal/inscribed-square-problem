@@ -14,8 +14,9 @@ around it, each with one main theorem, and the programs and formal proofs that b
 | [Inscribed squares can be small](papers/small/small.pdf) | There are polygons around a disc of radius 1 all of whose inscribed squares are as small as one likes. |
 | [Homothets and translates of a Hölder curve without stable squares](papers/rigidity/rigidity.pdf) | Scaled copies of a closed Hölder curve carry a square that survives small changes, unless the curve is a circle. |
 | [Foliations of the plane without stable squares](papers/foliations/foliations.pdf) | A foliation of the plane without stable squares consists of parallel lines, if near one point the slopes of the leaves are bounded on one side. |
-| [How winding forces an inscribed square](papers/winding/winding.pdf) | An arc of any shape that winds often enough inside a thin ring, and enters and leaves it with few turns, contains the corners of a square. |
+| [How winding forces an inscribed square](papers/winding/winding.pdf) | An arc of any shape contains the corners of a square if it winds around the centre of a thin ring often enough on its way through the ring, and enters and leaves the ring with few turns; turns that are undone do not count. |
 | [Inscribed squares near a spiral point](papers/onearm/onearm.pdf) | A path that winds into a point has squares near that point if its squared distance follows a slowly decreasing function, up to a fixed factor; infinite swept area alone is not enough. |
+| [Limit shapes of spirals without inscribed squares](papers/limits/limits.pdf) | A spiral arc with many turns in a fixed ring and without inscribed squares looks like a curve r² = α − βθ or like a logarithmic spiral about the same centre. |
 | [The midpoint gap and the size of inscribed squares](papers/gap/gap.pdf) | If a curve does not come close to itself, measured by its midpoint gap g ≥ (2/√5)ρ, it has an inscribed square of side at least min(√2 ρ, g). |
 | [The sharp size of a square inscribed between two Lipschitz graphs](papers/strands/strands.pdf) | Between two graphs with Lipschitz constants of mean λ ≤ 1 there is an inscribed square of side at least the greatest distance of the graphs divided by 1 + λ; this is sharp. |
 | [Inscribed squares of curves with sharp hull corners](papers/hull/hull.pdf) | A Jordan curve whose convex hull has three corners of at most 90° has an inscribed square; nothing else is assumed. |
@@ -98,9 +99,9 @@ Lean: two theorems close to results of the paper, [the whole plane](code/lean/Ga
 
 <img src="papers/winding/readme-figure.svg" alt="A rough arc that winds inside a thin ring, and a square with its corners on the arc" width="420">
 
-An arc without any regularity can wind around a point again and again. **Theorem.** There is a constant K such that an arc contains the four corners of a square if it makes at least K(1 + τ)
-turns inside a round ring that is not too wide, and makes at most τ turns on its way in and out of the ring; K = 8 is enough.
-The arc may turn back and may cross itself.
+An arc without any regularity can wind around a point again and again. **Theorem.** There is a constant K such that an arc contains the four corners of a square if its angle changes, on balance, by at least K(1 + τ)
+turns inside a round ring that is not too wide, and by at most τ turns on its way in and out of the ring; K = 8 is enough.
+The arc may turn back and may cross itself, but turns that are undone do not count.
 
 *Before:* the method is that of K. Fabian and of zzstoatzz. C. Lin and Z. Yu found, at the same time, other conditions under which an arc near a thin ring contains a square; none of these theorems contains another.
 
@@ -118,6 +119,20 @@ Infinite area alone is not enough: a second theorem gives an arc that sweeps out
 *Before:* for monotone spirals and small deviations from them, zzstoatzz; for monotone spirals and rectangles of every shape, V. Jandhyala. C. Lin and C. Davis (with an AI system) have other conditions for rough paths, both of December 2026.
 
 [PDF](papers/onearm/onearm.pdf) · doi: [10.5281/zenodo.25761222](https://doi.org/10.5281/zenodo.25761222) · no computation, no Lean
+
+## Limit shapes of spirals without inscribed squares
+
+<img src="papers/limits/readme-figure.svg" alt="Three spirals with the same number of turns: a curve on which the squared distance falls evenly, a logarithmic spiral, and a spiral that approaches a dashed circle, with two inscribed squares on the last one" width="420">
+
+Some spirals contain no square, however often they wind. Which ones? **Theorem.** Take spiral arcs in a fixed ring on which the angle is a monotone function of the distance from the centre, and let the number of turns grow without bound. If none of them contains
+four corners of a square, then, up to an error that is small compared with the number of turns, a subsequence approaches one of two shapes: a curve r² = α − βθ, or a logarithmic spiral about the same centre. Both occur.
+So a spiral that approaches a circle around the centre by the same share on each turn contains squares, if it makes enough turns. An arc that turns back once contains a square if it makes many turns in a ring at a fixed distance from the circle on which it turns back.
+
+*Before:* the list of possible limits is due to zzstoatzz and, for rectangles of every shape, to V. Jandhyala. Squares on spirals close to a circle that they approach by an exact exponential law were found by zzstoatzz; C. Davis (with an AI system, 27 December 2026) has a related result on such spirals and determined which logarithmic spirals contain squares.
+
+[PDF](papers/limits/limits.pdf) · doi: [10.5281/zenodo.25771765](https://doi.org/10.5281/zenodo.25771765) ·
+program: [figures and examples](papers/limits/figures.rs) ·
+Lean: [spirals that approach another circle](code/lean/Gap/ParW641.lean), [the two shapes](code/lean/Gap/ParW642.lean), [arcs that turn back once](code/lean/Gap/ParW643.lean)
 
 ## The midpoint gap and the size of inscribed squares
 

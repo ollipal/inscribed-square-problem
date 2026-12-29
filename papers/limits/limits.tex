@@ -1,0 +1,553 @@
+% Build: tectonic limits.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=2.4cm,vmargin=2.3cm]{geometry}
+\usepackage{enumitem}\setlist{topsep=3pt,itemsep=2pt,parsep=0pt}
+\usepackage{amsmath,amssymb,amsthm,tikz,microtype,placeins}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{sqC}{HTML}{D1342F}\definecolor{famC}{HTML}{7A3DB8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newcommand{\msckeywords}[3]{\par\medskip\noindent{\small\textbf{MSC 2020:} #1 (primary); #2
+  (secondary).\quad\textbf{Keywords:} #3.\par}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\file}[1]{\texttt{\small\hspace{0pt}#1}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\abovedisplayskip=5pt plus 2pt minus 2pt \belowdisplayskip=5pt plus 2pt minus 2pt \abovedisplayshortskip=2pt plus 2pt \belowdisplayshortskip=4pt plus 2pt minus 1pt}
+\hypersetup{pdftitle={Limit shapes of spirals without inscribed squares},pdfauthor={Olli Paloviita}}
+\title{\vspace{-1.8cm}Limit shapes of spirals without inscribed squares}
+\author{Olli Paloviita}
+\newcommand{\docdoi}[1]{{\small\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}}
+\date{December 2026\\[2pt]\docdoi{25771765}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a spiral arc wind around the centre of a round annulus, so that its argument is a monotone function of the distance from the centre, and suppose that no four points of the arc are the vertices of a square. We show that in a fixed annulus such an arc has only two possible shapes when the number of turns is large: in the limit it is a curve $r^2=\alpha-\beta\theta$ or a logarithmic spiral $\log r=\alpha-\beta\theta$ about the same centre. Both occur. No regularity is assumed. The main step excludes the laws $\log|r^2-e|=\alpha-\beta\theta$ with $e\ne0$, even if they hold only up to an error that is small compared with the number of turns. It follows that an arc whose argument turns back once contains a square if it makes many turns in an annulus at a fixed distance from the circle on which it turns back. In annuli whose width tends to zero other shapes occur.
+\msckeywords{51M04}{54H25, 55M20}{inscribed square problem, square peg problem, spiral, winding, logarithmic spiral, Poincar\'e--Miranda theorem}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Results}
+
+Toeplitz asked in 1911 whether every simple closed curve in the plane contains the four vertices of a square \cite{toeplitz}. This is known for many classes of curves \cite{matschke-survey} and open in general. A curve without regularity can wind around a point many times. In \cite{p-winding} we showed that an arc of any shape contains a square if the net change of its argument across an annulus that is not too wide is large and its argument changes little in the two neighbouring annuli of the same area. Here we ask what an arc with many turns looks like if it contains \emph{no} square. We answer this for spirals whose argument depends monotonically on the distance from the centre.
+
+Let $I\subset(0,\infty)$ be an interval and $f\colon I\to\R$ a continuous function. We write
+\[
+\Gamma_f=\bigl\{\sqrt x\,e^{2\pi if(x)}:x\in I\bigr\}.
+\]
+This is a simple arc. It meets each circle $|z|^2=x$, $x\in I$, in one point, and $f$ is its argument in turns, as a function of the squared distance. If $f$ is monotone and $k_-<k_+$ are points of $I$, then the \emph{number of turns} of $\Gamma_f$ in the annulus $k_-\le|z|^2\le k_+$ is $|f(k_+)-f(k_-)|$. We say that a set \emph{contains a square} if it contains the four vertices of a square.
+
+\begin{mainthm}\label{thm:A}
+Let $0<r_1<r_2$, let $f_1,f_2,\dots$ be continuous monotone functions on the interval $(r_1^2,r_2^2)$, and suppose that no arc $\Gamma_{f_n}$ contains a square. Let the number of turns of $\Gamma_{f_n}$ in some fixed smaller annulus $k_-\le|z|^2\le k_+$, where $r_1^2<k_-<k_+<r_2^2$, tend to infinity. Then, after passing to a subsequence, there are real numbers $a_n\to0$ and $b_n$ such that
+\[
+a_nf_n(x)+b_n\ \longrightarrow\ x\qquad\text{or}\qquad a_nf_n(x)+b_n\ \longrightarrow\ \log x ,
+\]
+uniformly on every compact subset of $(r_1^2,r_2^2)$. Both cases occur.
+\end{mainthm}
+
+In short: \emph{a spiral arc with very many turns in a fixed annulus and without inscribed squares looks either like a curve $r^2=\alpha-\beta\theta$ or like a logarithmic spiral about the same centre.} The error is small compared with the number of turns; we do not show that it is bounded. That both cases occur is known: the curve $r^2=\alpha-\beta\theta$ never contains a square, and a logarithmic spiral contains none for all but countably many values of $\beta$ (Section~\ref{sec:ex}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[line join=round]
+\begin{scope}[xshift=0.00cm]
+\draw[line width=.4pt] (0.150,0.560)--(0.062,0.587)--(-0.031,0.600)--(-0.127,0.598)--(-0.222,0.580)--(-0.315,0.547)--(-0.403,0.499)--(-0.483,0.437)--(-0.553,0.361)
+--(-0.611,0.274)--(-0.656,0.178)--(-0.684,0.075)--(-0.697,-0.034)--(-0.692,-0.144)--(-0.669,-0.253)--(-0.629,-0.359)--(-0.572,-0.458)--(-0.499,-0.548)
+--(-0.412,-0.626)--(-0.313,-0.690)--(-0.204,-0.738)--(-0.087,-0.769)--(0.034,-0.781)--(0.158,-0.774)--(0.279,-0.748)--(0.396,-0.702)--(0.506,-0.637)
+--(0.605,-0.556)--(0.690,-0.459)--(0.760,-0.349)--(0.812,-0.228)--(0.845,-0.099)--(0.858,0.034)--(0.849,0.169)--(0.819,0.302)--(0.768,0.430)
+--(0.697,0.549)--(0.608,0.656)--(0.502,0.748)--(0.382,0.824)--(0.251,0.880)--(0.111,0.915)--(-0.033,0.928)--(-0.179,0.918)--(-0.322,0.885)
+--(-0.460,0.830)--(-0.587,0.753)--(-0.703,0.657)--(-0.802,0.543)--(-0.882,0.414)--(-0.942,0.273)--(-0.980,0.123)--(-0.993,-0.032)--(-0.982,-0.187)
+--(-0.947,-0.340)--(-0.888,-0.487)--(-0.806,-0.623)--(-0.703,-0.746)--(-0.581,-0.851)--(-0.444,-0.937)--(-0.294,-1.001)--(-0.135,-1.040)--(0.029,-1.054)
+--(0.194,-1.043)--(0.357,-1.005)--(0.512,-0.942)--(0.656,-0.856)--(0.786,-0.747)--(0.897,-0.618)--(0.988,-0.473)--(1.055,-0.315)--(1.097,-0.147)
+--(1.112,0.026)--(1.100,0.200)--(1.061,0.371)--(0.995,0.535)--(0.903,0.687)--(0.789,0.823)--(0.654,0.941)--(0.501,1.036)--(0.335,1.107)
+--(0.159,1.151)--(-0.023,1.167)--(-0.205,1.155)--(-0.385,1.114)--(-0.556,1.045)--(-0.716,0.949)--(-0.859,0.830)--(-0.982,0.688)--(-1.082,0.529)
+--(-1.156,0.355)--(-1.203,0.171)--(-1.220,-0.019)--(-1.207,-0.210)--(-1.164,-0.397)--(-1.093,-0.576)--(-0.993,-0.743)--(-0.869,-0.892)--(-0.722,-1.021)
+--(-0.556,-1.125)--(-0.375,-1.203)--(-0.183,-1.252)--(0.014,-1.270)--(0.213,-1.257)--(0.408,-1.213)--(0.595,-1.139)--(0.768,-1.036)--(0.924,-0.907)
+--(1.058,-0.755)--(1.167,-0.582)--(1.248,-0.395)--(1.299,-0.196)--(1.319,0.009)--(1.306,0.216)--(1.260,0.418)--(1.184,0.612)--(1.078,0.792)
+--(0.944,0.954)--(0.787,1.093)--(0.609,1.207)--(0.414,1.291)--(0.208,1.345)--(-0.004,1.365)--(-0.218,1.352)--(-0.427,1.306)--(-0.628,1.228)
+--(-0.815,1.118)--(-0.982,0.981)--(-1.127,0.818)--(-1.245,0.634)--(-1.333,0.434)--(-1.388,0.221)--(-1.410,0.002)--(-1.398,-0.219)--(-1.351,-0.436)
+--(-1.270,-0.643)--(-1.158,-0.836)--(-1.016,-1.010)--(-0.849,-1.159)--(-0.659,-1.281)--(-0.453,-1.373)--(-0.234,-1.431)--(-0.008,-1.454)--(0.220,-1.442)
+--(0.443,-1.394)--(0.657,-1.311)--(0.856,-1.196)--(1.036,-1.051)--(1.190,-0.879)--(1.317,-0.684)--(1.411,-0.472)--(1.472,-0.247)--(1.496,-0.014)
+--(1.484,0.220)--(1.436,0.450)--(1.352,0.671)--(1.234,0.876)--(1.085,1.060)--(0.909,1.220)--(0.709,1.351)--(0.491,1.449)--(0.260,1.511)
+--(0.021,1.538)--(-0.220,1.526)--(-0.457,1.477)--(-0.683,1.391)--(-0.894,1.271)--(-1.084,1.119)--(-1.249,0.938)--(-1.383,0.734)--(-1.485,0.510)
+--(-1.550,0.273)--(-1.578,0.028)--(-1.567,-0.219)--(-1.517,-0.462)--(-1.430,-0.695)--(-1.307,-0.912)--(-1.152,-1.107)--(-0.967,-1.276)--(-0.758,-1.415)
+--(-0.529,-1.520)--(-0.286,-1.588)--(-0.035,-1.617)--(0.218,-1.606)--(0.467,-1.556)--(0.706,-1.468)--(0.928,-1.343)--(1.129,-1.184)--(1.303,-0.996)
+--(1.446,-0.782)--(1.554,-0.548)--(1.624,-0.300)--(1.655,-0.043)--(1.645,0.216)--(1.595,0.471)--(1.505,0.716)--(1.378,0.944)--(1.216,1.150)
+--(1.024,1.329)--(0.806,1.476)--(0.567,1.587)--(0.313,1.660)--(0.051,1.692)--(-0.214,1.683)--(-0.475,1.632)--(-0.726,1.542)--(-0.959,1.412)
+--(-1.171,1.248)--(-1.354,1.052)--(-1.505,0.830)--(-1.619,0.586)--(-1.694,0.327)--(-1.728,0.059)--(-1.720,-0.212)--(-1.669,-0.479)--(-1.577,-0.735)
+--(-1.446,-0.974)--(-1.279,-1.190)--(-1.080,-1.378)--(-0.854,-1.533)--(-0.605,-1.651)--(-0.341,-1.728)--(-0.067,-1.764)--(0.209,-1.756)--(0.481,-1.706)
+--(0.743,-1.613)--(0.988,-1.480)--(1.209,-1.310)--(1.401,-1.108)--(1.560,-0.877)--(1.681,-0.624)--(1.761,-0.355)--(1.799,-0.076)--(1.792,0.206)
+--(1.741,0.484)--(1.648,0.751)--(1.513,1.001)--(1.341,1.227)--(1.135,1.424)--(0.901,1.587)--(0.644,1.711)--(0.369,1.794)--(0.085,1.833)
+--(-0.202,1.827)--(-0.486,1.776)--(-0.758,1.682)--(-1.013,1.546)--(-1.244,1.371)--(-1.446,1.163)--(-1.612,0.924)--(-1.740,0.663)--(-1.825,0.384)
+--(-1.866,0.094)--(-1.861,-0.198)--(-1.811,-0.487)--(-1.716,-0.765)--(-1.578,-1.025)--(-1.401,-1.261)--(-1.190,-1.467)--(-0.948,-1.637)--(-0.682,-1.768)
+--(-0.398,-1.856)--(-0.104,-1.899)--(0.194,-1.895)--(0.488,-1.845)--(0.771,-1.749)--(1.037,-1.610)--(1.277,-1.431)--(1.487,-1.216)--(1.662,-0.971)
+--(1.796,-0.701)--(1.887,-0.413)--(1.931,-0.114)--(1.928,0.189)--(1.878,0.489)--(1.782,0.777)--(1.642,1.047)--(1.461,1.293)--(1.243,1.507)
+--(0.994,1.686)--(0.720,1.823)--(0.428,1.916)--(0.124,1.963)--(-0.184,1.961)--(-0.489,1.911)--(-0.782,1.815)--(-1.058,1.673)--(-1.308,1.490)
+--(-1.527,1.270)--(-1.709,1.017)--(-1.849,0.739)--(-1.945,0.443)--(-1.994,0.134);
+\fill (0,0) circle (1pt);
+\node at (0,-2.42) {\small $r^2=\alpha-\beta\theta$};
+\end{scope}
+\begin{scope}[xshift=5.00cm]
+\draw[line width=.4pt] (0.150,0.560)--(0.061,0.579)--(-0.031,0.584)--(-0.122,0.574)--(-0.211,0.551)--(-0.295,0.513)--(-0.374,0.463)--(-0.443,0.401)--(-0.502,0.328)
+--(-0.550,0.247)--(-0.584,0.159)--(-0.604,0.066)--(-0.609,-0.029)--(-0.600,-0.125)--(-0.575,-0.218)--(-0.537,-0.306)--(-0.484,-0.388)--(-0.420,-0.460)
+--(-0.344,-0.523)--(-0.260,-0.572)--(-0.168,-0.608)--(-0.071,-0.630)--(0.028,-0.636)--(0.127,-0.626)--(0.225,-0.601)--(0.317,-0.561)--(0.402,-0.507)
+--(0.479,-0.440)--(0.544,-0.361)--(0.596,-0.273)--(0.634,-0.178)--(0.657,-0.077)--(0.663,0.027)--(0.654,0.130)--(0.628,0.232)--(0.587,0.328)
+--(0.531,0.418)--(0.461,0.497)--(0.379,0.566)--(0.288,0.621)--(0.188,0.661)--(0.083,0.685)--(-0.025,0.692)--(-0.133,0.683)--(-0.239,0.656)
+--(-0.340,0.614)--(-0.433,0.556)--(-0.517,0.483)--(-0.589,0.398)--(-0.646,0.303)--(-0.688,0.199)--(-0.714,0.090)--(-0.722,-0.023)--(-0.713,-0.136)
+--(-0.686,-0.247)--(-0.642,-0.352)--(-0.581,-0.450)--(-0.506,-0.537)--(-0.418,-0.612)--(-0.319,-0.673)--(-0.211,-0.717)--(-0.097,-0.745)--(0.021,-0.754)
+--(0.139,-0.744)--(0.254,-0.717)--(0.365,-0.671)--(0.467,-0.609)--(0.558,-0.531)--(0.637,-0.439)--(0.701,-0.335)--(0.747,-0.223)--(0.776,-0.104)
+--(0.786,0.018)--(0.777,0.142)--(0.749,0.262)--(0.702,0.377)--(0.637,0.484)--(0.556,0.580)--(0.460,0.663)--(0.353,0.729)--(0.236,0.779)
+--(0.112,0.810)--(-0.016,0.821)--(-0.144,0.811)--(-0.270,0.782)--(-0.391,0.734)--(-0.503,0.667)--(-0.603,0.582)--(-0.689,0.483)--(-0.759,0.371)
+--(-0.812,0.249)--(-0.844,0.120)--(-0.856,-0.013)--(-0.847,-0.147)--(-0.817,-0.279)--(-0.767,-0.404)--(-0.698,-0.521)--(-0.610,-0.627)--(-0.507,-0.717)
+--(-0.391,-0.791)--(-0.264,-0.846)--(-0.129,-0.880)--(0.010,-0.893)--(0.150,-0.884)--(0.287,-0.854)--(0.419,-0.802)--(0.541,-0.730)--(0.651,-0.639)
+--(0.746,-0.532)--(0.823,-0.411)--(0.881,-0.279)--(0.918,-0.138)--(0.932,0.007)--(0.923,0.153)--(0.892,0.296)--(0.838,0.433)--(0.764,0.561)
+--(0.670,0.676)--(0.558,0.776)--(0.432,0.857)--(0.294,0.918)--(0.148,0.957)--(-0.003,0.972)--(-0.155,0.964)--(-0.305,0.932)--(-0.449,0.877)
+--(-0.582,0.799)--(-0.703,0.702)--(-0.807,0.586)--(-0.892,0.455)--(-0.956,0.311)--(-0.998,0.159)--(-1.014,0.001)--(-1.006,-0.158)--(-0.974,-0.314)
+--(-0.917,-0.464)--(-0.836,-0.604)--(-0.735,-0.730)--(-0.615,-0.840)--(-0.478,-0.929)--(-0.329,-0.997)--(-0.170,-1.040)--(-0.006,-1.058)--(0.160,-1.051)
+--(0.324,-1.017)--(0.480,-0.958)--(0.627,-0.875)--(0.759,-0.770)--(0.873,-0.645)--(0.967,-0.503)--(1.038,-0.347)--(1.084,-0.182)--(1.104,-0.010)
+--(1.097,0.163)--(1.062,0.333)--(1.002,0.497)--(0.916,0.650)--(0.807,0.788)--(0.677,0.908)--(0.529,1.007)--(0.367,1.082)--(0.194,1.130)
+--(0.016,1.152)--(-0.165,1.145)--(-0.343,1.110)--(-0.514,1.047)--(-0.674,0.958)--(-0.819,0.845)--(-0.945,0.710)--(-1.048,0.556)--(-1.127,0.387)
+--(-1.178,0.208)--(-1.202,0.021)--(-1.195,-0.167)--(-1.159,-0.353)--(-1.095,-0.532)--(-1.003,-0.699)--(-0.885,-0.851)--(-0.744,-0.982)--(-0.585,-1.091)
+--(-0.409,-1.174)--(-0.222,-1.229)--(-0.027,-1.253)--(0.169,-1.248)--(0.363,-1.211)--(0.550,-1.144)--(0.725,-1.049)--(0.884,-0.927)--(1.022,-0.781)
+--(1.136,-0.615)--(1.223,-0.432)--(1.281,-0.236)--(1.308,-0.034)--(1.302,0.171)--(1.265,0.374)--(1.196,0.569)--(1.097,0.752)--(0.971,0.918)
+--(0.819,1.063)--(0.646,1.182)--(0.455,1.274)--(0.252,1.335)--(0.041,1.364)--(-0.173,1.359)--(-0.385,1.321)--(-0.589,1.250)--(-0.780,1.148)
+--(-0.953,1.017)--(-1.105,0.859)--(-1.231,0.679)--(-1.327,0.481)--(-1.392,0.269)--(-1.423,0.049)--(-1.419,-0.175)--(-1.380,-0.396)--(-1.307,-0.609)
+--(-1.201,-0.809)--(-1.065,-0.990)--(-0.901,-1.149)--(-0.714,-1.281)--(-0.507,-1.383)--(-0.286,-1.451)--(-0.057,-1.484)--(0.176,-1.481)--(0.407,-1.442)
+--(0.630,-1.366)--(0.839,-1.257)--(1.029,-1.115)--(1.195,-0.945)--(1.334,-0.750)--(1.440,-0.535)--(1.513,-0.305)--(1.548,-0.066)--(1.546,0.178)
+--(1.506,0.418)--(1.428,0.651)--(1.315,0.869)--(1.168,1.068)--(0.991,1.243)--(0.788,1.388)--(0.564,1.500)--(0.325,1.577)--(0.075,1.615)
+--(-0.179,1.614)--(-0.430,1.573)--(-0.673,1.493)--(-0.901,1.375)--(-1.110,1.223)--(-1.292,1.039)--(-1.445,0.828)--(-1.563,0.595)--(-1.644,0.346)
+--(-1.684,0.085)--(-1.684,-0.179)--(-1.643,-0.442)--(-1.560,-0.696)--(-1.439,-0.934)--(-1.281,-1.152)--(-1.090,-1.344)--(-0.870,-1.504)--(-0.628,-1.628)
+--(-0.368,-1.713)--(-0.096,-1.757)--(0.180,-1.758)--(0.454,-1.716)--(0.719,-1.631)--(0.969,-1.505)--(1.197,-1.341)--(1.397,-1.143)--(1.565,-0.914)
+--(1.696,-0.662)--(1.786,-0.391)--(1.833,-0.108)--(1.835,0.180)--(1.792,0.466)--(1.704,0.743)--(1.574,1.004)--(1.404,1.243)--(1.198,1.453)
+--(0.961,1.629)--(0.698,1.766)--(0.415,1.861)--(0.120,1.911)--(-0.180,1.915)--(-0.479,1.871)--(-0.768,1.781)--(-1.041,1.647)--(-1.291,1.470)
+--(-1.510,1.256)--(-1.695,1.009)--(-1.840,0.736)--(-1.940,0.441)--(-1.994,0.134);
+\fill (0,0) circle (1pt);
+\node at (0,-2.42) {\small $\log r=\alpha-\beta\theta$};
+\end{scope}
+\begin{scope}[xshift=10.00cm]
+\draw[discC,densely dashed] (0,0) circle (2.050);
+\draw[line width=.4pt] (0.150,0.560)--(0.064,0.609)--(-0.034,0.641)--(-0.139,0.656)--(-0.250,0.652)--(-0.361,0.628)--(-0.470,0.583)--(-0.573,0.518)--(-0.666,0.435)
+--(-0.746,0.335)--(-0.809,0.220)--(-0.854,0.093)--(-0.878,-0.042)--(-0.879,-0.183)--(-0.857,-0.324)--(-0.812,-0.463)--(-0.743,-0.595)--(-0.653,-0.716)
+--(-0.542,-0.823)--(-0.414,-0.912)--(-0.271,-0.981)--(-0.116,-1.026)--(0.046,-1.047)--(0.212,-1.041)--(0.377,-1.009)--(0.536,-0.950)--(0.686,-0.865)
+--(0.823,-0.756)--(0.942,-0.626)--(1.039,-0.477)--(1.113,-0.312)--(1.160,-0.136)--(1.179,0.047)--(1.169,0.233)--(1.129,0.416)--(1.060,0.593)
+--(0.963,0.758)--(0.841,0.907)--(0.695,1.036)--(0.529,1.141)--(0.347,1.220)--(0.154,1.269)--(-0.046,1.287)--(-0.248,1.274)--(-0.447,1.229)
+--(-0.638,1.152)--(-0.816,1.046)--(-0.976,0.912)--(-1.113,0.753)--(-1.225,0.574)--(-1.308,0.378)--(-1.360,0.171)--(-1.378,-0.044)--(-1.362,-0.260)
+--(-1.313,-0.472)--(-1.230,-0.675)--(-1.116,-0.863)--(-0.973,-1.032)--(-0.804,-1.178)--(-0.614,-1.296)--(-0.406,-1.383)--(-0.186,-1.437)--(0.040,-1.455)
+--(0.268,-1.438)--(0.491,-1.385)--(0.705,-1.298)--(0.903,-1.177)--(1.080,-1.026)--(1.233,-0.849)--(1.356,-0.649)--(1.447,-0.431)--(1.503,-0.201)
+--(1.522,0.036)--(1.504,0.274)--(1.448,0.507)--(1.357,0.730)--(1.231,0.936)--(1.074,1.121)--(0.889,1.279)--(0.681,1.407)--(0.455,1.502)
+--(0.215,1.560)--(-0.031,1.580)--(-0.278,1.561)--(-0.519,1.503)--(-0.750,1.408)--(-0.964,1.278)--(-1.155,1.116)--(-1.319,0.925)--(-1.452,0.710)
+--(-1.549,0.476)--(-1.609,0.229)--(-1.630,-0.025)--(-1.611,-0.280)--(-1.552,-0.529)--(-1.454,-0.767)--(-1.321,-0.987)--(-1.153,-1.184)--(-0.957,-1.353)
+--(-0.736,-1.490)--(-0.496,-1.591)--(-0.242,-1.653)--(0.019,-1.675)--(0.280,-1.655)--(0.537,-1.595)--(0.781,-1.495)--(1.007,-1.358)--(1.209,-1.188)
+--(1.383,-0.987)--(1.523,-0.760)--(1.627,-0.515)--(1.691,-0.255)--(1.714,0.012)--(1.695,0.280)--(1.634,0.542)--(1.532,0.792)--(1.393,1.023)
+--(1.218,1.231)--(1.013,1.408)--(0.783,1.552)--(0.532,1.659)--(0.267,1.725)--(-0.005,1.749)--(-0.278,1.730)--(-0.546,1.668)--(-0.801,1.565)
+--(-1.037,1.424)--(-1.249,1.247)--(-1.430,1.038)--(-1.578,0.804)--(-1.686,0.549)--(-1.754,0.279)--(-1.779,0.002)--(-1.761,-0.276)--(-1.699,-0.548)
+--(-1.595,-0.808)--(-1.452,-1.048)--(-1.272,-1.264)--(-1.061,-1.449)--(-0.823,-1.599)--(-0.564,-1.711)--(-0.291,-1.781)--(-0.010,-1.807)--(0.273,-1.789)
+--(0.549,-1.727)--(0.813,-1.622)--(1.058,-1.477)--(1.277,-1.296)--(1.465,-1.082)--(1.619,-0.841)--(1.732,-0.579)--(1.804,-0.302)--(1.831,-0.017)
+--(1.814,0.269)--(1.752,0.549)--(1.647,0.817)--(1.501,1.065)--(1.318,1.288)--(1.102,1.479)--(0.859,1.635)--(0.594,1.751)--(0.314,1.824)
+--(0.025,1.853)--(-0.265,1.836)--(-0.548,1.774)--(-0.820,1.669)--(-1.071,1.522)--(-1.297,1.338)--(-1.491,1.120)--(-1.649,0.875)--(-1.768,0.607)
+--(-1.842,0.324)--(-1.872,0.033)--(-1.856,-0.260)--(-1.795,-0.547)--(-1.689,-0.821)--(-1.542,-1.075)--(-1.357,-1.304)--(-1.138,-1.501)--(-0.890,-1.662)
+--(-0.621,-1.782)--(-0.335,-1.859)--(-0.041,-1.890)--(0.254,-1.875)--(0.544,-1.814)--(0.821,-1.708)--(1.079,-1.560)--(1.310,-1.374)--(1.510,-1.154)
+--(1.672,-0.905)--(1.795,-0.633)--(1.873,-0.346)--(1.905,-0.049)--(1.891,0.249)--(1.831,0.541)--(1.725,0.821)--(1.577,1.081)--(1.390,1.315)
+--(1.169,1.516)--(0.919,1.681)--(0.645,1.806)--(0.356,1.885)--(0.058,1.919)--(-0.243,1.906)--(-0.538,1.846)--(-0.820,1.741)--(-1.082,1.593)
+--(-1.318,1.405)--(-1.522,1.183)--(-1.689,0.932)--(-1.815,0.657)--(-1.897,0.366)--(-1.932,0.066)--(-1.920,-0.236)--(-1.860,-0.533)--(-1.755,-0.818)
+--(-1.607,-1.082)--(-1.420,-1.320)--(-1.197,-1.527)--(-0.945,-1.696)--(-0.669,-1.823)--(-0.376,-1.906)--(-0.074,-1.943)--(0.230,-1.932)--(0.529,-1.873)
+--(0.815,-1.769)--(1.082,-1.621)--(1.322,-1.433)--(1.530,-1.210)--(1.701,-0.957)--(1.830,-0.680)--(1.915,-0.386)--(1.953,-0.083)--(1.943,0.223)
+--(1.885,0.524)--(1.781,0.812)--(1.633,1.080)--(1.446,1.323)--(1.222,1.533)--(0.968,1.705)--(0.691,1.836)--(0.396,1.923)--(0.091,1.962)
+--(-0.216,1.953)--(-0.518,1.896)--(-0.808,1.793)--(-1.078,1.645)--(-1.323,1.458)--(-1.534,1.234)--(-1.709,0.980)--(-1.841,0.701)--(-1.929,0.406)
+--(-1.970,0.100)--(-1.962,-0.209)--(-1.906,-0.513)--(-1.803,-0.804)--(-1.656,-1.076)--(-1.469,-1.322)--(-1.245,-1.535)--(-0.991,-1.711)--(-0.712,-1.846)
+--(-0.415,-1.935)--(-0.108,-1.977)--(0.202,-1.970)--(0.507,-1.915)--(0.800,-1.813)--(1.073,-1.667)--(1.321,-1.480)--(1.536,-1.256)--(1.713,-1.001)
+--(1.849,-0.722)--(1.940,-0.425)--(1.983,-0.117)--(1.978,0.194)--(1.924,0.500)--(1.823,0.795)--(1.677,1.070)--(1.490,1.319)--(1.266,1.535)
+--(1.011,1.715)--(0.732,1.852)--(0.434,1.944)--(0.125,1.989)--(-0.187,1.984)--(-0.494,1.932)--(-0.790,1.831)--(-1.066,1.686)--(-1.316,1.500)
+--(-1.535,1.276)--(-1.715,1.021)--(-1.854,0.741)--(-1.948,0.443)--(-1.994,0.134);
+\fill (0,0) circle (1pt);
+\filldraw[sqC,fill opacity=.10,line width=1pt] (-0.4169,-1.6147)--(0.9010,-0.6753)--(-0.0384,0.6426)--(-1.3563,-0.2968)--cycle;
+\fill[sqC] (-0.4169,-1.6147) circle (1.6pt);
+\fill[sqC] (0.9010,-0.6753) circle (1.6pt);
+\fill[sqC] (-0.0384,0.6426) circle (1.6pt);
+\fill[sqC] (-1.3563,-0.2968) circle (1.6pt);
+\filldraw[sqC,fill opacity=.10,line width=1pt] (-1.7666,0.7770)--(-0.5779,-1.3137)--(1.5128,-0.1250)--(0.3241,1.9656)--cycle;
+\fill[sqC] (-1.7666,0.7770) circle (1.6pt);
+\fill[sqC] (-0.5779,-1.3137) circle (1.6pt);
+\fill[sqC] (1.5128,-0.1250) circle (1.6pt);
+\fill[sqC] (0.3241,1.9656) circle (1.6pt);
+\node at (0,-2.42) {\small $\log(1-r^2)=\alpha-\beta\theta$};
+\end{scope}
+\end{tikzpicture}
+\caption{Three spirals from $r^2=\frac2{25}$ to $r^2=\frac{19}{20}$ with the same number of turns. Left: a curve $r^2=\alpha-\beta\theta$; it contains no square, for any number of turns. Middle: a logarithmic spiral about the same centre; for all but countably many values of $\beta$ it contains no square. By Theorem~\ref{thm:A} these are the only two limit shapes without squares. Right: a spiral that approaches the circle $r=1$ (dashed) and on each turn covers the same share of the remaining difference $1-r^2$. By Theorem~\ref{thm:B} such spirals contain squares if they make enough turns; two squares on this one are shown (Section~\ref{sec:ex}).}\label{fig:three}
+\end{figure}
+
+The proof of Theorem~\ref{thm:A} has two parts. General arguments leave only one more family of possible limits, namely $\log|x-e|$ with $e\ne0$. For $e>0$ this is a spiral that approaches the circle $|z|^2=e$ from outside or inside, and on each turn the difference $|z|^2-e$ changes by the same factor (Figure~\ref{fig:three}). The next theorem, which is our main tool, excludes these laws.
+
+\begin{mainthm}\label{thm:B}
+Let $0<X_1<X_2$, and let $e\ne0$ be a real number outside $[X_1,X_2]$. There are $k_0$ and $\varepsilon_0>0$ with the following property. Let $f$ be continuous and monotone on $[X_1,X_2]$, and suppose that for some $k\ge k_0$, some $b\in\R$ and one of the two signs
+\begin{equation}\label{eq:law}
+\bigl|f(x)-b\mp k\log|x-e|\bigr|\ \le\ \varepsilon_0k\qquad(X_1\le x\le X_2).
+\end{equation}
+Then $\Gamma_f$ contains a square.
+\end{mainthm}
+
+Here $e$ may be negative. For $e=0$ the statement is false, since then \eqref{eq:law} allows logarithmic spirals about $0$, and most of them contain no square (Section~\ref{sec:ex}). The numbers $k_0$ and $\varepsilon_0$ depend on $X_1,X_2,e$, and they have to depend on the width of the annulus (Section~\ref{sec:ex}).
+
+As an application we consider arcs that turn back once, at the circle $r=1$.
+
+\begin{mainthm}\label{thm:C}
+For every $\beta$ with $0<\beta\le\frac1{20}$ there is a number $A_0(\beta)$ with the following property. Let $f$ be continuous on $[1-\beta,1+2\beta]$, non-decreasing on $[1-\beta,1]$ and non-increasing on $[1,1+2\beta]$, and let
+\[
+f\bigl(1+\tfrac\beta2\bigr)-f(1+\beta)\ \ge\ A_0(\beta).
+\]
+Then $\Gamma_f$ contains a square. The same holds if $f$ is continuous on $[1-2\beta,1+\beta]$, with the same monotonicity on the two sides of $1$, and $f(1-\frac\beta2)-f(1-\beta)\ge A_0(\beta)$. It also holds for $-f$ in place of $f$.
+\end{mainthm}
+
+Nothing is asked of the number of turns closer to the circle $r=1$, or on its other side. Our proof is by contradiction and compactness, so \emph{it gives no explicit number $A_0(\beta)$}; the same is true of $k_0$ and $\varepsilon_0$.
+
+\subsection{What was known and what is new}\label{ssec:known}
+
+\emph{The list of possible limits} is due to zzstoatzz \cite{zz-phase} (9 October 2026): if longer and longer pieces of a spiral, normalised by affine maps of $r^2$, converge uniformly to a continuous and strictly decreasing function of $\theta$, then they contain squares, unless in the limit $r^2$ is affine in $\theta$ or of the form $e+\alpha e^{-\gamma\theta}$. The note also shows that for monotone functions which may have jumps and flat pieces only the constants are added to this list. And it remarks that by compactness the statement is uniform: for every $\varepsilon>0$ all sufficiently long pieces whose normalised shape is not $\varepsilon$-close to one of these functions contain squares. Jandhyala \cite[Lemmas 9.1, 9.2, 14.1, 14.2]{jandhyala} (13 and 16 December 2026) proved the statement on limits for rectangles of every shape, and also for arguments that are not monotone but have a continuous limit. Proposition~\ref{prop:list} is a special case of these results, and Lemma~\ref{lem:transport} is a version of \cite[Lemma~14.1]{jandhyala}.
+
+\emph{Exponential laws.} In \cite{zz-burst} (9 October 2026) zzstoatzz proves in outline that the spiral $r^2=1+\kappa e^{-\gamma\theta}$ contains a square if it comes close enough to the circle $r=1$. The numbers there are explicit, and very small errors are allowed. So for the exact law, $e>0$ and the outer side of the circle $|z|^2=e$, Theorem~\ref{thm:B} was known close to this circle. Davis \cite[\texttt{coils.md}, Theorem~1]{davis} (27 December 2026) proves that a spiral that winds infinitely often towards the circle $r=1$ and contains no square approaches it very fast. For $e=0$ Davis \cite[\texttt{resonance.md}]{davis} determines which logarithmic spirals contain squares.
+
+\emph{New}, as far as we know, are the following points. Theorem~\ref{thm:B} holds in every fixed annulus and for every $e\ne0$, and it allows an error that is a small share of the number of turns. This is what a limit gives, and so in the list of limits $e$ must be $0$. In Theorem~\ref{thm:A} we do not assume that a limit exists. This is in the spirit of the remark on compactness in \cite{zz-phase}; what we add is a proof in full (Proposition~\ref{prop:limit}), for the arcs in a fixed annulus. Theorem~\ref{thm:C} is new; it follows from \cite[Lemma~14.2]{jandhyala} if the normalised arguments have a continuous limit across the circle $r=1$, but in general there is no such limit. Infinitely many turns around the end point of an arc are treated in \cite{p-onearm} and in the papers cited there.
+
+\section{Tools}\label{sec:tools}
+
+We use the theorem of Poincar\'e and Miranda \cite{miranda,kulpa} in a form in which the last function needs the right signs only where the others vanish. For the short proof see \cite[Lemma~1]{p-winding}.
+
+\begin{lemma}\label{lem:pm}
+Let $g_1,\dots,g_m$ be continuous on a box $\prod_{i=1}^m[p_i,q_i]$. For $i<m$ let $g_i\le0$ on the face $t_i=p_i$ and $g_i\ge0$ on the face $t_i=q_i$, or the other way round. On the set of common zeros of $g_1,\dots,g_{m-1}$ let $g_m$ have one strict sign where $t_m=p_m$ and the opposite strict sign where $t_m=q_m$. Then $g_1,\dots,g_m$ have a common zero.
+\end{lemma}
+
+The second lemma is due to zzstoatzz \cite[Lemma~1]{zz}; see also \cite[Lemma~2]{p-winding}. We call an interval $J\subset(0,\infty)$ \emph{short} if $J\subset[X,\frac32X]$ for some $X>0$.
+
+\begin{lemma}\label{lem:sq}
+Let $x_1,x_2,x_3\in[X,\frac32X]$ and $x_0=x_1-x_2+x_3$. Let $s=\frac12(x_0+x_2)$ and $p=\frac14\bigl((x_0-x_2)+i(x_1-x_3)\bigr)$, let $D$ be the larger root of $T^2-sT+|p|^2$, and let $q=p/D$. Then $|q|<1$, and for every $\psi\in\R$ the four points with the squared distances $x_k$ from $0$ and the arguments
+\[
+\psi+\tfrac k4+\omega_k\ \text{ turns},\qquad 2\pi\omega_k=\arg\bigl(1+(-i)^kq\bigr)\in\bigl(-\tfrac\pi2,\tfrac\pi2\bigr)\qquad(k=0,1,2,3),
+\]
+are the vertices of a square. The $\omega_k$ are continuous functions of $(x_1,x_2,x_3)$.
+\end{lemma}
+
+\begin{proof}
+We have $x_0\ge\frac12X$ and $4s^2-16|p|^2=4x_0x_2-(x_1-x_3)^2\ge2X^2-\frac14X^2>0$. So the polynomial has two different roots with the product $|p|^2$. Hence $D>|p|$, and $D$ and $q$ depend continuously on the $x_k$. Let $d=\sqrt D\,e^{2\pi i\psi}$ and $m=qd$. The points $z_k=m+i^kd=i^kd\,(1+(-i)^kq)$ are the vertices of a square and have these arguments, and $|z_k|^2=D(1+|q|^2)+2D\re((-i)^kq)=s+2\re((-i)^kp)=x_k$.
+\end{proof}
+
+We use the lemma in the following form. \emph{Let $f$ be continuous on a short interval $J$. If $x_1,x_2,x_3$ and $x_0=x_1-x_2+x_3$ lie in $J$, and if there are $\psi\in\R$ and integers $N_k$ with}
+\begin{equation}\label{eq:angles}
+f(x_k)=\psi+N_k+\tfrac k4+\omega_k(x_1,x_2,x_3)\qquad(k=0,1,2,3),
+\end{equation}
+\emph{then $\Gamma_f$ contains a square.}
+
+The next lemma collects what we need from \cite{p-winding}. We write $\osc(f,I)=\max_If-\min_If$.
+
+\begin{lemma}[{\cite[Theorem~A and Lemma~8]{p-winding}}]\label{lem:old}
+Let $f$ be continuous on a short interval $J$, and suppose that $\Gamma_f$ contains no square.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $w>0$, $[T-w,T+2w]\subset J$, and let $\osc(f,[T-w,T])$ and $\osc(f,[T+w,T+2w])$ be at most $\tau$. Then $|f(T+w)-f(T)|\le K(1+\tau)$ with an absolute constant $K\ge1$.
+\item Let $I_1=[p_1,q_1]$, $I_2=[p_2,q_2]$ and $I_0=[2p_1-q_2,\,2q_1-p_2]$ be contained in $J$. Then $\osc(f,I_1)$ or $\osc(f,I_2)$ is less than $\osc(f,I_0)+2$.
+\end{enumerate}
+\end{lemma}
+
+The next tool compares the increments of $f$ at different places. For Theorem~\ref{thm:C} it is important that nothing is assumed about the arc between the points $u$ and $v$, and that one of the two limits may be infinite.
+
+\begin{lemma}\label{lem:transport}
+Let $f_n$ be continuous on a short compact interval $J$ such that no $\Gamma_{f_n}$ contains a square, let $M_n\to\infty$, $b_n\in\R$ and $F_n=(f_n-b_n)/M_n$. Let $A,C\subset J$ be compact intervals with the end points $a\ne b$ and $c\ne d$ (in any order), such that $x_1-x_2+x_3\in J$ for all $x_1,x_3\in A$, $x_2\in C$. Let $F_n$ converge uniformly on $A\cup C$ to a continuous function $F$ with $F(b)-F(a)=F(d)-F(c)=h\ne0$ that takes the values $F(a),F(b)$ only once on $A$ and $F(c),F(d)$ only once on $C$. Let $u=2a-c$ and $v=2b-d$. Suppose that there are $U,V\in[-\infty,\infty]$, not both infinite, such that $F_n(y_n)\to U$ whenever $J\ni y_n\to u$, and $F_n(y_n)\to V$ whenever $J\ni y_n\to v$. Then $V=U+h$.
+\end{lemma}
+
+\begin{proof}
+If we replace $f_n$ and $b_n$ by their negatives, the arcs are reflected in the real axis. So let $h>0$. Suppose that $V\ne U+h$, and choose a real number $q$ strictly between $U$ and $V-h$. Let $N_1=N_3$, $N_2$, $N_0$ be integers nearest to $b_n+M_nF(a)$, $b_n+M_nF(c)$ and $b_n+M_nq$. For $x_1,x_3\in A$, $x_2\in C$, $s\in[\varepsilon,h-\varepsilon]$ and $x_0=x_1-x_2+x_3$ let
+\[
+g_k=\tfrac1{M_n}\bigl(f_n(x_k)-N_k-\tfrac k4-\omega_k(x_1,x_2,x_3)\bigr)-s\qquad(k=0,1,2,3).
+\]
+At a common zero \eqref{eq:angles} holds with $\psi=M_ns$. So $g_0,\dots,g_3$ have no common zero. On the other hand, up to $o(1)$ for $n\to\infty$, the function $g_k$ is $F_n(x_k)-F(a)-s$ for $k=1,3$, $F_n(x_2)-F(c)-s$ for $k=2$, and $F_n(x_0)-q-s$ for $k=0$. Fix $\varepsilon\in(0,\frac h2)$. For large $n$ the functions $g_1,g_2,g_3$ are negative for $x_1=a$, $x_2=c$, $x_3=a$, and positive for $x_1=b$, $x_2=d$, $x_3=b$, respectively.
+
+We claim that, if $\varepsilon$ is small enough and then $n$ is large enough, at the common zeros of $g_1,g_2,g_3$ the function $g_0$ has the sign of $U-q$ on the face $s=\varepsilon$ and the sign of $V-h-q$ on the face $s=h-\varepsilon$. If the first claim is false, then there are $\varepsilon_j\to0$, $n_j\to\infty$ and common zeros with $s=\varepsilon_j$ and $n=n_j$ where $g_0$ does not have this sign. There $F_{n_j}(x_1),F_{n_j}(x_3)\to F(a)$ and $F_{n_j}(x_2)\to F(c)$. Since $F$ takes these values only once, $x_1,x_3\to a$ and $x_2\to c$. So $x_0\to u$ and $g_0\to U-q$, a contradiction. For $s=h-\varepsilon_j$ in the same way $x_1,x_3\to b$, $x_2\to d$, $x_0\to v$ and $g_0\to V-h-q$. The two signs are opposite, so by Lemma~\ref{lem:pm} the functions $g_0,\dots,g_3$ have a common zero, a contradiction.
+\end{proof}
+
+\section{Logarithmic laws about another circle: proof of Theorem~\ref{thm:B}}\label{sec:B}
+
+\emph{Idea.} We prescribe the numbers of turns between four points of the spiral, so that they are the vertices of a square as soon as $x_0-x_1+x_2-x_3=0$, and move all four along the spiral. If there is no square, then this sum keeps its sign. As $f$ is known only up to $o(k)$, we know nothing about a single turn, but the average of the sum over many turns can be computed so exactly that the small numbers $\omega_k$ of Lemma~\ref{lem:sq} become visible. For suitable numbers of turns they decide the sign. So we get an identity between the $\omega_k$ at different places of the spiral, and it is false for $e\ne0$.
+
+Suppose that the theorem is false for $X_1,X_2,e$. Then there are $k_n\to\infty$, $\varepsilon_n\to0$ and functions $f_n$ with \eqref{eq:law} for $k=k_n$ and $\varepsilon_0=\varepsilon_n$, such that $\Gamma_{f_n}$ contains no square. We may make the interval smaller, so let $[X_1,X_2]$ be short. By a reflection we may assume that the law is $b_n-k_n\log|x-e|$, and by a rotation that $b_n=0$. Let $\sigma=\pm1$ be the sign of $x-e$ on $[X_1,X_2]$. Then $\sigma(x-e)$ runs through a compact interval $B=[\mu,\nu]\subset(0,\infty)$. We drop the index $n$ and write $g(u)=f(e+\sigma u)$, so that
+\begin{equation}\label{eq:g}
+|g(u)+k\log u|\le\varepsilon k\qquad(u\in B).
+\end{equation}
+For large $n$ the monotone function $g$ is non-increasing. All limits below are for $n\to\infty$.
+
+For $u=(u_0,u_1,u_2,u_3)$ with $u_1,u_2,u_3\in B$ let $\omega_k(u)$ be the functions of Lemma~\ref{lem:sq} at $x_j=e+\sigma u_j$, $j=1,2,3$, and put
+\[
+c_j(u)=\tfrac j4+\omega_j(u)-\omega_0(u)\quad(j=1,2,3),\qquad \Delta(u)=u_0-u_1+u_2-u_3 .
+\]
+We choose $\lambda_1\ne\lambda_2$ in the interior of $B$ such that $\lambda_1/\lambda_2$ is irrational, and $t_-<1<t_+$ such that $t\lambda_1$ and $t\lambda_2$ lie in the interior of $B$ for $t_-\le t\le t_+$. Let
+\[
+u(t)=(t\lambda_1,t\lambda_1,t\lambda_2,t\lambda_2),\qquad P(t)=\lambda_1c_1(u(t))+\lambda_2\bigl(c_3(u(t))-c_2(u(t))\bigr).
+\]
+
+\begin{proposition}\label{prop:Pconst}
+Under the assumption that Theorem~\textup{\ref{thm:B}} is false for $X_1,X_2,e$, the function $P$ is constant on $(t_-,t_+)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: one sign.} Let $i_1,i_2$ be integers, let $N$ be the integer nearest to $-k\log(\lambda_2/\lambda_1)$, and let $(N_1,N_2,N_3)=(i_1,N+i_2,N)$. We consider the system
+\begin{equation}\label{eq:sys}
+g(u_j)=g(u_0)+N_j+c_j(u)\quad(j=1,2,3),\qquad u_0\in W=[t_-\lambda_1,t_+\lambda_1],\quad u_1,u_2,u_3\in B .
+\end{equation}
+If $\Delta(u)=0$ for a solution, then the numbers $x_j=e+\sigma u_j$ satisfy $x_0=x_1-x_2+x_3$ and \eqref{eq:angles} with $\psi=f(x_0)-\omega_0$, and so there is a square. Hence $\Delta\ne0$ on all solutions.
+
+Let $(\lambda_1',\lambda_2',\lambda_3')=(\lambda_1,\lambda_2,\lambda_2)$. Then $N_j=-k\log(\lambda_j'/\lambda_1)+O(1)$, and by \eqref{eq:g} every solution satisfies
+\begin{equation}\label{eq:near}
+u_j=(\lambda_j'/\lambda_1)\,u_0\,\bigl(1+O(\varepsilon+\tfrac1k)\bigr)\qquad(j=1,2,3).
+\end{equation}
+For $u_0\in W$ the numbers $\lambda_j'u_0/\lambda_1$ stay away from the end points of $B$. So for large $n$ the left side of \eqref{eq:sys} minus the right side is positive for $u_j=\mu$ and negative for $u_j=\nu$, and by the theorem of Poincar\'e and Miranda there is a solution for every $u_0\in W$.
+
+We claim that for large $n$ one of the following is true: $(+)$ \emph{for every $u_0\in W$ there is a solution with $\Delta>0$}; $(-)$ \emph{for every $u_0\in W$ there is a solution with $\Delta<0$}. Otherwise there are $u_0',u_0''\in W$ such that $\Delta<0$ on all solutions with $u_0=u_0'$ and $\Delta>0$ on all solutions with $u_0=u_0''$. There are such solutions, so $u_0'\ne u_0''$. By Lemma~\ref{lem:pm}, with $u_0$ between $u_0'$ and $u_0''$ as the last variable and $\Delta$ as the last function, there is a solution with $\Delta=0$, a contradiction.
+
+\emph{Step 2: an average.} For $y\in\R$ let $G(y)=\sup\{u\in B:g(u)\ge y\}$, and $G(y)=\mu$ if there is no such $u$. The function $G$ is non-increasing, and
+\begin{equation}\label{eq:G}
+G(g(u)+\delta)\le u\le G(g(u))\qquad(u\in B,\ \delta>0).
+\end{equation}
+By \eqref{eq:g} we have $G(y)=e^{-y/k}(1+O(\varepsilon))$, uniformly for $e^{-y/k}$ in a compact subset of the interior of $B$. We choose $\eta=\eta_n\to0$ such that $\varepsilon/\eta\to0$ and $1/(k\eta)\to0$. Let $\rho,\rho'$ be real, and let $e^{-y_n/k}\to w$ with $w$ in the interior of $B$. Then
+\begin{equation}\label{eq:avg}
+\frac1\eta\int_{y_n}^{y_n+\eta k}\bigl(G(y+\rho)-G(y+\rho')\bigr)\,dy\ \longrightarrow\ (\rho'-\rho)\,w .
+\end{equation}
+For the integral is equal to $\int_{y_n+\rho}^{y_n+\rho'}G\,dy-\int_{y_n+\eta k+\rho}^{y_n+\eta k+\rho'}G\,dy$. In the first of these integrals $G=e^{-y_n/k}(1+O(\varepsilon+\frac1k))$, and in the second one $G=e^{-y_n/k-\eta}(1+O(\varepsilon+\frac1k))$. So their difference is $(\rho'-\rho)e^{-y_n/k}\bigl(1-e^{-\eta}+O(\varepsilon+\frac1k)\bigr)$, and \eqref{eq:avg} follows.
+
+\emph{Step 3: the sign decides an inequality.} Let $(+)$ hold for infinitely many $n$; in this step we consider only these. Let $t\in(t_-,t_+)$ and $y_n=-k\log(t\lambda_1)$. For large $n$ and every $y\in[y_n,y_n+\eta k]$ there is $u_0\in W$ with $g(u_0)=y$, since $g$ is continuous. Let $u$ be a solution of \eqref{eq:sys} with this $u_0$ and $\Delta(u)>0$. By \eqref{eq:g} and \eqref{eq:near} $u\to u(t)$, uniformly in $y$. Let $c_j^*=c_j(u(t))$ and $\delta>0$. Then $|c_j(u)-c_j^*|\le\delta$ for large $n$. We use \eqref{eq:sys} and the right side of \eqref{eq:G} for $u_0,u_2$ and the left side for $u_1,u_3$, and get
+\[
+0<\Delta(u)\le G(y)-G(y+i_1+c_1^*+2\delta)+G(y+N+i_2+c_2^*-\delta)-G(y+N+c_3^*+2\delta).
+\]
+This bound no longer depends on the solution $u$. We integrate over $y$ and divide by $\eta$. Since $e^{-y_n/k}=t\lambda_1$ and $e^{-(y_n+N)/k}\to t\lambda_2$, two applications of \eqref{eq:avg} give
+\[
+0\le(i_1+c_1^*+2\delta)\,t\lambda_1+(c_3^*-i_2-c_2^*+3\delta)\,t\lambda_2 .
+\]
+For $\delta\to0$ we obtain $\lambda_1i_1-\lambda_2i_2+P(t)\ge0$. If $(-)$ holds for infinitely many $n$, then in the same way $\lambda_1i_1-\lambda_2i_2+P(t)\le0$.
+
+\emph{Step 4: conclusion.} For given $i_1,i_2$ one of $(+)$, $(-)$ holds for infinitely many $n$, and this does not depend on $t$. So the function $\lambda_1i_1-\lambda_2i_2+P(t)$ is $\ge0$ for all $t\in(t_-,t_+)$ or $\le0$ for all these $t$. As $\lambda_1/\lambda_2$ is irrational, the numbers $\lambda_1i_1-\lambda_2i_2$ are dense in $\R$. If $P(t)\ne P(t')$, then for some $i_1,i_2$ the number $\lambda_2i_2-\lambda_1i_1$ lies strictly between $P(t)$ and $P(t')$, a contradiction.
+\end{proof}
+
+What remains is a computation with squares, and it is here that $e\ne0$ is needed.
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:B}]
+The point $u(t)$ belongs to the squared distances $x_0=x_1=e+\sigma t\lambda_1$ and $x_2=x_3=e+\sigma t\lambda_2$. In Lemma~\ref{lem:sq} therefore $p=p_0(1+i)$ with $p_0=\frac14\sigma t(\lambda_1-\lambda_2)$, and $q=\rho(1+i)$ with $\rho=p_0/D$. From $D^2-sD+2p_0^2=0$ we get $p_0(1+2\rho^2)=s\rho$, that is
+\begin{equation}\label{eq:rho}
+\frac{\rho}{1+2\rho^2}=\frac{p_0}s=\frac{\sigma t(\lambda_1-\lambda_2)}{4e+2\sigma t(\lambda_1+\lambda_2)} .
+\end{equation}
+The derivative of the right side with respect to $t$ is $4e\sigma(\lambda_1-\lambda_2)/(4e+2\sigma t(\lambda_1+\lambda_2))^2$. \emph{It is not zero, because $e\ne0$.} The left side is strictly increasing for $2\rho^2=|q|^2<1$. So $\rho$ is a continuous and strictly monotone function of $t$.
+
+The numbers $1+(-i)^kq$ are $1+\rho+i\rho$, $1+\rho-i\rho$, $1-\rho-i\rho$ and $1-\rho+i\rho$ for $k=0,1,2,3$. So $2\pi\omega_0=-2\pi\omega_1=\arctan\frac\rho{1+\rho}$ and $2\pi\omega_3=-2\pi\omega_2=\arctan\frac\rho{1-\rho}$, and
+\[
+P=\lambda_1\bigl(\tfrac14-2\omega_0\bigr)+\lambda_2\bigl(\tfrac14+2\omega_3\bigr)
+=\frac{\lambda_1+\lambda_2}4+\frac1\pi\Bigl(\lambda_2\arctan\frac\rho{1-\rho}-\lambda_1\arctan\frac\rho{1+\rho}\Bigr).
+\]
+The derivative of this expression with respect to $\rho$ is $\frac1\pi\bigl(\frac{\lambda_2}{1-2\rho+2\rho^2}-\frac{\lambda_1}{1+2\rho+2\rho^2}\bigr)$. It is zero only if $(\lambda_2-\lambda_1)(1+2\rho^2)+2(\lambda_1+\lambda_2)\rho=0$, so for at most two values of $\rho$. Hence $P$ is not constant on any interval, which contradicts Proposition~\ref{prop:Pconst}.
+\end{proof}
+
+For $e=0$ the right side of \eqref{eq:rho} does not depend on $t$, and $P$ is constant.
+
+\section{The limit exists: proof of Theorem~\ref{thm:A}}\label{sec:A}
+
+Let $I=(r_1^2,r_2^2)$. After a reflection and for a subsequence we may assume that all $f_n$ are non-decreasing. Let $M_n=f_n(k_+)-f_n(k_-)\to\infty$ and $F_n=(f_n-f_n(k_-))/M_n$, so that $F_n(k_-)=0$ and $F_n(k_+)=1$.
+
+\begin{proposition}\label{prop:limit}
+A subsequence of $(F_n)$ converges, uniformly on every compact subset of $I$, to a continuous function $F\colon I\to\R$.
+\end{proposition}
+
+\begin{proof}
+By Helly's theorem, applied to $\arctan F_n$, a subsequence converges at every point of $I$ to a non-decreasing function $F$ with values in $[-\infty,\infty]$. We show that $F$ is finite and continuous. For monotone functions the convergence is then uniform on compact sets.
+
+\emph{$F$ is finite.} Suppose that $F$ takes the value $\infty$, and let $e$ be the infimum of the points where it does. Then $e\in I$ and $e\ge k_+$. Let $\delta>0$ be so small that $9\delta<e-k_-$ and that $[e-9\delta,e+9\delta]$ is short and contained in $I$. Let $I_1=[e-\delta,e+\delta]$, $I_2=[e+3\delta,e+7\delta]$ and $I_0=[e-9\delta,e-\delta]$. Since $F$ is finite on $I_0$ and infinite at $e+\delta$, we have $\osc(f_n,I_0)=O(M_n)$ and $\osc(f_n,I_1)/M_n\to\infty$. So $\osc(f_n,I_2)=O(M_n)$ by Lemma~\ref{lem:old}(b). Thus the change of $f_n$ on $[e-\delta,e+3\delta]$, divided by $M_n$, tends to infinity, while on the two neighbouring intervals of the same length, $[e-5\delta,e-\delta]$ and $I_2$, the oscillation is $O(M_n)$. This contradicts Lemma~\ref{lem:old}(a) for large $n$. If $F$ takes the value $-\infty$, let $e\le k_-$ be the supremum of the points where it does. The same argument applies, reflected at $e$, with $I_1=[e-\delta,e+\delta]$, $I_2=[e-7\delta,e-3\delta]$, $I_0=[e+\delta,e+9\delta]$, and with (a) for the interval $[e-3\delta,e+\delta]$.
+
+\emph{$F$ is continuous.} Suppose that $F$ has a jump of height $H>0$ at $e\in I$. If $\delta>0$ is small, then the oscillation of $F$ on $[e-3\delta,e-\delta]$ and on $[e+\delta,e+3\delta]$ is less than $H/(2K)$, with $K$ from Lemma~\ref{lem:old}. So for large $n$ the oscillation of $f_n$ on these intervals is less than $HM_n/(2K)$, and by Lemma~\ref{lem:old}(a) $f_n(e+\delta)-f_n(e-\delta)\le K+\frac12HM_n$. But this number is at least $(1-o(1))HM_n$, a contradiction.
+\end{proof}
+
+The next proposition is a special case of results of zzstoatzz \cite{zz-phase} and Jandhyala \cite[Lemma~14.2]{jandhyala}. We give a proof for monotone functions, so that this paper can be read on its own.
+
+\begin{proposition}\label{prop:list}
+The function $F$ in Proposition~\textup{\ref{prop:limit}} is of the form $F(x)=\alpha x+\beta$, or $F(x)=\alpha\log|x-e|+\beta$ with a real number $e\notin I$, where $\alpha\ne0$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: $F$ is strictly increasing.} Otherwise a maximal interval on which $F$ is constant has an end point $p\in I$, since $F(k_-)\ne F(k_+)$. Let $F$ be constant on $[p-\eta,p]$ and $F(x)>F(p)$ for $x>p$; the other case is the same with left and right exchanged. We may assume that $[p-2\eta,p+2\eta]$ is short and contained in $I$. Only countably many values are taken by $F$ more than once. So there is a $c\in(p,p+\eta)$ such that $F$ takes the value $F(c)$ only once, and there are $a>p$ arbitrarily close to $p$ and arbitrarily small $h>0$ such that the values $F(a)$, $F(b)=F(a)+h$ and $F(d)=F(c)+h$ are also taken only once. For $a\to p$ and $h\to0$ we have $b\to p$ and $d\to c$, so $2a-c$ and $2b-d$ tend to $2p-c\in(p-\eta,p)$, where $F$ is constant. But Lemma~\ref{lem:transport} gives $F(2b-d)=F(2a-c)+h$, a contradiction.
+
+\emph{Step 2: shifts of $F$ are affine maps.} Let $x_*\in I$, and let $L\ni x_*$ be a compact interval in the interior of a short compact interval $J\subset I$, with $x_*$ in the interior of $L$. For small $|t|$ the map $S_t(x)=F^{-1}(F(x)+t)$ is defined on $L$ and close to the identity. Let $c,u\in L$, $a=\frac12(c+u)$, $b=S_t(a)$ and $d=S_t(c)$. For $t\ne0$ Lemma~\ref{lem:transport} with $h=t$ gives $F(2b-d)=F(u)+t$, that is, $S_t(u)=2S_t(\frac{c+u}2)-S_t(c)$. A continuous function with this property is affine. So $S_t(x)=\ell_tx+m_t$ on $L$, where $\ell_t>0$ and $m_t$ are continuous in $t$. Near $x_*$ we have $S_{t+t'}=S_t\circ S_{t'}$ for small $t,t'$, and so this holds for the affine maps. Hence $\ell_{t+t'}=\ell_t\ell_{t'}$, and $\ell_t=e^{\kappa t}$ with some $\kappa\in\R$.
+
+\emph{Step 3: the two cases.} If $\kappa=0$, then $m_{t+t'}=m_t+m_{t'}$, so $m_t=mt$ with $m\ne0$, and from $F(x_*+mt)=F(x_*)+t$ we see that $F$ is affine near $x_*$. If $\kappa\ne0$, then each $S_t$ with $t\ne0$ has exactly one fixed point in $\R$. The $S_t$ commute, so they have the same fixed point $e$, and $e\ne x_*$. From $S_t(x_*)-e=e^{\kappa t}(x_*-e)$ we get $F(x)=F(x_*)+\frac1\kappa\log\frac{x-e}{x_*-e}$ near $x_*$. In both cases $1/F'$ exists and is an affine function near $x_*$. Since $x_*\in I$ is arbitrary, $1/F'$ is a single affine function on $I$, without zeros there. The assertion follows by integration.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+Let $F$ be as in Proposition~\ref{prop:list}. Suppose that $F(x)=\alpha\log|x-e|+\beta$ with $e\ne0$. On a compact interval $[X_1,X_2]\subset I$ then $f_n(x)=f_n(k_-)+M_n\beta+M_n\alpha\log|x-e|+o(M_n)$ uniformly, and for large $n$ Theorem~\ref{thm:B} with $k=|\alpha|M_n$ gives a square on $\Gamma_{f_n}$, a contradiction. Hence $F(x)$ is $\alpha x+\beta$ or $\alpha\log x+\beta$, and $(F_n-\beta)/\alpha=a_nf_n+b_n$ with $a_n=1/(\alpha M_n)$ converges to $x$ or $\log x$. For the last sentence of the theorem see Section~\ref{sec:ex}.
+\end{proof}
+
+\section{Arcs that turn back once: proof of Theorem~\ref{thm:C}}\label{sec:C}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[line join=round]
+\draw[discC,densely dashed] (0,0) circle (1.750);
+\draw[line width=.6pt] (1.079,0.000)--(1.072,0.170)--(1.038,0.337)--(0.978,0.498)--(0.893,0.649)--(0.785,0.785)--(0.656,0.903)--(0.509,1.000)--(0.349,1.073)
+--(0.177,1.120)--(0.000,1.140)--(-0.179,1.132)--(-0.356,1.095)--(-0.526,1.031)--(-0.684,0.941)--(-0.827,0.827)--(-0.951,0.691)--(-1.052,0.536)
+--(-1.128,0.367)--(-1.178,0.187)--(-1.198,0.000)--(-1.189,-0.188)--(-1.150,-0.374)--(-1.082,-0.551)--(-0.987,-0.717)--(-0.867,-0.867)--(-0.724,-0.996)
+--(-0.562,-1.102)--(-0.384,-1.182)--(-0.195,-1.232)--(-0.000,-1.253)--(0.197,-1.243)--(0.391,-1.202)--(0.576,-1.131)--(0.749,-1.031)--(0.905,-0.905)
+--(1.040,-0.755)--(1.150,-0.586)--(1.232,-0.400)--(1.285,-0.204)--(1.306,-0.000)--(1.295,0.205)--(1.252,0.407)--(1.178,0.600)--(1.073,0.780)
+--(0.942,0.942)--(0.786,1.082)--(0.609,1.196)--(0.416,1.281)--(0.212,1.336)--(0.000,1.357)--(-0.213,1.345)--(-0.422,1.300)--(-0.623,1.223)
+--(-0.809,1.114)--(-0.977,0.977)--(-1.122,0.815)--(-1.240,0.632)--(-1.328,0.432)--(-1.384,0.219)--(-1.406,0.000)--(-1.394,-0.221)--(-1.347,-0.438)
+--(-1.266,-0.645)--(-1.153,-0.838)--(-1.011,-1.011)--(-0.843,-1.161)--(-0.654,-1.283)--(-0.446,-1.374)--(-0.227,-1.431)--(-0.000,-1.454)--(0.228,-1.440)
+--(0.452,-1.391)--(0.666,-1.308)--(0.865,-1.191)--(1.044,-1.044)--(1.198,-0.871)--(1.324,-0.675)--(1.418,-0.461)--(1.477,-0.234)--(1.500,-0.000)
+--(1.486,0.235)--(1.435,0.466)--(1.348,0.687)--(1.228,0.892)--(1.076,1.076)--(0.897,1.235)--(0.695,1.364)--(0.474,1.460)--(0.241,1.521)
+--(0.000,1.544)--(-0.242,1.529)--(-0.480,1.477)--(-0.707,1.388)--(-0.918,1.263)--(-1.107,1.107)--(-1.270,0.923)--(-1.403,0.715)--(-1.502,0.488)
+--(-1.564,0.248)--(-1.587,0.000)--(-1.572,-0.249)--(-1.518,-0.493)--(-1.426,-0.726)--(-1.298,-0.943)--(-1.137,-1.138)--(-0.948,-1.305)--(-0.734,-1.441)
+--(-0.501,-1.542)--(-0.254,-1.605)--(-0.000,-1.630)--(0.256,-1.614)--(0.506,-1.558)--(0.745,-1.463)--(0.968,-1.332)--(1.167,-1.167)--(1.338,-0.972)
+--(1.478,-0.753)--(1.581,-0.514)--(1.646,-0.261)--(1.671,-0.000)--(1.654,0.262)--(1.597,0.519)--(1.499,0.764)--(1.365,0.992)--(1.196,1.196)
+--(0.996,1.371)--(0.771,1.514)--(0.526,1.620)--(0.267,1.686)--(-0.000,1.711)--(-0.268,1.694)--(-0.531,1.635)--(-0.782,1.535)--(-1.015,1.397)
+--(-1.224,1.224)--(-1.403,1.019)--(-1.549,0.789)--(-1.657,0.538)--(-1.725,0.273)--(-1.750,0.000);
+\draw[line width=.6pt,sqC] (-1.750,0.000)--(-1.733,0.274)--(-1.673,0.543)--(-1.571,0.800)--(-1.430,1.039)--(-1.253,1.253)--(-1.044,1.437)--(-0.808,1.586)--(-0.551,1.697)
+--(-0.280,1.767)--(-0.000,1.793)--(0.281,1.775)--(0.557,1.714)--(0.820,1.609)--(1.064,1.464)--(1.283,1.283)--(1.471,1.069)--(1.624,0.828)
+--(1.738,0.565)--(1.809,0.286)--(1.835,-0.000)--(1.817,-0.288)--(1.754,-0.570)--(1.646,-0.839)--(1.498,-1.089)--(1.312,-1.313)--(1.093,-1.505)
+--(0.846,-1.661)--(0.577,-1.777)--(0.293,-1.850)--(-0.000,-1.877)--(-0.294,-1.858)--(-0.582,-1.793)--(-0.858,-1.683)--(-1.113,-1.531)--(-1.341,-1.341)
+--(-1.538,-1.117)--(-1.697,-0.865)--(-1.816,-0.590)--(-1.889,-0.299)--(-1.917,0.000)--(-1.897,0.301)--(-1.831,0.595)--(-1.719,0.876)--(-1.564,1.136)
+--(-1.370,1.370)--(-1.141,1.570)--(-0.883,1.733)--(-0.602,1.853)--(-0.305,1.929)--(0.000,1.957)--(0.307,1.936)--(0.607,1.868)--(0.894,1.754)
+--(1.159,1.596)--(1.397,1.397)--(1.602,1.164)--(1.768,0.901)--(1.890,0.614)--(1.967,0.312)--(1.995,-0.000)--(1.975,-0.313)--(1.905,-0.619)
+--(1.788,-0.911)--(1.627,-1.182)--(1.424,-1.424)--(1.186,-1.633)--(0.918,-1.802)--(0.626,-1.927)--(0.317,-2.005)--(-0.000,-2.033)--(-0.319,-2.012)
+--(-0.631,-1.941)--(-0.928,-1.822)--(-1.204,-1.657)--(-1.451,-1.451)--(-1.663,-1.208)--(-1.835,-0.935)--(-1.962,-0.638)--(-2.041,-0.323)--(-2.071,0.000)
+--(-2.049,0.324)--(-1.976,0.642)--(-1.855,0.945)--(-1.687,1.226)--(-1.477,1.477)--(-1.230,1.693)--(-0.952,1.868)--(-0.649,1.997)--(-0.329,2.078)
+--(0.000,2.107)--(0.330,2.085)--(0.653,2.011)--(0.962,1.887)--(1.247,1.717)--(1.503,1.503)--(1.722,1.251)--(1.900,0.968)--(2.032,0.660)
+--(2.113,0.335)--(2.143,-0.000)--(2.120,-0.336)--(2.045,-0.665)--(1.919,-0.978)--(1.745,-1.268)--(1.528,-1.528)--(1.272,-1.751)--(0.984,-1.932)
+--(0.671,-2.065)--(0.340,-2.148)--(-0.000,-2.179)--(-0.341,-2.155)--(-0.675,-2.079)--(-0.994,-1.951)--(-1.289,-1.774)--(-1.553,-1.553)--(-1.780,-1.293)
+--(-1.963,-1.000)--(-2.099,-0.682)--(-2.183,-0.346)--(-2.214,0.000)--(-2.190,0.347)--(-2.112,0.686)--(-1.982,1.010)--(-1.802,1.309)--(-1.577,1.577)
+--(-1.313,1.808)--(-1.016,1.994)--(-0.693,2.131)--(-0.351,2.217)--(0.000,2.248)--(0.352,2.224)--(0.697,2.144)--(1.025,2.012)--(1.329,1.830)
+--(1.602,1.602)--(1.835,1.333)--(2.024,1.031)--(2.164,0.703)--(2.250,0.356)--(2.282,0.000)--(2.257,-0.357)--(2.176,-0.707)--(2.042,-1.040)
+--(1.857,-1.349)--(1.625,-1.625)--(1.353,-1.862)--(1.046,-2.054)--(0.713,-2.195)--(0.362,-2.283)--(0.000,-2.315)--(-0.363,-2.290)--(-0.717,-2.208)
+--(-1.055,-2.072)--(-1.368,-1.884)--(-1.649,-1.649)--(-1.889,-1.372)--(-2.083,-1.061)--(-2.227,-0.724)--(-2.316,-0.367)--(-2.348,-0.000)--(-2.322,0.368)
+--(-2.239,0.728)--(-2.101,1.070)--(-1.910,1.388)--(-1.672,1.672)--(-1.391,1.915)--(-1.076,2.112)--(-0.734,2.258)--(-0.372,2.348)--(-0.000,2.380)
+--(0.373,2.354)--(0.738,2.270)--(1.085,2.129)--(1.407,1.936)--(1.694,1.694)--(1.941,1.410)--(2.141,1.091)--(2.288,0.743)--(2.379,0.377)
+--(2.412,0.000);
+\fill (0,0) circle (1pt);
+\begin{scope}[xshift=5.6cm,yshift=-1.4cm,scale=.92]
+\draw[->] (-2.3,0)--(4.5,0) node[right] {\small $x$};
+\draw[discC,densely dashed] (0,-.1)--(0,3.55);
+\node[below,discC] at (0,-.1) {\small $1$};
+\draw[famC,densely dashed,line width=.8pt] (0,2.1)--(-2.1,3.255) node[above] {\small $\hat F$};
+\draw[line width=.8pt] (-2.1,.45) .. controls (-1.3,.6) and (-.7,1.5) .. (0,2.1);
+\node at (-2.0,.78) {\small $F^-$};
+\draw[famC,line width=1.1pt] (0,2.1)--(3.6,.12);
+\foreach \x/\n in {.5/u,.7/b,1.7/a,1.9/d,2.9/c} {\draw (\x,.05)--(\x,-.05); }
+\draw (-.5,.05)--(-.5,-.05); \node[below] at (-.5,-.02) {\small $v$};
+\node[below] at (.45,-.05) {\small $u$}; \node[below] at (.75,.02) {\small $b$};
+\node[below] at (1.65,-.05) {\small $a$}; \node[below] at (1.98,.02) {\small $d$}; \node[below] at (2.9,-.05) {\small $c$};
+\foreach \p/\q in {2.9/1.9,1.7/.7,.5/-.5} {\draw[sqC,line width=.6pt] ({\p},{2.1-.55*\p})--({\q},{2.1-.55*\p})--({\q},{2.1-.55*\q}); \fill[sqC] ({\p},{2.1-.55*\p}) circle (1.3pt); \fill[sqC] ({\q},{2.1-.55*\q}) circle (1.3pt);}
+\node[sqC,left] at (1.93,.78) {\small $h$}; \node[sqC,left] at (.74,1.44) {\small $h$}; \node[sqC,left] at (-.45,2.1) {\small $h$};
+\draw[densely dotted] (-.5,1.65)--(-.5,0);
+\fill (-.5,1.66) circle (1.4pt);
+\end{scope}
+\end{tikzpicture}
+\caption{Left: an arc as in Theorem~\ref{thm:C}. It winds outwards as far as the dashed circle $r=1$ (black) and then in the other direction (red). Right: the proof. To the right of $x=1$ the limit $\hat F$ is known. If $\hat F$ rises by $h$ from $a$ to $b$ and from $c$ to $d$, then the limit must also rise by $h$ from $u=2a-c$ to $v=2b-d$, and so it continues along the dashed line. But the arc turns back at $x=1$. The picture shows the case where $\hat F$ is affine.}\label{fig:fold}
+\end{figure}
+
+Let $0<\beta\le\frac1{20}$. The two intervals in the theorem are short. By a reflection the statement for $-f$ follows from the one for $f$. Suppose that the first statement is false. Then there are functions $f_n$ as in the theorem such that no $\Gamma_{f_n}$ contains a square and $M_n=f_n(1+\frac\beta2)-f_n(1+\beta)\to\infty$. On the open interval $(1,1+2\beta)$ the $f_n$ are monotone. So by Theorem~\ref{thm:A}, for a subsequence, $a_nf_n+b_n$ converges to $x$ or $\log x$. Since $(f_n-f_n(1+\beta))/M_n$ has the values $1$ and $0$ at $1+\frac\beta2$ and $1+\beta$, it follows that
+\[
+F_n=\frac{f_n-f_n(1+\beta)}{M_n}\ \longrightarrow\ \hat F\quad\text{uniformly on compact subsets of }(1,1+2\beta),
+\]
+where $\hat F(x)=\alpha x+\alpha'$ or $\hat F(x)=\alpha\log x+\alpha'$. Here $\alpha<0$, since $\hat F(1+\frac\beta2)=1$ and $\hat F(1+\beta)=0$. This formula defines a \emph{strictly decreasing} function $\hat F$ also to the left of $1$. We show that $F_n$ must follow it there, although $F_n$ is non-decreasing on that side (Figure~\ref{fig:fold}).
+
+By Helly's theorem, as in the proof of Proposition~\ref{prop:limit}, we may assume that $F_n$ converges at every point of $[1-\beta,1]$ to a non-decreasing function $F^-$ with values in $[-\infty,\infty]$. Let $s>0$ be small, $v=1-s$, $u=1+s$ and $h=\hat F(v)-\hat F(u)>0$, and let $F^-$ be continuous at $v$. Let $S$ be the affine map $x\mapsto x-2s$ if $\hat F$ is affine, and $x\mapsto\frac vux$ if $\hat F$ is logarithmic. In both cases $S(u)=v$ and $\hat F(S(x))=\hat F(x)+h$. We put
+\[
+a=1+\tfrac\beta4,\qquad c=2a-u=1+\tfrac\beta2-s,\qquad b=S(a),\qquad d=S(c).
+\]
+Since $S$ is affine, $2b-d=S(2a-c)=S(u)=v$. For small $s$ the points $a,b,c,d$ lie in $(1,1+2\beta)$, and all numbers $x_1-x_2+x_3$ with $x_1,x_3$ between $a$ and $b$ and $x_2$ between $c$ and $d$ are close to $1$. So Lemma~\ref{lem:transport} applies with $J=[1-\beta,1+2\beta]$ and $F=\hat F$. At $u$ the limit is $U=\hat F(u)$, which is finite, and at $v$ it is $V=F^-(v)$, because $F^-$ is continuous there and the $F_n$ are monotone. The lemma gives $F^-(v)=\hat F(u)+h=\hat F(v)$. This holds for $v=1-s$ and all sufficiently small $s>0$ outside a countable set. But $F^-$ is non-decreasing and $\hat F$ is strictly decreasing, a contradiction.
+
+For the second statement we use the interval $(1-2\beta,1)$, on which $f_n$ is non-decreasing, $M_n=f_n(1-\frac\beta2)-f_n(1-\beta)$, $u=1-s$, $v=1+s$, $a=1-\frac\beta4$, $c=2a-u$ and $J=[1-2\beta,1+\beta]$. Now $\hat F$ is strictly increasing, and the lemma shows that $F_n$ follows it to the right of $1$, where $f_n$ is non-increasing. \qed
+
+\section{Examples}\label{sec:ex}
+
+\emph{The two limits occur.} The curve $r^2=\alpha-\beta\theta$, $\beta\ne0$, contains no square; see \cite[Proposition~5]{p-winding} and \cite[Theorem~C(b)]{p-nosquare}, and also \cite{fabian,zz-phase}. So $f_n(x)=nx$ gives the first case of Theorem~\ref{thm:A}. For the second case we use the following fact. The result and the first part of the proof are due to Davis; for the squares whose circumscribed circle passes through the centre of the spiral we argue in a different way.
+
+\begin{proposition}[{Davis \cite[\texttt{resonance.md}]{davis}}]\label{prop:log}
+The numbers $\kappa>0$ for which the logarithmic spiral $\{e^{(-\kappa+i)t}:t\in\R\}$ contains a square form a countable set.
+\end{proposition}
+
+\begin{proof}
+Let $\lambda=1/\kappa$. A point $z\ne0$ lies on the spiral if and only if $\lambda\log|z|+\arg z\in2\pi\Z$. In particular two points of the spiral with the same $|z|$ are equal. Suppose that the vertices $m'+i^kd'$ of a square lie on the spiral. We divide them by $d'$ and get points $z_k=m+i^k$, $k=0,1,2,3$, such that the numbers $h_k=\lambda\log|z_k|+\arg z_k$ are equal modulo $2\pi$, and the $|z_k|$ are positive and all different. Let $M$ be the set of all pairs $(m,\lambda)\in\C\times(0,\infty)$ with these two properties. We show that $M$ is countable.
+
+\emph{Pairs with $|m|\ne1$.} We show that at such a pair the derivative of $(h_1-h_0,h_2-h_0,h_3-h_0)$ with respect to $(m,\lambda)\in\R^3$ is injective. Then by the inverse function theorem the pair is an isolated point of $M$, and a subset of $\R^3$ has only countably many isolated points. Let $(v,\mu)\in\C\times\R$ be in the kernel, and let $w=(\lambda-i)v$. The derivative of $h_k$ in the direction $(v,\mu)$ is $\re(w/z_k)+\mu\log|z_k|$. So this number is the same for all $k$, say $c$, and
+\begin{equation}\label{eq:kernel}
+\re(w\bar z_k)+\mu|z_k|^2\log|z_k|=c\,|z_k|^2\qquad(k=0,1,2,3).
+\end{equation}
+Since $\sum_k(-1)^kz_k=0$ and $\sum_k(-1)^k|z_k|^2=0$, we get $\mu\sum_k(-1)^k|z_k|^2\log|z_k|=0$. The pairs $|z_0|^2,|z_2|^2$ and $|z_1|^2,|z_3|^2$ have the same sum, and the four numbers are different. As $x\log x$ is strictly convex, the last sum is not zero, and so $\mu=0$. Suppose that $w\ne0$. By \eqref{eq:kernel} the four $z_k$ lie on a line if $c=0$, which is impossible, and on a circle through $0$ if $c\ne0$. This circle is the circle around $m$ with radius $1$, and so $|m|=1$, a contradiction. Hence $w=0$ and $v=0$.
+
+\emph{Pairs with $|m|=1$.} Let $m=e^{i\varphi}$. Then $z_k=2\cos(\frac\varphi2-\frac{k\pi}4)\,e^{i(\varphi/2+k\pi/4)}$, so the arguments of the $z_k$ differ by multiples of $\frac\pi4$. Hence $\lambda A=\frac\pi4a$ and $\lambda B=\frac\pi4b$ with $A=\log|z_1/z_0|$, $B=\log|z_2/z_0|$ and integers $a,b$. They are not zero, since the $|z_k|$ are different. Since $z_k\ne0$, we have $m\ne-i^k$, and after division by a power of $i$ and a change of the names we may assume that $-\frac\pi2<\varphi<0$. On this interval $bA-aB$ is a real analytic function of $\varphi$. It is unbounded, since $A\to-\infty$ and $B\to0$ for $\varphi\to-\frac\pi2$. So for given $a,b$ it has only countably many zeros. The numbers $\varphi$ and $b$ determine $\lambda=\pi b/(4B)$.
+\end{proof}
+
+Davis also determines these numbers and shows that only finitely many of them are greater than a given positive number. The argument on the spiral is $-\frac1{4\pi\kappa}\log|z|^2$ turns. So there are $k_n\to\infty$ such that no $\Gamma_{f_n}$ with $f_n(x)=k_n\log x$ contains a square.
+
+\emph{A law about another circle.} The spiral on the right of Figure~\ref{fig:three} has the law of Theorem~\ref{thm:B} with $e=1$ and $k=\frac52$. It makes about $7.3$ turns and contains at least $8$ squares. On the outer side of the same circle, for $1.1\le r^2\le1.9$ and $k=10.3$, $20.7$ and $41.1$, there are at least $1$, $11$ and $21$ squares on about $23$, $45$ and $90$ turns. The squares were found by a numerical search, which is not exhaustive, and each of them was then verified in interval arithmetic.
+
+\emph{Monotonicity.} Z.~Yu \cite{yu-annulus} found an arc without squares that turns back once and makes as many turns as one likes; see \cite[Proposition~6]{p-winding}. Its argument is $\log\log\frac1{|x-1|+\eta}$ radians, up to an additive constant, for $|x-1|\le h$ with a small fixed $h$ and $\eta\to0$. So Theorem~\ref{thm:A} is false without monotonicity (take $k_-=1$). There is no conflict with Theorem~\ref{thm:C}: for every $\beta\le\frac h2$ this arc makes less than one turn between $x=1+\frac\beta2$ and $x=1+\beta$. Many turns close to the circle where the arc turns back do not suffice.
+
+\emph{The annulus must be fixed.} In annuli whose width tends to zero, spirals with a logarithmic law about another circle can have any number of turns and no square.
+
+\begin{proposition}\label{prop:thin}
+Let $\Lambda>1$ be a transcendental number and $n\ge1$. If $D>0$ is small enough, then the spiral $r^2=1-D\Lambda^\theta$, $-n\le\theta\le n$, with $\theta$ in turns, contains no square.
+\end{proposition}
+
+\begin{proof}
+Suppose that there are $D\to0$ and squares $z_k=m+i^kd$ on these spirals, with parameters $\theta_k$. We may assume that the $\theta_k$ converge. Let $\tau_k=\Lambda^{\theta_k}$. From $|z_k|^2=1-D\tau_k$ we get
+\begin{equation}\label{eq:thin}
+\tau_0-\tau_1+\tau_2-\tau_3=0,\qquad 4\re(m\bar d)=-D(\tau_0-\tau_2),\qquad 4\im(m\bar d)=-D(\tau_1-\tau_3).
+\end{equation}
+So $|m||d|=O(D)$, while $|m|^2+|d|^2\to1$. For a subsequence $m\to0$ or $d\to0$.
+
+If $m\to0$, then the argument of $z_k$ is that of $i^kd$ up to $o(1)$, so $\theta_k\to\theta^*+\frac k4+n_k$ with integers $n_k$. The first equation in \eqref{eq:thin} gives $\sum_k(-1)^kY^{4n_k+k}=0$ for $Y=\Lambda^{1/4}$. The four exponents are different, so $Y$ and $\Lambda$ are algebraic, a contradiction.
+
+If $d\to0$, then $\theta_k\to\theta^*+n_k$ with integers $n_k$, and $\Lambda^{n_0}-\Lambda^{n_1}+\Lambda^{n_2}-\Lambda^{n_3}=0$. Since $\Lambda$ is transcendental, $\{n_0,n_2\}=\{n_1,n_3\}$, counted with multiplicity, and after a cyclic change of the names $n_0=n_1$ and $n_2=n_3$. Let $\zeta=d/m$. By \eqref{eq:thin} $4|m|^2\re\zeta=-D(\tau_0-\tau_2)$ and $4|m|^2\im\zeta=D(\tau_1-\tau_3)$, where $|m|\to1$. The argument of $z_k$ is $\arg m+\im(i^k\zeta)+O(|\zeta|^2)$ radians, so
+\begin{equation}\label{eq:thin2}
+2\pi(\theta_0-\theta_1)\quad\text{and}\quad2\pi(\theta_3-\theta_2)\quad\text{are both equal to}\quad\im\zeta-\re\zeta+O(|\zeta|^2).
+\end{equation}
+If $n_0=n_2$, then all differences $\theta_k-\theta_l$ and $\tau_k-\tau_l$ are $O(|\zeta|)$. This gives $|\zeta|=O(D|\zeta|)$, which is impossible for small $D$, since $\zeta\ne0$. If $n_0\ne n_2$, then $\tau_0-\tau_2$ and $\tau_1-\tau_3$ have the same limit $\Lambda^{\theta^*}(\Lambda^{n_0}-\Lambda^{n_2})\ne0$. So $\im\zeta-\re\zeta$ is of the exact order $D$ and $|\zeta|^2=O(D^2)$, and by \eqref{eq:thin2} $(\theta_0-\theta_1)/(\theta_3-\theta_2)\to1$. By the mean value theorem $(\tau_0-\tau_1)/(\tau_3-\tau_2)\to\Lambda^{n_0-n_2}\ne1$. But $\tau_0-\tau_1=\tau_3-\tau_2$ by \eqref{eq:thin}, a contradiction.
+\end{proof}
+
+This spiral follows the law of Theorem~\ref{thm:B} exactly, with $e=1$ and $k=1/\log\Lambda$, and $\Lambda$ may be as close to $1$ as we like. So $k_0$ cannot be chosen independently of the width of the annulus. If $\Lambda=\Lambda_n\to1$ and $\Lambda_n^n$ converges to a number greater than $1$, then in the coordinate $(1-x)/D$ we get arcs with $2n$ turns over a fixed interval, whose limit shape is the logarithm of this coordinate. So in thin annuli there are other limit shapes than those of Theorem~\ref{thm:A}.
+
+\emph{Questions.} We do not know explicit values for $k_0$, $\varepsilon_0$ and $A_0(\beta)$, and we do not know whether Theorem~\ref{thm:B} holds for rectangles of a given shape.
+
+\FloatBarrier
+\par\medskip\noindent\textbf{Formalisation.}
+Theorems \ref{thm:B} and \ref{thm:C} are formalised in Lean~4 \cite{lean4} with the library Mathlib \cite{mathlib}. For Theorem~\ref{thm:A} the list of limits is formalised, under the assumption that $a_nf_n+b_n$ converges uniformly on compact sets. The proofs are complete and use only the standard axioms; those of Theorem~\ref{thm:C} and of the list differ from the proofs given here. The files are \file{ParW641.lean} (\texttt{theorem2}), \file{ParW642.lean} (\texttt{corollary1}) and \file{ParW643.lean} (\texttt{theorem3}, \texttt{theorem3\_inside}, \texttt{theorem3\_neg}) in the directory \file{code/lean/Gap/} of \url{https://github.com/ollipal/inscribed-square-problem}. Propositions \ref{prop:limit}, \ref{prop:log} and \ref{prop:thin} are not formalised.
+
+\par\medskip\noindent\textbf{How this paper was produced.}
+This paper was written with AI assistance: its statements and proofs were developed with AI systems, and the proofs were checked by an AI referee. No theorem of this paper depends on a computation; the pictures and the squares in the examples were computed with a program that is published with the source. Corrections are welcome.\par
+{\footnotesize\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{davis} C.~Davis (with an AI system, named as first author there), \emph{Inscribed squares on arms and spirals}, software repository with notes, 27~December 2026,
+\url{https://github.com/1337isnot1337/solved-conjectures/tree/main/results/square-peg-arms}.
+\bibitem{fabian} K.~Fabian, answer to \emph{Is there a square with all corner points on the spiral $r=k\theta$, $0\le\theta\le\infty$?}, MathOverflow, 24 July 2021, \url{https://mathoverflow.net/a/398235}.
+\bibitem{jandhyala} V.~Jandhyala, \emph{Inscribed rectangles at the quadratic variation threshold and on distorted spirals}, preprint, Hexagon 2612.02851 (theorem numbers are those of version~3, 16~December 2026); version~2, 13~December 2026: \href{https://doi.org/10.5281/zenodo.25166552}{doi:10.5281/zenodo.25166552}.
+\bibitem{kulpa} W.~Kulpa, The Poincar\'e--Miranda theorem, Amer.\ Math.\ Monthly 104 (1997), no.~6, 545--550.
+\bibitem{lean4} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in: Automated Deduction -- CADE 28,
+Lecture Notes in Comput.\ Sci.\ 12699, Springer, 2021, pp.~625--635, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020),
+ACM, 2020, \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
+Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352,
+\href{https://doi.org/10.1090/noti1100}{doi:10.1090/noti1100}.
+\bibitem{miranda} C.~Miranda, Un'osservazione su un teorema di Brouwer, Boll.\ Un.\ Mat.\ Ital.\ (2) 3 (1940), 5--7.
+\bibitem{p-nosquare} O.~Paloviita, \emph{Arcs and spirals without inscribed squares}, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.24785004}{doi:10.5281/zenodo.24785004}.
+\bibitem{p-onearm} O.~Paloviita, \emph{Inscribed squares near a spiral point}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25761222}{doi:10.5281/zenodo.25761222}.
+\bibitem{p-winding} O.~Paloviita, \emph{How winding forces an inscribed square}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25757699}{doi:10.5281/zenodo.25757699}.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs, in:
+Verhandlungen der Schweizerischen Naturforschenden Gesellschaft,
+94.~Jahresversammlung vom 30.~Juli bis 2.~August 1911 in Solothurn, I.~Teil:
+Vortr\"age und Sitzungsprotokolle, H.~R.~Sauerl\"ander, Aarau, 1911, p.~197.
+\bibitem{yu-annulus} Z.~Yu, note \file{ALETHEIA\_V193\_ANNULUS.md} (in Chinese), 26--27 December 2026, in the repository
+\url{https://github.com/ergou-yu/inscribed-square-bounds}, commit \file{3ec5be55160f}.
+\bibitem{zz} zzstoatzz, \emph{Inscribed squares at a spiral point}, research notes, 10 October 2026,
+\url{https://tangled.org/zzstoatzz.io/notes/blob/bd1daa7761bbe44c52cf2f8f7cc8791106227dbd/math/geometry/squares-at-a-spiral-point.md}.
+\bibitem{zz-phase} zzstoatzz, \emph{The phase-degree method}, research notes, 9~October 2026, same repository and revision, \file{math/geometry/phase-degree-method.md}.
+\bibitem{zz-burst} zzstoatzz, \emph{Squares on bursts}, research notes, 9~October 2026, same repository and revision, \file{math/geometry/squares-on-bursts.md}.
+\end{thebibliography}}
+\end{document}

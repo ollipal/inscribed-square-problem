@@ -13,6 +13,9 @@ import Gap.ParW640
 import Gap.FermatW8
 import Gap.ParW303
 import Gap.ParW306
+import Gap.ParW641
+import Gap.ParW642
+import Gap.ParW643
 import Gap.Mid
 import Gap.MidMore
 import Gap.MidSemicont

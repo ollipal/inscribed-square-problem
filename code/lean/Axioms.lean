@@ -68,6 +68,15 @@ end
 #print axioms Gap.ParW303.two_rings_sharp
 #print axioms Gap.ParW306.four_heavy_arcs
 
+-- "Limit shapes of spirals without inscribed squares"
+#print axioms Gap.ParW641.theorem2
+#print axioms Gap.ParW642.corollary1
+#print axioms Gap.ParW642.profile_coil
+#print axioms Gap.ParW643.lemma3
+#print axioms Gap.ParW643.theorem3
+#print axioms Gap.ParW643.theorem3_inside
+#print axioms Gap.ParW643.theorem3_neg
+
 -- "The midpoint gap and the size of inscribed squares"
 #print axioms Gap.gapMid_pos_le_of_le_inradius
 #print axioms Gap.exists_isMidPair_eq_gapMid_of_le_inradius
