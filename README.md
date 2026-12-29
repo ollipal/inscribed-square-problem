@@ -14,6 +14,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 | [Inscribed squares can be small](papers/small/small.pdf) | There are polygons around a disc of radius 1 all of whose inscribed squares are as small as one likes. |
 | [A local degree for arcs of Jordan curves, and an odd number of inscribed squares](papers/index/index.pdf) | A Jordan curve has an inscribed square if it can be cut into arcs that are locally monotone, symmetric, or similar in pairs. |
 | [Inscribed squares on Jordan curves with singular points](papers/singular/singular.pdf) | If short pieces of a Jordan curve sweep out little area, compared with the area of the curve, it has an inscribed square. |
+| [The spectral invariants of Greene and Lobb: construction and bounds](papers/spectral/spectral.pdf) | A complete construction of two area numbers of Greene and Lobb, for every Jordan curve; they lie strictly between 0 and the area of the curve. |
 | [Folded arcs in thin strips contain small squares](papers/folds/folds.pdf) | An S-shaped arc in a thin strip has an inscribed square if the two regions between its branches are not too small. |
 | [The turning of a curve along a moving square](papers/turns/turns.pdf) | If a square moves with its corners on four smooth curves, the four tangents turn alike, up to less than 180°, unless three of them, suitably rotated, become parallel. |
 
@@ -79,6 +80,18 @@ thin rings around them only twice.
 *Before:* the case ω = 0 is the theorem of Asano and Ike on Liouville regular curves; for curves of finite length, Greene and Lobb.
 
 [PDF](papers/singular/singular.pdf) · doi: [10.5281/zenodo.24785010](https://doi.org/10.5281/zenodo.24785010) · no computation, no Lean
+
+## The spectral invariants of Greene and Lobb: construction and bounds
+
+<img src="papers/spectral/readme-figure.svg" alt="The same convex curve twice, with its inscribed rectangles of smallest and of largest action for the angle of 60 degrees" width="420">
+
+Greene and Lobb attach to a smooth Jordan curve and an angle θ two numbers ℓ₁ and ℓ₂, areas swept out by the corners of inscribed rectangles whose diagonals cross at the angle θ.
+We give a construction with complete proofs, which quotes only standard facts, and extend the numbers to every Jordan curve. **Theorem.** For every Jordan curve of area A and every θ between 0 and π, both numbers lie strictly between 0 and A.
+For convex curves they are the smallest and the largest area that belongs to an inscribed rectangle.
+
+*Before:* the numbers, their definition and most of their properties are due to Greene and Lobb; new are the strict bounds, the limit for small angles, and the results on images of a circle and on convex curves.
+
+[PDF](papers/spectral/spectral.pdf) · doi: to be assigned · no computation, no Lean
 
 ## Folded arcs in thin strips contain small squares
 

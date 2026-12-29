@@ -1,0 +1,1657 @@
+% Build: tectonic spectral.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.7cm]{geometry}\usepackage{placeins}
+\usepackage{amsmath,amssymb,amsthm,tikz,microtype,enumitem}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{squareC}{HTML}{D1342F}\definecolor{famC}{HTML}{7A3DB8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\msckeywords}[3]{\par\medskip\noindent{\small\textbf{MSC 2020:} #1 (primary); #2
+  (secondary).\quad\textbf{Keywords:} #3.\par}}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\R/\Z}
+\newcommand{\Dg}{\Delta}                 % the diagonal {z=w} of C^2
+\newcommand{\A}{\mathcal A}
+\newcommand{\li}{\ell_i}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Area}{\operatorname{area}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\im}{\operatorname{Im}}\newcommand{\re}{\operatorname{Re}}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,parsep=0pt}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt}
+\hypersetup{pdftitle={The spectral invariants of Greene and Lobb: construction and bounds},pdfauthor={Olli Paloviita}}
+\title{\vspace{-1.6cm}The spectral invariants of Greene and Lobb:\\ construction and bounds}
+\author{Olli Paloviita}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Greene and Lobb attach to a smooth Jordan curve $J$ and an angle $\theta$ two numbers $\ell_1$ and $\ell_2$ that are areas: each is swept out, seen from the centre, by the corners of a rectangle that is inscribed in $J$ and whose diagonals cross at the angle $\theta$. The numbers come from a count of holomorphic strips that avoid the pairs $(z,z)$. We give a self-contained
+construction, in which only standard facts on holomorphic strips are quoted. The proof that these strips have good limits also treats discs and strips that lie inside the set of pairs $(z,z)$. We extend the numbers to all Jordan curves by approximation, and show that they always lie strictly between $0$ and the area $A$ inside $J$. We determine their
+behaviour as $\theta\to0$. For curves that are images of a circle under an area-preserving map we give bounds that do not depend on smoothness. For convex curves we show that $\ell_1$ and $\ell_2$ are the smallest and the largest area that belongs to an inscribed rectangle, and we compute them for ellipses.
+\end{abstract}
+
+\msckeywords{57K43}{51M04, 53D12, 53D40}{Jordan curve, inscribed rectangle, square peg problem, Lagrangian torus, Floer homology, spectral invariant}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Rectangles and areas}
+
+In 1911 Toeplitz asked whether every Jordan curve contains the four corners of a square \cite{toeplitz}. The question is open; for curves with some smoothness the answer is yes \cite{matschke-survey}. Greene and Lobb proved that a smooth Jordan curve inscribes rectangles of every shape \cite{gl-rect}, and later attached to a curve numbers which are areas that belong to such rectangles, and which change
+continuously with the curve \cite{gl-floer,gl-graphs}. These numbers can be followed when smooth curves converge to a curve that is not smooth. This paper constructs them from the beginning and proves what is needed in order to use them.
+
+A \emph{Jordan curve} is a simple closed curve in the plane, positively oriented. Its \emph{area} is the area of the open inner domain. Let $0<\theta<\pi$. A \emph{$\theta$-rectangle} inscribed in $J$ is a pair of chords $[z,w]$, $[z',w']$ of $J$, $z\ne w$, with the same midpoint $m$ such that turning $[z,w]$ about $m$ by the angle $\theta$, counter-clockwise, gives $[z',w']$, with $z$ going to $z'$ and $w$ to $w'$. So $z,z',w,w'$
+are the corners of a rectangle whose diagonals cross at the angle $\theta$; a square is the case $\theta=\frac\pi2$.
+
+The \emph{action} of a $\theta$-rectangle inscribed in a smooth curve $J$ is defined as follows. Move $z$ along $J$ to $z'$ and $w$ along $J$ to $w'$ in such a way that the two points never meet and the direction of the chord from the second point to the first turns by exactly $\theta$ in total. Such motions exist, and any two of them can be deformed into each other. The action is the sum of the two areas swept by the
+segments from $m$ to the two moving points, counted with sign. On a convex curve this is the area of two opposite sectors, as in Figure~\ref{fig:main}. If the two arcs are chosen without the condition on the direction, the sum changes by an integer multiple of the area of $J$.
+
+\begin{theorem}\label{thm:main}
+Let $J$ be a Jordan curve with area $A$, and let $R$ be half of its diameter. For every $\theta\in[0,\pi]$ there are two real numbers $\ell_1(J,\theta)$ and $\ell_2(J,\theta)$ with the following properties; $i$ is $1$ or $2$.
+\begin{enumerate}
+\item[(1)] \emph{(Rectangles.)} If $J$ is smooth and $0<\theta<\pi$, then $\ell_i(J,\theta)$ is the action of a $\theta$-rectangle inscribed in $J$.
+\item[(2)] \emph{(Limits.)} If Jordan curves $J_n$ converge uniformly to $J$ and their areas converge to $A$, then $\ell_i(J_n,\theta)\to\ell_i(J,\theta)$, uniformly in $\theta\in[0,\pi]$. If $J$ has measure zero, the areas converge by themselves.
+\item[(3)] \emph{(Families.)} Let $\gamma_\tau:\T\to\C$, $0\le\tau\le1$, be a smooth family of smooth Jordan curves of equal area, and let $g_\tau$ be the function on $\T$ with $g_\tau'=\partial_\tau\gamma_\tau\times\gamma_\tau'$. Then
+\[
+|\ell_i(\gamma_1,\theta)-\ell_i(\gamma_0,\theta)|\ \le\ 2\int_0^1(\max g_\tau-\min g_\tau)\,d\tau .
+\]
+\item[(4)] \emph{(Similarities.)} $\ell_i(aJ+b,\theta)=|a|^2\,\ell_i(J,\theta)$ for complex numbers $a\ne0$ and $b$.
+\item[(5)] \emph{(Angle.)} $\ell_i(J,0)=0$, $\ell_i(J,\pi)=A$, and $0\le\ell_i(J,\theta')-\ell_i(J,\theta)\le R^2(\theta'-\theta)$ for $\theta\le\theta'$.
+\item[(6)] \emph{(Duality.)} $\ell_1(J,\theta)+\ell_2(J,\pi-\theta)=A$.
+\item[(7)] \emph{(Strict bounds.)} $0<\ell_i(J,\theta)<A$ for $0<\theta<\pi$. More precisely, $\ell_i(J,\theta)$ and $A-\ell_i(J,\theta)$ are bounded below by a positive number that depends only on $\theta$, $A$, the number $\delta=\min_t|J(t)-J(t+\frac12)|$ and the function $\mu$, where $J$ is parametrised by $\T$ and $\mu(d)$ is the largest diameter of the smaller of the two arcs between two points of $J$ at distance at most $d$ (``smaller'' means: of smaller diameter).
+\item[(8)] \emph{(Small angles.)} If $J$ is smooth, then, as $\theta\to0$, $\ell_2(J,\theta)/\theta\to R^2$ and $\ell_1(J,\theta)/\theta\to c_1(J)$. Here $c_1(J)$ is the infimum, over all continuous motions of a chord $[z,w]$ of $J$ that starts and ends as a point and along which $w$ runs once round $J$ relative to $z$, of the largest value of $\frac14|z-w|^2$. It is at least $r^2$, where $r$ is the radius of the largest disc
+inside $J$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line join=round]
+\begin{scope}[xshift=0.0cm]
+\fill[discC!28] (-0.153,0.028)--(0.705,1.526)--(0.656,1.541)--(0.607,1.556)--(0.559,1.569)--(0.510,1.582)--(0.462,1.593)--(0.413,1.604)
+--(0.366,1.614)--(0.318,1.623)--(0.271,1.631)--(0.224,1.638)--(0.177,1.645)--(0.131,1.650)--(0.085,1.655)--(0.039,1.659)
+--(-0.006,1.662)--(-0.051,1.665)--(-0.096,1.666)--(-0.140,1.667)--(-0.183,1.668)--(-0.227,1.667)--(-0.270,1.666)--(-0.312,1.664)
+--(-0.355,1.661)--(-0.396,1.658)--(-0.438,1.654)--(-0.479,1.649)--(-0.520,1.644)--(-0.560,1.638)--(-0.600,1.632)--(-0.640,1.625)
+--(-0.680,1.617)--(-0.719,1.608)--(-0.758,1.599)--(-0.796,1.590)--(-0.835,1.580)--(-0.872,1.569)--(-0.910,1.557)--(-0.947,1.545)
+--(-0.984,1.533)--(-1.021,1.520)--cycle;
+\fill[discC!28] (-0.153,0.028)--(-1.010,-1.470)--(-0.975,-1.479)--(-0.938,-1.488)--(-0.901,-1.496)--(-0.863,-1.504)--(-0.825,-1.512)--(-0.786,-1.519)
+--(-0.746,-1.526)--(-0.706,-1.532)--(-0.665,-1.538)--(-0.624,-1.544)--(-0.582,-1.549)--(-0.540,-1.554)--(-0.498,-1.558)--(-0.455,-1.561)
+--(-0.411,-1.565)--(-0.367,-1.567)--(-0.323,-1.569)--(-0.279,-1.571)--(-0.234,-1.572)--(-0.189,-1.572)--(-0.144,-1.572)--(-0.099,-1.572)
+--(-0.053,-1.571)--(-0.008,-1.569)--(0.038,-1.566)--(0.084,-1.563)--(0.130,-1.560)--(0.176,-1.556)--(0.222,-1.551)--(0.267,-1.546)
+--(0.313,-1.540)--(0.359,-1.534)--(0.404,-1.527)--(0.449,-1.520)--(0.494,-1.512)--(0.539,-1.503)--(0.584,-1.494)--(0.628,-1.485)
+--(0.672,-1.475)--(0.716,-1.464)--cycle;
+\draw[line width=1.3pt] (2.438,-0.079)--(2.437,-0.063)--(2.437,-0.047)--(2.435,-0.029)--(2.432,-0.011)--(2.428,0.010)--(2.423,0.034)--(2.416,0.061)
+--(2.407,0.092)--(2.395,0.126)--(2.380,0.165)--(2.361,0.208)--(2.337,0.256)--(2.309,0.309)--(2.276,0.366)--(2.237,0.426)
+--(2.192,0.491)--(2.140,0.559)--(2.082,0.630)--(2.018,0.703)--(1.946,0.777)--(1.869,0.852)--(1.785,0.926)--(1.695,1.000)
+--(1.599,1.072)--(1.499,1.142)--(1.394,1.209)--(1.286,1.272)--(1.175,1.332)--(1.062,1.387)--(0.947,1.437)--(0.831,1.483)
+--(0.714,1.523)--(0.599,1.558)--(0.483,1.588)--(0.369,1.613)--(0.257,1.633)--(0.146,1.648)--(0.038,1.659)--(-0.069,1.665)
+--(-0.173,1.668)--(-0.276,1.666)--(-0.376,1.660)--(-0.474,1.650)--(-0.570,1.637)--(-0.665,1.620)--(-0.757,1.599)--(-0.848,1.576)
+--(-0.937,1.549)--(-1.024,1.518)--(-1.110,1.485)--(-1.194,1.448)--(-1.275,1.409)--(-1.354,1.366)--(-1.431,1.321)--(-1.506,1.274)
+--(-1.577,1.224)--(-1.646,1.172)--(-1.711,1.119)--(-1.773,1.064)--(-1.831,1.008)--(-1.885,0.951)--(-1.936,0.894)--(-1.983,0.836)
+--(-2.027,0.779)--(-2.067,0.722)--(-2.103,0.665)--(-2.136,0.609)--(-2.166,0.553)--(-2.193,0.498)--(-2.216,0.444)--(-2.237,0.390)
+--(-2.256,0.337)--(-2.272,0.285)--(-2.285,0.233)--(-2.297,0.181)--(-2.306,0.129)--(-2.313,0.077)--(-2.318,0.025)--(-2.321,-0.027)
+--(-2.322,-0.079)--(-2.321,-0.130)--(-2.318,-0.182)--(-2.313,-0.234)--(-2.306,-0.285)--(-2.297,-0.336)--(-2.286,-0.387)--(-2.273,-0.436)
+--(-2.258,-0.485)--(-2.242,-0.532)--(-2.224,-0.578)--(-2.204,-0.623)--(-2.183,-0.667)--(-2.160,-0.709)--(-2.136,-0.750)--(-2.111,-0.790)
+--(-2.084,-0.828)--(-2.055,-0.866)--(-2.025,-0.904)--(-1.992,-0.940)--(-1.957,-0.977)--(-1.919,-1.013)--(-1.878,-1.050)--(-1.833,-1.087)
+--(-1.783,-1.124)--(-1.729,-1.162)--(-1.670,-1.200)--(-1.605,-1.238)--(-1.534,-1.276)--(-1.456,-1.314)--(-1.371,-1.351)--(-1.280,-1.386)
+--(-1.181,-1.421)--(-1.076,-1.453)--(-0.963,-1.482)--(-0.844,-1.508)--(-0.720,-1.530)--(-0.589,-1.548)--(-0.454,-1.562)--(-0.315,-1.570)
+--(-0.173,-1.572)--(-0.029,-1.570)--(0.116,-1.561)--(0.262,-1.547)--(0.406,-1.527)--(0.549,-1.501)--(0.690,-1.470)--(0.826,-1.435)
+--(0.959,-1.395)--(1.086,-1.350)--(1.208,-1.303)--(1.324,-1.252)--(1.434,-1.199)--(1.537,-1.144)--(1.633,-1.087)--(1.723,-1.030)
+--(1.805,-0.972)--(1.882,-0.915)--(1.951,-0.857)--(2.015,-0.801)--(2.072,-0.746)--(2.124,-0.692)--(2.171,-0.640)--(2.212,-0.589)
+--(2.249,-0.541)--(2.281,-0.495)--(2.309,-0.451)--(2.334,-0.409)--(2.354,-0.370)--(2.372,-0.333)--(2.387,-0.299)--(2.399,-0.268)
+--(2.409,-0.239)--(2.417,-0.212)--(2.424,-0.188)--(2.429,-0.166)--(2.432,-0.146)--(2.435,-0.128)--(2.437,-0.110)--(2.437,-0.094)
+--cycle;
+\draw[gray,dashed,line width=0.5pt] (0.705,1.526)--(-1.010,-1.470) (-1.021,1.520)--(0.716,-1.464);
+\draw[squareC,line width=0.9pt] (0.705,1.526)--(-1.021,1.520)--(-1.010,-1.470)--(0.716,-1.464)--cycle;
+\fill[squareC] (0.705,1.526) ++(-1.3pt,-1.3pt) rectangle ++(2.6pt,2.6pt);
+\fill[squareC] (-1.021,1.520) ++(-1.3pt,-1.3pt) rectangle ++(2.6pt,2.6pt);
+\fill[squareC] (-1.010,-1.470) ++(-1.3pt,-1.3pt) rectangle ++(2.6pt,2.6pt);
+\fill[squareC] (0.716,-1.464) ++(-1.3pt,-1.3pt) rectangle ++(2.6pt,2.6pt);
+\node at (0.839,1.760) {\small $z$};
+\node at (-1.157,1.753) {\small $z'$};
+\node at (-1.145,-1.704) {\small $w$};
+\node at (0.852,-1.697) {\small $w'$};
+\node at (0,-2.45) {\small shaded area $=\ell_1$};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+\fill[famC!28] (-0.080,-0.035)--(1.705,-1.042)--(1.806,-0.972)--(1.897,-0.902)--(1.979,-0.834)--(2.052,-0.766)--(2.116,-0.701)--(2.173,-0.637)
+--(2.222,-0.577)--(2.264,-0.519)--(2.300,-0.465)--(2.331,-0.414)--(2.356,-0.367)--(2.377,-0.323)--(2.393,-0.283)--(2.407,-0.247)
+--(2.417,-0.215)--(2.424,-0.186)--(2.430,-0.159)--(2.434,-0.136)--(2.436,-0.115)--(2.437,-0.095)--(2.438,-0.076)--(2.437,-0.057)
+--(2.436,-0.037)--(2.433,-0.015)--(2.428,0.010)--(2.422,0.039)--(2.413,0.073)--(2.400,0.112)--(2.383,0.158)--(2.360,0.210)
+--(2.331,0.268)--(2.295,0.333)--(2.251,0.405)--(2.199,0.482)--(2.137,0.564)--(2.065,0.650)--(1.984,0.738)--(1.893,0.829)
+--(1.793,0.919)--(1.685,1.008)--cycle;
+\fill[famC!28] (-0.080,-0.035)--(-1.865,0.972)--(-1.920,0.912)--(-1.971,0.852)--(-2.018,0.791)--(-2.061,0.731)--(-2.099,0.671)--(-2.134,0.612)
+--(-2.166,0.553)--(-2.194,0.496)--(-2.219,0.439)--(-2.240,0.382)--(-2.259,0.326)--(-2.275,0.271)--(-2.289,0.216)--(-2.300,0.162)
+--(-2.309,0.107)--(-2.316,0.053)--(-2.320,-0.002)--(-2.322,-0.057)--(-2.322,-0.111)--(-2.319,-0.166)--(-2.315,-0.220)--(-2.308,-0.275)
+--(-2.298,-0.328)--(-2.287,-0.381)--(-2.274,-0.433)--(-2.258,-0.485)--(-2.241,-0.535)--(-2.222,-0.583)--(-2.201,-0.630)--(-2.178,-0.676)
+--(-2.154,-0.720)--(-2.128,-0.763)--(-2.101,-0.804)--(-2.072,-0.844)--(-2.041,-0.884)--(-2.008,-0.923)--(-1.972,-0.961)--(-1.933,-1.000)
+--(-1.891,-1.038)--(-1.845,-1.077)--cycle;
+\draw[line width=1.3pt] (2.438,-0.079)--(2.437,-0.063)--(2.437,-0.047)--(2.435,-0.029)--(2.432,-0.011)--(2.428,0.010)--(2.423,0.034)--(2.416,0.061)
+--(2.407,0.092)--(2.395,0.126)--(2.380,0.165)--(2.361,0.208)--(2.337,0.256)--(2.309,0.309)--(2.276,0.366)--(2.237,0.426)
+--(2.192,0.491)--(2.140,0.559)--(2.082,0.630)--(2.018,0.703)--(1.946,0.777)--(1.869,0.852)--(1.785,0.926)--(1.695,1.000)
+--(1.599,1.072)--(1.499,1.142)--(1.394,1.209)--(1.286,1.272)--(1.175,1.332)--(1.062,1.387)--(0.947,1.437)--(0.831,1.483)
+--(0.714,1.523)--(0.599,1.558)--(0.483,1.588)--(0.369,1.613)--(0.257,1.633)--(0.146,1.648)--(0.038,1.659)--(-0.069,1.665)
+--(-0.173,1.668)--(-0.276,1.666)--(-0.376,1.660)--(-0.474,1.650)--(-0.570,1.637)--(-0.665,1.620)--(-0.757,1.599)--(-0.848,1.576)
+--(-0.937,1.549)--(-1.024,1.518)--(-1.110,1.485)--(-1.194,1.448)--(-1.275,1.409)--(-1.354,1.366)--(-1.431,1.321)--(-1.506,1.274)
+--(-1.577,1.224)--(-1.646,1.172)--(-1.711,1.119)--(-1.773,1.064)--(-1.831,1.008)--(-1.885,0.951)--(-1.936,0.894)--(-1.983,0.836)
+--(-2.027,0.779)--(-2.067,0.722)--(-2.103,0.665)--(-2.136,0.609)--(-2.166,0.553)--(-2.193,0.498)--(-2.216,0.444)--(-2.237,0.390)
+--(-2.256,0.337)--(-2.272,0.285)--(-2.285,0.233)--(-2.297,0.181)--(-2.306,0.129)--(-2.313,0.077)--(-2.318,0.025)--(-2.321,-0.027)
+--(-2.322,-0.079)--(-2.321,-0.130)--(-2.318,-0.182)--(-2.313,-0.234)--(-2.306,-0.285)--(-2.297,-0.336)--(-2.286,-0.387)--(-2.273,-0.436)
+--(-2.258,-0.485)--(-2.242,-0.532)--(-2.224,-0.578)--(-2.204,-0.623)--(-2.183,-0.667)--(-2.160,-0.709)--(-2.136,-0.750)--(-2.111,-0.790)
+--(-2.084,-0.828)--(-2.055,-0.866)--(-2.025,-0.904)--(-1.992,-0.940)--(-1.957,-0.977)--(-1.919,-1.013)--(-1.878,-1.050)--(-1.833,-1.087)
+--(-1.783,-1.124)--(-1.729,-1.162)--(-1.670,-1.200)--(-1.605,-1.238)--(-1.534,-1.276)--(-1.456,-1.314)--(-1.371,-1.351)--(-1.280,-1.386)
+--(-1.181,-1.421)--(-1.076,-1.453)--(-0.963,-1.482)--(-0.844,-1.508)--(-0.720,-1.530)--(-0.589,-1.548)--(-0.454,-1.562)--(-0.315,-1.570)
+--(-0.173,-1.572)--(-0.029,-1.570)--(0.116,-1.561)--(0.262,-1.547)--(0.406,-1.527)--(0.549,-1.501)--(0.690,-1.470)--(0.826,-1.435)
+--(0.959,-1.395)--(1.086,-1.350)--(1.208,-1.303)--(1.324,-1.252)--(1.434,-1.199)--(1.537,-1.144)--(1.633,-1.087)--(1.723,-1.030)
+--(1.805,-0.972)--(1.882,-0.915)--(1.951,-0.857)--(2.015,-0.801)--(2.072,-0.746)--(2.124,-0.692)--(2.171,-0.640)--(2.212,-0.589)
+--(2.249,-0.541)--(2.281,-0.495)--(2.309,-0.451)--(2.334,-0.409)--(2.354,-0.370)--(2.372,-0.333)--(2.387,-0.299)--(2.399,-0.268)
+--(2.409,-0.239)--(2.417,-0.212)--(2.424,-0.188)--(2.429,-0.166)--(2.432,-0.146)--(2.435,-0.128)--(2.437,-0.110)--(2.437,-0.094)
+--cycle;
+\draw[gray,dashed,line width=0.5pt] (1.705,-1.042)--(-1.865,0.972) (1.685,1.008)--(-1.845,-1.077);
+\draw[squareC,line width=0.9pt] (1.705,-1.042)--(1.685,1.008)--(-1.865,0.972)--(-1.845,-1.077)--cycle;
+\fill[squareC] (1.705,-1.042) ++(-1.3pt,-1.3pt) rectangle ++(2.6pt,2.6pt);
+\fill[squareC] (1.685,1.008) ++(-1.3pt,-1.3pt) rectangle ++(2.6pt,2.6pt);
+\fill[squareC] (-1.865,0.972) ++(-1.3pt,-1.3pt) rectangle ++(2.6pt,2.6pt);
+\fill[squareC] (-1.845,-1.077) ++(-1.3pt,-1.3pt) rectangle ++(2.6pt,2.6pt);
+\node at (1.940,-1.174) {\small $z$};
+\node at (1.917,1.145) {\small $z'$};
+\node at (-2.101,1.105) {\small $w$};
+\node at (-2.077,-1.214) {\small $w'$};
+\node at (0,-2.45) {\small shaded area $=\ell_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{A convex curve has a $\theta$-rectangle of smallest and one of largest action, here for $\theta=60^\circ$. By Theorem~\ref{thm:convex} their actions are $\ell_1$ (left) and $\ell_2$ (right). The action is the area of the two shaded sectors.}\label{fig:main}
+\end{figure}
+
+This is the complete list of properties that we offer for later use. We do not claim that $\ell_1\le\ell_2$ for all curves, nor an inequality between the values at $\theta$, $\theta'$ and $\theta+\theta'$.
+
+How the theorem is used: approximate a Jordan curve $J$ by smooth curves $J_n$ of the same area. By (1), (2) and (7) they carry $\theta$-rectangles whose actions tend to a number strictly between $0$ and $A$. If these rectangles do not shrink to a point, a limit is a $\theta$-rectangle inscribed in $J$. On a curve of finite length they cannot shrink, and one obtains the theorem of Asano and Ike that such curves inscribe
+rectangles of every shape (Corollary~\ref{cor:rectifiable}).
+
+Two more results describe the numbers. For the image $\phi(C)$ of the unit circle under an area-preserving diffeomorphism $\phi$ of the plane with compact support, Theorem~\ref{thm:round} gives
+\[
+\theta M\le\ell_i(\phi(C),\theta)\le\pi-(\pi-\theta)M
+\]
+with a number $M=M(\phi)\in(0,1]$ that sees only how close to each other $\phi$ brings points that are far apart. For convex curves, smooth or not, Theorem~\ref{thm:convex} says that $\ell_1(J,\theta)$ is the smallest and $\ell_2(J,\theta)$ the largest action of an inscribed $\theta$-rectangle. For the ellipse with half axes $a\ge b$ this gives
+\[
+\ell_1=2ab\arctan\Bigl(\frac ba\tan\frac\theta2\Bigr),\qquad\ell_2=2ab\arctan\Bigl(\frac ab\tan\frac\theta2\Bigr).
+\]
+
+\subsection{The idea}
+
+A pair of points of $J$ is a point of the torus $L=J\times J$ in $\C^2$. Turning a chord about its midpoint by the angle $\theta$ is a unitary map $R_\theta$ of $\C^2$. So the $\theta$-rectangles are the points $P\in L$ with $R_\theta P\in L$, that is, the points of $L\cap L'$ with $L'=R_\theta^{-1}L$. There are also the points $(z,z)$, which always lie in $L\cap L'$ but do not belong to rectangles. Greene and Lobb form a
+chain complex whose generators are the $\theta$-rectangles. Its differential counts holomorphic strips $u:\R\times[0,1]\to\C^2$ with one side on $L$ and the other on $L'$ that lead from one rectangle to another and do not meet the diagonal $\Dg=\{z=w\}$. The action falls along a strip, by the area of the strip. The homology has dimension $2$ and does not depend on the curve. (This is a version of Lagrangian Floer homology.) The number $\ell_i$ is the
+smallest level of the action below which the $i$-th homology class can be represented.
+
+Everything depends on one point: a sequence of strips that avoid $\Dg$ must not run into $\Dg$ in the limit. The reason is an identity between area and angle (Lemma~\ref{lem:area}): along a path of chords of $J$ the area swept by the two ends is $\frac A\pi$ times the angle by which the chord turns, up to the difference of the values of one bounded function at the two ends. So near $\Dg$ the action can only be close to an integer multiple $kA$ of the area, and
+$k$ is the number of half turns of a short slice $u(s,\cdot)$ of the strip. On the other hand $z-w$ is a holomorphic function without zeros near $\Dg$. Such a function can tend to $0$ only in the sense of rotation that belongs to $k\le0$, and can come from $0$ only in the sense that belongs to $k\ge1$ (Figure~\ref{fig:strips}). A strip that enters $\Dg$ and leaves it again would have to raise its action. This argument also covers limits that contain a disc or a strip
+\emph{inside} $\Dg$.
+
+The strict bounds (7) are proved with the same picture. Let the angle of $L'$ go to $0$ while the strip runs. If $\ell_i$ were very small, a strip of very small area would lead from a rectangle to another one that is not small although the angle is nearly $0$. When the angle is $0$, both sides of the strip lie on $L$, and by the argument principle a strip of small area stays near the point of $\Dg$ where it is, however wild $J$ is.
+
+\subsection{What is new, and what is not}
+
+\emph{Greene and Lobb.} The idea of using $J\times J$ and its rotation is in \cite{gl-rect}. The complex of strips that avoid the diagonal, its homology, the invariants, and the statements (1), (5) and $0\le\ell_i\le A$ are in \cite{gl-floer} for real analytic curves. The extension to smooth curves, the continuity along smooth families, duality (6), and a bound like (3), with the constant $4$ in place of $2$, are in
+\cite{gl-graphs}. There they also define the numbers for polygons as limits. In \cite{gl-measure} they use the limits for arbitrary Jordan curves, and derive $\ell_2(J,\theta)\ge A/k$ for $\theta\ge\pi/k$ from a triangle inequality; we neither use nor claim this inequality.
+
+\emph{Asano and Ike} \cite{ai-rect} work with sheaves in place of strips, and obtain their object for a continuous curve as a limit of those of smooth curves. The estimate behind (2), for curves of any measure, follows an idea in Section~5 of their paper, an essential part of which they credit to Guillermou. For curves of measure zero, scaled to the area $\pi$, they prove that a number of the same kind, defined with sheaves, lies strictly between $0$ and $\pi$ for every angle
+\cite[Lemma~4.9 and proof of Theorem~1.3]{ai-rect}. We do not compare it with $\ell_1$ and $\ell_2$.
+
+\emph{Differences in the construction.} That strips which avoid the diagonal do not run into it in the limit is proved in \cite[Sections~2.6, 2.7]{gl-floer} and \cite[Section~2.1]{gl-graphs}, by a study of the limit near a point where it meets the diagonal. We give another proof, which starts from the relation between area and angle. We also treat limits that contain a disc or a strip inside the diagonal, that is, a pair $(g,g)$, where $g$ is a
+holomorphic map with boundary values on $J$, and we let the curve, the angle and the Hamiltonian move during the time of the strip. This generality is used in the proofs of (7) and in Part~3. For the homology Greene and Lobb let the angle tend to $0$ and use Morse theory; we use a circle and two half-moons.
+
+\emph{New,} as far as we know, are (7) for both numbers and all Jordan curves, (8), and the two theorems of Part~3.
+
+\subsection{What is assumed}
+
+Nothing about the invariants is assumed. We quote standard facts on holomorphic strips: convergence, the Fredholm index, transversality for generic structures, and gluing. They are listed as (Q1) to (Q7) in Section~\ref{sec:quoted}, each with a source and with remarks on how it applies. From complex analysis we quote theorems on the boundary behaviour of Riemann maps, in Section~\ref{sec:homology} two theorems of de Silva, Robbin and Salamon on half-moons in a surface, and in Section~\ref{sec:round} a theorem of Smale and one of Moser.
+
+\subsection{Order of the paper}
+
+Part~1 (Sections~\ref{sec:setting}--\ref{sec:homology}) contains the construction. Part~2 (Sections~\ref{sec:numbers}--\ref{sec:strict}) defines the numbers and proves Theorem~\ref{thm:main}: (1) and (3) to (6) for smooth curves in Section~\ref{sec:numbers}, (2) and the passage to all Jordan curves in Section~\ref{sec:jordan}, (8) in Section~\ref{sec:small} and (7) in Section~\ref{sec:strict}. Part~3 treats images of a circle and convex curves. A reader who
+only wants to use the numbers needs Theorem~\ref{thm:main} and nothing else.
+\part*{Part 1. The construction}
+\addcontentsline{toc}{part}{Part 1. The construction}
+
+\section{The two tori}\label{sec:setting}
+
+\subsection{Coordinates}
+
+Points of $\C^2$ are written $(z,w)$. We put
+\[
+m=\tfrac12(z+w),\qquad v=\tfrac12(z-w),\qquad H(z,w)=|v|^2=\tfrac14|z-w|^2 ,
+\]
+so $[z,w]$ is a segment with midpoint $m$, and $H$ is the square of half its length. The \emph{diagonal}
+is the complex line $\Dg=\{z=w\}=\{H=0\}$, and $N_\delta=\{|z-w|<\delta\}$ is a neighbourhood of it. Let
+\[
+\lambda=\tfrac12\sum_{j=1,2}(x_j\,dy_j-y_j\,dx_j),\qquad \omega=d\lambda=dx_1\wedge dy_1+dx_2\wedge dy_2 .
+\]
+Off $\Dg$ we write $v=\sqrt p\,e^{i\varphi}$, so $p=H$, and $\varphi$ is the direction of the segment from $w$ to $z$.
+With $a\times b$ for the determinant of two plane vectors, a short computation gives
+\begin{equation}\label{eq:coord}
+\lambda=m\times dm+p\,d\varphi,\qquad \omega=d(m\times dm)+dp\wedge d\varphi .
+\end{equation}
+
+The Hamiltonian vector field $X_K$ of a function $K$ is defined by $\omega(\xi,X_K)=dK(\xi)$. In the
+coordinates \eqref{eq:coord} a function of $p$ and $\varphi$ has the equations
+$\dot m=0$, $\dot\varphi=\partial_pK$, $\dot p=-\partial_\varphi K$. In particular the flow of $H$ is
+\[
+R_\theta(m+v,\,m-v)=(m+e^{i\theta}v,\;m-e^{i\theta}v):
+\]
+it turns every segment about its midpoint. The maps $R_\theta$ are unitary; they preserve $\lambda$ and $H$ and fix
+$\Dg$ pointwise; $R_\pi=\sigma$ is the swap $(z,w)\mapsto(w,z)$. Since $H$ is homogeneous of degree $2$ and $\lambda$ is
+half the contraction of $\omega$ with the radial vector, $\lambda(X_H)=H$.
+
+\subsection{Rectangles as intersection points}
+
+Let $\gamma:\T\to\C$ be a smooth Jordan curve, positively oriented, with $\gamma'\ne0$, and $A$ the area it encloses. Put
+\[
+L=L_\gamma=\gamma\times\gamma\subset\C^2,\qquad \Dg_\gamma=L\cap\Dg=\{(\zeta,\zeta):\zeta\in\gamma\}.
+\]
+$L$ is a Lagrangian torus: $\omega=0$ on $L$. A point $P=(z,w)\in L\setminus\Dg$ satisfies $R_\theta P\in L$ exactly
+if $z,w$ and the two coordinates of $R_\theta P$ are the ends of the diagonals of a $\theta$-rectangle
+inscribed in $\gamma$. So the $\theta$-rectangles are the points of $L\cap R_\theta^{-1}(L)$ off the diagonal.
+
+\begin{lemma}\label{lem:nosmall}
+There is $d>0$ such that for every $\theta\in(0,\pi)$ every $\theta$-rectangle inscribed in $\gamma$ has diagonals of length
+at least $d$. For a smooth family of curves with a compact parameter space one $d$ serves for all.
+\end{lemma}
+\begin{proof}
+Since $\gamma$ is a $C^1$ embedding, there is $d>0$ such that for every $\zeta\in\gamma$ all points of
+$\gamma$ at distance less than $d$ from $\zeta$ lie on one arc on which the tangent makes an angle less than $\pi/8$
+with the tangent line at $\zeta$. Then every chord between two points of this arc makes an angle less than $\pi/8$ with that line.
+The corners of a rectangle with diagonal less than $d$ lie on such an arc, but two adjacent sides are
+perpendicular. The number $d$ can be chosen locally uniformly in a family.
+\end{proof}
+
+We shall need to perturb the rotation, and later we shall use quite different Hamiltonians in its place. What matters is only
+the behaviour at the diagonal.
+
+\begin{definition}\label{def:datum}
+A \emph{datum} is a pair $D=(\gamma,K)$ of a smooth Jordan curve and a smooth function
+$K:[0,1]\times\C^2\to\R$, written $K_r(x)$, such that
+\begin{enumerate}
+\item[(a)] for some $\delta>0$ there is a smooth function $r\mapsto\eta_r$ with $K_r=\eta_rH$ on $N_\delta$, and the number
+$\eta=\int_0^1\eta_r\,dr$, the \emph{angle at the diagonal}, lies in $(0,\pi)$;
+\item[(b)] $|dK_r(x)|\le C(1+|x|)$ for a constant $C$.
+\end{enumerate}
+Its flow is denoted by $\psi_r$, $0\le r\le1$, and $\psi=\psi_1$. We put $L'=\psi^{-1}(L)$.
+\end{definition}
+
+By (b) the flow exists for all $r\in[0,1]$. On $N_\delta$, which is invariant under the flow, $\psi_r$ is the rotation by $\int_0^r\eta$, so $\psi=R_\eta$ there. The most important
+datum is $(\gamma,\theta H)$, with $L'=R_\theta^{-1}(L)$. A \emph{generator} of $D$ is a point of $L\cap L'$ off
+$\Dg$.
+
+At a point $(\zeta,\zeta)$ of $\Dg_\gamma$ let $\xi$ be the tangent of $\gamma$. In the coordinates $(m,v)$ the tangent space
+of $L$ is $\R\xi\times\R\xi$ and that of $L'$ is $\R\xi\times e^{-i\eta}\R\xi$. So near $\Dg$ the two tori meet
+exactly in $\Dg_\gamma$ (Lemma~\ref{lem:nosmall}), they share the direction of $\Dg_\gamma$, and they are transverse in the
+direction $v$: the intersection is \emph{clean} there. If $\delta\le d$, no generator lies in $N_\delta$, so the set of generators is compact.
+
+\begin{definition}
+The datum is \emph{non-degenerate} if $L$ and $L'$ are transverse at every generator. Then there are finitely many generators.
+\end{definition}
+
+\begin{lemma}\label{lem:generic}
+Let $D=(\gamma,K)$ be a datum and $\epsilon>0$. There is a non-degenerate datum $(\gamma,\tilde K)$ with $\tilde K=K$ on a neighbourhood of
+$\Dg$ that does not depend on $\epsilon$, with $\tilde K-K$ of compact support and $C^\infty$-small, and $\sup|\tilde K-K|<\epsilon$.
+\end{lemma}
+\begin{proof}
+Let $\kappa_r$ be the flow of a function $k$ of compact support that vanishes near $\Dg$. The maps $\psi_r\circ\kappa_r$ are generated by $K_r+k\circ\psi_r^{-1}$,
+and replace $L'$ by $\kappa_1^{-1}(L')$. Let $k$ run through a small ball in a finite-dimensional space of functions whose Hamiltonian vector fields
+span $\C^2$ at every generator of $D$ and near it. By Sard's theorem $\kappa_1^{-1}(L')$ is transverse to $L$, off a fixed neighbourhood
+of $\Dg$, for almost every $k$; near $\Dg$ nothing has changed.
+\end{proof}
+
+\subsection{Strips}\label{ss:strips}
+
+Fix a datum $D$ and a ball $B\subset\C^2$ about $0$ that contains $L$ and $L'$. We consider smooth families $J=(J_t)_{0\le t\le1}$ of almost complex structures
+on $\C^2$ that are compatible with $\omega$, which means that $|\xi|_J^2:=\omega(\xi,J\xi)$ is the square of a Riemannian norm, and that satisfy
+\begin{equation}\label{eq:Jstd}
+J_t=i\quad\text{on some }N_\delta\text{ and outside }B .
+\end{equation}
+A \emph{strip} for $(D,J)$ is a smooth map $u:\R\times[0,1]\to\C^2$, $u=u(s,t)$, of finite energy
+$E(u)=\int\!\!\int|\partial_su|_J^2\,ds\,dt$ with
+\begin{equation}\label{eq:strip}
+\partial_su+J_t(u)\,\partial_tu=0,\qquad u(s,0)\in L,\qquad u(s,1)\in L' .
+\end{equation}
+It is \emph{off the diagonal} if the closure of its image does not meet $\Dg$. Since $\partial_tu=J\partial_su$, we have
+$\int_Qu^*\omega=E(u;Q)\ge0$ for every region $Q$ of $\R\times[0,1]$.
+
+We choose $B$ with $L$ and $L'$ in its interior. For $|s|\to\infty$ the energy of $u$ on $[s-1,s+1]\times[0,1]$ tends to $0$, so by the mean value inequality (Q1), which is local, the slices $u(s,\cdot)$ become short; as they start on $L$, they lie in $B$ for large $|s|$. Where $|u|$ exceeds the radius of $B$, $u$ is holomorphic for the standard structure, so $|u|^2$ is subharmonic there,
+and the maximum principle shows that there is no such point. Hence \emph{every strip stays in $B$}. (In particular nothing depends on $K$ outside a compact set.)
+
+It is known that a strip has limits $u(\pm\infty)\in L\cap L'$, reached exponentially fast with all derivatives; see Section~\ref{sec:quoted}. For a strip off the diagonal the limits are generators.
+
+Following Greene and Lobb, we count only strips off the diagonal. The question is whether a sequence of them can run into $\Dg$; there the two tori
+meet along the whole circle $\Dg_\gamma$. The answer is no, and the reason is an identity between areas and angles.
+
+\section{The action}\label{sec:action}
+
+\subsection{Area against angle}
+
+The torus $L$ cut open along $\Dg_\gamma$ is the closed annulus with universal cover
+\[
+\mathbb S=\{(t_1,t_2)\in\R^2:\ t_1\le t_2\le t_1+1\},
+\]
+where $(t_1,t_2)$ stands for the point $(\gamma(t_1),\gamma(t_2))$. The swap $\sigma$ lifts to $S(t_1,t_2)=(t_2,t_1+1)$, and $S^2(t_1,t_2)=(t_1+1,t_2+1)$ is the
+translation that corresponds to the \emph{core} $t\mapsto(\gamma(t),\gamma(t+\frac12))$ of the annulus. Let $F:\mathbb S\to\R$ be a primitive of the closed form $\lambda|_L$. Let $\beta:\mathbb S\to\R$
+be a continuous choice of the angle $\arg(\gamma(t_1)-\gamma(t_2))$. It exists on the whole of $\mathbb S$, because
+$\gamma(t_1)-\gamma(t_2)=(t_1-t_2)\int_0^1\gamma'(t_2+r(t_1-t_2))\,dr$, so that $\beta$ tends to the direction of $\mp\gamma'(t_1)$ at the two boundary lines.
+
+\begin{lemma}[Area against angle]\label{lem:area}
+The function $e=F-\frac A\pi\beta$ satisfies $e\circ S=e$. So it is a continuous function on the torus $L$, also across $\Dg_\gamma$.
+\end{lemma}
+\begin{proof}
+Along the core both coordinates run once round $\gamma$, so $F\circ S^2=F+2A$. As $\lambda$ is invariant under $\sigma$, $F\circ S-F$ is a constant, so it is $A$.
+The core can be deformed to $t\mapsto(\gamma(t),\gamma(t+\epsilon))$, whose chord is nearly $-\epsilon\gamma'(t)$, so $\beta\circ S^2=\beta+2\pi$ by the theorem of
+turning tangents. As $S$ reverses the chord, $\beta\circ S-\beta$ is a constant, so it is $\pi$. Together $e\circ S=e$. Finally $S(t,t)=(t,t+1)$, so $e$ takes
+the same value on the two lines over a point of $\Dg_\gamma$.
+\end{proof}
+
+For a path $a$ in $\C^2\setminus\Dg$ let $\ang(a)$ be the change of $\varphi=\arg(z-w)$ along $a$. The lemma says that for every path $a$ in $L\setminus\Dg_\gamma$ from $P$ to $Q$
+\begin{equation}\label{eq:area}
+\int_a\lambda=\frac A\pi\,\ang(a)+e(Q)-e(P).
+\end{equation}
+
+\subsection{Slices and their action}
+
+The groups $\pi_1(L\setminus\Dg_\gamma)$ and $\pi_1(\C^2\setminus\Dg)$ are infinite cyclic, and the inclusion is an isomorphism, since the core turns $z-w$ once about $0$.
+
+\begin{definition}\label{def:action}
+A \emph{slice} of the datum $D$ is a path $x:[0,1]\to\C^2\setminus\Dg$ with $x(0)\in L$ and $x(1)\in L'$. Let $\tau(r)=\psi_r(x(1))$, $0\le r\le1$: this path leads from $x(1)$ to
+the point $\psi(x(1))$ of $L$. Let $\hat x$ be the path in $L\setminus\Dg_\gamma$ from $x(0)$ to $\psi(x(1))$, unique up to homotopy, that is homotopic in $\C^2\setminus\Dg$ to $x$ followed by $\tau$.
+The \emph{action} of $x$ is
+\[
+\A(x)=\int_{\hat x}\lambda-\int_x\lambda-\int_\tau\lambda+\int_0^1K_r(\tau(r))\,dr .
+\]
+The action of a generator $P$ is that of the constant slice $P$.
+\end{definition}
+
+By \eqref{eq:area}, and since $\ang(\hat x)=\ang(x)+\ang(\tau)$,
+\begin{equation}\label{eq:actionformula}
+\A(x)=\frac A\pi\bigl(\ang(x)+\ang(\tau)\bigr)+e(\psi(x(1)))-e(x(0))-\int_x\lambda-\int_\tau\lambda+\int_0^1K_r(\tau(r))\,dr .
+\end{equation}
+
+\begin{lemma}\label{lem:swept}
+For $K=\theta H$ the action of a generator $P=(z,w)$ is the action of the corresponding $\theta$-rectangle as defined in the introduction: the sum of the areas swept, seen from the centre, by two points that move along $\gamma$ from $z$
+to $z'$ and from $w$ to $w'$ without meeting while the direction of their chord turns by $\theta$. If the chord direction turns by $\theta+2\pi j$ instead, the sum is larger by $2jA$, and for arbitrary
+arcs it differs from the action by an integer multiple of $A$.
+\end{lemma}
+\begin{proof}
+Here $\tau$ is an orbit of $\theta H$, so $\int_\tau\lambda=\theta H(P)=\int_0^1K_r(\tau)\,dr$, and $\A(P)=\int_{\hat x}\lambda$ with $\ang(\hat x)=\theta$. Seen from $m$ instead of $0$, the swept areas
+change by $-\frac12m\times\bigl((z'-z)+(w'-w)\bigr)=0$, because $z+w=z'+w'$. The last two statements are clear: the core has $\int\lambda=2A$, and one full turn of one point adds $A$.
+\end{proof}
+
+Figure~\ref{fig:action} shows an example. On a circle the action of every $\theta$-rectangle is that of two opposite sectors of angle $\theta$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line join=round]
+\fill[discC!28] (-0.595,0.243)--(0.902,0.797)--(0.869,0.795)--(0.839,0.795)--(0.811,0.797)--(0.786,0.800)--(0.763,0.805)--(0.742,0.812)
+--(0.722,0.821)--(0.705,0.831)--(0.688,0.843)--(0.673,0.857)--(0.659,0.872)--(0.645,0.889)--(0.633,0.907)--(0.620,0.927)
+--(0.608,0.948)--(0.595,0.970)--(0.583,0.993)--(0.570,1.017)--(0.557,1.041)--(0.543,1.066)--(0.528,1.092)--(0.513,1.118)
+--(0.497,1.144)--(0.480,1.170)--(0.462,1.196)--(0.443,1.222)--(0.422,1.247)--(0.401,1.272)--(0.379,1.296)--(0.355,1.320)
+--(0.331,1.342)--(0.306,1.364)--(0.279,1.385)--(0.252,1.405)--(0.224,1.424)--(0.195,1.442)--(0.165,1.458)--(0.134,1.474)
+--(0.103,1.489)--(0.071,1.502)--(0.038,1.515)--(0.005,1.527)--(-0.028,1.538)--(-0.062,1.547)--(-0.096,1.557)--(-0.131,1.565)
+--(-0.166,1.573)--(-0.202,1.581)--(-0.238,1.588)--(-0.274,1.594)--(-0.311,1.601)--(-0.348,1.607)--(-0.386,1.613)--(-0.424,1.619)
+--(-0.463,1.626)--(-0.502,1.632)--(-0.542,1.638)--(-0.583,1.645)--(-0.625,1.652)--(-0.667,1.659)--(-0.710,1.666)--(-0.755,1.674)
+--(-0.800,1.682)--(-0.846,1.690)--(-0.894,1.698)--(-0.943,1.707)--(-0.992,1.715)--(-1.043,1.724)--(-1.096,1.733)--(-1.149,1.741)
+--cycle;
+\fill[famC!28] (-0.595,0.243)--(-2.093,-0.310)--(-2.094,-0.344)--(-2.098,-0.379)--(-2.104,-0.415)--(-2.112,-0.451)--(-2.122,-0.489)--(-2.133,-0.528)
+--(-2.146,-0.567)--(-2.159,-0.608)--(-2.172,-0.650)--(-2.186,-0.694)--(-2.199,-0.738)--(-2.212,-0.783)--(-2.223,-0.828)--(-2.234,-0.875)
+--(-2.242,-0.922)--(-2.249,-0.969)--(-2.253,-1.017)--(-2.255,-1.064)--(-2.254,-1.112)--(-2.249,-1.158)--(-2.242,-1.204)--(-2.231,-1.250)
+--(-2.216,-1.293)--(-2.198,-1.336)--(-2.176,-1.377)--(-2.150,-1.416)--(-2.121,-1.453)--(-2.088,-1.487)--(-2.051,-1.519)--(-2.011,-1.549)
+--(-1.967,-1.575)--(-1.921,-1.599)--(-1.871,-1.620)--(-1.819,-1.637)--(-1.765,-1.652)--(-1.708,-1.663)--(-1.649,-1.671)--(-1.589,-1.676)
+--(-1.528,-1.678)--(-1.465,-1.677)--(-1.402,-1.673)--(-1.338,-1.666)--(-1.275,-1.657)--(-1.211,-1.645)--(-1.148,-1.631)--(-1.086,-1.616)
+--(-1.024,-1.598)--(-0.964,-1.579)--(-0.905,-1.558)--(-0.848,-1.537)--(-0.792,-1.515)--(-0.738,-1.493)--(-0.686,-1.470)--(-0.635,-1.447)
+--(-0.587,-1.425)--(-0.541,-1.404)--(-0.496,-1.383)--(-0.453,-1.363)--(-0.412,-1.345)--(-0.373,-1.327)--(-0.335,-1.312)--(-0.299,-1.298)
+--(-0.264,-1.286)--(-0.230,-1.275)--(-0.197,-1.267)--(-0.165,-1.261)--(-0.134,-1.256)--(-0.103,-1.254)--(-0.072,-1.253)--(-0.042,-1.254)
+--cycle;
+\draw[line width=1.3pt] (3.796,0.000)--(3.797,0.095)--(3.780,0.190)--(3.745,0.283)--(3.693,0.373)--(3.622,0.459)--(3.536,0.540)--(3.434,0.614)
+--(3.318,0.682)--(3.189,0.741)--(3.050,0.793)--(2.903,0.836)--(2.749,0.871)--(2.590,0.897)--(2.429,0.915)--(2.269,0.925)
+--(2.110,0.928)--(1.955,0.925)--(1.806,0.917)--(1.664,0.904)--(1.530,0.889)--(1.405,0.872)--(1.291,0.854)--(1.187,0.837)
+--(1.094,0.822)--(1.012,0.809)--(0.939,0.800)--(0.877,0.796)--(0.823,0.796)--(0.777,0.802)--(0.739,0.813)--(0.705,0.830)
+--(0.677,0.853)--(0.651,0.881)--(0.628,0.914)--(0.606,0.951)--(0.583,0.992)--(0.560,1.035)--(0.535,1.081)--(0.507,1.127)
+--(0.477,1.174)--(0.443,1.221)--(0.406,1.266)--(0.366,1.309)--(0.322,1.350)--(0.275,1.388)--(0.225,1.423)--(0.172,1.454)
+--(0.117,1.482)--(0.059,1.507)--(0.000,1.528)--(-0.061,1.547)--(-0.123,1.563)--(-0.186,1.578)--(-0.251,1.590)--(-0.317,1.602)
+--(-0.385,1.613)--(-0.454,1.624)--(-0.525,1.635)--(-0.598,1.647)--(-0.674,1.660)--(-0.753,1.674)--(-0.835,1.688)--(-0.921,1.703)
+--(-1.011,1.719)--(-1.104,1.734)--(-1.202,1.749)--(-1.303,1.762)--(-1.407,1.774)--(-1.515,1.783)--(-1.625,1.789)--(-1.736,1.791)
+--(-1.849,1.788)--(-1.960,1.779)--(-2.071,1.764)--(-2.178,1.743)--(-2.282,1.714)--(-2.380,1.679)--(-2.471,1.636)--(-2.555,1.586)
+--(-2.630,1.528)--(-2.694,1.465)--(-2.748,1.395)--(-2.791,1.320)--(-2.821,1.241)--(-2.840,1.157)--(-2.846,1.071)--(-2.841,0.984)
+--(-2.825,0.895)--(-2.798,0.806)--(-2.763,0.718)--(-2.719,0.632)--(-2.669,0.548)--(-2.614,0.467)--(-2.555,0.390)--(-2.495,0.316)
+--(-2.434,0.246)--(-2.375,0.180)--(-2.319,0.117)--(-2.267,0.057)--(-2.220,0.000)--(-2.180,-0.055)--(-2.147,-0.108)--(-2.122,-0.160)
+--(-2.105,-0.213)--(-2.095,-0.265)--(-2.093,-0.319)--(-2.098,-0.375)--(-2.108,-0.433)--(-2.123,-0.494)--(-2.142,-0.557)--(-2.163,-0.623)
+--(-2.185,-0.692)--(-2.207,-0.764)--(-2.226,-0.838)--(-2.241,-0.913)--(-2.251,-0.990)--(-2.255,-1.067)--(-2.251,-1.143)--(-2.239,-1.217)
+--(-2.218,-1.289)--(-2.187,-1.357)--(-2.147,-1.421)--(-2.096,-1.479)--(-2.037,-1.530)--(-1.968,-1.575)--(-1.892,-1.612)--(-1.808,-1.641)
+--(-1.718,-1.661)--(-1.623,-1.674)--(-1.524,-1.678)--(-1.423,-1.675)--(-1.320,-1.664)--(-1.217,-1.647)--(-1.116,-1.623)--(-1.016,-1.595)
+--(-0.920,-1.564)--(-0.827,-1.529)--(-0.739,-1.493)--(-0.655,-1.456)--(-0.577,-1.421)--(-0.503,-1.386)--(-0.435,-1.355)--(-0.371,-1.326)
+--(-0.310,-1.302)--(-0.254,-1.282)--(-0.200,-1.268)--(-0.149,-1.258)--(-0.099,-1.253)--(-0.049,-1.254)--(-0.000,-1.258)--(0.050,-1.267)
+--(0.101,-1.280)--(0.153,-1.295)--(0.207,-1.312)--(0.263,-1.330)--(0.322,-1.349)--(0.382,-1.368)--(0.445,-1.385)--(0.509,-1.401)
+--(0.574,-1.414)--(0.641,-1.424)--(0.708,-1.431)--(0.776,-1.434)--(0.844,-1.434)--(0.911,-1.430)--(0.977,-1.422)--(1.043,-1.411)
+--(1.108,-1.397)--(1.173,-1.380)--(1.236,-1.361)--(1.300,-1.341)--(1.363,-1.318)--(1.427,-1.295)--(1.492,-1.271)--(1.559,-1.247)
+--(1.628,-1.223)--(1.701,-1.199)--(1.777,-1.176)--(1.857,-1.152)--(1.942,-1.129)--(2.032,-1.105)--(2.127,-1.080)--(2.227,-1.054)
+--(2.332,-1.026)--(2.442,-0.995)--(2.556,-0.962)--(2.672,-0.925)--(2.791,-0.884)--(2.910,-0.838)--(3.029,-0.787)--(3.145,-0.731)
+--(3.257,-0.669)--(3.363,-0.601)--(3.461,-0.528)--(3.550,-0.450)--(3.628,-0.367)--(3.693,-0.279)--(3.743,-0.188)--(3.778,-0.095)
+--cycle;
+\draw[discC,line width=1.6pt,->] (0.902,0.797)--(0.858,0.795)--(0.819,0.796)--(0.784,0.801)--(0.753,0.808)--(0.726,0.819)--(0.702,0.833)--(0.681,0.850)
+--(0.661,0.870)--(0.643,0.893)--(0.625,0.918)--(0.608,0.946)--(0.592,0.976)--(0.574,1.008)--(0.557,1.042)--(0.538,1.076)
+--(0.517,1.111)--(0.495,1.146)--(0.472,1.182)--(0.446,1.217)--(0.419,1.251)--(0.390,1.285)--(0.358,1.317)--(0.325,1.348)
+--(0.290,1.377)--(0.253,1.404)--(0.215,1.429)--(0.175,1.453)--(0.133,1.474)--(0.091,1.494)--(0.047,1.512)--(0.002,1.528)
+--(-0.044,1.542)--(-0.090,1.555)--(-0.137,1.567)--(-0.185,1.577)--(-0.234,1.587)--(-0.283,1.596)--(-0.334,1.605)--(-0.385,1.613)
+--(-0.437,1.621)--(-0.490,1.630)--(-0.544,1.638)--(-0.599,1.648)--(-0.657,1.657)--(-0.715,1.667)--(-0.776,1.678)--(-0.838,1.689)
+--(-0.903,1.700)--(-0.969,1.711)--(-1.038,1.723);
+\draw[gray!80,line width=0.35pt] (-0.595,0.243)--(0.620,0.927);
+\draw[gray!80,line width=0.35pt] (-0.595,0.243)--(0.401,1.272);
+\draw[gray!80,line width=0.35pt] (-0.595,0.243)--(0.005,1.527);
+\draw[gray!80,line width=0.35pt] (-0.595,0.243)--(-0.502,1.632);
+\draw[famC,line width=1.6pt,->] (-2.093,-0.310)--(-2.095,-0.356)--(-2.102,-0.404)--(-2.113,-0.454)--(-2.127,-0.505)--(-2.143,-0.559)--(-2.161,-0.614)--(-2.179,-0.672)
+--(-2.197,-0.732)--(-2.214,-0.793)--(-2.230,-0.855)--(-2.242,-0.919)--(-2.250,-0.983)--(-2.255,-1.048)--(-2.254,-1.112)--(-2.247,-1.176)
+--(-2.234,-1.237)--(-2.215,-1.297)--(-2.189,-1.354)--(-2.156,-1.408)--(-2.116,-1.458)--(-2.069,-1.504)--(-2.016,-1.545)--(-1.957,-1.581)
+--(-1.892,-1.612)--(-1.822,-1.637)--(-1.747,-1.656)--(-1.669,-1.669)--(-1.588,-1.676)--(-1.504,-1.678)--(-1.418,-1.674)--(-1.332,-1.665)
+--(-1.246,-1.652)--(-1.160,-1.634)--(-1.075,-1.613)--(-0.992,-1.588)--(-0.912,-1.561)--(-0.834,-1.532)--(-0.759,-1.502)--(-0.688,-1.471)
+--(-0.620,-1.440)--(-0.555,-1.411)--(-0.494,-1.382)--(-0.437,-1.356)--(-0.383,-1.331)--(-0.331,-1.310)--(-0.282,-1.292)--(-0.236,-1.277)
+--(-0.191,-1.266)--(-0.148,-1.258)--(-0.106,-1.254);
+\draw[gray!80,line width=0.35pt] (-0.595,0.243)--(-2.234,-0.875);
+\draw[gray!80,line width=0.35pt] (-0.595,0.243)--(-2.088,-1.487);
+\draw[gray!80,line width=0.35pt] (-0.595,0.243)--(-1.338,-1.666);
+\draw[gray!80,line width=0.35pt] (-0.595,0.243)--(-0.541,-1.404);
+\draw[squareC,line width=0.9pt] (0.902,0.797)--(-1.149,1.741)--(-2.093,-0.310)--(-0.042,-1.254)--cycle;
+\fill[squareC] (0.902,0.797) ++(-1.3pt,-1.3pt) rectangle ++(2.6pt,2.6pt);
+\fill[squareC] (-1.149,1.741) ++(-1.3pt,-1.3pt) rectangle ++(2.6pt,2.6pt);
+\fill[squareC] (-2.093,-0.310) ++(-1.3pt,-1.3pt) rectangle ++(2.6pt,2.6pt);
+\fill[squareC] (-0.042,-1.254) ++(-1.3pt,-1.3pt) rectangle ++(2.6pt,2.6pt);
+\fill (-0.595,0.243) circle (1.3pt);
+\node at (1.183,0.901) {\small $z$};
+\node at (-1.253,2.022) {\small $z'$};
+\node at (-2.374,-0.414) {\small $w$};
+\node at (0.062,-1.535) {\small $w'$};
+\end{tikzpicture}
+\caption{The action of an inscribed square: the area swept from $z$ to $z'$ plus the area swept from $w$ to $w'$, seen from the centre. Here it is about $0.30$ of the area of the curve. Read as a rectangle from $(z',w')$ to $(w,z)$, the same square has the action that belongs to the two other arcs, about $0.70$ of the area.}\label{fig:action}
+\end{figure}
+
+\begin{lemma}[Slices near the diagonal]\label{lem:levels}
+There is a function $o(1)$ that tends to $0$ with $\epsilon$ such that the following holds for every $\zeta\in\gamma$.
+\begin{enumerate}
+\item[(a)] Let $x$ be a slice of length at most $\epsilon$ in the $\epsilon$-ball about $(\zeta,\zeta)$. Then for an integer $k$
+\begin{equation}\label{eq:levels}
+\ang(x)=k\pi-\eta+o(1),\qquad \A(x)=kA+o(1).
+\end{equation}
+\item[(b)] Let $a$ be a path in $L\setminus\Dg_\gamma$ with both ends in the $\epsilon$-ball about $(\zeta,\zeta)$. Then $\ang(a)=j\pi+o(1)$ and $\int_a\lambda=jA+o(1)$ for an integer $j$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Chords of $\gamma$ with both ends near $\zeta$ have the direction of the tangent at $\zeta$ up to a multiple of $\pi$ and up to $o(1)$. For (a), $x(0)$ and $\psi(x(1))=R_\eta x(1)$ are two such chords, and $\ang(\tau)=\eta$; this
+gives the first formula. In \eqref{eq:actionformula} the two values of $e$ tend to $e(\zeta,\zeta)$ by Lemma~\ref{lem:area}, $\int_x\lambda\to0$, and $\int_\tau\lambda=\int_0^1\eta_rH\,dr=\int_0^1K_r(\tau)\,dr$. (b) is \eqref{eq:area}.
+\end{proof}
+
+So the action knows how a strip approaches the diagonal: there it can only have values close to $kA$, and $k$ is a number of half turns.
+\section{Moving data and the energy of a strip}\label{sec:moving}
+
+To compare two data we let the curve and the Hamiltonian change with the time $s$ of the strip.
+
+\begin{definition}\label{def:path}
+A \emph{path of data} is a smooth family $D^\tau=(\gamma^\tau,K^\tau)$, $0\le\tau\le1$, of data with one $\delta$ and one constant $C$ in Definition~\ref{def:datum}, such that all curves $\gamma^\tau$ have the same area $A$. We write
+$L_\tau,L'_\tau,\psi^\tau_r,\eta^\tau_r$ for the objects of $D^\tau$. Let $\nu:\R\to[0,1]$ be smooth and constant on $(-\infty,-s_0]$ and on $[s_0,\infty)$. Let $J=J_{s,t}$ be a smooth family of almost complex structures as in
+\eqref{eq:Jstd}, and $h=h_{s,t}$ a smooth family of functions on $\C^2$ that vanish on some $N_\delta$, outside $B$, for $|s|\ge s_0$ and for $t$ near $0$ and $1$; $J$ does not depend on $s$ for $|s|\ge s_0$. A \emph{strip along the path} is a smooth map $u:\R\times[0,1]\to\C^2$ of finite energy with
+\begin{equation}\label{eq:moving}
+\partial_su+J_{s,t}(u)\bigl(\partial_tu-X_{h_{s,t}}(u)\bigr)=0,\qquad u(s,0)\in L_{\nu(s)},\qquad u(s,1)\in L'_{\nu(s)} .
+\end{equation}
+\end{definition}
+
+Again $E(u)=\int\!\!\int|\partial_su|^2_J$, and all strips stay in one ball $B$ that contains all $L_\tau$ and $L'_\tau$ in its interior, by the same argument. The function $h$ is a small perturbation, needed for transversality only. The constant path, with $h=0$ and $J$ independent of $s$, gives back \eqref{eq:strip}.
+
+Since all $\gamma^\tau$ have the same area, there is a smooth function $g_\tau$ on $\T$ with
+\begin{equation}\label{eq:g}
+g_\tau'(t)=\partial_\tau\gamma^\tau(t)\times\partial_t\gamma^\tau(t).
+\end{equation}
+Indeed, the integral of the right side over $\T$ is, up to the sign, the derivative of the area. For a point $P=(\gamma^\tau(t_1),\gamma^\tau(t_2))$ put $G_\tau(P)=g_\tau(t_1)+g_\tau(t_2)$. For $P\in L_\tau$ and $Q\in L'_\tau$ let
+\begin{equation}\label{eq:b}
+b_\tau(P,Q)=G_\tau(\psi^\tau(Q))-G_\tau(P)+\int_0^1(\partial_\tau K^\tau_r)(\psi^\tau_r(Q))\,dr .
+\end{equation}
+
+\begin{lemma}[Energy identity]\label{lem:energy}
+Let $u$ be a strip along the path, off the diagonal, and $\A(s)$ the action of the slice $u(s,\cdot)$ for the datum $D^{\nu(s)}$. Then
+\begin{equation}\label{eq:energy}
+\frac{d}{ds}\A(s)=-\int_0^1\bigl(|\partial_su|_J^2+dh_{s,t}(\partial_su)\bigr)dt+\nu'(s)\,b_{\nu(s)}\bigl(u(s,0),u(s,1)\bigr).
+\end{equation}
+If $u$ has the ends $x$ at $-\infty$ and $y$ at $+\infty$, then
+\begin{equation}\label{eq:total}
+E(u)=\A(x)-\A(y)+\int_{-\infty}^\infty\nu'(s)\,b_{\nu(s)}(u(s,0),u(s,1))\,ds+\int\!\!\int(\partial_sh_{s,t})(u)\,ds\,dt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a path $a_s$ that depends on $s$, $\frac{d}{ds}\int_{a_s}\lambda=\int\omega(\partial_sa,\partial_ra)\,dr+\lambda(\partial_sa)|_{\text{end}}-\lambda(\partial_sa)|_{\text{start}}$. We apply this to the three paths in Definition~\ref{def:action}. Write $\nu=\nu(s)$.
+
+\emph{The path $\hat x$.} Here $\partial_s\hat x$ is $\nu'\partial_\tau(\gamma^\tau\times\gamma^\tau)$ plus a vector tangent to $L_\nu$. As $\omega=0$ on $L_\nu$, \eqref{eq:g} gives $\int\omega(\partial_s\hat x,\partial_r\hat x)\,dr=\nu'\bigl(G_\nu(\psi^\nu(u(s,1)))-G_\nu(u(s,0))\bigr)$.
+
+\emph{The path $x=u(s,\cdot)$} contributes $-\int_0^1\omega(\partial_su,\partial_tu)\,dt$, and $\partial_tu=J\partial_su+X_h(u)$, so the integrand is $|\partial_su|_J^2+dh(\partial_su)$.
+
+\emph{The path $\tau(r)=\psi^\nu_r(u(s,1))$.} Put $\xi_r=\partial_s\tau(r)$. Since $\partial_r\tau=X_{K_r}(\tau)$, $\omega(\xi_r,\partial_r\tau)=dK_r(\xi_r)$. On the other hand $\frac{d}{ds}\int_0^1K^\nu_r(\tau(r))\,dr=\int_0^1dK_r(\xi_r)\,dr+\nu'\int_0^1(\partial_\tau K^\tau_r)(\tau(r))\,dr$. The terms with $dK_r$ cancel.
+
+The end terms cancel, since $\hat x$ begins where $x$ begins, $\tau$ begins where $x$ ends, and $\hat x$ ends where $\tau$ ends. This proves \eqref{eq:energy}. For \eqref{eq:total} integrate, and note that $\int\!\!\int dh(\partial_su)=-\int\!\!\int(\partial_sh)(u)$, because $h_{s,t}=0$ for large $|s|$.
+\end{proof}
+
+\begin{definition}\label{def:rise}
+The \emph{cost} of a path of data is the number
+\[
+c(D^\cdot)=\int_0^1\max\Bigl(0,\ \sup_{P\in L_\tau,\;Q\in L'_\tau}b_\tau(P,Q)\Bigr)\,d\tau .
+\]
+\end{definition}
+
+Three special cases will be used all the time.
+\begin{itemize}
+\item \emph{Constant curve.} If $\gamma^\tau=\gamma$, then $b_\tau(P,Q)=\int_0^1(\partial_\tau K^\tau_r)(\psi^\tau_r(Q))\,dr$. So the cost is $0$ if $K^\tau$ does not increase with $\tau$ along the trajectories that end on $L$. For the angle, $K^\tau=\theta(\tau)H$, we have $H(\psi_r(Q))=H(\psi(Q))\le R^2$, where $R$ is half the diameter of $\gamma$; so
+an increase of the angle by $\Delta\theta$ costs at most $R^2\Delta\theta$, and a decrease costs nothing.
+\item \emph{Constant rotation.} If $K^\tau=\theta H$, then $b_\tau(P,Q)\le2\osc g_\tau$, with $\osc g=\max g-\min g$, since $b_\tau$ is a sum of two differences of values of $g_\tau$. So the cost is at most $2\int_0^1\osc g_\tau\,d\tau$.
+\item \emph{Constant datum.} The cost is $0$; only $J$ changes.
+\end{itemize}
+
+\begin{corollary}\label{cor:energybound}
+Let $\nu$ be non-decreasing from $0$ to $1$. A strip along the path, off the diagonal, from $x$ to $y$ satisfies
+\[
+0\le E(u)\le\A(x)-\A(y)+c(D^\cdot)+\int\!\!\int\sup|\partial_sh_{s,t}|\,ds\,dt .
+\]
+For a strip \eqref{eq:strip} of one datum, $E(u)=\A(x)-\A(y)$. So the action falls strictly along every non-constant strip.
+\end{corollary}
+
+If $\nu$ is not monotone, the same holds with the cost of the path run through as $\nu$ does. In particular all strips that are counted below between finitely many generators have bounded energy.
+
+\section{What is quoted}\label{sec:quoted}
+
+We use the following facts on holomorphic strips. They are standard; we name for each a source in which the statement and its proof were compared with the situation here. The main source is the thesis of Schm\"aschke \cite{schmaeschke}, since it treats Lagrangian
+submanifolds that intersect cleanly.
+
+\paragraph{The setting of the sources.} They work on a closed symplectic manifold $M$ with two fixed closed Lagrangian submanifolds and an equation $\partial_sv+J_{s,t}(v)(\partial_tv-X_{s,t}(v))=0$. Our situation is of this kind. All strips lie in a ball $B$ outside of which all structures are standard; for a lattice $\Lambda\subset\C^2$ with large
+periods $B$ embeds in the torus $M=\C^2/\Lambda$. A moving boundary is made fixed as follows. Extend the function $-g_\tau$ of \eqref{eq:g}, regarded as a function on the curve $\gamma^\tau$, to a function on $\C$ of compact support, smoothly in $\tau$; the flow $\phi_\tau$ of this Hamiltonian takes $\gamma^0$ to $\gamma^\tau$, because its velocity has the right
+normal component. Let $\Phi_\tau=\phi_\tau\times\phi_\tau$ and $\Phi'_\tau=(\psi^\tau)^{-1}\Phi_\tau\psi^0$, cut off outside $B$; they are Hamiltonian, preserve $\Dg$, and take $L_0$ to $L_\tau$ and $L'_0$ to $L'_\tau$. With a function $\chi(t)$ equal to $0$ near $t=0$ and to $1$ near $t=1$ put
+\begin{equation}\label{eq:pullback}
+u(s,t)=\Phi'_{\chi(t)\nu(s)}\circ\Phi_{(1-\chi(t))\nu(s)}\bigl(v(s,t)\bigr).
+\end{equation}
+Then $v$ has the fixed boundary conditions $L_0$, $L'_0$ and satisfies an equation of the kind above, in which $X_{s,t}$ is, for $|s|\ge s_0$, the Hamiltonian vector field of a function independent of $s$. In the words of \cite[Def.~3.2.12, 5.1.1]{schmaeschke} the data are \emph{admissible}: at the ends the two Lagrangians intersect cleanly, namely in
+$\Dg_\gamma$ and in finitely many transverse points, if the data at the ends are non-degenerate. The energies of $u$ and $v$ differ by a bounded factor and a bounded summand.
+
+\begin{enumerate}
+\item[(Q1)] \emph{Ends.} Strips of finite energy converge at $\pm\infty$ exponentially fast with all derivatives to points of the intersection \cite[Thm~4.1.1]{schmaeschke}; for transverse ends \cite[Thm~A]{robbin-salamon-strips}. On long pieces $[a,b]\times[0,1]$ of small energy the energy decays exponentially from both ends to the middle, and slices are short
+\cite[Prop.~4.2.1, Lemma~4.3.2]{schmaeschke}. The first of these is the \emph{mean value inequality}: if the energy of $u$ near a point is small, then $|du|^2$ at this point is at most a constant times this energy.
+\item[(Q2)] \emph{Local convergence.} Let $u_n$ be solutions with bounded energy on open sets that exhaust an open set $\Omega\subset\R\times[0,1]$, for data converging in $C^\infty$. A subsequence converges, with all derivatives and uniformly on compact subsets of $\Omega\setminus Z$, to a solution $v$ that is smooth on all of $\Omega$; here $Z\subset\Omega$ is
+finite, and at each point of $Z$ at least a fixed amount of energy is concentrated \cite[Lemma~5.2.2, Prop.~5.4.2]{schmaeschke}, \cite[Thm~4.6.1]{mcduff-salamon}.
+\item[(Q3)] \emph{Global convergence.} Let $u_n$ be strips with bounded energy for data that converge in $C^\infty$, where the two Lagrangians at the ends do not depend on $n$ and intersect cleanly. After passing to a subsequence there are translations $a_n^1<\dots<a_n^k$ and strips $v_1,\dots,v_k$ with finite sets $Z_j$ such that $u_n(\cdot+a^j_n,\cdot)\to v_j$ as in (Q2) off $Z_j$;
+$v_1(-\infty)=\lim u_n(-\infty)$, $v_j(+\infty)=v_{j+1}(-\infty)$, $v_k(+\infty)=\lim u_n(+\infty)$; $v_j$ is not constant if $Z_j=\emptyset$; and no energy is lost: $\lim E(u_n)$ is the sum of the energies of the $v_j$ and of the energies concentrated at the points of $Z_j$ \cite[Thm~5.1.4]{schmaeschke}. If all $Z_j$ are empty, the convergence is uniform:
+$u_n$ is $C^0$-close to the chain of the $v_j$ \cite[Lemma~5.3.1]{schmaeschke}.
+\item[(Q4)] \emph{Least energy.} Non-constant strips of one datum, and non-constant discs with boundary on one of the tori, have energy at least a positive constant, locally uniformly in $J$ \cite[Prop.~5.4.1, 5.4.2]{schmaeschke}. For strips the source has one fixed $J$; the same proof by contradiction, with converging $J$, gives the uniform statement.
+\item[(Q5)] \emph{Fredholm theory.} At a strip $u$ with transverse ends the linearised operator $D_u$ (in $W^{1,p}$, $p>2$) is Fredholm, and its index is the Viterbo--Maslov index of $u$ \cite[Thm~7.42]{robbin-salamon-index}, \cite[Thm~6.1.10]{schmaeschke}.
+\item[(Q6)] \emph{Transversality.} For \eqref{eq:strip} with transverse ends the points $(s,t)$ with $\partial_su(s,t)\ne0$ and $u(s,t)\ne u(s',t)$ for all $s'\ne s$ are dense, if $u$ is not constant \cite[Prop.~7.4.3]{schmaeschke}. If $J$ may be varied near such points, $D_u$ is onto for generic $J$ \cite[Prop.~3.2 and Appendix]{oh93}, \cite[Thm~7.3.4]{schmaeschke}. For equations that depend on $s$ one varies the function
+$h_{s,t}$ \cite[Thm~11.1.6, 11.3.2]{audin-damian} (stated there for cylinders; the argument is made at interior points and is the same for strips).
+\item[(Q7)] \emph{Gluing.} Let $u_0$, $u_1$ be strips with $u_0(+\infty)=u_1(-\infty)$ a transverse intersection point, both with onto linearised operators, of index $1$ if the equation is invariant under translation and of index $0$ if not. Then there is a one-parameter family of strips that converges to the pair, and every sequence of strips that converges to the pair
+belongs to this family from some place on. This holds for two invariant equations; for one invariant and one that depends on $s$; and for two that depend on $s$, whose windows $|s|\le s_0$ move apart \cite[Thm~8.1.1 (A), (B), (C)]{schmaeschke}, \cite[Thm~5.4.1, 5.4.3, 5.4.8]{simcevic}; for the first case also \cite[Prop.~4.1]{floer-lagrangian}. It also holds when the equation depends on a further
+parameter $\varrho$, $u_0$ is an isolated solution of index $-1$ at an interior value of $\varrho$, and $u_1$ has index $1$ \cite[Thm~5.4.5]{simcevic}, \cite[\S11.4]{audin-damian}.
+\end{enumerate}
+
+The following remarks say how these statements are to be read.
+
+\begin{remark}\label{rem:sch}
+In (Q3) the two Lagrangians at the ends must not depend on $n$. This condition cannot be dropped. On $\R^2/\Z^2$ let $L_0=L_1=\{p=0\}$ and $H_n=\frac1n\chi(p)\cos2\pi q$ with a cut-off function $\chi$ that is $1$ near $p=0$. For each $n$ there are two transverse intersection points and two half-moons between them of area $\frac2n$; for the structures
+$J_{n,t}$ obtained by moving a fixed $J$ with the flow of $H_n$ they give strips from one point to the other whose energy tends to $0$, and no limit chain joins the two points. \cite[Thm~5.1.4]{schmaeschke} is formulated for Hamiltonians at the ends that may converge as well; we use it only for a fixed pair of Lagrangians. For such a pair the constants of the energy decay in \cite[Lemma~4.3.2]{schmaeschke}, on which the proof rests, can be chosen uniformly for converging structures $J^n$, because the kernel of the operator $J_t\partial_t$ that belongs to a point of $L_0\cap L_1$ is the tangent space of $L_0\cap L_1$ and does not depend on $J$.
+\end{remark}
+
+\begin{remark}\label{rem:sch2}
+(a) In \cite[Thm~7.3.4]{schmaeschke} we take the unions and intersections in this order: for a fixed $\mu$ the countable intersection in the proof is comeager in the open set of structures with spectral gap greater than $\mu$, and the union over $\mu=\frac1n$ is taken last. (b) For equations that depend on $s$ we vary the function $h_{s,t}$ and not $J$ alone. The reason is that $J$ has no influence on strips that do not depend on $s$:
+if the curves $\gamma^\tau$ all pass through the corners of one rectangle, the constant strip there solves the equation for every $J$, and its index may be $-1$. (c) The gluing theorem of \cite{schmaeschke} is written for $X=0$ with a remark for the general case; at transverse ends no weights are needed. In \cite[Chapter~5]{simcevic} the minimal Maslov numbers are assumed to be at least $3$, and here they are $2$; this serves there to exclude bubbling from the spaces of strips and is not used in the proofs of the gluing theorems, where no energy is lost. In \cite{simcevic} the boundary is fixed; for a moving boundary one adds, in the condition for the functions of class $W^{2,2}$ at the boundary,
+the vector field of the moving boundary, which has compact support in $s$.
+\end{remark}
+\section{Strips do not run into the diagonal}\label{sec:diagonal}
+
+This section contains the main step of the construction. We consider a path of data as in Definition~\ref{def:path} whose data at the ends of the strips, $D^-=D^{\nu(-\infty)}$ and $D^+=D^{\nu(+\infty)}$, are non-degenerate, and assume
+\begin{equation}\label{eq:P}
+\text{there is a point that lies inside all the curves }\gamma^{\nu(s)},\ s\in\R .
+\end{equation}
+For a constant curve this is no condition.
+
+\begin{theorem}\label{thm:limits}
+Let $u_n$ be strips off the diagonal along the same path of data, for functions $\nu_n$ and structures $J^n,h^n$ that converge in $C^\infty$ to $\nu,J,h$, with the same $s_0$, $\delta$, $B$ and the same data $D^\pm$ at the ends, and let their energies be bounded. Assume \eqref{eq:P} for all $\nu_n$ and $\nu$, with one point. Then in the limit chain $v_1,\dots,v_k$ of a subsequence given by \textup{(Q3)} all sets $Z_j$ are empty and
+all $v_j$ are off the diagonal. In particular all points $v_j(+\infty)=v_{j+1}(-\infty)$ are generators.
+\end{theorem}
+
+So a sequence of strips off the diagonal cannot touch the diagonal in the limit, cannot break at a point of $\Dg_\gamma$, and no holomorphic disc can split off, at the diagonal or elsewhere.
+
+Greene and Lobb proved such a statement for a real analytic curve \cite[Section~2.6]{gl-floer}, also with a moving angle \cite[Section~2.7]{gl-floer}, and for a smooth curve \cite[Section~2.1]{gl-graphs}. The proof below is a different one, and it also treats limits that lie \emph{inside} the diagonal: a disc $(g,g)$ or a strip $(g,g)$, where $g$ is a holomorphic map into the closed inner domain of $\gamma$ with boundary values on $\gamma$.
+The boundary of such a map lies on $\Dg_\gamma\subset L\cap L'$, so it has to be considered as a disc that splits off at a point of $\Dg_\gamma$ and as a middle member of a chain. The idea of the proof is that the action itself decides what can happen at $\Dg$.
+The chain could enter the diagonal only at a level $kA$ with $k\le0$, and leave it only at a level $kA$ with $k\ge1$ (Lemma~\ref{lem:oneway}); but the action falls.
+
+\subsection{Two lemmas}
+
+\begin{lemma}[Mean logarithm]\label{lem:meanlog}
+\begin{enumerate}
+\item[(a)] Let $f$ be holomorphic without zeros on $[s_1,s_2]\times[0,1]$ and $M(s)=\int_0^1\log|f(s,t)|\,dt$. Then $M'(s)=\arg f(s,1)-\arg f(s,0)$, the change of $\arg f$ along $t\mapsto f(s,t)$.
+\item[(b)] Let $f$ be holomorphic without zeros on $\{\varrho_1\le|\zeta|\le\varrho_0,\ \im\zeta\ge0\}$ and $M(\varrho)=\frac1\pi\int_0^\pi\log|f(\varrho e^{i\alpha})|\,d\alpha$. Then $\varrho M'(\varrho)=\frac1\pi\Lambda(\varrho)$, where $\Lambda(\varrho)$ is the change of $\arg f$ along the half circle from $\varrho$ to $-\varrho$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $\log f=a+ib$ is holomorphic, so $\partial_sa=\partial_tb$; integrate over $t$. (b) is (a) in the coordinate $\log\zeta$.
+\end{proof}
+
+\begin{lemma}[One-way rule]\label{lem:oneway}
+Let $v$ be a strip of a datum $D$ whose image does not meet $\Dg$. If $v(+\infty)\in\Dg_\gamma$, then for large $s$ the slice $v(s,\cdot)$ is a slice as in Lemma~\ref{lem:levels}\,\textup{(a)} with an integer $k\le0$. If $v(-\infty)\in\Dg_\gamma$, the same holds for $s$ near $-\infty$ with an integer $k\ge1$.
+\end{lemma}
+\begin{proof}
+Let $v(+\infty)\in\Dg_\gamma$. For large $s$ the slice is short and near $\Dg_\gamma$ (Q1), so Lemma~\ref{lem:levels} applies, and $k$ is constant by continuity. There $J=i$, so $f=v_1-v_2$, the difference of the two coordinates, is holomorphic, without zeros, and tends to $0$. So $M(s)\to-\infty$ in Lemma~\ref{lem:meanlog}\,(a), while $M'(s)=k\pi-\eta+o(1)$. As $0<\eta<\pi$,
+$k\ge1$ is impossible. At the other end $M(s)\to-\infty$ as $s\to-\infty$, and $k\le0$ is impossible.
+\end{proof}
+
+Apart from the clean intersection along $\Dg_\gamma$, for which $\eta\notin\pi\Z$ is enough, this is the only place where the condition $0<\eta<\pi$ is used.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line join=round]
+\begin{scope}[xshift=0.0cm]
+\fill[discC!16] (0.000,0.000)--(2.100,-0.000)--(2.099,-0.060)--(2.097,-0.121)--(2.092,-0.181)--(2.086,-0.241)--(2.078,-0.301)--(2.069,-0.360)
+--(2.058,-0.420)--(2.045,-0.479)--(2.030,-0.537)--(2.014,-0.595)--(1.996,-0.653)--(1.976,-0.710)--(1.955,-0.767)--(1.932,-0.823)
+--(1.908,-0.878)--(1.882,-0.932)--(1.854,-0.986)--(1.825,-1.039)--(1.794,-1.091)--(1.762,-1.142)--(1.729,-1.192)--(1.694,-1.241)
+--(1.657,-1.290)--(1.620,-1.337)--(1.581,-1.383)--(1.540,-1.428)--(1.498,-1.471)--(1.456,-1.514)--(1.411,-1.555)--(1.366,-1.595)
+--(1.320,-1.634)--(1.272,-1.671)--(1.224,-1.707)--(1.174,-1.741)--(1.124,-1.774)--(1.072,-1.806)--(1.020,-1.836)--(0.967,-1.864)
+--(0.913,-1.891)--(0.858,-1.917)--cycle;
+\draw[line width=1.2pt] (-2.4,0)--(2.4,0);
+\draw[line width=1.2pt,squareC] (-0.980,2.191)--(0.980,-2.191);
+\draw[discC,line width=0.7pt] (2.100,-0.000)--(2.098,-0.080)--(2.094,-0.161)--(2.086,-0.241)--(2.075,-0.321)--(2.062,-0.400)--(2.045,-0.479)--(2.025,-0.557)
+--(2.002,-0.634)--(1.976,-0.710)--(1.948,-0.785)--(1.916,-0.859)--(1.882,-0.932)--(1.845,-1.004)--(1.805,-1.074)--(1.762,-1.142)
+--(1.717,-1.209)--(1.670,-1.274)--(1.620,-1.337)--(1.567,-1.398)--(1.512,-1.457)--(1.456,-1.514)--(1.396,-1.568)--(1.335,-1.621)
+--(1.272,-1.671)--(1.207,-1.718)--(1.141,-1.763)--(1.072,-1.806)--(1.002,-1.845)--(0.931,-1.883)--(0.858,-1.917);
+\draw[discC,line width=0.7pt] (1.380,-0.000)--(1.379,-0.053)--(1.376,-0.106)--(1.371,-0.158)--(1.364,-0.211)--(1.355,-0.263)--(1.343,-0.315)--(1.330,-0.366)
+--(1.315,-0.417)--(1.298,-0.467)--(1.280,-0.516)--(1.259,-0.565)--(1.236,-0.613)--(1.212,-0.659)--(1.186,-0.705)--(1.158,-0.750)
+--(1.128,-0.794)--(1.097,-0.837)--(1.064,-0.878)--(1.030,-0.918)--(0.994,-0.957)--(0.956,-0.995)--(0.918,-1.031)--(0.877,-1.065)
+--(0.836,-1.098)--(0.793,-1.129)--(0.749,-1.159)--(0.704,-1.186)--(0.658,-1.213)--(0.611,-1.237)--(0.564,-1.259);
+\draw[discC,line width=0.7pt] (0.907,-0.000)--(0.906,-0.035)--(0.904,-0.069)--(0.901,-0.104)--(0.896,-0.138)--(0.890,-0.173)--(0.883,-0.207)--(0.874,-0.240)
+--(0.864,-0.274)--(0.853,-0.307)--(0.841,-0.339)--(0.827,-0.371)--(0.812,-0.402)--(0.796,-0.433)--(0.779,-0.464)--(0.761,-0.493)
+--(0.741,-0.522)--(0.721,-0.550)--(0.699,-0.577)--(0.677,-0.603)--(0.653,-0.629)--(0.628,-0.653)--(0.603,-0.677)--(0.576,-0.700)
+--(0.549,-0.721)--(0.521,-0.742)--(0.492,-0.761)--(0.463,-0.780)--(0.433,-0.797)--(0.402,-0.813)--(0.370,-0.828);
+\draw[discC,line width=0.7pt] (0.596,-0.000)--(0.595,-0.023)--(0.594,-0.046)--(0.592,-0.068)--(0.589,-0.091)--(0.585,-0.113)--(0.580,-0.136)--(0.574,-0.158)
+--(0.568,-0.180)--(0.561,-0.201)--(0.552,-0.223)--(0.543,-0.244)--(0.534,-0.264)--(0.523,-0.285)--(0.512,-0.305)--(0.500,-0.324)
+--(0.487,-0.343)--(0.474,-0.361)--(0.459,-0.379)--(0.445,-0.396)--(0.429,-0.413)--(0.413,-0.429)--(0.396,-0.445)--(0.379,-0.460)
+--(0.361,-0.474)--(0.342,-0.487)--(0.324,-0.500)--(0.304,-0.512)--(0.284,-0.523)--(0.264,-0.534)--(0.243,-0.544);
+\draw[discC,line width=0.7pt] (0.391,-0.000)--(0.391,-0.015)--(0.390,-0.030)--(0.389,-0.045)--(0.387,-0.060)--(0.384,-0.075)--(0.381,-0.089)--(0.377,-0.104)
+--(0.373,-0.118)--(0.368,-0.132)--(0.363,-0.146)--(0.357,-0.160)--(0.351,-0.174)--(0.344,-0.187)--(0.336,-0.200)--(0.328,-0.213)
+--(0.320,-0.225)--(0.311,-0.237)--(0.302,-0.249)--(0.292,-0.261)--(0.282,-0.272)--(0.271,-0.282)--(0.260,-0.292)--(0.249,-0.302)
+--(0.237,-0.311)--(0.225,-0.320)--(0.213,-0.329)--(0.200,-0.337)--(0.187,-0.344)--(0.173,-0.351)--(0.160,-0.357);
+\draw[gray,line width=0.6pt,->] (1.870,-0.553)--(0.527,-0.156);
+\draw[gray,line width=0.6pt,->] (1.636,-1.060)--(0.462,-0.299);
+\draw[gray,line width=0.6pt,->] (1.269,-1.481)--(0.358,-0.418);
+\fill (0,0) circle (1.6pt); \node[above left] at (0,0) {\small $0$};
+\node[above] at (2.25,0.02) {\small $t=0$}; \node[squareC] at (1.480,-2.091) {\small $t=1$};
+\node at (0,-2.75) {\small $k=0$: into the diagonal};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\fill[famC!16] (0.000,0.000)--(2.100,0.000)--(2.097,0.105)--(2.090,0.209)--(2.077,0.313)--(2.058,0.415)--(2.035,0.517)--(2.007,0.618)
+--(1.974,0.717)--(1.936,0.815)--(1.893,0.910)--(1.845,1.003)--(1.793,1.094)--(1.736,1.181)--(1.675,1.266)--(1.610,1.348)
+--(1.541,1.427)--(1.468,1.502)--(1.392,1.573)--(1.312,1.640)--(1.228,1.703)--(1.142,1.762)--(1.053,1.817)--(0.961,1.867)
+--(0.867,1.913)--(0.771,1.953)--(0.673,1.989)--(0.573,2.020)--(0.472,2.046)--(0.369,2.067)--(0.266,2.083)--(0.162,2.094)
+--(0.057,2.099)--(-0.047,2.099)--(-0.152,2.095)--(-0.256,2.084)--(-0.359,2.069)--(-0.462,2.049)--(-0.563,2.023)--(-0.663,1.993)
+--(-0.761,1.957)--(-0.858,1.917)--cycle;
+\draw[line width=1.2pt] (-2.4,0)--(2.4,0);
+\draw[line width=1.2pt,squareC] (-0.980,2.191)--(0.980,-2.191);
+\draw[famC,line width=0.7pt] (2.100,0.000)--(2.095,0.139)--(2.082,0.278)--(2.058,0.415)--(2.026,0.551)--(1.985,0.684)--(1.936,0.815)--(1.877,0.941)
+--(1.811,1.064)--(1.736,1.181)--(1.654,1.294)--(1.565,1.401)--(1.468,1.502)--(1.365,1.596)--(1.256,1.683)--(1.142,1.762)
+--(1.023,1.834)--(0.899,1.898)--(0.771,1.953)--(0.640,2.000)--(0.505,2.038)--(0.369,2.067)--(0.231,2.087)--(0.092,2.098)
+--(-0.047,2.099)--(-0.186,2.092)--(-0.325,2.075)--(-0.462,2.049)--(-0.597,2.013)--(-0.729,1.969)--(-0.858,1.917);
+\draw[famC,line width=0.7pt] (1.380,0.000)--(1.377,0.092)--(1.368,0.183)--(1.353,0.273)--(1.331,0.362)--(1.304,0.450)--(1.272,0.535)--(1.233,0.618)
+--(1.190,0.699)--(1.141,0.776)--(1.087,0.850)--(1.028,0.920)--(0.965,0.987)--(0.897,1.048)--(0.826,1.106)--(0.750,1.158)
+--(0.672,1.205)--(0.590,1.247)--(0.506,1.283)--(0.420,1.314)--(0.332,1.339)--(0.243,1.358)--(0.152,1.371)--(0.061,1.378)
+--(-0.031,1.379)--(-0.122,1.374)--(-0.213,1.363)--(-0.303,1.346)--(-0.392,1.323)--(-0.479,1.294)--(-0.564,1.259);
+\draw[famC,line width=0.7pt] (0.907,0.000)--(0.905,0.060)--(0.899,0.120)--(0.889,0.179)--(0.875,0.238)--(0.857,0.295)--(0.836,0.352)--(0.810,0.406)
+--(0.782,0.459)--(0.750,0.510)--(0.714,0.559)--(0.675,0.605)--(0.634,0.648)--(0.589,0.689)--(0.542,0.726)--(0.493,0.761)
+--(0.441,0.792)--(0.388,0.819)--(0.333,0.843)--(0.276,0.864)--(0.218,0.880)--(0.159,0.892)--(0.100,0.901)--(0.040,0.906)
+--(-0.020,0.906)--(-0.080,0.903)--(-0.140,0.896)--(-0.199,0.884)--(-0.258,0.869)--(-0.315,0.850)--(-0.370,0.828);
+\draw[famC,line width=0.7pt] (0.596,0.000)--(0.594,0.040)--(0.590,0.079)--(0.584,0.118)--(0.575,0.156)--(0.563,0.194)--(0.549,0.231)--(0.533,0.267)
+--(0.514,0.302)--(0.492,0.335)--(0.469,0.367)--(0.444,0.397)--(0.416,0.426)--(0.387,0.453)--(0.356,0.477)--(0.324,0.500)
+--(0.290,0.520)--(0.255,0.538)--(0.219,0.554)--(0.181,0.567)--(0.143,0.578)--(0.105,0.586)--(0.066,0.592)--(0.026,0.595)
+--(-0.013,0.596)--(-0.053,0.593)--(-0.092,0.589)--(-0.131,0.581)--(-0.169,0.571)--(-0.207,0.559)--(-0.243,0.544);
+\draw[famC,line width=0.7pt] (0.391,0.000)--(0.391,0.026)--(0.388,0.052)--(0.384,0.077)--(0.378,0.103)--(0.370,0.128)--(0.361,0.152)--(0.350,0.175)
+--(0.337,0.198)--(0.324,0.220)--(0.308,0.241)--(0.292,0.261)--(0.274,0.280)--(0.254,0.297)--(0.234,0.314)--(0.213,0.328)
+--(0.191,0.342)--(0.167,0.354)--(0.144,0.364)--(0.119,0.373)--(0.094,0.380)--(0.069,0.385)--(0.043,0.389)--(0.017,0.391)
+--(-0.009,0.391)--(-0.035,0.390)--(-0.061,0.387)--(-0.086,0.382)--(-0.111,0.375)--(-0.136,0.367)--(-0.160,0.357);
+\draw[gray,line width=0.6pt,->] (0.483,0.263)--(1.713,0.931);
+\draw[gray,line width=0.6pt,->] (0.299,0.462)--(1.060,1.636);
+\draw[gray,line width=0.6pt,->] (0.042,0.548)--(0.150,1.944);
+\fill (0,0) circle (1.6pt); \node[above left] at (0,0) {\small $0$};
+\node[above] at (-2.05,0.02) {\small $t=0$}; \node[squareC] at (-1.480,2.091) {\small $t=1$};
+\node at (0,-2.75) {\small $k=1$: out of the diagonal};
+\end{scope}
+\end{tikzpicture}
+\caption{A strip near the diagonal, seen in the coordinate $z-w$. The side $t=0$ lies on the line in the direction of the tangent of $\gamma$, the side $t=1$ on this line turned by $-\eta$. The arcs are slices, the grey arrows show the direction of growing $s$. The strips in the picture are $z-w=e^{(k\pi-\eta)(s+it)}$ with $k=0$ and $k=1$.}\label{fig:strips}
+\end{figure}
+
+\subsection{Proof of Theorem~\ref{thm:limits}}
+
+\emph{Notation.} For a strip $u=(u_1,u_2)$ we write $f_u=u_1-u_2$. Where $u$ is in $N_\delta$, $f_u$ is holomorphic, since $J=i$ and $h=0$ there. We write $f_n$ for $f_{u_n}$. After the change of variables \eqref{eq:pullback} (Q3) applies; we go back to the original maps $u_n$. Translations with bounded $a_n^j$ occur for at most one member of the
+chain; we may take $a^j_n=0$ for it and call it the \emph{moving member}. All other members satisfy an equation \eqref{eq:strip}. If no member with bounded translations is listed in (Q3), then the limit of $u_n$ itself is constant after the change of variables and no energy is concentrated; we insert this limit into the chain. As no energy is lost, its ends agree with those of its neighbours. So the moving member always
+exists when the equation depends on $s$. If it lies in $\Dg$, it is a pair $(g,g)$, where $g$ need not be constant.
+
+\medskip
+\emph{Step 1: interior points.} Let $\zeta_0$ be an interior point of $\R\times[0,1]$ and $B_\varrho$ the disc about it. By Stokes, $E(u_n;B_\varrho)\le\int_{\partial B_\varrho}u_n^*\lambda+C\varrho$, since $\omega=d\lambda$ and the term with $h$ is at most $C\varrho E^{1/2}$. For small $\varrho$ the circle $\partial B_\varrho$ does not meet $Z_j$, so the $u_n$ converge on it with derivatives, and the limit of
+the right side tends to $0$ with $\varrho$. So no energy is concentrated at $\zeta_0$, and $Z_j$ lies in the boundary lines. If $v_j\not\subset\Dg$, then $v_j$ meets $\Dg$ at no interior point: near such a point $f_{v_j}$ would be a limit of holomorphic functions without zeros, so it would vanish identically near this point (Hurwitz), and then $v_j\subset\Dg$ by analytic continuation.
+
+\medskip
+\emph{Step 2: boundary points of a member $v=v_j\not\subset\Dg$.} We show that $v(\zeta_0)\notin\Dg$ and $\zeta_0\notin Z_j$ for every boundary point $\zeta_0$. By the symmetry $(s,t)\mapsto(-s,1-t)$ let $\zeta_0=(s_*,0)$; for a point with $t=1$ replace $u(s,1)$ by $\psi^{\nu(s)}(u(s,1))\in L_{\nu(s)}$ below, which near $\Dg$ is the rotated point
+$R_{\eta}u(s,1)$ and changes the integrals below by $O(\varrho)+o(1)$ only: up to a contribution $O(\varrho)$ of $\nu'$, the integral of $\lambda$ changes by the difference of the values of $\int_0^1(\lambda(X_{K_r})-K_r)(\psi_r(x))\,dr$ at the two ends $x$ of the path, and the angle by the difference of the angles by which the flow turns the chords at the two ends; the ends are close to each other. Put $D_\varrho=\{|\zeta-\zeta_0|\le\varrho,\ t\ge0\}$, and write $u_n$ for the translated maps.
+
+The functions $F,\beta,e$ of Lemma~\ref{lem:area} can be chosen to depend smoothly on $\tau$; then $\partial_\tau F$ and $\partial_\tau\beta$ are bounded, since they are continuous on $\mathbb S$ and invariant under $S^2$ ($F\circ S^2-F=2A$ and $\beta\circ S^2-\beta=2\pi$ do not depend on $\tau$). For the path $a_n(s)=u_n(s,0)$, $|s-s_*|\le\varrho$, we therefore have, as in \eqref{eq:area},
+\begin{equation}\label{eq:segment}
+\int_{a_n}\lambda=\frac A\pi\ang(a_n)+\bigl[e\bigr]_{\text{start}}^{\text{end}}+O(\varrho),
+\end{equation}
+where $O(\varrho)$ is the contribution of $\nu'$ and $e$ is taken for the curve $\gamma^{\nu(s)}$ at each end.
+
+(a) \emph{Let $v(\zeta_0)=q\notin\Dg$.} For small $\varrho$ and large $n$ the half circle in $\partial D_\varrho$ is mapped close to $q$. As $D_\varrho$ is mapped into $\C^2\setminus\Dg$, the total change of $\arg f_n$ around $\partial D_\varrho$ is $0$, so $\ang(a_n)$ is small, and by \eqref{eq:segment} so is $\int_{a_n}\lambda$. Hence $E(u_n;D_\varrho)$ is small with $\varrho$, and
+$\zeta_0\notin Z_j$.
+
+(b) \emph{Let $v(\zeta_0)\in\Dg$.} We derive a contradiction, whether or not $\zeta_0\in Z_j$. Fix a small $\varrho_0$ such that $v(D_{\varrho_0})\subset N_\delta$ and $D_{\varrho_0}$ contains no point of $Z_j$ except possibly $\zeta_0$; there $f=f_v$ is holomorphic, $f\not\equiv0$, and $f(\zeta_0)=0$. For $0<\varrho\le\varrho_0$ let $\kappa_n(\varrho)$ be the change of $\arg f_n$ along the segment from $s_*-\varrho$ to $s_*+\varrho$, and $\Lambda_n(\varrho)$ the change along the half circle
+from $s_*+\varrho$ back to $s_*-\varrho$. Since $f_n$ is continuous without zeros on $D_\varrho$, $\kappa_n(\varrho)+\Lambda_n(\varrho)=0$. By Stokes, \eqref{eq:segment} and Lemma~\ref{lem:levels}\,(b),
+\begin{equation}\label{eq:kappa}
+-C\varrho\le\int_{D_\varrho}u_n^*\omega=\frac A\pi\,\kappa_n(\varrho)+\epsilon(\varrho),\qquad \kappa_n(\varrho)\in\pi\Z+\epsilon(\varrho),
+\end{equation}
+where $\epsilon(\varrho)$ stands for quantities that tend to $0$ with $\varrho$, for $n\ge n(\varrho_1)$ uniformly in $\varrho_1\le\varrho\le\varrho_0$. So $\kappa_n(\varrho)\ge-1$, that is $\Lambda_n(\varrho)\le1$, if $\varrho_0$ is small. (A disc that splits off at $\zeta_0$ can only make $\Lambda_n$ more negative; nothing else has to be known about it.)
+
+On the half annulus $\varrho_1\le|\zeta-\zeta_0|\le\varrho_0$ the maps $u_n$ converge uniformly to $v$, so they are in $N_\delta$ for large $n$, and $f_n$ is holomorphic without zeros. By Lemma~\ref{lem:meanlog}\,(b) the mean $M_n(\varrho)$ of $\log|f_n|$ over the half circle satisfies $\varrho M_n'(\varrho)\le\frac1\pi$, so
+\[
+M_n(\varrho)\ \ge\ M_n(\varrho_0)-\tfrac1\pi\log(\varrho_0/\varrho),\qquad \varrho_1\le\varrho\le\varrho_0 .
+\]
+The zeros of $f$ on the boundary segment have no interior point there, so we can choose $\varrho_0$ such that $f$ does not vanish at $s_*\pm\varrho_0$; then $f$ has no zero on this half circle, by Step~1, and $M_n(\varrho_0)\to M(\varrho_0)>-\infty$. On the other hand $v$ is smooth at $\zeta_0$ and $f(\zeta_0)=0$, so $|f|\le C'\varrho$ on the half circle of radius $\varrho$ and $\limsup_nM_n(\varrho)\le\log(C'\varrho)$. As $\varrho_1$ was
+arbitrary,
+\[
+\log C'+\log\varrho\ \ge\ M(\varrho_0)-\tfrac1\pi\log(\varrho_0/\varrho)\qquad\text{for all }0<\varrho<\varrho_0 .
+\]
+This is false for $\varrho\to0$, because $\frac1\pi<1$. So Step~2 is proved: a member that is not contained in $\Dg$ does not meet $\Dg$ at finite points and carries no concentrated energy.
+
+\medskip
+\emph{Step 3: the number of half turns along the strip.} Suppose that some point $v_j(+\infty)$ with $j<k$ lies on $\Dg$. Let $j_1$ be the first such index, and $j_2>j_1$ the first index with $v_{j_2}\not\subset\Dg$; it exists because $v_k(+\infty)$ is a generator. Since $v_{j_1}(-\infty)$ is a generator, $v_{j_1}\not\subset\Dg$. All members between $j_1$ and $j_2$ lie in $\Dg$, so $v_{j_2}(-\infty)\in\Dg$. By Step~2 the one-way rule
+applies to $v_{j_1}$ and to $v_{j_2}$. (If one of them is the moving member, it is a strip of $D^+$ or $D^-$ for large $|s|$, and only this part is used.) Fix a large $S$ and then a large $n$. The slices
+\[
+u_n(a_n^{j_1}+S,\cdot);\qquad u_n(a_n^l-S,\cdot),\ \ u_n(a_n^l+S,\cdot)\quad(j_1<l<j_2);\qquad u_n(a_n^{j_2}-S,\cdot)
+\]
+are short and close to $\Dg_\gamma$, so each has an integer $k$ as in Lemma~\ref{lem:levels}; for the first $k\le0$, for the last $k\ge1$. We show that $k$ does not increase from one slice to the next in this list. This contradiction shows that all points $v_j(+\infty)$, $j<k$, are generators.
+
+(i) \emph{Between two slices where the datum does not move.} By \eqref{eq:energy} the action does not increase, since there $\nu'=0$ and $h=0$. It is $kA+o(1)$ at both slices, so $k$ does not increase.
+
+(ii) \emph{The moving member $v_l=(g,g)\subset\Dg$.} Here $g:\R\times[0,1]\to\C$ is holomorphic, since $J=i$ and $h=0$ near $\Dg$; $g(s,0)$ and $g(s,1)$ lie on $\gamma^{\nu(s)}$, and $g$ has limits at $\pm\infty$. Let $k_-$ and $k_+$ be the integers of the slices at $-S$ and $S$, $\eta_\pm$ the angles of $D^\pm$, and $Q=[-S,S]\times[0,1]$. Since $u_n$ is off $\Dg$ on $Q$, the total
+change of $\arg f_n$ around $\partial Q$ is $0$:
+\[
+\kappa_{\text{bottom}}+(k_+\pi-\eta_+)+\kappa_{\text{top}}-(k_-\pi-\eta_-)=o(1),
+\]
+$\kappa_{\text{bottom}}$ and $\kappa_{\text{top}}$ being the changes along the bottom, to the right, and along the top, to the left.
+
+Away from the finitely many points of $Z_l$ the maps $u_n$ converge uniformly to $(g,g)$ on $Q$. So on the bottom $f_n(s,0)$ is a chord of $\gamma^{\nu(s)}$ with both ends near $g(s,0)$, and its direction is that of the tangent $T$ of $\gamma^{\nu(s)}$ at $g(s,0)$, up to a multiple of $\pi$ and up to $o(1)$. On the top the same holds for $e^{i\eta(s)}f_n(s,1)$, with the angle $\eta(s)$ of
+$D^{\nu(s)}$; so $\arg f_n(s,1)$ changes, on the way from $S$ to $-S$, by the rotation of $T$ plus $\eta_+-\eta_-$. The angles $\eta_\pm$ cancel. Near a point of $Z_l$ the boundary segment of length $2\varrho$ contributes $\kappa_n(\varrho)\ge-\epsilon(\varrho)$: this is \eqref{eq:kappa}, whose proof used only that the point is mapped to $\Dg$ by the limit. Altogether
+\begin{equation}\label{eq:rotation}
+(k_--k_+)\,\pi\ \ge\ \mathrm{rot}(g)-o(1),
+\end{equation}
+where $\mathrm{rot}(g)$ is the total rotation of the tangent $T$ of the curves $\gamma^{\nu(s)}$ along the boundary of $g$, a closed path since $g$ has limits at $\pm\infty$.
+
+Now \eqref{eq:P} is used. Let $a$ be a point inside all the curves. On the space of all pairs $(\tau,\zeta)$ with $\zeta\in\gamma^\tau$, which is a product of an interval and a circle, the maps ``direction of the tangent of $\gamma^\tau$ at $\zeta$'' and ``direction of $\zeta-a$'' to the circle both have degree $1$ on every curve $\gamma^\tau$, so they are homotopic. Hence $\mathrm{rot}(g)$ is $2\pi$ times the winding number of
+the boundary of $g$ about $a$, which is the number of solutions of $g=a$ and so is not negative. By \eqref{eq:rotation} $k_+\le k_-$.
+
+\medskip
+\emph{Step 4: conclusion.} All $v_j(\pm\infty)$ are generators, so no $v_j$ is contained in $\Dg$. By Steps 1 and 2 all $Z_j$ are empty and all $v_j$ are off the diagonal. \qed
+
+\begin{remark}\label{rem:longneck}
+The same proof applies to a sequence for which $\nu_n$ has two moving parts that drift apart: $\nu_n$ is constant outside $[-s_0,s_0]$ and $[s_0'+T_n,s_0''+T_n]$, $T_n\to\infty$, with a non-degenerate datum between them, and near each part the data converge after translation. Then there are two moving members, and Step~3 treats them one after the other. The
+convergence (Q3) holds in this case too. Indeed, on the long part between the two windows the equation is invariant. Choose translations at which a fixed amount of energy stays in a bounded window; by (Q4) there are finitely many. On the remaining long pieces the energy of every window of length $1$ tends to $0$, so by the mean value inequality the slices are short and stay near one component
+of $L\cap L'$; near it $\omega=d\lambda_1$ with a form $\lambda_1$ that vanishes on $L$ and on $L'$ \cite[Prop.~3.2.9]{schmaeschke}, so the energy of the piece is the difference of $\int\lambda_1$ over its last and its first slice, which tends to $0$.
+\end{remark}
+
+\begin{corollary}\label{cor:distance}
+In the situation of Theorem~\ref{thm:limits} let $E_0>0$. There are $\delta_1>0$ and a $C^\infty$-neighbourhood $\mathcal U$ of $(J,h)$ in the set of all pairs $(\tilde J,\tilde h)$ as in Definition~\ref{def:path}, with the same $s_0$, and with $\tilde J=i$, $\tilde h=0$ on $N_{\delta_1}$ and outside $B$, such that every strip off the diagonal for $\nu$ and a pair in $\mathcal U$, with energy at most $E_0$, has distance more than $\delta_1$ from $\Dg$.
+\end{corollary}
+\begin{proof}
+For $(J,h)$ itself the distances are bounded below, by $3\delta_1$ say: otherwise strips $u_n$ with distance tending to $0$ would converge uniformly, by Theorem~\ref{thm:limits} and (Q3), to a chain that has a positive distance from $\Dg$. If there were no neighbourhood $\mathcal U$, there would be pairs in the set, converging to $(J,h)$, and strips $u_n$ for them that come
+$\delta_1$-close to $\Dg$; by Theorem~\ref{thm:limits}, applied with $\delta_1$ in place of $\delta$, they converge uniformly to a chain for $(J,h)$: a contradiction.
+\end{proof}
+
+The point of this corollary is that the structures may now be varied \emph{everywhere} where strips pass, although they are kept equal to $i$ near the diagonal.
+\section{The complex}\label{sec:complex}
+
+\subsection{Index and degree}
+
+Let $x,y$ be generators of a non-degenerate datum. We consider maps of the strip into $\C^2\setminus\Dg$ with boundary values in $L$ and $L'$ and with the ends $x$ and $y$. Their boundary lines are paths in the annuli $L\setminus\Dg_\gamma$ and $L'\setminus\Dg_\gamma$. The homotopy classes of such paths differ by multiples of the core, each core turns $z-w$ once about $0$, and
+$\C^2\setminus\Dg$ is homotopy equivalent to a circle. So such maps exist for all $x,y$, and their homotopy classes differ by an integer $n$: by $n$ common turns of both boundary lines round the cores. The Maslov index of the core of $L$ is $4$, since in each of the two factors the tangent of $\gamma$ turns once. The same is true for $L'=\psi^{-1}(L)$, by the isotopy $\psi_r^{-1}$, which preserves $\C^2\setminus\Dg$. So
+$n$ common turns change the Viterbo--Maslov index by $4n-4n=0$. Hence the index of a strip off the diagonal from $x$ to $y$ depends only on $x$ and $y$; we call it $\mu(x,y)$. It is additive, $\mu(x,y)+\mu(y,z)=\mu(x,z)$, so there is a \emph{degree} with
+\[
+\deg x-\deg y=\mu(x,y),
+\]
+unique up to a common constant, which we fix in Section~\ref{sec:homology}.
+
+For strips along a path of data the same argument shows that the index depends only on the two ends, and it is additive when strips are glued. So for fixed degrees at both ends it is $\deg x-\deg y$ plus a constant.
+
+\subsection{Transversality}
+
+\begin{lemma}\label{lem:regular}
+Let $D$ be a non-degenerate datum. For generic $J=(J_t)$ with \eqref{eq:Jstd} (a countable intersection of open dense sets) the linearised operator $D_u$ is onto for all strips $u$ of $(D,J)$ off the diagonal. We call such $J$ \emph{regular} for $D$.
+\end{lemma}
+\begin{proof}
+All these strips have energy at most the largest difference of the actions of two generators. They form an open and closed part of the space of all strips between generators: open, since strips that are $C^0$-close to a strip off the diagonal are off the diagonal; closed, by Theorem~\ref{thm:limits}. So the proof of (Q6) applies to this part. Two points need a word. The
+limits of sequences that occur in the proof of openness are taken care of by Theorem~\ref{thm:limits}. For density one has to vary $J_t$ near one point $u(s,t)$, $0<t<1$, with the property in (Q6). Such points are dense, so there is one with $s$ near $-\infty$, where $u(s,t)$ is close to a generator, and hence outside $N_\delta$; here $\delta$ in \eqref{eq:Jstd} is fixed and smaller than the distances of the generators from $\Dg$. There $J_t$ is free. A constant
+strip at a transverse intersection point always has a bijective linearised operator.
+\end{proof}
+
+For equations that depend on $s$, a strip could stay in $N_\delta$ during the whole time in which the data may be varied. Here Corollary~\ref{cor:distance} helps.
+
+\begin{lemma}\label{lem:regular2}
+Let a path of data with \eqref{eq:P}, a function $\nu$ and families $J$, $h$ as in Definition~\ref{def:path} be given, with non-degenerate data $D^\pm$ at the ends for which $J_{\pm\infty,t}$ is regular, and let $E_0>0$. There are arbitrarily small $h'$ (in $C^\infty$, supported in a fixed compact subset of $\{|s|<s_0,\,0<t<1\}$ and zero near $\Dg$) such that $D_u$ is onto for all strips off the diagonal
+of energy at most $E_0$ for $(J,h+h')$. The same holds for families that depend smoothly on a parameter $\varrho\in[\varrho_0,\varrho_1]$ and are regular for $\varrho=\varrho_0,\varrho_1$; there $h'$ depends on $\varrho$, is zero near $\varrho_0,\varrho_1$, and the operator $D_u\oplus\partial_\varrho$ is onto.
+\end{lemma}
+\begin{proof}
+Let $\delta_1$ be as in Corollary~\ref{cor:distance} (for a compact family of data one $\delta_1$ serves for all $\varrho$, with the same proof). We allow all small $h'$ that vanish on $N_{\delta_1}$; then all strips in question stay outside $N_{\delta_1}$. By the Sard--Smale theorem it is enough that $D_u$ together with the variations of $h'$ is onto. Let $\rho$ be an element of
+the cokernel. A variation $k_{s,t}$ of $h'$ contributes the term $-JX_{k_{s,t}}(u)$. For $(s,t)$ in the allowed set, $u(s,t)\notin N_{\delta_1}$, and there $k_{s,t}$ is an arbitrary function near $u(s,t)$, so the vector $X_{k_{s,t}}(u(s,t))$ is arbitrary. Hence $\rho$ vanishes on an open set, and $\rho=0$ by unique continuation \cite[Prop.~8.6.6]{audin-damian}. This is the argument of
+\cite[Thm~11.1.6]{audin-damian}; no condition on $\partial_su$ is needed. With a parameter it is the same.
+\end{proof}
+
+\subsection{The differential}
+
+Let $D$ be non-degenerate and $J$ regular. Let $C(D,J)$ be the vector space over $\Z/2$ with the generators of $D$ as a basis, and $\mathcal M(x,y)$ the space of strips off the diagonal from $x$ to $y$; it is a manifold of dimension $\mu(x,y)$, on which $\R$ acts by translation. Put
+\[
+\partial x=\sum_{\mu(x,y)=1}\#\bigl(\mathcal M(x,y)/\R\bigr)\,y .
+\]
+
+\begin{theorem}[Greene and Lobb]\label{thm:complex}
+The sums are finite, $\partial$ lowers the degree by $1$ and the action strictly, and $\partial^2=0$.
+\end{theorem}
+\begin{proof}
+On non-constant strips $\R$ acts freely, so they have index at least $1$. Consider a sequence in $\mathcal M(x,y)/\R$ with $\mu(x,y)=1$. By Theorem~\ref{thm:limits} a subsequence converges to a chain of non-constant strips off the diagonal, whose indices add to $1$. So the chain has one member, and the space is compact and of dimension $0$. The action falls by the energy (Corollary~\ref{cor:energybound}).
+
+If $\mu(x,y)=2$, then $\mathcal M(x,y)/\R$ is a $1$-manifold, and in the same way its ends converge to pairs of strips of index $1$ that meet at a generator. By (Q7) each such pair is the limit of exactly one end: the pair is off the diagonal, so the strips near it are, too, and the gluing takes place at a transverse intersection point. A $1$-manifold with finitely many ends has an even number of them. This is
+the coefficient of $y$ in $\partial^2x$.
+\end{proof}
+
+For $a\in\R$ let $C^{\le a}(D,J)$ be the span of the generators of action at most $a$. It is a subcomplex.
+
+\section{Moving the data}\label{sec:continuation}
+
+\begin{theorem}[Moving data]\label{thm:continuation}
+Let $D^\tau$, $0\le\tau\le1$, be a path of data with non-degenerate ends, $J^0$, $J^1$ regular for $D^0$, $D^1$, and $\epsilon>0$. There is a chain map
+\[
+\Phi:C(D^0,J^0)\to C(D^1,J^1),\qquad \Phi\bigl(C^{\le a}(D^0,J^0)\bigr)\subset C^{\le a+c(D^\cdot)+\epsilon}(D^1,J^1)\quad(a\in\R),
+\]
+which shifts the degree by a constant and induces an isomorphism of the homology.
+\end{theorem}
+
+For fixed curves and moving Hamiltonians, and for moving curves by a different method (bifurcations instead of a moving boundary), such maps are due to Greene and Lobb \cite[Section~2.7]{gl-floer}, \cite[Prop.~3.6]{gl-graphs}.
+
+\begin{proof}
+\emph{1. A path with a point inside all curves $\gamma^\tau$.} Let $\nu:\R\to[0,1]$ be smooth, non-decreasing, $0$ for $s\le0$ and $1$ for $s\ge1$. Join $J^0$ and $J^1$ by a family $J_{s,t}$, and choose $h$ small by Lemma~\ref{lem:regular2}. Let $\Phi x=\sum_y\#\mathcal M^\nu(x,y)\,y$, where $\mathcal M^\nu(x,y)$ is the space of strips along the path off the diagonal, and the sum is over the $y$ for which its
+dimension is $0$. All energies are bounded, and by Corollary~\ref{cor:energybound} $\A(y)\le\A(x)+c(D^\cdot)+\epsilon$ if $h$ is small. By Theorem~\ref{thm:limits} a sequence of strips along the path converges to a chain with one moving member, of index at least $0$, and other members of index at least $1$, since all are regular. So the spaces of dimension $0$ are finite, and the ends of those of dimension $1$ are
+pairs of a moving strip of index $0$ and a strip of $D^0$ before it or of $D^1$ after it. Each pair is one end (Q7). Counting ends gives $\Phi\partial+\partial\Phi=0$.
+
+\emph{2. The path back.} Let $\Psi:C(D^1,J^1)\to C(D^0,J^0)$ be the map for the reversed path. We show that $\Psi\Phi$ is homotopic to the identity. Let $\chi:\R\to(0,\infty)$ be smooth and even, non-decreasing for $s\ge0$, and $\chi(s)=|s|$ for $|s|\ge\frac12$. For $\varrho\ge0$ put $\nu^\varrho(s)=\nu(\varrho-\chi(s))$. Then $\nu^\varrho=0$ for $\varrho\le\chi(0)$, and for large $\varrho$ the function $\nu^\varrho$ runs
+through the path, stays at $1$ for a time of length about $2\varrho$, and runs back. Choose $J^\varrho$, $h^\varrho$ for these $\nu^\varrho$, smooth in $\varrho$, equal to $(J^0,0)$ near $\varrho=0$, and for large $\varrho$ composed of the choices made for $\Phi$ and $\Psi$. All energies are bounded, uniformly in $\varrho$. By Remark~\ref{rem:longneck}, Corollary~\ref{cor:distance} holds with one
+$\delta_1$ for all $\varrho\in[0,\infty)$.
+
+For $\varrho$ near $0$ all strips are regular, since $J^0$ is; there are none of index $-1$, and those of index $0$ are constant. For $\varrho\to\infty$, strips of index at most $0$ converge to chains with two moving members, each of index at least $0$, and perhaps other members, each of index at least $1$. So their index is $0$, the chain is a pair of
+strips counted by $\Phi$ and by $\Psi$, and by (Q7) the strips of index $0$ for large $\varrho$ correspond to these pairs and are regular.
+By Lemma~\ref{lem:regular2} we can choose $h^\varrho$ for the remaining $\varrho$ such that the whole family is regular. Let $Tx$ be the sum of all $y$ counted by the pairs $(\varrho,u)$ with $u$ of index $-1$; their number is finite. Consider the $1$-manifold of all pairs $(\varrho,u)$, $u$ of index $0$, from $x$ to $y$. Its ends are the following.
+\begin{itemize}
+\item $\varrho=0$: the constant strip, if $x=y$. This gives $\mathrm{id}$.
+\item $\varrho\to\infty$: a pair of index-$0$ strips. This gives $\Psi\Phi$.
+\item $\varrho\to\varrho_*\in(0,\infty)$: by Theorem~\ref{thm:limits} a chain with one moving member, of index at least $-1$, and other members of index at least $1$. So it consists of a moving strip of index $-1$ and one strip of index $1$ of $D^0$ before or after it. Each such pair is one end (Q7). This gives $T\partial+\partial T$.
+\end{itemize}
+So $\Psi\Phi+\mathrm{id}=T\partial+\partial T$. The same with exchanged roles gives $\Phi\Psi$. Hence $\Phi$ induces an isomorphism.
+
+\emph{3. Any path.} Every $\tau$ has a neighbourhood in which the curves $\gamma^\tau$ have a common inner point. So $[0,1]$ can be cut into finitely many intervals of this kind. By Lemma~\ref{lem:generic} we can change $K^\tau$ near the inner division points by arbitrarily little such that the data there are non-degenerate; the cost changes by less than $\epsilon/2$. Compose the maps of the pieces.
+\end{proof}
+
+Only the homology and the bound for the action will be used. We do not claim that $\Phi$ depends only on the ends of the path; for the spectral invariants this is not needed.
+\section{The homology}\label{sec:homology}
+
+\begin{theorem}\label{thm:rank}
+For every non-degenerate datum $D$ and every regular $J$ the homology of $C(D,J)$ has dimension $1$ in two consecutive degrees and is $0$ in all other degrees.
+\end{theorem}
+
+From now on the degree is normalised so that these two degrees are $1$ and $2$. The maps $\Phi$ of Theorem~\ref{thm:continuation} then preserve the degree, since they are isomorphisms on homology.
+
+For data $\theta H$ and real analytic curves the theorem is due to Greene and Lobb \cite[Theorem~2.26]{gl-floer}; their proof lets the angle tend to $0$ and compares with Morse theory on $L$. We give a different proof: we move the curve to a circle, where the complex can be written down.
+
+\subsection{Shears}
+
+The following data will also be used in Section~\ref{sec:convex}. Let $f:\R\to\R$ be smooth and $2\pi$-periodic, $p_0>0$, and $\chi:[0,\infty)\to[0,1]$ smooth and non-decreasing with $\chi=0$ on $[0,\frac12p_0]$ and $\chi=1$ on $[p_0,\infty)$. The function $f(\varphi)\chi(p)$ is smooth on $\C^2$, and by \eqref{eq:coord} its flow keeps $m$ fixed and satisfies
+\begin{equation}\label{eq:shear}
+\dot\varphi=f(\varphi)\,\chi'(p),\qquad\dot p=-f'(\varphi)\,\chi(p).
+\end{equation}
+While $p\ge p_0$, the direction $\varphi$ is constant and $p$ changes with the constant speed $-f'(\varphi)$: a shear. For $0<\theta<\pi$ let $K_{\theta,f}$ be the following Hamiltonian: rotate by $\theta/2$, apply the flow \eqref{eq:shear} for the time $1$, and rotate by $\theta/2$ again. More precisely
+\[
+(K_{\theta,f})_r=a(r)H+b(r)\,f(\varphi)\chi(p)
+\]
+with smooth $a,b\ge0$ whose supports lie in $[0,\frac13]\cup[\frac23,1]$ and in $[\frac13,\frac23]$, and with $\int_0^{1/3}a=\int_{2/3}^1a=\frac\theta2$, $\int b=1$. For every smooth Jordan curve $\gamma$ this gives a datum $(\gamma,K_{\theta,f})$ with the angle $\theta$ at the diagonal.
+
+Consider a generator $P$ of this datum and the trajectory $\tau$ that starts at $P$. Let $c$ be its direction $\varphi$ after the first rotation. If the trajectory stays in $\{p\ge p_0\}$ during the shear, it leads from a chord of $\gamma$ of direction $c-\frac\theta2$ to one of direction $c+\frac\theta2$ with the same midpoint, and
+the squares $p$, $p'$ of the half-lengths satisfy
+\begin{equation}\label{eq:shearedchord}
+p'=p-f'(c).
+\end{equation}
+By \eqref{eq:coord} the integral of $\lambda$ along the shear is $0$, and along the rotations it equals that of $K_r$. Hence the action is
+\begin{equation}\label{eq:shearaction}
+\A(P)=\int_{\hat x}\lambda+f(c),
+\end{equation}
+where $\hat x$ is a path in $L\setminus\Dg_\gamma$ along which the direction of the chord turns by $\theta$.
+
+\subsection{The circle}
+
+Let $\gamma$ be the unit circle, $0<\theta<\pi$, $0<p_0<1$ and $f_\epsilon(\varphi)=\epsilon\sin^2\frac\varphi2$.
+
+\begin{lemma}\label{lem:circle}
+For small $\epsilon>0$ the datum $D_\epsilon=(\gamma,K_{\theta,f_\epsilon})$ is non-degenerate and has two generators $x_0$ and $x_1$, with the actions $\A(x_0)=\theta$ and $\A(x_1)=\theta+\epsilon$. For a suitable regular $J$ there are, up to translation, exactly two non-constant strips off the diagonal; both lead from $x_1$ to $x_0$. So $\deg x_1=\deg x_0+1$, $\partial x_1=2x_0=0$ and $\partial x_0=0$.
+\end{lemma}
+\begin{proof}
+\emph{Generators.} A chord of the unit circle with midpoint $m$ is perpendicular to $m$ if $m\ne0$, and $p=1-|m|^2$. So for $\epsilon=0$ the generators are the points $(v,-v)$, $|v|=1$: two chords with the same midpoint $m\ne0$ are equal up to the swap. They form a circle $\mathcal C$ with $p=1$. For small $\epsilon$ all generators are close to $\mathcal C$, so the shear takes place in $\{p\ge p_0\}$, both chords have the
+same $m$ and hence the same $p$, and \eqref{eq:shearedchord} gives $f_\epsilon'(c)=0$. As their directions differ by $\theta\in(0,\pi)$, $m=0$. So there are two generators, $x_0$ with $c=0$ and $x_1$ with $c=\pi$. Two opposite sectors of angle $\theta$ have area $\theta$, so \eqref{eq:shearaction} gives the actions.
+
+\emph{A product chart.} Where $v\ne0$ put $n=e^{-i\varphi}m$ and $q=p+|m|^2$. From $m=ne^{i\varphi}$ we get $m\times dm=n\times dn+|n|^2d\varphi$, so
+\[
+\lambda=n\times dn+q\,d\varphi,\qquad \omega=d(n\times dn)+dq\wedge d\varphi .
+\]
+Here $q=\frac12(|z|^2+|w|^2)$. On $L$ we have $|z|=|w|=1$, that is $q=1$ and $n\in i\R$. The time-one map of $K_{\theta,f_\epsilon}$ is, near $\mathcal C$, $(m,p,\varphi)\mapsto(m,\,p-f_\epsilon'(\varphi+\frac\theta2),\,\varphi+\theta)$. So near $\mathcal C$
+\[
+L=\{n\in i\R,\ q=1\},\qquad L'=\{n\in e^{i\theta}i\R,\ q=1+f_\epsilon'(\varphi+\tfrac\theta2)\}.
+\]
+Both are products of a line in the $n$-plane and a closed curve in the cylinder with coordinates $(q,\varphi)$. The lines are different, and the curves are transverse at $\varphi+\frac\theta2\in\pi\Z$. So $D_\epsilon$ is non-degenerate.
+
+Let $J$, independent of $t$ and of $\epsilon$, be equal near $\mathcal C$ to the product of $i$ on the $n$-plane and of the structure on the cylinder with the holomorphic coordinate $q+i\varphi$; outside a neighbourhood $U$ of $\mathcal C$ it is extended to a compatible structure with \eqref{eq:Jstd}.
+
+\emph{Strips stay near $\mathcal C$.} A non-constant strip off the diagonal leads from $x_1$ to $x_0$ and has energy $\epsilon$. By the mean value inequality (Q1) $|du|\le C\sqrt\epsilon$ everywhere. The constant does not depend on $\epsilon$, since the inequality is proved locally, near one boundary line at a time, with bounds for finitely many derivatives of $J$ and of one of the tori. So all slices are short paths from $L$ to
+$L'$, and lie near $\Dg_\gamma\cup\mathcal C$. As they are near $\mathcal C$ at the ends, they are so for all $s$. For small $\epsilon$ the strip lies in the part of $U$ where $J$ is a product.
+
+\emph{The strips.} Write $u=(n(s,t),W(s,t))$ with $W=q-1+i(\varphi+\frac\theta2)$. The function $n$ is a holomorphic strip with values in $i\R$ for $t=0$, in $e^{i\theta}i\R$ for $t=1$, and with limits $0$. Its area is the integral of $n\times dn$ over the boundary, which is $0$. So $n=0$. We lift $W$ to the universal cover $\C$ of the cylinder. Its boundary values lie on the line $\{\re W=0\}$ for $t=0$ and on the curve
+$\{\re W=f_\epsilon'(\im W)\}$, $f_\epsilon'(y)=\frac\epsilon2\sin y$, for $t=1$; it starts at $i\pi$ and ends at $2\pi ij$, $j\in\Z$. The line and the curve bound infinitely many half-moons, one between any two neighbouring points of $i\pi\Z$, alternately on the right and on the left of the line. The boundary of the strip, run through once, is, up to a homotopy within the line and within the curve, the segment of the line from $i\pi$ to $2\pi ij$ followed by the arc of the curve back to
+$i\pi$. Its winding number is the number of preimages of a point, so it is nowhere negative; but in neighbouring half-moons it has opposite signs. So $2\pi ij$ is $0$ or $2\pi i$, the winding number is $1$ in one half-moon, and $W$ maps the strip biholomorphically onto it, with the two ends going to the corners. By the Riemann mapping theorem there is, up to translation, exactly one such map for each of the two half-moons
+between $i\pi$ and $0$ and between $i\pi$ and $2\pi i$. (See Figure~\ref{fig:moons}; one checks that the winding number is $+1$, not $-1$, in both cases.) Conversely these maps with $n=0$ are strips.
+
+\emph{Regularity.} The linearised operator is a direct sum. On functions with values in the $n$-plane it is $\partial_s+i\partial_t$ with boundary values in $i\R$ and $e^{i\theta}i\R$. The operator $i\partial_t$ on $[0,1]$ with these boundary values has the spectrum $-\theta+\pi\Z$, which does not contain $0$, so this summand is an isomorphism. The other summand is the linearised operator of an embedded half-moon in a surface; it
+is onto and has index $1$ \cite[Thm~12.1, 12.2]{desilva-robbin-salamon}. So $J$ is regular, $\mu(x_1,x_0)=1$, and $\partial x_1=2x_0=0$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line join=round]
+\fill[discC!22] (0.000,-0.000)--(0.081,-0.039)--(0.162,-0.078)--(0.243,-0.117)--(0.325,-0.156)--(0.406,-0.194)--(0.487,-0.232)--(0.568,-0.269)
+--(0.649,-0.305)--(0.730,-0.340)--(0.812,-0.375)--(0.893,-0.408)--(0.974,-0.441)--(1.055,-0.472)--(1.136,-0.502)--(1.217,-0.530)
+--(1.299,-0.557)--(1.380,-0.583)--(1.461,-0.607)--(1.542,-0.629)--(1.623,-0.650)--(1.704,-0.668)--(1.785,-0.685)--(1.867,-0.700)
+--(1.948,-0.713)--(2.029,-0.724)--(2.110,-0.734)--(2.191,-0.741)--(2.272,-0.746)--(2.354,-0.749)--(2.435,-0.750)--(2.516,-0.749)
+--(2.597,-0.746)--(2.678,-0.741)--(2.759,-0.734)--(2.841,-0.724)--(2.922,-0.713)--(3.003,-0.700)--(3.084,-0.685)--(3.165,-0.668)
+--(3.246,-0.650)--(3.327,-0.629)--(3.409,-0.607)--(3.490,-0.583)--(3.571,-0.557)--(3.652,-0.530)--(3.733,-0.502)--(3.814,-0.472)
+--(3.896,-0.441)--(3.977,-0.408)--(4.058,-0.375)--(4.139,-0.340)--(4.220,-0.305)--(4.301,-0.269)--(4.383,-0.232)--(4.464,-0.194)
+--(4.545,-0.156)--(4.626,-0.117)--(4.707,-0.078)--(4.788,-0.039)--(4.869,-0.000)--cycle;
+\fill[famC!22] (4.869,-0.000)--(4.951,0.039)--(5.032,0.078)--(5.113,0.117)--(5.194,0.156)--(5.275,0.194)--(5.356,0.232)--(5.438,0.269)
+--(5.519,0.305)--(5.600,0.340)--(5.681,0.375)--(5.762,0.408)--(5.843,0.441)--(5.925,0.472)--(6.006,0.502)--(6.087,0.530)
+--(6.168,0.557)--(6.249,0.583)--(6.330,0.607)--(6.411,0.629)--(6.493,0.650)--(6.574,0.668)--(6.655,0.685)--(6.736,0.700)
+--(6.817,0.713)--(6.898,0.724)--(6.980,0.734)--(7.061,0.741)--(7.142,0.746)--(7.223,0.749)--(7.304,0.750)--(7.385,0.749)
+--(7.467,0.746)--(7.548,0.741)--(7.629,0.734)--(7.710,0.724)--(7.791,0.713)--(7.872,0.700)--(7.953,0.685)--(8.035,0.668)
+--(8.116,0.650)--(8.197,0.629)--(8.278,0.607)--(8.359,0.583)--(8.440,0.557)--(8.522,0.530)--(8.603,0.502)--(8.684,0.472)
+--(8.765,0.441)--(8.846,0.408)--(8.927,0.375)--(9.009,0.340)--(9.090,0.305)--(9.171,0.269)--(9.252,0.232)--(9.333,0.194)
+--(9.414,0.156)--(9.495,0.117)--(9.577,0.078)--(9.658,0.039)--(9.739,0.000)--cycle;
+\draw[line width=1.2pt] (-1.085,0)--(10.824,0);
+\draw[line width=1.2pt,squareC] (-1.085,0.483)--(-0.887,0.406)--(-0.688,0.322)--(-0.490,0.233)--(-0.291,0.140)--(-0.093,0.045)--(0.106,-0.051)--(0.304,-0.146)
+--(0.503,-0.239)--(0.701,-0.328)--(0.900,-0.411)--(1.098,-0.488)--(1.297,-0.557)--(1.495,-0.616)--(1.694,-0.666)--(1.892,-0.705)
+--(2.091,-0.732)--(2.289,-0.747)--(2.488,-0.750)--(2.686,-0.740)--(2.885,-0.719)--(3.083,-0.685)--(3.282,-0.641)--(3.480,-0.586)
+--(3.679,-0.521)--(3.877,-0.448)--(4.076,-0.368)--(4.274,-0.281)--(4.473,-0.190)--(4.671,-0.096)--(4.869,-0.000)--(5.068,0.096)
+--(5.266,0.190)--(5.465,0.281)--(5.663,0.368)--(5.862,0.448)--(6.060,0.521)--(6.259,0.586)--(6.457,0.641)--(6.656,0.685)
+--(6.854,0.719)--(7.053,0.740)--(7.251,0.750)--(7.450,0.747)--(7.648,0.732)--(7.847,0.705)--(8.045,0.666)--(8.244,0.616)
+--(8.442,0.557)--(8.641,0.488)--(8.839,0.411)--(9.038,0.328)--(9.236,0.239)--(9.435,0.146)--(9.633,0.051)--(9.832,-0.045)
+--(10.030,-0.140)--(10.228,-0.233)--(10.427,-0.322)--(10.625,-0.406)--(10.824,-0.483);
+\fill (0.000,0) circle (2pt); \node[above right] at (0.000,0.02) {\small $x_0$};
+\fill (4.869,0) circle (2pt); \node[above right] at (4.869,0.02) {\small $x_1$};
+\fill (9.739,0) circle (2pt); \node[above right] at (9.739,0.02) {\small $x_0$};
+\draw[->,line width=0.8pt] (4.017,-0.315)--(1.163,-0.315);
+\draw[->,line width=0.8pt] (5.722,0.315)--(8.576,0.315);
+\node[left] at (-1.116,0) {\small $L$}; \node[left,squareC] at (-1.116,0.495) {\small $L'$};
+\end{tikzpicture}
+\caption{The two half-moons, in the plane that covers the cylinder with the coordinates $(q,\varphi)$; $\varphi$ is horizontal. Both strips lead from $x_1$ to $x_0$, with the side $t=0$ on $L$ and the side $t=1$ on $L'$.}\label{fig:moons}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+We join a given datum $(\gamma,K)$ to the datum $D_\epsilon$ of a circle by paths of data and use Theorem~\ref{thm:continuation}, by which the homology does not change, up to a shift of the degree. First let $K$ go to $K_{\theta,0}$ along a segment, with any $\theta\in(0,\pi)$; the angle at the diagonal stays in $(0,\pi)$. Then let the curve go to a circle: let $g$ be a Riemann map of the unit disc onto the inner domain of $\gamma$.
+It is smooth on the closed disc, with $g'\ne0$ \cite[Thm~3.6]{pommerenke}. The curves $t\mapsto\bigl(g(\varrho e^{2\pi it})-g(0)\bigr)/\varrho$, $0<\varrho\le1$, extend smoothly to $\varrho=0$ by the circle $g'(0)e^{2\pi it}$. Rescaled to the area of $\gamma$ they give, together with a translation, a smooth family of smooth Jordan curves of equal area from $\gamma$ to a circle. After a scaling the circle
+is the unit circle; finally let $f$ go from $0$ to $f_\epsilon$. By Lemma~\ref{lem:circle} the homology of the last complex has dimension $1$ in the degrees of $x_0$ and $x_1$.
+\end{proof}
+
+The scaling $x\mapsto rx$ of $\C^2$ multiplies $\omega$, $\lambda$ and $H$ by $r^2$ and takes the datum $(\gamma,K)$ to $(r\gamma,\,r^2K(r^{-1}\,\cdot))$; it identifies the complexes and multiplies all actions by $r^2$.
+\part*{Part 2. The numbers}
+\addcontentsline{toc}{part}{Part 2. The numbers}
+
+\section{Spectral invariants of data and of smooth curves}\label{sec:numbers}
+
+\subsection{Definition and first properties}
+
+\begin{definition}
+Let $D$ be a non-degenerate datum, $J$ regular and $i\in\{1,2\}$. We put
+\[
+\ell_i(D)=\min\bigl\{a:\ \text{the non-zero class in }H_i(C(D,J))\text{ is the class of a cycle in }C^{\le a}(D,J)\bigr\}.
+\]
+\end{definition}
+
+The minimum exists and is the action of a generator, since there are finitely many.
+
+\begin{proposition}\label{prop:data}
+\begin{enumerate}
+\item[(a)] $\ell_i(D)$ does not depend on $J$. If $D^\tau$ is a path of data with non-degenerate ends, then $\ell_i(D^1)\le\ell_i(D^0)+c(D^\cdot)$.
+\item[(b)] There is a unique extension of $\ell_i$ to all data such that $\ell_i(\gamma,K_n)\to\ell_i(\gamma,K)$ whenever $K_n=K$ near $\Dg$, uniformly in $n$, $K_n-K$ has support in a fixed compact set, and $K_n\to K$ in $C^\infty$. The inequality in \textup{(a)} holds for all paths of data.
+\item[(c)] \emph{(Spectrality)} For every datum $D$ the number $\ell_i(D)$ lies in the \emph{spectrum} $\Spec(D)$, the set of the actions of all generators of $D$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) The map $\Phi$ of Theorem~\ref{thm:continuation} preserves the degree, takes the non-zero class of degree $i$ to the non-zero class of degree $i$, and raises the action by at most $c(D^\cdot)+\epsilon$. For the constant path, with cost $0$, this gives the independence of $J$.
+
+(b) The segment from $K_n$ to $K_m$ is a path of data of cost at most $\sup|K_n-K_m|$. So for non-degenerate $K_n$ as in (b), which exist by Lemma~\ref{lem:generic}, the numbers $\ell_i(\gamma,K_n)$ converge, and the limit does not depend on the sequence. If $D$ itself is non-degenerate, it is $\ell_i(D)$. For a path with degenerate ends add to $K^\tau$ the function $(1-\tau)k^0+\tau k^1$, where $k^0$, $k^1$ are small
+and make the ends non-degenerate; the cost changes by arbitrarily little.
+
+(c) Let $K_n\to K$ be non-degenerate as in (b) and $P_n$ generators of $(\gamma,K_n)$ with the actions $\ell_i(\gamma,K_n)$. They have a positive distance from $\Dg$, independent of $n$, by Lemma~\ref{lem:nosmall}. A limit $P$ of a subsequence is a generator of $(\gamma,K)$, and the action depends continuously on the generator and on $K$.
+\end{proof}
+
+The next lemma will be the main tool in Part~3: if a value is an isolated point of the spectrum along a path of data, the invariant cannot leave it.
+
+\begin{lemma}[Isolated values]\label{lem:isolated}
+Let $D^\tau$, $0\le\tau\le1$, be a path of data, $a:[0,1]\to\R$ continuous and $\epsilon>0$ with $\Spec(D^\tau)\cap[a(\tau)-\epsilon,a(\tau)+\epsilon]\subset\{a(\tau)\}$ for all $\tau$. If $\ell_i(D^0)=a(0)$, then $\ell_i(D^\tau)=a(\tau)$ for all $\tau$.
+\end{lemma}
+\begin{proof}
+$\tau\mapsto\ell_i(D^\tau)-a(\tau)$ is continuous, by Proposition~\ref{prop:data}, and does not take values $y$ with $0<|y|\le\epsilon$.
+\end{proof}
+
+\subsection{Smooth curves}
+
+For a smooth Jordan curve $\gamma$ of area $A$ and $0<\theta<\pi$ put
+\[
+\ell_i(\gamma,\theta)=\ell_i(\gamma,\theta H).
+\]
+For non-degenerate $\theta H$ this is the invariant of Greene and Lobb, up to conventions: \cite[Prop.~2.15]{gl-floer} relates the equation with two tori to the equation with the term $\theta H$ that they use. In \cite[Section~2.2]{gl-graphs} and in \cite{gl-measure} segments are turned clockwise, which makes no difference by Remark~\ref{rem:mirror} below. By Lemma~\ref{lem:circle} and continuity, $\ell_1(\gamma,\theta)=\ell_2(\gamma,\theta)=\theta$ for the unit circle.
+
+\begin{proposition}\label{prop:smooth}
+Let $\gamma$ be a smooth Jordan curve of area $A$, and $R$ half of its diameter.
+\begin{enumerate}
+\item[(a)] $\ell_i(\gamma,\theta)$ is the action of a $\theta$-rectangle inscribed in $\gamma$.
+\item[(b)] If $\gamma^\tau$ is a smooth family of smooth Jordan curves of equal area and $g_\tau$ is given by \eqref{eq:g}, then $|\ell_i(\gamma^1,\theta)-\ell_i(\gamma^0,\theta)|\le2\int_0^1\osc g_\tau\,d\tau$.
+\item[(c)] $\ell_i(a\gamma+b,\theta)=|a|^2\ell_i(\gamma,\theta)$ for $a\in\C\setminus\{0\}$ and $b\in\C$.
+\item[(d)] $0\le\ell_i(\gamma,\theta')-\ell_i(\gamma,\theta)\le R^2(\theta'-\theta)$ for $0<\theta\le\theta'<\pi$. As $\theta\to0$, $\ell_i(\gamma,\theta)\to0$.
+\item[(e)] $\ell_1(\gamma,\theta)+\ell_2(\gamma,\pi-\theta)=A$. So $\ell_i(\gamma,\theta)\to A$ as $\theta\to\pi$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) is Proposition~\ref{prop:data}\,(c) with Lemma~\ref{lem:swept}. (b) and the inequalities in (d) are Proposition~\ref{prop:data}\,(b) with the special cases of the cost after Definition~\ref{def:rise}; for (d) run through the angles from $\theta$ to $\theta'$ and back.
+
+(c) The map $(z,w)\mapsto(az+b,aw+b)$ multiplies $\omega$ and $H$ by $|a|^2$, preserves $\Dg$ and the standard structure, and takes $\theta$-rectangles to $\theta$-rectangles. The pull-back of $\lambda$ is $|a|^2\lambda$ plus the differential of a function, which cancels in the definition of the action, since $x$, $\tau$ and $\hat x$ form a closed loop.
+
+(d) \emph{The limit.} The $\theta$-rectangles have diagonals of length at least $d$. For small $\theta$ the point $R_\theta P$ is close to $P$, so there is a short path from $P$ to $R_\theta P$ in $L\setminus\Dg_\gamma$. It is homotopic in $\C^2\setminus\Dg$ to the short path $\tau$, so it is the path $\hat x$, and $\int_{\hat x}\lambda\to0$ uniformly. By (a) $\ell_i(\gamma,\theta)\to0$.
+
+(e) \emph{Duality.} Let $K$ be non-degenerate with $K-\theta H$ of compact support and zero near $\Dg$, and $J$ regular. Put
+\[
+K^*_r=\pi H-K_{1-r}\circ R_{\pi r}^{-1},\qquad\psi^*_r=R_{\pi r}\circ\psi_{1-r}\circ\psi^{-1}.
+\]
+$\psi^*_r$ is the flow of $K^*$, since $\psi_{1-r}\circ\psi^{-1}$ is the flow of $-K_{1-r}$. So $\psi^*=\sigma\circ\psi^{-1}$. As $\sigma(L)=L$, the second torus of $D^*=(\gamma,K^*)$ is $(\psi^*)^{-1}(L)=\psi(L)$, and the angle at the diagonal is $\pi-\theta$. For a strip $u$ of $(D,J)$ let
+\[
+u^*(s,t)=\psi\bigl(u(-s,1-t)\bigr).
+\]
+Then $u^*(s,0)\in\psi(L')=L$ and $u^*(s,1)\in\psi(L)$, and $u^*$ is a strip of $D^*$ for $J^*_t=d\psi\circ J_{1-t}\circ d\psi^{-1}$; near $\Dg$ and outside a large ball $\psi$ is unitary, so $J^*=i$ there. In this way $P\mapsto P^*=\psi(P)$ is a bijection of the generators, and the strips from $x$ to $y$ correspond to the strips from $y^*$ to $x^*$. So $C(D^*,J^*)$ is the dual complex of $C(D,J)$.
+
+\emph{Actions.} We show $\A(P)+\A^*(P^*)=A$. The trajectory that belongs to $P^*$ is $\tau^*(r)=R_{\pi r}(\tau(1-r))$. Hence $\ang(\tau^*)=\pi-\ang(\tau)$; and since $R_{\pi r}$ preserves $\lambda$ and $H$, and $\lambda(X_H)=H$,
+\[
+\int_{\tau^*}\lambda=\pi\int_0^1H(\tau)\,dr-\int_\tau\lambda,\qquad\int_0^1K^*_r(\tau^*)\,dr=\pi\int_0^1H(\tau)\,dr-\int_0^1K_r(\tau)\,dr .
+\]
+Now add the two formulas \eqref{eq:actionformula}. The angles add up to $\pi$, the values of $e$ cancel because $\psi^*(P^*)=\sigma(P)$ and $e\circ\sigma=e$, and the other terms cancel, too.
+
+\emph{Algebra.} The homology of the dual complex has dimension $1$ where that of $C(D,J)$ has, with reversed degrees; as these are the degrees $1$ and $2$ for both, $\deg P^*=3-\deg P$. The subcomplex of $C(D^*,J^*)$ of action at most $A-b$ consists of the linear forms on $C(D,J)$ that vanish on all generators of action less than $b$. A cocycle of this kind that is not zero on the non-zero class $\alpha\in H_i(C(D,J))$ exists if and only
+if the image of $\alpha$ in the homology of the quotient of $C(D,J)$ by the generators of action less than $b$ is not zero, that is, if $\alpha$ has no representative of action less than $b$, that is, if $b\le\ell_i(D)$. So $\ell_{3-i}(D^*)=A-\ell_i(D)$. Now let $K\to\theta H$; then $K^*\to(\pi-\theta)H$.
+\end{proof}
+
+\begin{remark}[Reflections]\label{rem:mirror}
+Let $\kappa(z,w)=(\bar z,\bar w)$, and let $\bar\gamma$ be the mirror image of $\gamma$, positively oriented. Then $\ell_i(\bar\gamma,\theta)=\ell_i(\gamma,\theta)$. The proof is like that of (e), but simpler. The Hamiltonian $K^\kappa_r=K_{1-r}\circ\kappa$ has the time-one map $\kappa\psi^{-1}\kappa$, since $\kappa^*\omega=-\omega$. The map $u\mapsto\kappa\bigl(\psi(u(s,1-t))\bigr)$ takes strips of $(\gamma,K)$ to strips of $(\bar\gamma,K^\kappa)$, keeps the direction of $s$ and preserves the action. So the two complexes are isomorphic, and $K^\kappa\to\theta H$ as $K\to\theta H$.
+\end{remark}
+
+We put $\ell_i(\gamma,0)=0$ and $\ell_i(\gamma,\pi)=A$. Then (d) and (e) hold for all angles in $[0,\pi]$.
+
+\section{All Jordan curves}\label{sec:jordan}
+
+From here on the letter $J$ stands for a Jordan curve again, as in the introduction; almost complex structures appear only in Section~\ref{sec:strict}, as $J^n$. In this section $D$ is the inner domain of $J$, and $A$ the area of $D$; the curve itself may have positive measure. A curve $c$ is \emph{$\epsilon$-close} to $J$ if there are parametrisations with $|c(t)-J(t)|\le\epsilon$ for all $t$. We need no strips in this section; the only input is Proposition~\ref{prop:smooth}\,(b). The idea of the estimate is that of Asano and Ike \cite[Section~5]{ai-rect}: compare a curve with the level curves of a conformal map, and correct the
+area by a radial flow.
+
+\begin{theorem}\label{thm:cheap}
+For every $\epsilon>0$ there is $\epsilon'>0$ such that any two smooth Jordan curves $c_0,c_1$ of area $A$ that are $\epsilon'$-close to $J$ can be joined by a smooth family $\gamma^\tau$ of smooth Jordan curves of area $A$ with $2\int_0^1\osc g_\tau\,d\tau\le\epsilon$. Smooth Jordan curves of area $A$ that are $\epsilon'$-close to $J$ exist for every $\epsilon'>0$.
+\end{theorem}
+\begin{proof}
+Let $x_0\in D$. For a Jordan domain $D'\ni x_0$ let $F_{D'}$ be the Riemann map from the unit disc $\mathbb D$ onto $D'$ with $F_{D'}(0)=x_0$, $F_{D'}'(0)>0$, extended to the closed disc \cite[Thm~2.6]{pommerenke}. Write $F$ for $F_D$, and $F_0$, $F_1$ for the maps onto the inner domains of $c_0$, $c_1$. By Rad\'o's theorem \cite[Thm~2.11]{pommerenke} $F_0\to F$ and $F_1\to F$ uniformly on the closed disc as $\epsilon'\to0$. Since $c_0$ is
+smooth, $F_0$ is smooth on the closed disc with $F_0'\ne0$ \cite[Thm~3.6]{pommerenke}, and so is $F_1$.
+
+\emph{Correction of the area.} In polar coordinates about $x_0$ let $\zeta_a(\varrho,\alpha)=(\sqrt{\varrho^2+a/\pi},\alpha)$. This map preserves area and orientation, and takes a Jordan curve around $x_0$ of area $A'$ to one of area $A'+a$, for small $|a|$. Its velocity is $\partial_a\zeta_a=W\circ\zeta_a$ with the radial field $W(x)=(x-x_0)/(2\pi|x-x_0|^2)$, and $W\times dx=\frac1{2\pi}\,d\alpha$. So \emph{the area that $W$ carries across an arc
+of a curve is the angle of the arc seen from $x_0$, divided by $2\pi$}; it is bounded for curves close to $J$, however wild $J$ is.
+
+\emph{Existence.} The curves $F(\varrho e^{2\pi it})$, $\varrho<1$, are smooth, and as $\varrho\to1$ they converge uniformly to $F|_{\partial\mathbb D}$, a parametrisation of $J$, and their areas to $A$. So the curves $\zeta_a(F(\varrho e^{2\pi it}))$ with $a=A-\Area(F(\varrho\mathbb D))$ are as required.
+
+\emph{The family.} Let $\varrho<1$, to be chosen. Join $c_0$ to $c_1$ in three phases by curves $c^\tau$:
+\[
+\begin{aligned}
+\text{(I)}\quad&F_0(\varrho'e^{2\pi it}),&&\varrho'\text{ from }1\text{ to }\varrho;\\
+\text{(II)}\quad&\bigl((1-r)F_0+rF_1\bigr)(\varrho e^{2\pi it}),&&r\text{ from }0\text{ to }1;\\
+\text{(III)}\quad&F_1(\varrho'e^{2\pi it}),&&\varrho'\text{ from }\varrho\text{ to }1,
+\end{aligned}
+\]
+with a parameter $\tau$ that makes the family smooth at the joints. For fixed $\varrho$ the maps $F_0,F_1$ converge to $F$ with all derivatives on $|\zeta|=\varrho$ as $\epsilon'\to0$, so the curves in (II) are embedded if $\epsilon'$ is small. Let $a(\tau)=A-\Area(c^\tau)$ and $\gamma^\tau=\zeta_{a(\tau)}(c^\tau)$. All these curves are close to $J$, up to the parametrisation, if $\varrho$ is close to $1$ and then $\epsilon'$ is small; let $\Theta$ be a
+bound for the oscillation of the angle about $x_0$ along them.
+
+\emph{The cost.} Since $\zeta_a$ preserves area and orientation, \eqref{eq:g} becomes, in the parameter $t$ of $c^\tau$,
+\[
+g_\tau'(t)=\partial_\tau c^\tau\times\partial_tc^\tau+a'(\tau)\,\frac{\alpha'(t)}{2\pi},
+\]
+$\alpha$ being the angle about $x_0$. In (I) the curves shrink monotonically, so the first term has one sign, and its integral over $\T$ is $-a'(\tau)$. Hence $\osc g_\tau\le|a'(\tau)|\,(1+\Theta/2\pi)$, and the integral of $\osc g_\tau$ over phase (I) is at most $(1+\Theta/2\pi)\bigl(A-\Area(F_0(\varrho\mathbb D))\bigr)$. The same holds for (III). In (II) both terms are at most a constant $C(\varrho)$ times $\sup_{|\zeta|=\varrho}|F_0-F_1|$ and the speed of $r$. Choose $\varrho$
+so close to $1$ that $A-\Area(F(\varrho\mathbb D))$ is small, and then $\epsilon'$ small.
+\end{proof}
+
+\begin{corollary}\label{cor:jordan}
+For every Jordan curve $J$ of area $A$ and $i=1,2$ there is a function $\ell_i(J,\cdot)$ on $[0,\pi]$ such that $\ell_i(c_n,\theta)\to\ell_i(J,\theta)$, uniformly in $\theta$, for all sequences of smooth Jordan curves $c_n$ of area $A$ that converge uniformly to $J$. For smooth $J$ it is the function defined before. If Jordan curves $J_n$ converge uniformly to $J$ and their areas converge to $A$, then $\ell_i(J_n,\theta)\to\ell_i(J,\theta)$ uniformly in $\theta$. If $J$ has
+measure zero, the areas of all $J_n$ that converge uniformly to $J$ converge to $A$.
+\end{corollary}
+\begin{proof}
+The first two statements follow from Theorem~\ref{thm:cheap} and Proposition~\ref{prop:smooth}\,(b), whose bound does not depend on $\theta$. For the third choose smooth curves $c_n$ of the area $A_n$ of $J_n$ with $|c_n-J_n|\le\frac1n$ and $|\ell_i(c_n,\cdot)-\ell_i(J_n,\cdot)|\le\frac1n$. We may assume that $0\in D$. The curves $\sqrt{A/A_n}\,c_n$ have area $A$ and converge to $J$, and Proposition~\ref{prop:smooth}\,(c) gives the claim. For the last
+statement: if $J_n$ is $\epsilon$-close to $J$, the straight homotopy from $J$ to $J_n$ avoids all points at distance more than $\epsilon$ from $J$, so $J_n$ has the same winding numbers there; hence $|A_n-A|$ is at most the area of the $\epsilon$-neighbourhood of $J$.
+\end{proof}
+
+With this corollary the statements (2) to (6) of Theorem~\ref{thm:main} are proved: (2) is Corollary~\ref{cor:jordan}, (3) is Proposition~\ref{prop:smooth}\,(b), and (4), (5), (6) pass from smooth curves to their limits.
+
+\begin{remark}
+If $J$ has positive measure, there are smooth curves that converge to $J$ and whose areas converge to a number greater than $A$. By (6) their invariants do not converge to those of $J$; so the condition on the areas in (2) cannot be omitted.
+\end{remark}
+\section{Small angles}\label{sec:small}
+
+In this section $\gamma$ is a smooth Jordan curve. We regard $H$ as a function on $L=\gamma\times\gamma$: it is zero on $\Dg_\gamma$ and has the maximum $R^2$. A \emph{sweep} is a path in $\mathbb S=\{t_1\le t_2\le t_1+1\}$ from the line $t_2=t_1$ to the line $t_2=t_1+1$: a continuous motion of a chord $[z,w]$ of $\gamma$ that starts and ends as a point and along
+which $w$ runs once round $\gamma$ relative to $z$. Put
+\[
+c_1(\gamma)=\inf_{\text{sweeps}}\ \max H .
+\]
+
+\begin{theorem}\label{thm:small}
+As $\theta\to0$, $\ \ell_1(\gamma,\theta)/\theta\to c_1(\gamma)$ and $\ell_2(\gamma,\theta)/\theta\to R^2$.
+\end{theorem}
+
+\begin{lemma}\label{lem:c1}
+$c_1(\gamma)\ge\min_t\frac14|\gamma(t)-\gamma(t+\frac12)|^2>0$, and $c_1(\gamma)\ge r^2$ if a disc of radius $r$ lies inside $\gamma$.
+\end{lemma}
+\begin{proof}
+Every sweep crosses the line $t_2=t_1+\frac12$. This is the first statement. Let $a$ be the centre of the disc, and $\Theta:\R\to\R$ a continuous argument of $\gamma(t)-a$, so $\Theta(t+1)=\Theta(t)+2\pi$. Along a sweep $\Theta(t_2)-\Theta(t_1)$ runs from $0$ to $2\pi$. Where it is $\pi$, the point $a$ lies on the chord, whose length is then $|z-a|+|a-w|\ge2r$.
+\end{proof}
+
+\subsection{Data of first order}
+
+Let $k:\C^2\to\R$ be smooth with $k=H$ on some $N_\delta$ and $k-H$ of compact support, and $\Phi=k|_L$. For $0<\theta<\pi$ the pair $(\gamma,\theta k)$ is a datum. Near $\Dg_\gamma$ the function $\Phi=H$ has no critical points off $\Dg_\gamma$, since a critical point of $H|_L$ is a chord perpendicular to $\gamma$ at both ends.
+
+\begin{lemma}\label{lem:firstorder}
+\begin{enumerate}
+\item[(a)] For every $\epsilon>0$ and all small $\theta$, every element of $\Spec(\gamma,\theta k)$ has the form $\theta v$, where $v$ is at distance at most $\epsilon$ from a critical value of $\Phi$ at a critical point off $\Dg_\gamma$.
+\item[(b)] If all critical points of $\Phi$ off $\Dg_\gamma$ are non-degenerate, then for small $\theta$ the datum is non-degenerate, there is exactly one generator $P_\theta$ near each such critical point $P$, there are no others, and $\A(P_\theta)=\theta(\Phi(P)+o(1))$.
+\item[(c)] Let $k'$ be a second such function and $\Phi\le\Phi'=k'|_L$. Then $\ell_i(\gamma,\theta k)\le\ell_i(\gamma,\theta k')+C\theta^2$, where $C$ depends on $k,k',\gamma$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $\theta_n\to0$ and let $P_n$ be generators of $(\gamma,\theta_nk)$, $\psi^n$ the time-one map. The trajectories have length $O(\theta_n)$. By Lemma~\ref{lem:nosmall} the $P_n$ have a positive distance from $\Dg$, since near $\Dg$ they belong to $\theta_n$-rectangles. Let $P_n\to P$ for a subsequence. Then $\psi^n(P_n)\in L$ and $P_n\in L$ converge to $P$, so the vector
+$X_k(P)=\lim(\psi^n(P_n)-P_n)/\theta_n$ is tangent to $L$, and $dk(\xi)=\omega(\xi,X_k(P))=0$ for all $\xi\in T_PL$: $P$ is a critical point of $\Phi$. In the formula for the action the path $\hat x$ is a short path from $P_n$ to $\psi^n(P_n)$. Together with the trajectory it bounds an area $O(\theta_n^2)$, so
+$\A(P_n)=\theta_n\int_0^1k(\tau)\,dr+O(\theta_n^2)=\theta_n(\Phi(P)+o(1))$.
+
+(b) Let $y=(y_1,y_2)$ be functions near $P$ with $L=\{y=0\}$ and independent differentials, and $\psi_\theta$ the flow of $k$. The map $Q\mapsto y(\psi_\theta(Q))/\theta$ on $L$ near $P$ extends smoothly to $\theta=0$ by $Q\mapsto dy(X_k(Q))$. If $\C^2/T_QL$ is identified with the dual of $T_QL$ by $\omega$, this is $Q\mapsto d\Phi(Q)$. It has a
+non-degenerate zero at $P$; now use the implicit function theorem. Together with the proof of (a) this gives (b).
+
+(c) Go from $k'$ to $k$ by the segment $K^\tau=\theta((1-\tau)k'+\tau k)$. Its derivative is $\theta(k-k')$. This is at most $O(\theta^2)$ at the points of distance $O(\theta)$ from $L$, and all trajectories that end on $L$ consist of such points. So the cost is $O(\theta^2)$.
+\end{proof}
+
+\subsection{Comparison functions}
+
+Fix $h>0$ so small that $\{H\le h\}\subset L$ is a collar on both sides of $\Dg_\gamma$ without critical points of $H$ off $\Dg_\gamma$, and that $h<c_1(\gamma)$. In this section \emph{admissible function} means a smooth function $f:L\to[0,\infty)$ with $f=H$ on $\{H\le h\}$ and $f>h$ elsewhere. We bring such functions below or above $H$ by a change of the values: let $T:[0,\infty)\to[0,\infty)$ be smooth with $T'>0$ and
+$T(a)=a$ for $a\le\frac h2$. Then $T\circ f$ has the same critical points as $f$, it is equal to $H$ near $\Dg_\gamma$, and
+\begin{equation}\label{eq:mn}
+\begin{aligned}
+T\circ f&\le H&&\text{if }\ T(a)\le n(a)=\min\{H(P):f(P)\ge a\},\\
+T\circ f&\ge H&&\text{if }\ T(a)\ge m(a)=\max\{H(P):f(P)\le a\}
+\end{aligned}
+\end{equation}
+for all values $a$ of $f$. Both $m$ and $n$ are non-decreasing and equal to $a$ for $a\le h$, and $n$ is continuous from the left.
+
+The swap acts on $L$ without fixed points off $\Dg_\gamma$. The quotient $\mathbb M=L/\sigma$ is a M\"obius band with the boundary $\Dg_\gamma$ (the unordered pairs of points of a circle), and $H$ is a function on $\mathbb M$. We give $\mathbb M$ the smooth structure in which a function is smooth if its lift to $L$ is smooth: near the boundary $\frac12(t_1+t_2)$ and $(t_2-t_1)^2$ are coordinates. In this structure $dH\ne0$ on $\partial\mathbb M$. The group $H_1(\mathbb M,\partial\mathbb M;\Z/2)$ has two elements. A sweep projects to a path of non-zero class, since it crosses the core $\{t_2=t_1+\frac12\}$ an odd number of times.
+
+\begin{lemma}\label{lem:arc}
+Let $c>c_1(\gamma)$. There is a simple arc $\Gamma\subset\mathbb M$ with both ends on $\partial\mathbb M$, of non-zero class, with $H<c$ on $\Gamma$, that crosses the collar $\{H\le h\}$ in two gradient lines of $H$.
+\end{lemma}
+\begin{proof}
+Let $c'<c$ be a regular value of $H$ with $c'>c_1(\gamma)$. Let $S$ be the component of $\{H\le c'\}\subset\mathbb M$ that contains $\partial\mathbb M$, a compact surface. It contains a path of non-zero class, the image of a sweep. As $S$ is connected, there is a Morse function on $S$ that is minimal exactly on $\partial\mathbb M$, equal to $H$ on the collar, and has no local minimum elsewhere. So $S$ is obtained from the collar by attaching handles of index $1$ and $2$ only, and we may attach the former to the inner boundary of the collar. The cores of the handles of index $1$, continued through the
+collar along gradient lines, are simple arcs, and they generate $H_1(S,\partial\mathbb M;\Z/2)$. So one of them has non-zero class in $H_1(\mathbb M,\partial\mathbb M;\Z/2)$.
+\end{proof}
+
+\begin{lemma}\label{lem:model}
+Let $\Gamma$ be an arc as in Lemma~\ref{lem:arc}, $W\subset\mathbb M$ an open set that contains $\Gamma$ and $\{H\le h\}$, and $x_*\notin W$. There are an admissible function $f$ on $\mathbb M$ and numbers $h<a_1<a_1+\kappa<a_2$ such that $f$ has exactly two critical points off $\partial\mathbb M$, both non-degenerate, a saddle on $\Gamma$ of value $a_1$ and a maximum at $x_*$ of value $a_2$, and
+$\{f\le a_1+\kappa\}\subset W$.
+\end{lemma}
+\begin{proof}
+Let $\mathbb M_0=\R\times[-1,1]/(x,y)\sim(x+2,-y)$ and $G(x,y)=(1-y^2)(2+\cos\pi x)$. This function is zero on $\partial\mathbb M_0$, where its differential is not zero, and its critical points in the interior are the maximum $(0,0)$ with the value $3$ and the saddle $(1,0)$ with the value $1$. The arc $\Gamma_0=\{x=1\}$ is simple and of non-zero class. A simple arc of non-zero class does not separate a M\"obius band; what
+remains when a neighbourhood of the arc and of the boundary is removed is connected and has Euler characteristic $1$, so it is a disc. Hence there is a diffeomorphism $\mathbb M\to\mathbb M_0$ that takes $\Gamma$ to $\Gamma_0$, the collar $\{H\le h\}$ to $\{G\le\frac12\}$ and the function $H$ on it to $2hG$: define it first on the collar, then near the rest of $\Gamma$, and then on the remaining disc. Let $f_1$ be the function on
+$\mathbb M$ that corresponds to $2hG$. For small $\kappa$ the set $\{f_1\ge a_1+\kappa\}$ is a closed disc in the open disc $O=\mathbb M\setminus(\{H\le h\}\cup\Gamma)$. There is a diffeomorphism of $\mathbb M$ with compact support in $O$ that takes this disc to a disc whose interior contains $\mathbb M\setminus W$, and the maximum point to $x_*$. It takes $f_1$ to a function $f$ as required.
+\end{proof}
+
+\begin{lemma}\label{lem:compare}
+For every small $\epsilon>0$ there are functions $\Phi_-,\Phi_1,\Phi_2$ on $L$, equal to $H$ near $\Dg_\gamma$, such that:
+\begin{enumerate}
+\item[(i)] $\Phi_-\le H$, and all critical values of $\Phi_-$ off $\Dg_\gamma$ are at least $c_1(\gamma)-\epsilon$;
+\item[(ii)] $\Phi_1\ge H$ is invariant under the swap and has exactly four critical points off $\Dg_\gamma$, all non-degenerate: two of value $v<c_1(\gamma)+\epsilon$ and two of value $M>v$;
+\item[(iii)] $\Phi_2\le H$ is invariant under the swap and has exactly four critical points off $\Dg_\gamma$, all non-degenerate: two of value $v<R^2-\epsilon$ and two of value $R^2-\epsilon$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Let $a'\in(c_1(\gamma)-\frac\epsilon2,c_1(\gamma))$ be a regular value of $H$, $a'>h$. In the closed annulus $\mathbb S/S^2$ let $X$ be the component of $\{H\le a'\}$ that contains one boundary circle. It does not contain the other one, by the definition of $c_1$. So a circle $C\subset\{H=a'\}$ in the boundary of $X$ separates the two boundary circles, and cuts the annulus into two annuli. On each of them there are product
+coordinates that extend those of the collar. So there is an admissible function $f:L\to[0,2h]$ whose only critical points off $\Dg_\gamma$ are the points of $C$, where it has its maximum $2h$. Here $n(2h)=a'$. As $n$ is continuous from the left, there is a function $T\le n$ as in \eqref{eq:mn} with $T(2h)=a'-\frac\epsilon2$. Put $\Phi_-=T\circ f$.
+
+(ii) Take $\Gamma$ from Lemma~\ref{lem:arc} with $c=c_1(\gamma)+\frac\epsilon2$, and $f$ from Lemma~\ref{lem:model} with $W=\{H<c\}$ and any $x_*\notin W$ (if $W=\mathbb M$, take for $x_*$ a point off $\Gamma$ and off the collar, and $W\setminus\{x_*\}$ in place of $W$). Then $m<c$ on $[0,a_1+\kappa]$ and $m\le R^2$ everywhere. So there is $T\ge m$ as in \eqref{eq:mn} with $T(a_1)<c_1(\gamma)+\epsilon$, namely a function that
+rises to $c$ between $\frac h2$ and $h$, stays just above $c$ until $a_1$, and rises above $R^2$ before $a_1+\kappa$. Let $\Phi_1$ be the function $T\circ f$, lifted to $L$.
+
+(iii) Let $x_*\in\mathbb M$ be a point where $H=R^2$. A simple arc $\Gamma$ of non-zero class avoids $x_*$ after a small shift. Take $f$ from Lemma~\ref{lem:model} with $W=\mathbb M\setminus\{x_*\}$. As $f$ has its only maximum at $x_*$, $n(a_2)=R^2$, and there is $T\le n$ with $T(a_2)=R^2-\epsilon$. Lift $T\circ f$ to $L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+Every function on $L$ that is equal to $H$ near $\Dg_\gamma$ is $k|_L$ for a function $k$ as above; if it is invariant under the swap, we can take $k\circ\sigma=k$. We write $\ell_i[\Phi]$ for $\ell_i(\gamma,\theta k)$.
+
+\emph{Lower bound for both numbers.} By Lemma~\ref{lem:firstorder}\,(c), (a) and spectrality,
+\begin{equation}\label{eq:lowersmall}
+\ell_i(\gamma,\theta)\ \ge\ \ell_i[\Phi_-]-C\theta^2\ \ge\ \theta(c_1(\gamma)-2\epsilon)-C\theta^2\qquad(i=1,2).
+\end{equation}
+
+\emph{Four generators.} Let $\Phi$ be $\Phi_1$ or $\Phi_2$, with the critical values $v<M$. By Lemma~\ref{lem:firstorder}\,(b), for small $\theta$ the datum $(\gamma,\theta k)$ is non-degenerate and has four generators, $x,\sigma x$ with actions $\theta(v+o(1))$ and $y,\sigma y$ with actions $\theta(M+o(1))$. Indeed $\sigma$ commutes with the flow of $k$ and preserves $L$, so it permutes the generators and preserves the action. It also
+preserves the degree: composing a map of the strip with $\sigma$ does not change its index, so $\deg\sigma x-\deg x$ is one constant for all generators $x$, and since $\sigma^2=\mathrm{id}$, it is $0$.
+
+By Theorem~\ref{thm:rank} the homology has dimension $2$, so the rank of $\partial$ on this $4$-dimensional complex is $1$. Therefore the degrees of $x$ and $y$ differ by $1$, and since $\partial$ lowers the action, $\deg y=\deg x+1$. The homology is not zero in the degrees $\deg x$ and $\deg y$, so these are $1$ and $2$. All chains of degree $1$ have action $\theta(v+o(1))$ and all chains of degree $2$ have action $\theta(M+o(1))$. So
+\[
+\ell_1[\Phi]=\theta(v+o(1)),\qquad\ell_2[\Phi]=\theta(M+o(1)).
+\]
+
+\emph{Conclusion.} With $\Phi_1$ and Lemma~\ref{lem:firstorder}\,(c), $\ell_1(\gamma,\theta)\le\theta(c_1(\gamma)+\epsilon+o(1))$. With $\Phi_2$, $\ell_2(\gamma,\theta)\ge\theta(R^2-\epsilon-o(1))$. Finally $\ell_2(\gamma,\theta)\le R^2\theta$ by Proposition~\ref{prop:smooth}\,(d).
+\end{proof}
+
+So (8) of Theorem~\ref{thm:main} is proved. For an ellipse with the half axes $a\ge b$ the two limits are $b^2$ and $a^2$; see Section~\ref{sec:convex}.
+\section{The strict bounds}\label{sec:strict}
+
+For a Jordan curve $J:\T\to\C$ let $\delta_J=\min_t|J(t)-J(t+\frac12)|$, and let $\mu_J(d)$ be the largest diameter of the smaller of the two arcs of $J$ between two points of $J$ at distance at most $d$ (``smaller'' means: of smaller diameter). Then $\mu_J$ is non-decreasing, $\mu_J(0)=0$ and $\mu_J(d)\to0$ as $d\to0$.
+
+\begin{theorem}\label{thm:strict}
+For every $\theta\in(0,\pi)$ there is a constant $C$ such that for every Jordan curve $J$ of area $A$ and $i=1,2$ the number $\ell=\ell_i(J,\theta)$ satisfies $\ell\ge0$ and
+\begin{equation}\label{eq:strict}
+\ell\ge\frac AC\qquad\text{or}\qquad C\sqrt\ell+\mu_J(C\sqrt\ell)\ \ge\ \tfrac1C\min(\delta_J,\sqrt A).
+\end{equation}
+So $\ell_i(J,\theta)>0$, with a lower bound that depends only on $\theta$, $A$, $\delta_J$ and $\mu_J$, and $A-\ell_i(J,\theta)=\ell_{3-i}(J,\pi-\theta)$ has such a bound, too.
+\end{theorem}
+
+The order is right: for the ellipse with half axes $a\ge b$ we have $\delta_J=2b$ for the usual parametrisation, and for $b\ll a$ we shall find $\ell_1(\theta)\approx2b^2\tan\frac\theta2$. The area alone gives no bound.
+
+The idea is this. Let the angle of the second torus go from $\theta$ to nearly $0$. The chain map takes the class of degree $i$ to the class of degree $i$. At a very small angle $\theta_n$ this class needs a generator of action at least about $\theta_nM$ with $M=\frac14\delta_J^2$, by Section~\ref{sec:small}. So there is a strip that starts with an action at most $\ell$ and leads to a rectangle that is not small. But the energy
+$\ell$ pays also for the change of the angle, and this forces the strip to come close to the diagonal while the angle changes. After that both sides of the strip lie nearly on $L$, and we show: a holomorphic strip of small energy with both sides on $L$ cannot lead away from there, however wild $J$ is.
+
+\subsection{Set-up}
+
+It is enough to prove \eqref{eq:strict} for smooth curves. For if smooth curves $c_n$ of area $A$ converge to $J$ as parametrised curves, then $\ell_i(c_n,\theta)\to\ell_i(J,\theta)$, $\delta_{c_n}\to\delta_J$, and $\limsup\mu_{c_n}(d_n)\le\mu_J(d)$ if $d_n\to d$, since pairs of points and the arcs between them converge. The last statement of the theorem follows from \eqref{eq:strict} and Proposition~\ref{prop:smooth}\,(e): the
+right side of the second inequality is positive, and the left side tends to $0$ with $\ell$.
+
+So let $\gamma$ be smooth, $\ell=\ell_i(\gamma,\theta)\ge0$, and $M=\frac14\delta_\gamma^2$. In this section $C$ denotes constants that depend only on $\theta$, and $K$ constants that depend also on $\gamma$, but not on $n$; both may change from line to line. We assume that \eqref{eq:strict} is false with a large constant, so that
+\begin{equation}\label{eq:contra}
+\ell<\tfrac A4,\qquad d'=C_0\sqrt\ell+\mu_\gamma(C_0\sqrt\ell)<\min\Bigl(\frac{\delta_\gamma}4,\sqrt{\frac A{4\pi}}\Bigr)
+\end{equation}
+with a number $C_0=C_0(\theta)$ to be chosen in Step 2, and derive a contradiction.
+
+Let $\theta_n\to0$ and $\theta_n(s)=\theta-(\theta-\theta_n)\nu(s)$, where $\nu$ is smooth and non-decreasing, $\nu=0$ for $s\le0$, $\nu=1$ for $s\ge1$, and $\nu'\ge1$ on $[\frac14,\frac34]$. We use the path of data with the Hamiltonians $\theta_n(s)H+k^n_s$, where $k^n_s$ is small, of support in a fixed compact set, zero on a fixed neighbourhood of $\Dg$, and
+makes the data at the ends non-degenerate (Lemma~\ref{lem:generic}; the neighbourhood is fixed by Lemma~\ref{lem:nosmall}); structures $J^n$ near $i$; and functions $h^n$ near $0$ that vanish for $s\ge1$. Everything converges in $C^\infty$, to $0$, $i$ and $0$, and the sizes are $O(\theta_n^2)$ in $C^1$.
+
+We use the chain map constructed in part~1 of the proof of Theorem~\ref{thm:continuation}, for this function $\nu$ and for these $J^n$ and $h^n$; condition \eqref{eq:P} holds, since the curve does not move. It takes a cycle in the class of degree $i$ with actions at most $\ell+o(1)$ to a cycle in the class of degree $i$. By \eqref{eq:lowersmall} and Lemma~\ref{lem:c1} the latter contains a generator $y_n$ with $\A(y_n)\ge\theta_n(M-o(1))$. So there are a generator $x_n$ with $\A(x_n)\le\ell+o(1)$ and a strip $u_n$ along the path, off the diagonal, from
+$x_n$ to $y_n$. Since the angle decreases, and $H$ is constant along its own trajectories, \eqref{eq:energy} gives
+\begin{equation}\label{eq:pay}
+E(u_n)+\int|\theta_n'(s)|\,H(u_n(s,1))\,ds\ \le\ \ell+o(1).
+\end{equation}
+
+\subsection{Step 1: the limit}
+
+\emph{No energy is concentrated.} Let $u$ be a local limit of the $u_n$, or of translates $u_n(\cdot+s_n,\cdot)$, as in (Q2), and $\zeta_0\in Z$. If $\zeta_0$ is an interior point, use Stokes on small discs as in Step~1 of Section~\ref{sec:diagonal}. If $\zeta_0=(s_*,0)$, the half circle $|\zeta-\zeta_0|=\varrho$ is mapped, for small $\varrho$ and large $n$, to a short curve near a point of $L$. So $\int_{D_\varrho}u_n^*\omega$ is, up to a quantity
+that tends to $0$ with $\varrho$, the integral of $\lambda$ over a closed path in $L$, and this is a multiple of $A$. The same holds on the side $t=1$. But the energy of $u_n$ is less than $\frac A3$ for large $n$. So no energy is concentrated at $\zeta_0$ and $Z=\emptyset$.
+
+Hence a subsequence of $u_n$ converges with all derivatives on compact sets to a map $u$ that is holomorphic for the standard structure, with $u(s,0)\in L$, $u(s,1)\in R^{-1}_{\theta_\infty(s)}L$, $\theta_\infty(s)=\theta(1-\nu(s))$, and by \eqref{eq:pay} and Fatou's lemma
+\begin{equation}\label{eq:pay2}
+E(u)+\int|\theta_\infty'(s)|\,H(u(s,1))\,ds\ \le\ \ell .
+\end{equation}
+For $s\ge1$ both sides of $u$ lie on $L$. By removal of singularities (or (Q1) for the clean intersection $L\cap L=L$) the slices $u(s,\cdot)$ converge to a point $p=(p_1,p_2)\in L$ as $s\to\infty$.
+
+In the same way: \emph{for every $\epsilon>0$ there are $T$ and $n_0$ with $|du_n(s,t)|\le\epsilon$ for $s\ge T$, $n\ge n_0$.} Otherwise there would be $s_n\to\infty$ such that translates of $u_n$ converge to a non-constant holomorphic strip with both sides on $L$ and energy at most $\frac A3$. By removal of singularities it is a holomorphic disc with boundary on $L$; its area is a
+multiple of $A$, a contradiction.
+
+\subsection{Step 2: the point \texorpdfstring{$p$}{p} is near the diagonal}
+
+On $[\frac14,\frac34]$ we have $|\theta_\infty'|\ge\theta$. By \eqref{eq:pay2} there is $s_0\in[\frac14,\frac34]$ with $\int_0^1|\partial_su(s_0,t)|^2dt+\theta H(u(s_0,1))\le2\ell$. As $|\partial_tu|=|\partial_su|$, the slice $u(s_0,\cdot)$ has length at most $\sqrt{2\ell}$, and $|z-w|\le C\sqrt\ell$ on it. Choose $s_1\in[1,2]$ with $\int_0^1|\partial_su(s_1,t)|^2dt\le\ell$; the
+slice $u(s_1,\cdot)$ has length at most $\sqrt\ell$, and for some $t$ its distance from the slice $u(s_0,\cdot)$ is at most $\int_{s_0}^{s_1}|\partial_su(s,t)|\,ds\le C\sqrt\ell$. So if $q\in\gamma$ denotes the first coordinate of $u(s_1,0)$, both coordinates of all points $u(s_1,t)$ lie in the closed disc $\bar B(q,C_0\sqrt\ell)$ for a suitable $C_0=C_0(\theta)\ge1$, which we now fix. (If $\ell=0$, this disc is the point $q$.)
+
+\medskip
+\emph{Claim: $|p_1-q|\le d'$ and $|p_2-q|\le d'$.} Let $w$ be the first or the second coordinate of $u$ on $Q=[s_1,\infty]\times[0,1]$. This is a closed disc, $w$ is continuous on it and holomorphic inside; suppose that $w$ is not constant. The boundary loop runs on $\gamma$ from $e_0=w(s_1,0)$ through $w(\infty)$ to $e_1=w(s_1,1)$ and returns along the slice. The path on $\gamma$ is homotopic in $\gamma$, with fixed ends, to the
+smaller arc from $e_0$ to $e_1$ followed by $k$ rounds of $\gamma$. The smaller arc has diameter at most $\mu_\gamma(C_0\sqrt\ell)$, so it lies, like the slice, in the closed disc $\bar B=\bar B(q,d')$. Hence the winding number of the loop about a point $a\notin\gamma\cup\bar B$ is $k$ if $a$ is inside $\gamma$, and $0$ if it is outside. It is also the number of solutions of $w=a$ in the
+interior of $Q$. So $k\ge0$, and
+\[
+k\,(A-\pi d'^2)\ \le\ \text{area covered by }w\ \le\ E(u)\ \le\ \ell\ <\ \tfrac A4 .
+\]
+As $\pi d'^2<\frac A4$, $k=0$. So $w$ takes no value outside $\gamma\cup\bar B$ in the interior of $Q$. The image of the interior is open, and $\gamma$ has no interior points. So the image lies in $\bar B$, and by continuity $w(\infty)\in\bar B$. This is the claim.
+
+\medskip
+So $|p_1-p_2|\le2d'$ and $H(p)\le d'^2<\frac1{16}\delta_\gamma^2=\frac14M$. (The point $p$ may lie on $\Dg_\gamma$.)
+
+\subsection{Step 3: there is no way from \texorpdfstring{$p$}{p} to \texorpdfstring{$y_n$}{y\_n}}
+
+For $s\ge1$ the equation of $u_n$ does not depend on $s$. Let $a_n(s)$ be the action of the slice $u_n(s,\cdot)$ and $b_n(s)=\int_0^1|\partial_su_n|_{J^n}^2dt$. Then $a_n'=-b_n$, and $a_n$ falls from at most $\ell+o(1)$ to $\A(y_n)\ge\theta_n(M-o(1))$.
+
+Let $s\ge T$, with $T$ as in Step 1 for a small $\epsilon$. The slice $u_n(s,\cdot)$ has a length $\ell_n(s)$ with $\ell_n(s)^2\le Kb_n(s)$. The trajectory $\tau$ that starts at its end has length at most $K\theta_n$. Join the two ends of the path $x\cdot\tau$ by a short path in the smooth torus $L$. The loop obtained has length at most $K(\ell_n+\theta_n)$ and bounds an area of at most
+$K(\ell_n^2+\theta_n^2)$. The short path and $\hat x$ differ by a closed path in $L$, on which the integral of $\lambda$ is a multiple of $A$. So by Definition~\ref{def:action}
+\[
+a_n(s)=\theta_nH(u_n(s,1))+jA+r,\qquad|r|\le K\bigl(\ell_n(s)^2+\theta_n^2\bigr),\quad j\in\Z .
+\]
+Since $0\le a_n(s)\le\frac A3$, $j=0$ if $\epsilon$ is small and $n$ is large. Therefore
+\begin{equation}\label{eq:drift}
+a_n(s)\ \le\ \theta_nH(u_n(s,1))+K\bigl(b_n(s)+\theta_n^2\bigr)\qquad(s\ge T).
+\end{equation}
+
+Put $g(s)=a_n(s)-\frac34\theta_nM$. For large $n$, $g(s)\ge\A(y_n)-\frac34\theta_nM\ge\frac18\theta_nM>0$ for all $s$. As long as $H(u_n(\cdot,1))\le\frac12M$ on $[T,s]$, \eqref{eq:drift} gives
+\[
+Kb_n\ \ge\ a_n-\tfrac12\theta_nM-K\theta_n^2\ \ge\ g ,\qquad\text{that is}\qquad g'\le-g/K,
+\]
+so $g(s)\le g(T)e^{-(s-T)/K}$. During this time the strip moves only a little: by the Cauchy--Schwarz inequality on intervals of length $1$ and $\int_{T+j}^{T+j+1}b_n\le g(T+j)$,
+\[
+\int_0^1|u_n(s,t)-u_n(T,t)|\,dt\ \le\ K\sum_{j\ge0}g(T+j)^{1/2}\ \le\ K\,g(T)^{1/2}.
+\]
+By \eqref{eq:drift} $g(T)\le a_n(T)\le K(\epsilon^2+\theta_n)$. All slices have length at most $\epsilon$, and $u_n(T,\cdot)$ is close to $p$ if $T$ and then $n$ are large. So for small $\epsilon$ and large $n$ we get $H(u_n(s,1))\le\frac14M+\frac18M<\frac12M$ for all these $s$, and by continuity for all $s\ge T$. But then $g(s)\to0$ as $s\to\infty$, although $g\ge\frac18\theta_nM$. This
+contradiction proves Theorem~\ref{thm:strict}, and with it (7) of Theorem~\ref{thm:main}. \qed
+
+\begin{corollary}\label{cor:rectangle}
+Let $J$ be a Jordan curve, $0<\theta<\pi$, and $J_n\to J$ smooth Jordan curves whose areas converge to the area $A$ of $J$. There are $\theta$-rectangles $Q_n$ inscribed in $J_n$ whose actions converge to $\ell_1(J,\theta)\in(0,A)$. If their diagonals do not tend to $0$ in length, a limit of a subsequence is a $\theta$-rectangle inscribed in $J$.
+\end{corollary}
+
+Whether such rectangles can shrink to a point is the question on which the inscribed square problem depends. For curves of finite length they cannot. This gives the following theorem of Asano and Ike, who proved it in a different way and for a larger class of curves.
+
+\begin{corollary}[Asano and Ike {\cite[Corollary~1.4]{ai-rect}}]\label{cor:rectifiable}
+Every Jordan curve of finite length inscribes a $\theta$-rectangle for every $\theta\in(0,\pi)$.
+\end{corollary}
+\begin{proof}
+Let $F$ be a Riemann map of the unit disc onto the inner domain of $J$, $\varrho_n\to1$, and $c_n(t)=F(\varrho_ne^{2\pi it})$. These smooth curves converge uniformly to $J$, their areas $A_n$ converge to $A$, and their lengths are bounded by a constant $\Lambda$, since $J$ has finite length \cite[Thm~6.8]{pommerenke}. Take $Q_n$ from Corollary~\ref{cor:rectangle}, with centre $m_n$, and suppose
+that they shrink to a point $q\in J$. Since $J$ is injective, the parameters of the four corners of $Q_n$ converge to one parameter. So the corners $z$ and $z'$ of $Q_n$, and $w$ and $w'$, are joined by short arcs of $c_n$ that converge to $q$. Seen from $m_n$, the areas swept along these arcs are at most $\frac12\Lambda$ times the largest distance from $m_n$, so they tend to $0$. By Lemma~\ref{lem:swept} the
+action of $Q_n$ differs from their sum by an integer multiple of $A_n$. So $\ell_1(J,\theta)$ would be a multiple of $A$, against Theorem~\ref{thm:strict}.
+\end{proof}
+
+The second half of this proof is an argument of Greene and Lobb \cite[Lemma~5.1]{gl-floer}.
+
+\part*{Part 3. Two families of curves}
+\addcontentsline{toc}{part}{Part 3. Two families of curves}
+
+\section{Comparison with a circle}\label{sec:round}
+
+Let $\phi$ be an area-preserving diffeomorphism of the plane with compact support, and $C$ the unit circle. We bound the numbers $\ell_i(\phi(C),\theta)$ by a quantity that sees only how close $\phi$ brings points that are far apart. For $0<\kappa<1$ let
+\[
+m_\phi(\kappa)=\inf\Bigl\{\frac{|\phi(a)-\phi(b)|^2}{|a-b|^2}:\ a,b\in\C,\ |a-b|^2\ge4\kappa\Bigr\},\qquad M(\phi)=\sup_{0<\kappa<1}(1-\kappa)\,m_\phi(\kappa).
+\]
+Since $\phi$ is injective and has compact support, $0<m_\phi(\kappa)\le1$, so $0<M(\phi)\le1$.
+
+\begin{theorem}\label{thm:round}
+For $0<\theta<\pi$ and $i=1,2$
+\[
+\theta\,M(\phi)\ \le\ \ell_i(\phi(C),\theta)\ \le\ \pi-(\pi-\theta)\,M(\phi).
+\]
+\end{theorem}
+
+For $\phi=\mathrm{id}$ both sides are $\theta$. The bound does not use derivatives of $\phi$: if diffeomorphisms $\phi_n$ with supports in one compact set converge uniformly to a homeomorphism $\phi$, then $\liminf M(\phi_n)\ge M(\phi)>0$, with the same definition of $M(\phi)$. So by Theorem~\ref{thm:main}\,(2) the theorem holds for all such homeomorphisms, although $\phi(C)$ may then be a curve without any smoothness.
+
+\begin{proof}
+It is enough to prove the lower bound; the upper one follows from it by duality: $\ell_i(\phi(C),\theta)=\pi-\ell_{3-i}(\phi(C),\pi-\theta)$.
+
+\emph{The data.} Fix $\kappa,\delta\in(0,1)$ and put $m=m_\phi(\kappa)$. Let $\psi:[0,\infty)\to[0,\infty)$ be smooth with $\psi=0$ on $[0,\kappa]$, $0<\psi'\le1$ on $(\kappa,\infty)$, $\psi(y)\le y$ and $\psi(1)\ge1-\kappa-\delta$, and let
+\[
+f=\theta(1-\delta)\,m\,\psi,\qquad F_1=f(1)>0 .
+\]
+There is a smooth family $\phi_s$, $0\le s\le1$, of area-preserving diffeomorphisms with supports in one compact set, $\phi_0=\mathrm{id}$, $\phi_1=\phi$: diffeomorphisms of the plane with compact support can be joined to the identity by such diffeomorphisms \cite[Thm~B]{smale-s2}, and Moser's method \cite[\S4]{moser-vol} makes all of them area-preserving: the pulled-back area forms differ from the standard one by forms with compact support and integral $0$, and these are the differentials of $1$-forms with compact support that depend smoothly on $s$ and vanish for $s=0,1$. Put $C_s=\phi_s(C)$, $\Phi_s=\phi_s\times\phi_s$, and
+\[
+K_s=\eta_0H+f(H)+\chi\cdot\bigl(f(x_s)-f(H)\bigr),\qquad x_s=H\circ\Phi_s^{-1},
+\]
+where $\eta_0>0$ is small and $\chi:\C^2\to[0,1]$ is a smooth function of compact support that is $1$ on $\Phi_s(\{|z|,|w|\le2\})$ for all $s$. If $|z-w|$ is small, $x_s(z,w)<\kappa$ and $H(z,w)<\kappa$ for all $s$, so $K_s=\eta_0H$. Hence $(C_s,K_s)$ is a path of data with the angle $\eta_0$ at the diagonal.
+
+\emph{The end.} We show $K_1\le\theta H$ if $\eta_0\le\theta\delta$. The function $K_1-\eta_0H$ is a convex combination of $f(H)$ and $f(x_1)$. First $f(H)\le\theta(1-\delta)H$. If $x_1(z,w)\le\kappa$, $f(x_1)=0$. If $x_1(z,w)\ge\kappa$, the points $a=\phi^{-1}(z)$, $b=\phi^{-1}(w)$ satisfy $|a-b|^2\ge4\kappa$, so $H(z,w)\ge m\,x_1(z,w)$ and $f(x_1)\le\theta(1-\delta)m\,x_1\le\theta(1-\delta)H$. So a path of cost $0$
+leads from $\theta H$ to $K_1$, and
+\[
+\ell_i(\phi(C),\theta)\ \ge\ \ell_i(\phi(C),K_1).
+\]
+
+\emph{The start.} $K_0=\eta_0H+f(H)$ is a function of $H$, so its flow turns every segment about its midpoint, by the angle $\eta_0+f'(H)\in(0,\pi)$. A chord of $C$ with midpoint $m_0\ne0$ is perpendicular to $m_0$, so it does not become a chord again. So the generators are the diameters, with the action $\eta_0+f(1)=\eta_0+F_1$, and by spectrality $\ell_i(C,K_0)=\eta_0+F_1$.
+
+\emph{Between.} We claim: as $\eta_0\to0$, all elements of $\Spec(C_s,K_s)$ are within $o(1)$ of $0$ or of $F_1$, uniformly in $s$. Apply $\Phi_s^{-1}$. This map is symplectic, preserves $\Dg$, takes $C_s\times C_s$ to $C\times C$ and does not change actions, since the action is an integral of $\lambda$ over a closed path in $\C^2\setminus\Dg$ and an integral of $K$. On $\{|z|,|w|\le2\}$ the Hamiltonian
+$K_s\circ\Phi_s=f(H)+\eta_0H\circ\Phi_s$ tends to $f(H)$ with all derivatives; the flow of $f(H)$ preserves $|z|^2+|w|^2$, so for small $\eta_0$ the trajectories that end on $C\times C$ stay in this set. By Lemma~\ref{lem:nosmall} the generators of $(C_s,K_s)$ have a distance from $\Dg$ that is bounded below, for all $s$ and $\eta_0$: near $\Dg$ they
+belong to $\eta_0$-rectangles inscribed in $C_s$. So a limit of generators, as $\eta_0\to0$, is a point $P\in C\times C$ off the diagonal whose image under the time-one map of $f(H)$ lies on $C\times C$. This map turns the chord $P$ about its midpoint by an angle $f'(H(P))\in[0,\pi)$. So $f'(H(P))=0$, and then $f(H(P))=0$ and the action is $0$; or $P$ is a
+diameter, and the action is $F_1$. This proves the claim.
+
+By Proposition~\ref{prop:data} the function $s\mapsto\ell_i(C_s,K_s)$ is continuous. For small $\eta_0$ its values are close to $0$ or to $F_1$, and the first one is close to $F_1$. So the last one is close to $F_1$, and $\ell_i(\phi(C),\theta)\ge F_1-o(1)$. Let $\eta_0\to0$:
+\[
+\ell_i(\phi(C),\theta)\ \ge\ F_1=\theta(1-\delta)\,m_\phi(\kappa)\,\psi(1)\ \ge\ \theta(1-\delta)(1-\kappa-\delta)\,m_\phi(\kappa).
+\]
+Let $\delta\to0$ and take the supremum over $\kappa$.
+\end{proof}
+\section{Convex curves}\label{sec:convex}
+
+A \emph{convex} Jordan curve is the boundary of a convex body. If $Q$ is a $\theta$-rectangle inscribed in it, with centre $m$ and corners $z,z',w,w'$, then $m$ is an inner point, and the arcs from $z$ to $z'$ and from $w$ to $w'$ are seen from $m$ under the angle $\theta$. So the action of $Q$ is the area of the two opposite sectors, cut out of the inner domain by the half-diagonals
+to $z,z'$ and to $w,w'$ (Figure~\ref{fig:main}). We take this as the definition if the curve is convex but not smooth.
+
+\begin{theorem}\label{thm:convex}
+Let $J$ be a convex Jordan curve and $0<\theta<\pi$. Then $\ell_1(J,\theta)$ is the smallest and $\ell_2(J,\theta)$ is the largest action of a $\theta$-rectangle inscribed in $J$.
+\end{theorem}
+
+In particular $\ell_1\le\ell_2$ on convex curves. That every convex curve inscribes a $\theta$-rectangle for every $\theta$ is a theorem of Akopyan and Avvakumov \cite[Theorem~2]{akopyan-avvakumov}. For polygons that move outwards and inscribe only \emph{elegant} rectangles, as convex polygons do, Greene and Lobb proved that $\ell_1$ and $\ell_2$ do not decrease \cite[Prop.~1.3]{gl-graphs}. The idea of the proof: chords of given directions $\alpha$, $\beta$ with a common midpoint are unique on a strictly convex curve. So the $\theta$-rectangles are the critical points of a function $\mathfrak a(c)$ of the direction $c$ alone. With the shears of Section~\ref{sec:homology} we can add any function $f(c)\ge0$ to $\mathfrak a(c)$. Moving the
+curve and the function together, we carry the least value from the circle, where we know that it is $\ell_1$, to $J$. It is an isolated value all the way.
+
+\subsection{Inscribed parallelograms}
+
+The diagonals of an inscribed parallelogram are two chords with the same midpoint. An \emph{oval} is a smooth Jordan curve with positive curvature. For perpendicular diagonals, that is, for inscribed rhombs, the uniqueness and the existence in Lemma~\ref{lem:onepar} are due to Emch \cite[Theorem~V and Section~6]{emch}, and a linear map gives the general case; we include a proof, since we also need the smoothness.
+
+\begin{lemma}\label{lem:notsmall}
+If a disc of radius $r$ lies inside a convex curve, then every inscribed parallelogram has a half-diagonal of length at least $\frac r4$.
+\end{lemma}
+\begin{proof}
+Let $o$ be the centre of the disc, $m$ the centre of the parallelogram, $m\pm v_1$, $m\pm v_2$ its corners, and suppose $|v_1|,|v_2|<\frac r4$. If $|m-o|<\frac r2$, the corners are inside the disc, which is impossible. So $|m-o|\ge\frac r2$. Let $e$ be the unit vector from $m$ towards $o$. After exchanging $v_1$ and $v_2$ and changing signs we have $v_2=xv_1+ye$ with $|x|\le1$ and $y>0$; and $y\le|v_1|+|v_2|<\frac r2$.
+The convex hull of $m\pm v_1$ and $o\pm rv_1/|v_1|$ is a trapezoid that gets wider from $m$ towards $o$, and $m+v_2$ is an inner point of it. The trapezoid lies in the convex body. But $m+v_2$ is on the boundary: a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:onepar}
+Let $K$ be a strictly convex body and let $\alpha,\beta$ be two directions that are not parallel.
+\begin{enumerate}
+\item[(a)] There is at most one parallelogram inscribed in $\partial K$ whose diagonals have the directions $\alpha$ and $\beta$.
+\item[(b)] If $\partial K$ is an oval, there is exactly one, and its corners depend smoothly on $\alpha$, $\beta$ and, in smooth families of ovals, on the parameter.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By a linear map we may assume that $\alpha$ is horizontal and $\beta$ is vertical. The horizontal section of $K$ at the height $y$ is an interval $[x_L(y),x_R(y)]$, the vertical one at $x$ is $[y_B(x),y_T(x)]$; $x_L$, $y_B$ are convex and $x_R$, $y_T$ concave. Let $D$ be an inscribed parallelogram with the centre $(p,q)$ and the corners $(p\pm a,q)$, $(p,q\pm b)$.
+
+(a) Let $D'\ne D$ be another one, with $p',q',a',b'$. If $q'=q$, the horizontal diagonals agree, hence $p'=p$, and $D'=D$. So $q'\ne q$ and $p'\ne p$, and after a reflection and an exchange $dx=p'-p>0$ and $dy=q'-q>0$. Let $\rho=a/b$ and $\rho'=a'/b'$. A concave function has decreasing difference quotients, and all corners are in $K$; so
+\begin{align*}
+\frac{dx+(a'-a)}{dy}&=\frac{x_R(q')-x_R(q)}{dy}\le\frac{x_R(q)-x_R(q-b)}b\le\rho,\\
+\frac{dy+(b'-b)}{dx}&=\frac{y_T(p')-y_T(p)}{dx}\le\frac{y_T(p)-y_T(p-a)}a\le\frac1\rho,\\
+\frac{dx-(a'-a)}{dy}&=\frac{x_L(q')-x_L(q)}{dy}\le\frac{x_L(q'+b')-x_L(q')}{b'}\le\rho',\\
+\frac{dy-(b'-b)}{dx}&=\frac{y_B(p')-y_B(p)}{dx}\le\frac{y_B(p'+a')-y_B(p')}{a'}\le\frac1{\rho'} .
+\end{align*}
+The first two inequalities give $(a'-a)+\rho(b'-b)\le0$, the last two $(a'-a)+\rho'(b'-b)\ge0$. With $a=\rho b$ and $a'=\rho'b'$ this means $(\rho+\rho')b'\le2\rho b$ and $2\rho'b'\ge(\rho+\rho')b$. Multiply the first by $\rho+\rho'$ and use the second: $(\rho+\rho')^2\le4\rho\rho'$. So $\rho=\rho'$, then $b'=b$, $a'=a$, and all inequalities are equalities. Equality in the first one says that $x_R$ is
+affine on $[q-b,q']$, so $\partial K$ contains a segment, against strict convexity.
+
+(b) \emph{Existence.} The midpoints of the horizontal chords form an arc in $K$ between the two points of $\partial K$ with horizontal tangent, and those of the vertical chords an arc between the two points with vertical tangent. These four points alternate on $\partial K$, so the arcs meet, and they meet at an inner point, since the four points are different. This is the centre of a parallelogram.
+
+\emph{Smoothness.} The centre is the solution of $x=f(y)$, $y=g(x)$ with $f=\frac12(x_L+x_R)$ and $g=\frac12(y_B+y_T)$, which are smooth near the solution. The tangent of $\partial K$ at $(p+a,q)$ is not horizontal, and the points $(p,q\pm b)$ lie strictly on the inner side of it; this says $|x_R'(q)|<a/b$. In the same way $|x_L'(q)|<a/b$, $|y_T'(p)|<b/a$, $|y_B'(p)|<b/a$. So $|f'(q)g'(p)|<1$, and
+the implicit function theorem applies.
+\end{proof}
+
+Let $\gamma$ be an oval of area $A$ and $\alpha<\beta<\alpha+\pi$. Let $P=(z,w)$ and $Q=(z',w')$ be the chords of directions $\alpha$ and $\beta$ of the parallelogram of Lemma~\ref{lem:onepar}, $s$ and $s'$ the squares of their half-lengths, and
+\[
+\mathfrak a(\alpha,\beta)=\int_{\hat x}\lambda,
+\]
+where $\hat x$ is a path from $P$ to $Q$ in $L\setminus\Dg_\gamma$ along which the direction turns by $\beta-\alpha$.
+
+\begin{lemma}\label{lem:areafunction}
+$\mathfrak a$ is smooth, also in smooth families of ovals, with $\partial_\alpha\mathfrak a=-s$ and $\partial_\beta\mathfrak a=s'$. As $\beta-\alpha\to0$, $\mathfrak a\to0$, and as $\beta-\alpha\to\pi$, $\mathfrak a\to A$, uniformly in $\alpha$ and in compact families. So $0<\mathfrak a<A$.
+\end{lemma}
+\begin{proof}
+Since $\lambda|_L$ is closed, $d\mathfrak a=\lambda(dQ)-\lambda(dP)$ with $\lambda=m\times dm+p\,d\varphi$. The midpoints of $P$ and $Q$ agree, so $d\mathfrak a=s'\,d\beta-s\,d\alpha$. Now let $\beta-\alpha\to0$. By Lemma~\ref{lem:notsmall} one of the two chords does not become short; in the limit its midpoint lies inside the curve, so the other one does not become short, either. The limits are two chords with the
+same direction and the same midpoint, so they are equal. Hence $\hat x$ is a short path in the limit, and $\mathfrak a\to0$. If $\beta-\alpha\to\pi$, $Q$ comes close to $\sigma P$ in the same way, and $\int\lambda=A$ for a path from $P$ to $\sigma P$ in $L\setminus\Dg_\gamma$ along which the direction turns by $\pi$ (Lemma~\ref{lem:area}).
+\end{proof}
+
+For a fixed $\theta$ we write
+\[
+\mathfrak a(c)=\mathfrak a\bigl(c-\tfrac\theta2,\,c+\tfrac\theta2\bigr),\qquad \mathfrak a'(c)=s'-s .
+\]
+So the critical points of the function $\mathfrak a$ on $\R/2\pi\Z$ are the $\theta$-rectangles, and its critical values are their actions.
+
+\subsection{Sheared data}
+
+Let $f\ge0$ be a smooth $2\pi$-periodic function and $(\gamma,K_{\theta,f})$ the datum of Section~\ref{sec:homology}, with a small $p_0$. A generator $P$ of it gives a trajectory: a rotation by $\frac\theta2$, a shear, and a rotation by $\frac\theta2$. We say that the generator is \emph{of the first kind} if $p\ge p_0$ during the whole shear, and \emph{of the second kind} if not. By \eqref{eq:shearedchord} and \eqref{eq:shearaction} those of the first kind
+have directions $c$ with $s'=s-f'(c)$, that is, with
+\begin{equation}\label{eq:g-critical}
+g'(c)=0,\qquad g=\mathfrak a+f,\qquad\text{and}\qquad\A=g(c).
+\end{equation}
+
+\begin{lemma}\label{lem:others}
+Let $\gamma_t$, $f_t$, $t\in[0,1]$, be smooth families of ovals of area $A$ and of functions $f_t\ge0$, let $g_t=\mathfrak a_t+f_t$, and suppose that $g_t$ has exactly one minimum point $c_t$, that $g_t''(c_t)>0$, and that $m_t=g_t(c_t)<A$. If $p_0$ is small enough, there is $\epsilon>0$ such that for every $t$ all elements of $\Spec(\gamma_t,K_{\theta,f_t})$ except $m_t$ are greater than $m_t+\epsilon$.
+\end{lemma}
+\begin{proof}
+For generators of the first kind this follows from \eqref{eq:g-critical}: by compactness the critical points of $g_t$ other than $c_t$ stay away from $c_t$, and $g_t$ is larger than $m_t+\epsilon$ there. Consider a generator $P$ of the second kind. During the shear $\dot\varphi=f(\varphi)\chi'(p)\ge0$; let $\vartheta\ge0$ be the total change of $\varphi$ during the shear. So the trajectory leads from a chord of direction
+$\alpha$ to one of direction $\alpha+\theta+\vartheta$ with the same midpoint. The shear preserves the function $f(\varphi)\chi(p)\ge0$; let $F$ be its value. By \eqref{eq:coord} the action is
+\begin{equation}\label{eq:irregular}
+\A(P)=\int_{\hat x}\lambda+F-\int p\,d\varphi\ \ge\ \int_{\hat x}\lambda+F-p_0\vartheta,
+\end{equation}
+the last integral being over the shear, where $\varphi$ changes only while $p\le p_0$.
+
+\emph{Case 1: $\theta+\vartheta\ge\pi$.} Let $\theta+\vartheta=k\pi+\vartheta'$ with $k\ge1$ and $0\le\vartheta'<\pi$. By Lemma~\ref{lem:area}, $\int_{\hat x}\lambda$ is $kA$ plus $0$ or a value of $\mathfrak a_t$. So $\A(P)\ge kA-(k+1)\pi p_0\ge A-2\pi p_0$ if $\pi p_0<A$. For small $p_0$ this is greater than $m_t+\epsilon$ for all $t$.
+
+\emph{Case 2: $\theta+\vartheta<\pi$.} Then $\int_{\hat x}\lambda=\mathfrak a_t(\alpha,\alpha+\theta+\vartheta)$. Suppose that the claim is false in this case. Then there are $p_0^n\to0$, parameters $t_n\to t$ and generators of the second kind with actions at most $m_{t_n}+o(1)$. By Lemma~\ref{lem:areafunction} and $m_t<A$ the numbers $\theta+\vartheta_n$ stay away from $\pi$. So the parallelograms belong to a compact set of
+pairs of directions, on which all $s$ and $s'$ are at least a constant $p_*>0$. In particular the shear begins with $p\ge p_*>p_0^n$, so $F=f_{t_n}(c_n)$ with $c_n=\alpha_n+\frac\theta2$. With $\partial_\beta\mathfrak a=s'$, \eqref{eq:irregular} becomes
+\[
+\A\ \ge\ g_{t_n}(c_n)+\int_0^{\vartheta_n}s'\bigl(\alpha_n,\alpha_n+\theta+r\bigr)dr-p_0^n\vartheta_n\ \ge\ g_{t_n}(c_n)+(p_*-p_0^n)\,\vartheta_n .
+\]
+So $g_{t_n}(c_n)\to m_t$ and $\vartheta_n\to0$, hence $c_n\to c_t$. During the shear $\varphi$ is therefore close to $c_t$, and $\dot p=-f'(\varphi)\chi(p)$, where $f'(\varphi)$ is close to $f_t'(c_t)=-\mathfrak a_t'(c_t)=s-s'$, the numbers of the parallelogram at $c_t$. The shear begins with $p$ close to $s$. If $s\le s'$, $p$ stays above $s-o(1)$; if $s>s'$, it stays above
+$s-(s-s')-o(1)=s'-o(1)$. In both cases $p\ge p_*-o(1)>p^n_0$ during the whole shear, and the generator is of the first kind: a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:ovals}
+For an oval $\gamma$, $\ \ell_1(\gamma,\theta)=\min_c\mathfrak a(c)$.
+\end{proposition}
+\begin{proof}
+Since $\ell_1(\gamma,\theta)$ is a critical value of $\mathfrak a$, it is at least the minimum. We show that it is at most the minimum. By a scaling let $A=\pi$.
+
+\emph{The path.} Join the unit circle to $\gamma$ by a smooth family $\gamma_t$ of ovals of area $\pi$: take convex combinations of the support functions, and rescale. Let $\epsilon\in(0,1)$, and let $m<\pi$ be a number greater than all values of all functions $\mathfrak a_t$. Let $c_0$ be a point where the function $\mathfrak a$ of $\gamma$ takes its minimum. We go through the following functions, each time with $f=g-\mathfrak a_t$:
+\begin{itemize}
+\item on the unit circle, where $\mathfrak a_0=\theta$ is constant, $g=u+\epsilon\sin^2\frac c2$ with $u$ from $\theta$ to $m$;
+\item $g=m+\epsilon\sin^2\frac c2$, while the curve moves from the unit circle to $\gamma$;
+\item on $\gamma$, $g=m+\epsilon\sin^2\frac{c-c'}2$ with $c'$ from $0$ to $c_0$;
+\item on $\gamma$, $g=(1-u)m+u\,\mathfrak a+\epsilon\sin^2\frac{c-c_0}2$ with $u$ from $0$ to $1$.
+\end{itemize}
+In all cases $f\ge0$, the function $g$ has one minimum point, it is non-degenerate, and the minimum is at most $m<\pi$. (In the last case $(1-u)m+u\mathfrak a$ has a minimum at $c_0$, and the last term is zero only there.) The minimum is $\theta$ at the beginning and $\mathfrak a(c_0)$ at the end. Choose $p_0<\frac12$ so small that Lemma~\ref{lem:others} holds for each of the four parts of the path.
+
+\emph{The beginning.} At the beginning we have the datum $D_\epsilon$ of Lemma~\ref{lem:circle} with the given $p_0$. For small $\epsilon'>0$ the lemma says $\ell_1(D_{\epsilon'})=\A(x_0)=\theta$. Let $\epsilon'$ grow to $\epsilon$. A generator whose trajectory begins at a chord through the centre has $p=1$ at first, and $p$ changes by at most $\frac{\epsilon'}2<\frac12$ during the shear, so it is of the first kind, with action
+$\theta$ or $\theta+\epsilon'$. For any other generator the two chords have the same midpoint $m_0\ne0$, so they are parallel, $\theta+\vartheta\in\pi\Z$, and by Case 1 above its action is at least $\pi-2\pi p_0$, which is greater than $\theta$ if $p_0$ is small. So $\theta$ is isolated in the spectrum, and Lemma~\ref{lem:isolated} gives $\ell_1(D_\epsilon)=\theta$.
+
+\emph{The end.} By Lemma~\ref{lem:others} and Lemma~\ref{lem:isolated} the number $\ell_1$ follows the minimum of $g$ along the path. So $\ell_1(\gamma,K_{\theta,f})=\mathfrak a(c_0)$ for the last function $f=\epsilon\sin^2\frac{c-c_0}2\ge0$. The Hamiltonians $K_{\theta,uf}$, $u$ from $1$ to $0$, form a path of cost $0$, which ends at $a(r)H$ with $\int a=\theta$; and $a(r)H$ can be moved to $\theta H$ with cost $0$, because $H$ is
+constant along the trajectories. So $\ell_1(\gamma,\theta)\le\mathfrak a(c_0)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:convex}}
+
+\emph{It is enough to consider $\ell_1$.} If $(z,w)$, $(z',w')$ belong to a $\theta$-rectangle, then $(z',w')$, $(w,z)$ belong to a $(\pi-\theta)$-rectangle, with the same corners. Its action is the area of the other two sectors, so the sum of the two actions is $A$. With $\ell_2(J,\theta)=A-\ell_1(J,\pi-\theta)$ the statement for $\ell_2$ follows from that for $\ell_1$.
+
+\emph{$\ell_1(J,\theta)$ is the action of a $\theta$-rectangle.} There are ovals $J_n$ of the area $A$ of $J$ that converge to $J$: average the support function over small rotations with a smooth weight, add a small constant, and rescale. Let $Q_n$ be a $\theta$-rectangle inscribed in $J_n$ with the action $\ell_1(J_n,\theta)$. By Lemma~\ref{lem:notsmall} the $Q_n$ do not shrink. So a subsequence converges to a $\theta$-rectangle $Q$ inscribed in
+$J$. The areas of the sectors converge, so $Q$ has the action $\lim\ell_1(J_n,\theta)=\ell_1(J,\theta)$.
+
+\emph{$\ell_1(J,\theta)$ is at most the action of every $\theta$-rectangle $Q$ inscribed in $J$.} Let $K$ be the body with $\partial K=J$, let the centre of $Q$ be $0$, and $B$ the disc about $0$ through the corners of $Q$. Let $|x|_K$ be the gauge function of $K$, $|x|_K=\min\{r\ge0:x\in rK\}$, and
+\[
+K_n=\bigl\{x:\ (1-\tfrac1n)|x|_K^2+\tfrac1n|x|_B^2\le1\bigr\}.
+\]
+The function in the bracket is strictly convex, so $K_n$ is a strictly convex body. The corners of $Q$ lie on $\partial K_n$, since both gauge functions are $1$ there. And $\partial K_n\to J$. Fix $n$, and let $J_{n,k}$ be ovals that converge to $\partial K_n$ as $k\to\infty$. Let $Q_{n,k}$ be the parallelogram inscribed in $J_{n,k}$ whose diagonals have the directions of those of $Q$. It converges to $Q$ as
+$k\to\infty$: by Lemma~\ref{lem:notsmall} a limit of a subsequence has a diagonal that is not a point; the midpoint of this chord is an inner point of $K_n$, by strict convexity, so the other diagonal is not a point, either; and by Lemma~\ref{lem:onepar}\,(a) $Q$ is the only parallelogram with these directions inscribed in $\partial K_n$. By Proposition~\ref{prop:ovals} $\ell_1(J_{n,k},\theta)$ is at most the area of the two
+sectors that belong to $Q_{n,k}$. Let $k\to\infty$: $\ell_1(\partial K_n,\theta)$ is at most the area of the two sectors of $K_n$ that belong to $Q$. Let $n\to\infty$. \qed
+
+\subsection{Ellipses}
+
+\begin{corollary}\label{cor:ellipse}
+For an ellipse with the half axes $a\ge b$
+\[
+\ell_1(\theta)=2ab\arctan\Bigl(\frac ba\tan\frac\theta2\Bigr),\qquad\ell_2(\theta)=2ab\arctan\Bigl(\frac ab\tan\frac\theta2\Bigr).
+\]
+\end{corollary}
+\begin{proof}
+Let $a>b$. The ellipse is symmetric about its centre $0$, so by the uniqueness in Lemma~\ref{lem:onepar} all inscribed parallelograms have the centre $0$. In the direction $\varphi$ the square of the half-length of the chord through $0$ is $\varrho(\varphi)^2=a^2b^2/(b^2\cos^2\varphi+a^2\sin^2\varphi)$. For a $\theta$-rectangle the values at $c-\frac\theta2$ and $c+\frac\theta2$ agree, so $\sin2c\,\sin\theta=0$ and $c$ is a multiple
+of $\frac\pi2$. The action is $\int_{c-\theta/2}^{c+\theta/2}\varrho(\varphi)^2d\varphi$, which gives the second value for $c=0$ and the first for $c=\frac\pi2$. The first is not greater than the second, since $\frac ba\le\frac ab$. For $a=b$ both are $\theta a^2$.
+\end{proof}
+
+So an ellipse that is not a circle has, up to the exchange of $z,z'$ with $w,w'$, exactly two $\theta$-rectangles for every $\theta$, with the sides parallel to the axes, and each carries one of the invariants (Figure~\ref{fig:graph}).
+
+\begin{remark}[The constant in (3)]\label{rem:sharp}
+The ellipses also show that the constant $2$ in Theorem~\ref{thm:main}\,(3) is the best possible. For $\gamma_\tau(t)=(e^\tau\cos2\pi t,e^{-\tau}\sin2\pi t)$, $\tau\ge0$, one finds $g_\tau'=\partial_\tau\gamma_\tau\times\gamma_\tau'=(xy)'$ with $xy=\frac12\sin4\pi t$, so $\max g_\tau-\min g_\tau=1$. And $\ell_1(\gamma_\tau,\frac\pi2)=2\arctan(e^{-2\tau})$ by Corollary~\ref{cor:ellipse}, with the
+derivative $-2$ from the right at $\tau=0$. So for the part of the family from $\gamma_0$ to $\gamma_\tau$ and $\theta=\frac\pi2$ the left side of (3) is $2\tau+o(\tau)$, and the right side is $2\tau$.
+\end{remark}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[line join=round,scale=0.72]
+\draw[gray!60,line width=0.4pt] (0,4.524)--(6.912,4.524) (6.912,0)--(6.912,4.524);
+\draw[gray,dashed,line width=0.5pt] (0,0)--(2.970,3.888) (0,0)--(4.840,1.584);
+\draw[->,line width=0.6pt] (0,0)--(7.412,0); \draw[->,line width=0.6pt] (0,0)--(0,5.024);
+\draw[discC,line width=1.3pt] (0.000,0.000)--(0.077,0.025)--(0.154,0.050)--(0.230,0.075)--(0.307,0.101)--(0.384,0.126)--(0.461,0.151)--(0.538,0.177)
+--(0.614,0.202)--(0.691,0.228)--(0.768,0.253)--(0.845,0.279)--(0.922,0.305)--(0.998,0.331)--(1.075,0.357)--(1.152,0.384)
+--(1.229,0.410)--(1.306,0.437)--(1.382,0.464)--(1.459,0.491)--(1.536,0.518)--(1.613,0.546)--(1.689,0.574)--(1.766,0.602)
+--(1.843,0.631)--(1.920,0.660)--(1.997,0.689)--(2.073,0.718)--(2.150,0.748)--(2.227,0.779)--(2.304,0.809)--(2.381,0.841)
+--(2.457,0.872)--(2.534,0.904)--(2.611,0.937)--(2.688,0.970)--(2.765,1.004)--(2.841,1.038)--(2.918,1.073)--(2.995,1.108)
+--(3.072,1.144)--(3.149,1.181)--(3.225,1.218)--(3.302,1.257)--(3.379,1.296)--(3.456,1.335)--(3.533,1.376)--(3.609,1.417)
+--(3.686,1.460)--(3.763,1.503)--(3.840,1.548)--(3.917,1.593)--(3.993,1.640)--(4.070,1.687)--(4.147,1.736)--(4.224,1.786)
+--(4.300,1.837)--(4.377,1.890)--(4.454,1.944)--(4.531,1.999)--(4.608,2.056)--(4.684,2.114)--(4.761,2.173)--(4.838,2.235)
+--(4.915,2.298)--(4.992,2.362)--(5.068,2.429)--(5.145,2.497)--(5.222,2.567)--(5.299,2.638)--(5.376,2.712)--(5.452,2.787)
+--(5.529,2.864)--(5.606,2.943)--(5.683,3.024)--(5.760,3.107)--(5.836,3.192)--(5.913,3.278)--(5.990,3.366)--(6.067,3.456)
+--(6.144,3.547)--(6.220,3.640)--(6.297,3.735)--(6.374,3.830)--(6.451,3.927)--(6.528,4.025)--(6.604,4.124)--(6.681,4.223)
+--(6.758,4.323)--(6.835,4.423)--(6.912,4.524);
+\draw[famC,line width=1.3pt] (0.000,0.000)--(0.077,0.101)--(0.154,0.201)--(0.230,0.301)--(0.307,0.400)--(0.384,0.499)--(0.461,0.597)--(0.538,0.694)
+--(0.614,0.789)--(0.691,0.883)--(0.768,0.976)--(0.845,1.068)--(0.922,1.158)--(0.998,1.246)--(1.075,1.332)--(1.152,1.417)
+--(1.229,1.500)--(1.306,1.581)--(1.382,1.660)--(1.459,1.737)--(1.536,1.812)--(1.613,1.886)--(1.689,1.957)--(1.766,2.027)
+--(1.843,2.095)--(1.920,2.162)--(1.997,2.226)--(2.073,2.289)--(2.150,2.350)--(2.227,2.410)--(2.304,2.468)--(2.381,2.525)
+--(2.457,2.580)--(2.534,2.634)--(2.611,2.687)--(2.688,2.738)--(2.765,2.788)--(2.841,2.837)--(2.918,2.884)--(2.995,2.931)
+--(3.072,2.976)--(3.149,3.021)--(3.225,3.064)--(3.302,3.106)--(3.379,3.148)--(3.456,3.189)--(3.533,3.228)--(3.609,3.267)
+--(3.686,3.306)--(3.763,3.343)--(3.840,3.380)--(3.917,3.416)--(3.993,3.451)--(4.070,3.486)--(4.147,3.520)--(4.224,3.554)
+--(4.300,3.587)--(4.377,3.620)--(4.454,3.652)--(4.531,3.683)--(4.608,3.715)--(4.684,3.745)--(4.761,3.776)--(4.838,3.805)
+--(4.915,3.835)--(4.992,3.864)--(5.068,3.893)--(5.145,3.922)--(5.222,3.950)--(5.299,3.978)--(5.376,4.005)--(5.452,4.033)
+--(5.529,4.060)--(5.606,4.087)--(5.683,4.114)--(5.760,4.140)--(5.836,4.167)--(5.913,4.193)--(5.990,4.219)--(6.067,4.245)
+--(6.144,4.271)--(6.220,4.296)--(6.297,4.322)--(6.374,4.347)--(6.451,4.373)--(6.528,4.398)--(6.604,4.423)--(6.681,4.448)
+--(6.758,4.474)--(6.835,4.499)--(6.912,4.524);
+\draw (3.456,2pt)--(3.456,-2pt) node[below] {\small $\frac\pi2$} (6.912,2pt)--(6.912,-2pt) node[below] {\small $\pi$} (2pt,4.524)--(-2pt,4.524) node[left] {\small $A$};
+\node[below left] at (0,0) {\small $0$}; \node[right] at (7.412,0) {\small $\theta$};
+\node[famC] at (4.290,4.003) {\small $\ell_2$}; \node[discC] at (5.470,2.169) {\small $\ell_1$};
+\node[gray] at (1.960,3.638) {\small $a^2\theta$}; \node[gray] at (5.290,1.464) {\small $b^2\theta$};
+\end{tikzpicture}
+\caption{The invariants of the ellipse with half axes $a=2$, $b=1$ as functions of the angle (closed formulas). The dashed lines are the tangents at $0$, in agreement with Theorem~\ref{thm:small}.}\label{fig:graph}
+\end{figure}
+
+\FloatBarrier\section*{How this paper was produced}
+
+This paper was written with AI assistance: its statements, proofs and computations were developed with AI systems, and the proofs were checked by AI referees. Computations were used for the pictures only; no result of this paper depends on them. Corrections are welcome.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{akopyan-avvakumov} A.~Akopyan and S.~Avvakumov, Any cyclic quadrilateral can be inscribed in any closed convex smooth curve, Forum Math.\ Sigma 6 (2018), e7, 9~pp., \href{https://doi.org/10.1017/fms.2018.7}{doi:10.1017/fms.2018.7}.
+\bibitem{ai-rect} T.~Asano and Y.~Ike, \emph{The rectifiable rectangular peg problem}, preprint, \href{https://arxiv.org/abs/2412.21057}{arXiv:2412.21057} (2024; statement numbers are those of version~5, 2026).
+\bibitem{audin-damian} M.~Audin and M.~Damian, \emph{Morse theory and Floer homology}, Universitext, Springer, 2014.
+\bibitem{desilva-robbin-salamon} V.~de~Silva, J.~W.~Robbin and D.~A.~Salamon, \emph{Combinatorial Floer homology}, Mem.\ Amer.\ Math.\ Soc.\ 230 (2014), no.~1080, \href{https://arxiv.org/abs/1205.0533}{arXiv:1205.0533}.
+\bibitem{emch} A.~Emch, Some properties of closed convex curves in a plane, Amer.\ J.\ Math.\ 35 (1913), 407--412.
+\bibitem{floer-lagrangian} A.~Floer, Morse theory for Lagrangian intersections, J.\ Differential Geom.\ 28 (1988), 513--547.
+\bibitem{gl-rect} J.~E.~Greene and A.~Lobb, The rectangular peg problem, Ann.\ of Math.\ (2) 194 (2021), no.~2, 509--517.
+\bibitem{gl-floer} J.~E.~Greene and A.~Lobb, \emph{Floer homology and square pegs}, preprint, \href{https://arxiv.org/abs/2404.05179}{arXiv:2404.05179} (2024; statement numbers are those of version~3, 2026).
+\bibitem{gl-graphs} J.~E.~Greene and A.~Lobb, Square pegs between two graphs, Comment.\ Math.\ Helv.\ (2026), \href{https://doi.org/10.4171/CMH/619}{doi:10.4171/CMH/619}.
+\bibitem{gl-measure} J.~E.~Greene and A.~Lobb, \emph{Jordan curves inscribe a positive measure of rectangles}, preprint, \href{https://arxiv.org/abs/2604.17116}{arXiv:2604.17116} (2026).
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem, Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352.
+\bibitem{mcduff-salamon} D.~McDuff and D.~Salamon, \emph{$J$-holomorphic curves and symplectic topology}, Amer.\ Math.\ Soc.\ Colloquium Publications~52, 2004.
+\bibitem{moser-vol} J.~Moser, On the volume elements on a manifold, Trans.\ Amer.\ Math.\ Soc.\ 120 (1965), 286--294.
+\bibitem{oh93} Y.-G.~Oh, Floer cohomology of Lagrangian intersections and pseudo-holomorphic disks~I, Comm.\ Pure Appl.\ Math.\ 46 (1993), 949--993.
+\bibitem{pommerenke} Ch.~Pommerenke, \emph{Boundary behaviour of conformal maps}, Grundlehren der mathematischen Wissenschaften~299, Springer, 1992.
+\bibitem{robbin-salamon-index} J.~Robbin and D.~Salamon, The spectral flow and the Maslov index, Bull.\ London Math.\ Soc.\ 27 (1995), 1--33.
+\bibitem{robbin-salamon-strips} J.~W.~Robbin and D.~A.~Salamon, Asymptotic behaviour of holomorphic strips, Ann.\ Inst.\ H.\ Poincar\'e Anal.\ Non Lin\'eaire 18 (2001), no.~5, 573--612.
+\bibitem{schmaeschke} F.~Schm\"aschke, \emph{Abelianization and Floer homology of Lagrangians in clean intersection}, doctoral thesis, Universit\"at Leipzig, 2016, urn:nbn:de:bsz:15-qucosa-223391.
+\bibitem{simcevic} T.~Sim\v cevi\'c, \emph{A Hardy space approach to Lagrangian Floer gluing}, doctoral thesis, ETH Z\"urich, 2014, \href{https://arxiv.org/abs/1410.5998}{arXiv:1410.5998}.
+\bibitem{smale-s2} S.~Smale, Diffeomorphisms of the $2$-sphere, Proc.\ Amer.\ Math.\ Soc.\ 10 (1959), 621--626.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs, Verhandlungen der Schweizerischen Naturforschenden Gesellschaft 94 (1911), 197.
+\end{thebibliography}
+\end{document}
