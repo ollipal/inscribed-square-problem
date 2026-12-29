@@ -16,6 +16,7 @@ around it, each with one main theorem, and the programs and formal proofs that b
 | [Inscribed squares on Jordan curves with singular points](papers/singular/singular.pdf) | If short pieces of a Jordan curve sweep out little area, compared with the area of the curve, it has an inscribed square. |
 | [The spectral invariants of Greene and Lobb: construction and bounds](papers/spectral/spectral.pdf) | A complete construction of two area numbers of Greene and Lobb, for every Jordan curve; they lie strictly between 0 and the area of the curve. |
 | [Inscribed rhombi of a Jordan curve](papers/rhombi/rhombi.pdf) | Every Jordan curve carries a connected family of inscribed rhombi that covers its interior. |
+| [What a Jordan curve without inscribed squares must look like](papers/profile/profile.pdf) | A Jordan curve without inscribed squares, if there is one, has a point near which it winds more and more often in both senses, and it comes close to itself at every small scale. |
 | [Folded arcs in thin strips contain small squares](papers/folds/folds.pdf) | An S-shaped arc in a thin strip has an inscribed square if the two regions between its branches are not too small. |
 | [The turning of a curve along a moving square](papers/turns/turns.pdf) | If a square moves with its corners on four smooth curves, the four tangents turn alike, up to less than 180°, unless three of them, suitably rotated, become parallel. |
 
@@ -104,6 +105,18 @@ The family contains an inscribed square or a point of the curve; if it contains 
 *Before:* families of rhombi go back to Emch and Schnirelman; connected families that reach every point of the curve are in a manuscript of Hakimi (December 2026). New are the interior points, the sizes, and the integer degree of each circle.
 
 [PDF](papers/rhombi/rhombi.pdf) · doi: to be assigned · [program of the figures](code/rust/src/bin/rhombi_figs.rs), no Lean
+
+## What a Jordan curve without inscribed squares must look like
+
+<img src="papers/profile/readme-figure.svg" alt="A closed curve with a sequence of shrinking double spirals that end at one of its points, and an inscribed square" width="420">
+
+Nobody knows whether there is a Jordan curve without an inscribed square. If there is one, much can be said about it. **Theorem.** Such a curve has measure zero and a singular point near which short pieces of diameter d wind at least c/d² times about some point, in both senses;
+at every small scale it comes close to itself; every point inside it lies on a side of an inscribed rhombus; and it has no centre and no axis of symmetry.
+
+*Before:* most of these properties come from the other papers here and from the work of Asano and Ike, Greene and Lobb, Matschke, Nielsen and Wright. New are the winding in both senses, and that several properties occur at the same point.
+The properties do not exclude squares: a curve of the paper has the local ones at every point, and every point is a corner of an inscribed square.
+
+[PDF](papers/profile/profile.pdf) · doi: [10.5281/zenodo.24785018](https://doi.org/10.5281/zenodo.24785018) · no computation, no Lean
 
 ## Folded arcs in thin strips contain small squares
 

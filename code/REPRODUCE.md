@@ -85,3 +85,10 @@ In `code/`, with `rust/target/release/` in front of the name:
     rhombi_figs limit OUTPUT_DIRECTORY
 
 The first command tests polygons with a known answer (two triangles; a rectangle must be refused) and Theorem C at 1088 pairs of a circle and a point on other polygons. Expected output: [`results/rhombi_figs_check.txt`](results/rhombi_figs_check.txt). Time: 2 s. The other two write the figures; `draw` takes 10 s, `limit` 6 minutes. If the arithmetic cannot decide a case, the program says so and draws another random polygon; this happens once in `limit`, and for the polygons in the figures everything is decided.
+
+## What a Jordan curve without inscribed squares must look like
+
+No result proved in this paper depends on a computation. The program of the pictures checks in integer arithmetic that the drawn polygons are simple and that the corners of the drawn squares lie on them:
+
+    rustc -O -o figures ../papers/profile/figures.rs
+    mkdir pictures && ./figures pictures

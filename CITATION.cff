@@ -57,6 +57,14 @@ references:
     year: 2026
     license: CC-BY-NC-4.0
   - type: article
+    title: "What a Jordan curve without inscribed squares must look like"
+    authors:
+      - family-names: "Paloviita"
+        given-names: "Olli"
+    year: 2026
+    license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.24785018"
+  - type: article
     title: "Folded arcs in thin strips contain small squares"
     authors:
       - family-names: "Paloviita"
