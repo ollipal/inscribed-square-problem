@@ -11,6 +11,14 @@ repository-code: "https://github.com/ollipal/inscribed-square-problem"
 version: "3.0"
 references:
   - type: article
+    title: "Jordan curves of finite 2-variation are Liouville regular"
+    authors:
+      - family-names: "Paloviita"
+        given-names: "Olli"
+    year: 2026
+    license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.24784981"
+  - type: article
     title: "Inscribed squares can be small"
     authors:
       - family-names: "Paloviita"

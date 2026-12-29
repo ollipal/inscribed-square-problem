@@ -10,8 +10,25 @@ around it, each with one main theorem, and the programs and formal proofs that b
 
 | paper | main result |
 |---|---|
+| [Jordan curves of finite 2-variation are Liouville regular](papers/variation/variation.pdf) | Every Jordan curve of finite 2-variation is Liouville regular, so it has an inscribed rectangle of every shape. |
 | [Inscribed squares can be small](papers/small/small.pdf) | There are polygons around a disc of radius 1 all of whose inscribed squares are as small as one likes. |
 | [The turning of a curve along a moving square](papers/turns/turns.pdf) | If a square moves with its corners on four smooth curves, the four tangents turn alike, up to less than 180°, unless three of them, suitably rotated, become parallel. |
+
+## Jordan curves of finite 2-variation are Liouville regular
+
+<img src="papers/variation/readme-figure.svg" alt="A rough closed curve with inscribed rectangles of several shapes" width="420">
+
+A curve has finite 2-variation if the sums of the squared distances between consecutive points along it
+stay bounded; every curve with a Hölder-1/2 parametrisation has this property, and such a curve may have infinite
+length. **Theorem.** Every Jordan curve of finite 2-variation is Liouville regular; by a theorem of Asano and Ike it
+therefore has an inscribed rectangle of every shape, in particular an inscribed square. The exponent 2 is sharp for
+Liouville regularity.
+
+*Credit:* for exponents below 2 this was known, by Asano and Ike and, independently, by Li and Pan. For closed curves the theorem was
+also proved by V. Jandhyala (December 2026, doi:10.5281/zenodo.25151837), under a weaker hypothesis.
+
+[PDF](papers/variation/variation.pdf) · doi: [10.5281/zenodo.24784981](https://doi.org/10.5281/zenodo.24784981) · no
+computation, no formal proof
 
 ## Inscribed squares can be small
 

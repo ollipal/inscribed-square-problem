@@ -10,6 +10,17 @@ the paths `results/...` are found. Build once:
 The times below were measured on one core of a desktop computer. The time lines in the output differ from run to run; every other line
 must be the same. For the formal proofs see [`lean/README.md`](lean/README.md).
 
+## Jordan curves of finite 2-variation are Liouville regular
+
+No theorem of this paper needs a computation. The program of Figure 1 computes the polygon and checks in integer arithmetic that it is simple and
+that the corners of the square and of the two rectangles lie on it:
+
+    rustc -O -o figure1 ../papers/variation/figure1.rs
+    ./figure1 4 3500 polygon.txt > rectangles.txt
+
+Time: under a minute. The second line of the output is `steps 4 vertices 1024 simple true`. The other lines list the inscribed squares (`1:1`) and rectangles
+(`2:1`, `3:1`) whose first diagonal joins two distant sides; the figure shows one of each kind.
+
 ## Inscribed squares can be small
 
 **The computation behind Theorem 3 (a)** (Appendix C.1 of the paper). No other theorem of that paper needs a computation.
