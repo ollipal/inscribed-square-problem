@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # The grid curve with 214 cells
 
-Proposition 25 of the paper "Inscribed squares can be small". The curve is given by its 100 boundary lattice points in
+Proposition 27 of the paper "Inscribed squares can be small". The curve is given by its 100 boundary lattice points in
 order (file `code/results/tvcells/records/n214_i8.txt`); the figure of the paper shows it translated by `(2, 4)`. Everything
 is decided by the kernel (`decide +kernel`; no `native_decide`, no extra axiom).
 

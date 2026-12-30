@@ -1,0 +1,18 @@
+VALIDATION
+ V1 Sturm: (m-3)^2+1 > 0 proved; (m-3)^2, (m-2)(m-4) refused; (10m-24)(10m-26), positive at every integer, refused; root counts 3, 2, 1
+ V2 triangles: acute 3, right 2, obtuse 1 squares (classical)
+ V3 pentagon: one square, side^2 = 18911250/1693^2
+ V4 negative: unit square reports a continuum; bow-tie and fold-back are not simple
+ V5 Q(m), real m >= 1566, side^2 < 4097/4: geometry failures [], open quadruples 0, always a square 4
+ V6 negative: side^2 < 514 must fail on the square of side sqrt 514 only: open [[0, 3, 7, 11], [3, 7, 11, 0], [7, 11, 0, 3], [11, 0, 3, 7]]
+ V7 negative: disc too large and outer circle too small: 9 failures
+ V8 negative: the pentagon scaled by m must fail: open 4
+VALIDATION PASS
+family of 17-gons, all REAL m >= 10000: annulus ratio (R m + R')/(r m + r') -> 56351/19526 = 2.88594694 (down) 2.88594695 (up)
+side^2 bound 28793956
+geometry (simple, disc, outer circle, diameter, centre inside): failures []
+quadruples: regular 83504 , singular 17 with 4488 vertex systems, point solutions 1904
+quadruples where 'no square, or side^2 < bound' is not proved: []
+quadruples where 'no square' alone is not proved: [[1, 7, 11, 13], [7, 11, 13, 1], [11, 13, 1, 7], [13, 1, 7, 11]]
+quadruples with a square, strictly inside the sides, for all m: [[1, 7, 11, 13], [7, 11, 13, 1], [11, 13, 1, 7], [13, 1, 7, 11]]
+CERTIFIED

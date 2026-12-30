@@ -142,8 +142,12 @@ the side $\sqrt2$, since the unit circle lies in every $A_\sigma$. By (b) and
 is a lower bound, and above it there is none. For round annuli the polygons of
 Theorem~\ref{thm:main} show that there is no positive lower bound once
 $\sigma>\sqrt{10}$ (Proposition~\ref{prop:wide}). The later $16$-gons of Yu \cite{yu16} do better: about the centre of the disc in
-\cite[Theorem~1.2]{yu16} they lie in annuli whose ratio of radii tends to a number less than $2.8887$, so there is no positive lower bound for any
-$\sigma\ge2.8887$ (Remark~\ref{rem:yu}). Whether there is one for $1+\sqrt2<\sigma\le2.888$ is open.
+\cite[Theorem~1.2]{yu16} they lie in annuli whose ratio of radii tends to a number less than $2.8887$ (Remark~\ref{rem:yu}). A family of $17$-gons, checked by
+computer, shows that there is no positive lower bound for any $\sigma\ge2.886$ (Proposition~\ref{prop:F17}). Whether there is one for $1+\sqrt2<\sigma\le2.885$ is open.
+
+Matschke's theorem also gives a bound in terms of the diameter: a Jordan curve whose diameter is at most $2+\sqrt2$ times its inradius has an inscribed square of side at
+least $\sqrt2$ times the inradius (Proposition~\ref{prop:diam}). If the ratio of diameter and inradius may exceed $4.8367$, there is no positive lower bound, by the $16$-gons of Yu, who asks
+for the critical value of this ratio.
 
 Theorem~\ref{thm:main} passes to smooth curves and to curves in the integer grid.
 A \emph{grid curve} is a simple closed polygon made of unit edges of the
@@ -169,7 +173,8 @@ Theorem~\ref{thm:main}, Theorem~\ref{thm:annuli}\,(b) and Theorem~\ref{thm:smoot
 hand. Theorem~\ref{thm:annuli}\,(a) is the only one of these statements that rests on a computer:
 an elementary lemma reduces it to finitely many comparisons of rational numbers, which a
 program carries out exactly (Section~\ref{sec:annuli}). We do not have a proof of it by hand.
-Appendix~\ref{app:checked} describes the computation and lists what has been checked in the
+Proposition~\ref{prop:F17} rests on a computation, too.
+Appendix~\ref{app:checked} describes the computations and lists what has been checked in the
 proof assistant Lean.
 
 \subsection*{The idea of the polygons}
@@ -240,7 +245,7 @@ Theorem~\ref{thm:annuli}\,(a) is the computation in Matschke's proof of
 
 On the polygons $Q(m)$ the distance between points in the narrow passages stays bounded;
 a conjectural lower bound for inscribed squares in terms of such distances, the
-midpoint gap, is the subject of~\cite{gap-v2}.
+midpoint gap, is the subject of~\cite{gap}.
 
 \section{Polygons with a large disc and small inscribed squares}\label{sec:Q}
 
@@ -1194,6 +1199,22 @@ interior. For large $m$ its vertex farthest from $c$ is $(3,289m+5)$, and the sq
 $(458.003^2+169.003^2)/169.003^2<2.8887^2$. So, by Yu's theorem, Proposition~\ref{prop:wide} holds for every $\sigma\ge2.8887$.
 \end{remark}
 
+\begin{proposition}[A family of $17$-gons]\label{prop:F17}
+For real $m\ge10000$ let $F(m)$ be the closed $17$-gon with the vertices $mp_i+d_i$, $0\le i\le16$, in this order, where $p_i,d_i\in\mathbb Z^2$ are the vectors of
+Table~\ref{tab:F17}. Then $F(m)$ is simple and has exactly one inscribed square, whose side is less than $5366$. The open disc of radius $58578m-120000$ about
+$c(m)=(-58578m,-58579m)$ lies in the interior of $F(m)$, and every point of $F(m)$ is at distance less than $169053m+120000$ from $c(m)$. Hence
+Proposition~\ref{prop:wide} holds for every $\sigma\ge2.886$.
+\end{proposition}
+
+\begin{proof}
+The statements about $F(m)$ are proved by a program in exact arithmetic, for all real $m\ge10000$ at once (Appendix~\ref{app:F17}). Let $\sigma\ge2.886$ and
+$\varepsilon>0$. Since $169053/58578<2.886$, there is $m\ge10000$ with
+$169053m+120000\le\sigma(58578m-120000)$ and $5366<\varepsilon(58578m-120000)$. Translate $c(m)$ to the origin and scale by $1/(58578m-120000)$.
+\end{proof}
+
+The number $2.886$ is $169053/58578=2.88594\ldots$, rounded up. We do not know a family that gives a number below $2.885$. There is a single $21$-gon in an annulus whose ratio of radii is less than $2.7242$, winding once around the centre, all of whose inscribed squares have
+side less than $10^{-4}$ times the inner radius (Appendix~\ref{app:F17}). But we do not know a family with squares tending to zero for that ratio.
+
 \begin{proof}[Proof of Theorem~\ref{thm:annuli}\,\textup{(b)}]
 Given $\sigma>3$ and $\varepsilon>0$, take $m\ge1566$ with $26/(m-12)<\sigma-3$ and
 $112/(m-12)<\varepsilon$, translate $o(m)$ to the origin and scale by $1/r(m)$. Since
@@ -1204,6 +1225,29 @@ $112/(m-12)<\varepsilon$.
 \end{proof}
 
 Theorem~\ref{thm:annuli}\,(b) can be proved in the same way with the polygons of \cite{mbp}.
+
+\subsection{Diameter and inradius}\label{sec:diam}
+
+\begin{proposition}[Diameter and inradius]\label{prop:diam}
+Let $J$ be a Jordan curve with inradius $\rho$ and diameter $D\le(2+\sqrt2)\rho$. Then $J$ has an inscribed square of side at least $\sqrt2\,\rho$.
+\end{proposition}
+
+\begin{proof}
+Let $c$ be the centre of an open disc of radius $\rho$ in the interior of $J$, and let $x\in J$. The ray from $c$ in the direction $c-x$ leaves the interior and so meets $J$ in a point $y$. Then
+$|y-c|\ge\rho$, and $c$ lies on the segment $xy$. So $|x-c|=|x-y|-|y-c|\le D-\rho\le(1+\sqrt2)\rho$. Hence $J$ lies in the closed annulus with centre $c$ and radii $\rho$ and
+$(1+\sqrt2)\rho$, and it winds once around $c$. Matschke's theorem \cite[Theorem~1.3]{matschke}, scaled by $\rho$, gives the square.
+\end{proof}
+
+The side $\sqrt2\,\rho$ cannot be improved: a circle has $D=2\rho$, and all its inscribed squares have side $\sqrt2\,\rho$. The same comparison with the opposite point of the disc is used in \cite[Section~2.2]{mbp4} for
+regular crosspolytopes in dimension four, under the condition $D\le(1+\sqrt3)\rho$.
+The volume \file{papers/grafting-composition-symmetry.pdf} of the same repository applies Matschke's theorem, in its Section~12.3, to limits of polygons whose inscribed squares tend to zero.
+
+In the other direction, for $\Lambda>2$ let $\Phi(\Lambda)$ be the infimum of $S(P)/\rho(P)$ over the simple polygons $P$ with diameter at most $\Lambda\rho(P)$, where $\rho(P)$ is the inradius and
+$S(P)$ is the largest side of an inscribed square \cite[Definition~1.1]{yu16}. By \cite[Theorems~1.2 and~1.4]{yu16}, $\Phi(\Lambda)=0$ for every $\Lambda>2\sqrt2\,(11+\sqrt{61})/11$. Yu asks for
+the number $\Lambda_*=\inf\{\Lambda:\Phi(\Lambda)=0\}$ \cite[Section~6]{yu16}; the lower bound given there is $2$. By Proposition~\ref{prop:diam},
+\[
+2+\sqrt2\;\le\;\Lambda_*\;\le\;\frac{2\sqrt2\,(11+\sqrt{61})}{11}\;<\;4.8367 .
+\]
 
 \section{Smooth curves and grid curves}\label{sec:smooth}
 
@@ -1377,7 +1421,7 @@ least number of cells of a counterexample.
 \section{Open problems}\label{sec:open}
 
 \begin{problem}[Annuli]\label{prob:ann}
-For $1+\sqrt2<\sigma\le2.888$, is there a constant $c(\sigma)>0$ such that
+For $1+\sqrt2<\sigma\le2.885$, is there a constant $c(\sigma)>0$ such that
 every closed curve in $A_\sigma$ winding once around the origin has an
 inscribed square of side at least $c(\sigma)$? For the region between concentric squares of ratio $3$: is the side
 $\sqrt2$ of \cite[Theorem~2.3]{matschke} optimal?
@@ -1487,54 +1531,54 @@ $y_1>-m+10$; case 41.
 &side&conditions&fourth corner&not on \eqref{eq:list} because\\\midrule\endfirsthead
 \toprule&side&conditions&fourth corner&not on \eqref{eq:list} because\\\midrule\endhead
 \bottomrule\endfoot
-\multicolumn{5}{l}{\textbf{$K_3$, (+)}: $C_2$ on}\\
+\multicolumn{5}{l}{\textbf{$K_3$, (+)}: $C_2$ on}\\*
 1&$E_5$&$u=14$, $t\ge14$&$(1-t,\,-13)$, $x\le-13$&$y=-13$ needs $3\le x\le10$; $(-14,-13)$ fails\\
 2&$E_6$&$u=t\le14$&$(1-t,\,1-t)$, $0<t\le14$&on $y=x$, $-13\le x<1$: $(-2,-2)$, $(-13,-13)$ fail\\
 3&$E_8$&$u=t+3\le4$&$(1-t,\,-2-t)$, $0<t\le1$&$0\le x<1$, $-3\le y<-2$\\
 4&$E_9$&$u=4$, $t\le1$&$(1-t,\,-3)$&$0\le x<1$, $y=-3$\\\midrule
-\multicolumn{5}{l}{\textbf{$K_3$, ($-$)}: $C_1$ on $E_4$ and $C_3$ on (5--7); $C_1$ on $E_3$ (8)}\\
+\multicolumn{5}{l}{\textbf{$K_3$, ($-$)}: $C_1$ on $E_4$ and $C_3$ on (5--7); $C_1$ on $E_3$ (8)}\\*
 5&$E_6$&$y_1=1$&$(-13,\,1+t')$&$x=-13$, $y>1$: $y=14$ needs $x\ge1$\\
 6&$E_8$&$y_1=-2$, $t'\ge10$&$(-10,\,t'-2)$, $y\ge8$&$x=-10$: $y=14$ needs $x\ge1$\\
 7&$E_9$&$t'=10$, $y_1\le-2$&on $x+y=-2$, $x\ge-10$&$(-3,1)$, $(0,-2)$, $(11,-13)$, $(1,-3)$, $(3,-5)$, $(10,-12)$, $(14,-16)$ fail\\
 8&$E_3$&$y_1<-2$, so $C_3\in E_9$, $t'=10$&$(11,\,y_1+10)$, $y\le-13$&$x=11$: $y=-13$ needs $x\le10$\\\midrule
-\multicolumn{5}{l}{\textbf{$K_3$, (0)}: $y_2<m-9$ (9); $y_2=m-9$ and $(x_1,y_1)$ on (10--13)}\\
+\multicolumn{5}{l}{\textbf{$K_3$, (0)}: $y_2<m-9$ (9); $y_2=m-9$ and $(x_1,y_1)$ on (10--13)}\\*
 9&&$x_2=1$, $x_1=-m-3$, $s=m+4$, $y_1<-13$&&impossible: $(-m-3,y_1)$ is on none of $E_5,E_6,E_8,E_9$\\
 10&$E_5$&$x_1=-m-3$, $y_1\ge1$&$(-12-y_1,\,y_1)$&on $x+y=-12$, $y\ge1$: $(-13,1)$, $(-14,2)$, $(-26,14)$ fail\\
 11&$E_6$&$y_1=1$, $s=m-10$&$(x_2,\,1)$, $-13\le x_2\le1$&$y=1$ needs $|x|\ge14$; $(1,1)$ fails\\
 12&$E_8$&$y_1=-2$, $x_1\ge-m+7$&$(x_2,\,-2)$, $0\le x_2\le1$&$y=-2$ needs $x\le-14$; $(1,-2)$ fails\\
 13&$E_9$&$x_1=-m+7$, $y_1\le-2$&$(-2-y_1,\,y_1)$&in $[0,1]\times[-3,-2]$: $(0,-2)$, $(1,-3)$ fail\\
 \midrule
-\multicolumn{5}{l}{\textbf{$K_2$, (+)}: $C_0$ on $E_{15}$ and $C_2$ on (14--16); $C_0$ on $E_0$ (17)}\\
+\multicolumn{5}{l}{\textbf{$K_2$, (+)}: $C_0$ on $E_{15}$ and $C_2$ on (14--16); $C_0$ on $E_0$ (17)}\\*
 14&$E_{13}$&$x_1=10$&$(10+t,\,-9)$&$y=-9$, $x>10$: $(14,-9)$ fails\\
 15&$E_{11}$&$x_1=3$, $t\ge9$&$(3+t,\,-2)$, $x\ge12$&$y=-2$ needs $x\le-14$; $(14,-2)$ fails\\
 16&$E_{10}$&$t=9$, $x_1\le3$&on $x+y=10$, $y\ge-2$&$(9,1)$, $(-4,14)$, $(12,-2)$, $(1,9)$, $(3,7)$, $(10,0)$, $(-14,24)$ fail\\
 17&$E_0$&$x_1<0$, so $C_2\in E_{10}$, $t=9$&$(x_1+9,\,10)$, $x\le0$&$y=10$, $x\le0$: $(-14,10)$ fails\\\midrule
-\multicolumn{5}{l}{\textbf{$K_2$, ($-$)}: $C_3$ on}\\
+\multicolumn{5}{l}{\textbf{$K_2$, ($-$)}: $C_3$ on}\\*
 18&$E_{14}$&$\ell=0$, $t'\ge10$&$(0,\,1-t')$&$x=0$: $(0,-13)$ fails\\
 19&$E_{13}$&$\ell+t'=10$&$(\ell,\,\ell-9)$, $0\le \ell<10$&$(1,-8)$, $(3,-6)$, $(7,-2)$ fail\\
 20&$E_{11}$&$\ell+t'=3$ and $\ell\ge9$&&impossible\\
 21&$E_{10}$&$\ell=9$ and $9+t'\le3$&&impossible\\\midrule
-\multicolumn{5}{l}{\textbf{$K_2$, (0)}: $x_2<m$ (22); $x_2=m$ and $(x_1,y_1)$ on (23--25)}\\
+\multicolumn{5}{l}{\textbf{$K_2$, (0)}: $x_2<m$ (22); $x_2=m$ and $(x_1,y_1)$ on (23--25)}\\*
 22&&$y_2=1$, $y_1=-m+1$, $s=m$, $x_1<0$&&impossible: $(x_1,-m+1)$ is on none of $E_{10},E_{11},E_{13},E_{14}$\\
 23&$E_{14}$&$y_1=-m+1$, $x_1\ge10$&$(x_1,\,1-x_1)$&on $x+y=1$, $x\ge10$: $(10,-9)$, $(14,-13)$ fail\\
 24&$E_{13}$&$x_1=10$, $s=m-10$&$(10,\,y_2)$, $-9\le y_2\le1$&$x=10$ needs $y\le-13$; $(10,1)$, $(10,-2)$ fail\\
 25&$E_{11}$, $E_{10}$&$y_1\ge-m+10$, $x_1\le3$&&impossible: $y_2=y_1+m-x_1\ge7$\\
 \midrule
-\multicolumn{5}{l}{\textbf{$K_1$, (+)}: $C_2$ on $E_9$ and $C_3$ on (26--29); $C_2$ on $E_{10}$ and $C_3$ on (30, 31)}\\
+\multicolumn{5}{l}{\textbf{$K_1$, (+)}: $C_2$ on $E_9$ and $C_3$ on (26--29); $C_2$ on $E_{10}$ and $C_3$ on (30, 31)}\\*
 26&$E_{10}$&$s=m+e-10$&$(-2,\,1-t)$ or $(-5,\,-2-t)$&$x\in\{-2,-5\}$, $y<e$: $y=-2$ needs $x\le-14$, $y=-13$ needs $x\ge3$\\
 27&$E_{11}$&$s=m-4+t$; $y_1\ge-m+10$ gives $t\le e-6$&&impossible\\
 28&$E_{13}$&$s=m+3+t$; $y_1\ge-m+1$ gives $t\le e-4$&&impossible\\
 29&$E_{14}$&$s=m+e-1$; $x_2-t\ge10$ gives $t\le e-4$&&impossible\\
 30&$E_{13}$&$x_2=10+t$, $0<t\le9$&$(10+t,\,e-t)$&$10<x\le19$: $(14,e-4)$, $(13,-2)$ fail\\
 31&$E_{14}$&$t=9$, $x_2\ge19$&$(x_2,\,e-9)$&$x\ge19$, $y\in\{-8,-11\}$\\\midrule
-\multicolumn{5}{l}{\textbf{$K_1$, ($-$)}: $C_3$ on $E_{10}$ and $C_2$ on (32--35); $C_3$ on $E_9$ and $C_2$ on (36, 37)}\\
+\multicolumn{5}{l}{\textbf{$K_1$, ($-$)}: $C_3$ on $E_{10}$ and $C_2$ on (32--35); $C_3$ on $E_9$ and $C_2$ on (36, 37)}\\*
 32&$E_5$&$s=m+q+3$, $10\le t'\le q+12$&$(q-t',\,q+13)$&$-12\le x\le0$, $y\in\{16,23\}$\\
 33&$E_6$&$y_2=1+t'$&on $x+y=q+1$, $x<q$&$q=3$: $(-10,14)$, $(1,3)$, $(-14,18)$ fail; $q=10$: $(-3,14)$, $(1,10)$, $(3,8)$, $(-14,25)$ fail\\
 34&$E_8$&$y_2=t'-2$&on $x+y=q-2$, $x<q$&$q=3$: $(0,1)$, $(-13,14)$, $(1,0)$, $(-14,15)$ fail; $q=10$: $(7,1)$, $(-6,14)$, $(1,7)$, $(3,5)$, $(-14,22)$ fail\\
 35&$E_9$&$s=m+q-7$, $t'\ge q+5$&$(q-t',\,q+3)$&$x\le-5$, $y\in\{6,13\}$: $x=-14$ needs $y\le1$\\
 36&$E_6$&$y_2=1+t'$, $y_1=-m+8-q$&&impossible: $y_1\ge-m+10$\\
 37&$E_5$&$t'=10$, $y_2\ge q+13$&$(q-10,\,y_2)$&$(-7,y)$ with $y\ge16$, or $(0,y)$ with $y\ge23$\\\midrule
-\multicolumn{5}{l}{\textbf{$K_1$, (0)}: $y_1=-m+10$ and $(x_1,y_2)$ on (38--40); $y_1>-m+10$ (41)}\\
+\multicolumn{5}{l}{\textbf{$K_1$, (0)}: $y_1=-m+10$ and $(x_1,y_2)$ on (38--40); $y_1>-m+10$ (41)}\\*
 38&$E_6$&$y_2=1$, $s=m-9$, $x_2\ge-2$&$(x_2,\,1)$&$-2\le x_2\le3$ or $x_2=10$: $y=1$ needs $|x|\ge14$; $(1,1)$, $(3,1)$, $(10,1)$ fail\\
 39&$E_8$&$y_2=-2$, $s=m-12$, $x_2\ge-5$&$(x_2,\,-2)$&$y=-2$ needs $x\le-14$; $(1,-2)$, $(3,-2)$, $(10,-2)$ fail\\
 40&$E_9$&$x_1=-m+7$, $y_2\le-2$&$(y_2-3,\,y_2)$&on $y=x+3$, $x\le-5$: $(-5,-2)$, $(-16,-13)$, $(-14,-11)$ fail\\
@@ -1659,6 +1703,40 @@ check of Section~\ref{sec:proofa}. It has $9032$ boxes: $379$ are excluded by ar
 The program is also run where it must fail (\file{results/ringnice/validation.txt}). On the unit circle, which has inscribed squares of side
 exactly $\sqrt2$, boxes stay open. On another curve of the same kind, taken with $\sigma=2.41<1+\sqrt2$ and without argument (3), boxes stay open too, as they must by Matschke's theorem.
 
+\subsection{The computation for Proposition~\ref{prop:F17}}\label{app:F17}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}r@{\quad}r@{\quad}r@{\qquad\quad}r@{\quad}r@{\quad}r@{}}
+\toprule
+$i$ & $p_i$ & $d_i$ & $i$ & $p_i$ & $d_i$\\
+\midrule
+$0$ & $(-142836,0)$ & $(-1240,-29)$ & $9$ & $(67187,-140286)$ & $(-22089,30956)$\\
+$1$ & $(0,0)$ & $(-294,-300)$ & $10$ & $(100000,-100000)$ & $(665,-376)$\\
+$2$ & $(-100000,0)$ & $(228,-339)$ & $11$ & $(100000,0)$ & $(443,-166)$\\
+$3$ & $(-152875,-96926)$ & $(45360,36891)$ & $12$ & $(0,0)$ & $(822,0)$\\
+$4$ & $(-100000,-100000)$ & $(-16408,17663)$ & $13$ & $(0,0)$ & $(0,900)$\\
+$5$ & $(-70658,-130990)$ & $(-51860,56892)$ & $14$ & $(0,100000)$ & $(547,-387)$\\
+$6$ & $(0,-100000)$ & $(623,84)$ & $15$ & $(-100000,100000)$ & $(7068,5083)$\\
+$7$ & $(0,0)$ & $(300,-1621)$ & $16$ & $(-192354,27702)$ & $(-17862,-22517)$\\
+$8$ & $(0,-154783)$ & $(1042,-4547)$ &  & & \\
+\bottomrule
+\end{tabular}
+\caption{The $17$-gon $F(m)$ of Proposition~\ref{prop:F17} has the vertices $mp_i+d_i$.}\label{tab:F17}
+\end{table}
+
+This computation is the proof of the statements about $F(m)$ in Proposition~\ref{prop:F17}; no other statement depends on it. The program \file{wideannulus} uses integers and rational numbers only; its source is
+\file{rust/src/bin/wideannulus.rs}. It reads the vectors of Table~\ref{tab:F17}, the disc and the bounds from \file{results/wideannulus/F17t.fam}, and its output is \file{F17t.out} in the same directory.
+Every condition is reduced to the signs of polynomials in $m$, which are decided for all real $m\ge10000$ with Sturm sequences.
+
+For the squares the program runs through all $17^4=83521$ choices of a side for each of the four corners, which are numbered counterclockwise. That each corner lies on the line of its side gives four linear equations for
+the centre and a half-diagonal of the square, with coefficients that are polynomials in~$m$. For $83504$ choices the determinant has no zero $m\ge10000$, so there is one solution, a rational function of~$m$. Except for four choices the program proves for all real $m\ge10000$ that
+the solution is a single point or has a corner outside its side. The four exceptions are the four numberings of one square, with corners inside the sides $1,7,11,13$ (side $i$ runs from vertex $i$ to vertex $i+1$) and with side less than $5366$.
+In the remaining $17$ choices all four corners are on one side, and the program finds only single points.
+
+Each run begins with tests on known answers, for example that for real $m\ge1566$ all inscribed squares of $Q(m)$ have side less than $32.01$, and on cases in which the program must fail, for example the false statement that they all have side less than $\sqrt{514}$. The run takes about six minutes on one core.
+
+The $21$-gon mentioned after Proposition~\ref{prop:F17} is listed in \file{results/wideannulus/R4s.poly}, with decimal coordinates that are read as rational numbers. The same program shows that it is simple and has exactly five inscribed squares, and gives the bounds of the text (\file{R4s.out}).
+
 \subsection{Statements checked in Lean}\label{app:lean}
 
 The following statements are checked in the proof assistant Lean~4 with its library Mathlib; the files are in
@@ -1687,7 +1765,7 @@ the centre of the cell crosses the curve an odd number of times; that this is th
 \par\bigskip\noindent\textbf{How this paper was produced.}
 This paper was written with AI assistance: its
 statements, proofs and computations were developed with AI systems, and the proofs were checked
-by AI referees. Theorem~\ref{thm:annuli}\,(a) is computer-assisted; the computation uses exact rational
+by AI referees. Theorem~\ref{thm:annuli}\,(a) and Proposition~\ref{prop:F17} are computer-assisted; the computations use exact rational
 arithmetic and can be reproduced from the repository \repourl. Corrections are welcome.\par
 
 {\footnotesize\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
@@ -1698,6 +1776,8 @@ Pettersson, Tverberg and \"Osterg\aa rd} (2026),
 \url{https://github.com/fededevi/grid-square-peg-counterexample}.
 \bibitem{mbp} Master-Big-Peg (GitHub account joshrocket08; the paper names no author), \emph{The size of inscribed squares and
 crosspolytopes} (2026), \url{https://github.com/joshrocket08/Master-Big-Peg}.
+\bibitem{mbp4} The same GitHub account, \emph{The four-dimensional Big Peg problem: master research record} (December 2026), file
+\file{papers/master-4d-results.pdf} in \url{https://github.com/joshrocket08/Slop-Big-Peg}.
 \bibitem{matschke} B.~Matschke, On the square peg problem and its relatives,
 Trans.\ Amer.\ Math.\ Soc.\ 375 (2022), 6255--6280,
 \href{https://arxiv.org/abs/1001.0186}{arXiv:1001.0186} (theorem numbers are those of version~2 of the preprint).
@@ -1713,8 +1793,8 @@ manuscript, version of April 20, 2010,
 \href{https://doi.org/10.5281/zenodo.24790560}{doi:10.5281/zenodo.24790560}.
 \bibitem{annulus-v2} O.~Paloviita, \emph{The constant in Matschke's annulus theorem is optimal}, 3~December 2026,
 \href{https://doi.org/10.5281/zenodo.24790577}{doi:10.5281/zenodo.24790577}.
-\bibitem{gap-v2} O.~Paloviita, \emph{A gap conjecture for inscribed squares}, version~2, 2026,
-\href{https://doi.org/10.5281/zenodo.24790563}{doi:10.5281/zenodo.24790563}.
+\bibitem{gap} O.~Paloviita, \emph{The midpoint gap and the size of inscribed squares}, preprint, December 2026,
+\href{https://doi.org/10.5281/zenodo.24784965}{doi:10.5281/zenodo.24784965}.
 \bibitem{pto} V.~H.~Pettersson, H.~A.~Tverberg and P.~R.~J.~\"Osterg\aa rd,
 A note on Toeplitz' conjecture, Discrete Comput.\ Geom.\ 51 (2014), no.~3,
 722--728, \href{https://doi.org/10.1007/s00454-014-9578-5}{doi:10.1007/s00454-014-9578-5}.

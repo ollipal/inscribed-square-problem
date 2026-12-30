@@ -27,9 +27,9 @@ There is no `sorry` and no `native_decide`. Every theorem below uses at most the
 | Lemma 15, all 41 cases | `room3_plus`, `room3_minus`, `room3_zero`, `room2_plus`, `room2_minus`, `room2_zero`, `room1_plus`, `room1_minus`, `room1_zero` | `Gap/CloverQ.lean` | the cases of the table; the passage to the limit is not formalised |
 | Lemma 17, the bound `1 + √2` | `norm_far_corner_le` | `Gap/Annulus.lean` | the same, for one of the two corners; the other one is `norm_far_corner_le'` |
 | Lemma 17, equality | `norm_far_corner_eq_iff` | `Gap/AnnulusEq.lean` | the same |
-| Proposition 25, a grid curve in a 19 × 20 box | `J214_gridCurve`, `J214_box` | `Gap/GridJ214.lean` | the same |
-| Proposition 25, 214 cells, the largest square of cells is 8 × 8 | `J214_cells`, `J214_block_8`, `J214_no_block` | `Gap/GridJ214.lean` | "inside" means an odd number of crossings of a ray |
-| Proposition 25, the largest inscribed square with lattice corners has side `√29` | `J214_square_29`, `J214_squares_le` | `Gap/GridJ214.lean` | the same |
+| Proposition 27, a grid curve in a 19 × 20 box | `J214_gridCurve`, `J214_box` | `Gap/GridJ214.lean` | the same |
+| Proposition 27, 214 cells, the largest square of cells is 8 × 8 | `J214_cells`, `J214_block_8`, `J214_no_block` | `Gap/GridJ214.lean` | "inside" means an odd number of crossings of a ray |
+| Proposition 27, the largest inscribed square with lattice corners has side `√29` | `J214_square_29`, `J214_squares_le` | `Gap/GridJ214.lean` | the same |
 
 Not formalised: that `Q(m)` is a Jordan curve and that the disc lies in its interior; the passage to the limit in
 Section 2; Theorem 3 (a), which rests on the program `ringnice` (see [`../REPRODUCE.md`](../REPRODUCE.md)).
@@ -150,6 +150,25 @@ Not formalised: the computations, the geometry of the arc, Theorems A and B, and
 Not formalised: for branches that are only continuous, that every quadruple has a sign, the three turn rules, and Corollary 21.
 `Gap/FoldsBasic.lean` and `Gap/ParW367.lean` hold auxiliary results. Brouwer's fixed point theorem, on which they rest, is proved in `BrouwerExt/`,
 which is the work of others; see [`BrouwerExt/VENDORED.md`](BrouwerExt/VENDORED.md).
+
+## Folded spirals without inscribed squares
+
+"Over a line" means: graphs over an interval of a straight line in place of graphs over the angle. The paper calls this the flat case.
+
+| Statement in the paper | Theorem | File | Compared with the paper |
+|---|---|---|---|
+| Lemma 3 over a line | `lemma4`, `lemma4_full` | `Gap/ParW644.lean` | slopes up to 1/8 |
+| Lemma 4 (b) | `law_deriv`, `law_integral` | `Gap/ParW646.lean` | that the squares exist and move absolutely continuously is a hypothesis |
+| formulas (9) and (7) | `S_law`, `S_mono` | `Gap/ParW652.lean` | existence and continuity of the squares, and the signs, are hypotheses |
+| inequality (10) over a line | `ten` | `Gap/ParW653.lean` | slopes up to 1/25; `ten_sharp` has 9/10 for slopes up to 1/80 |
+| inequality (10), Theorem 6 (b) | `ten`, `theorem6b` | `Gap/ParW655.lean` | hypotheses: the squares and paths, (8), Lemma 4 (c), Theorem 6 (a), the signs |
+| Theorem 6 over a line, sharp tip | `theorem6` | `Gap/ParW654.lean` | the same constants |
+| Proposition 8 (b) | `prop8b` | `Gap/ParW654.lean` | as printed |
+| Proposition 8 (a), and Theorem B (b) over a line | `outside`, `inside` | `Gap/ParW647.lean` | slopes up to 1/8, no squares of any size, margins 3ℓ, 3/4 of the square of a side |
+| Theorem 6 over a line, other constants | `P3_flat` | `Gap/ParW651.lean` | slopes up to 1/8, with 1/4 in place of 4/5 and 2 in place of 9/8 |
+
+Not formalised for the annulus: that the squares exist and move continuously, their sizes, the signs in Step 1, (8), Theorem 6 (a), and the step from a double spiral to three graphs.
+Not formalised at all: end arcs, Theorem B in the annulus, Corollary 7.
 
 ## turns
 

@@ -24,11 +24,11 @@ There are polygons around a disc of radius 1 all of whose inscribed squares are 
 
 <details><summary>More about the theorem</summary>
 
-If a disc of radius 1 fits inside a polygon, must the polygon have an inscribed square of at least a certain size? This was known as the big peg conjecture, and it would have solved Toeplitz' problem. **Theorem.** The answer is no: for every ε > 0 there is a polygon around a disc of radius 1 all of whose inscribed squares have side less than ε. The proof is by hand. The paper also shows that the constant 1 + √2 in a theorem of Matschke on curves in an annulus cannot be increased; this proof uses exact computer arithmetic.
+If a disc of radius 1 fits inside a polygon, must the polygon have an inscribed square of at least a certain size? This was known as the big peg conjecture, and it would have solved Toeplitz' problem. **Theorem.** The answer is no: for every ε > 0 there is a polygon around a disc of radius 1 all of whose inscribed squares have side less than ε. The proof is by hand. The paper also shows that the constant 1 + √2 in a theorem of Matschke on curves in an annulus cannot be increased; this proof uses exact computer arithmetic. A bound by the diameter: a closed curve whose diameter is at most 2 + √2 times the radius of the largest disc inside has an inscribed square of side at least √2 times this radius. Z. Yu asked for the ratio Λ* of diameter and radius beyond which there is no such bound; so 2 + √2 ≤ Λ* ≤ 2√2(11 + √61)/11, about 4.84, where the upper bound is due to Yu.
 
 </details>
 
-<sub>[PDF](papers/small/small.pdf) · doi: [10.5281/zenodo.24784937](https://doi.org/10.5281/zenodo.24784937) · [program](code/rust/src/bin/ringnice.rs) and [data](code/results/ringnice) · Lean: [the polygons with small squares](code/lean/Gap/CloverQ.lean), [the annulus](code/lean/Gap/Annulus.lean), [equality](code/lean/Gap/AnnulusEq.lean), [a curve in the integer grid](code/lean/Gap/GridJ214.lean)</sub>
+<sub>[PDF](papers/small/small.pdf) · doi: [10.5281/zenodo.24784937](https://doi.org/10.5281/zenodo.24784937) · [program](code/rust/src/bin/ringnice.rs) and [data](code/results/ringnice) for the annulus, [program](code/rust/src/bin/wideannulus.rs) and [data](code/results/wideannulus) for a family of 17-gons · Lean: [the polygons with small squares](code/lean/Gap/CloverQ.lean), [the annulus](code/lean/Gap/Annulus.lean), [equality](code/lean/Gap/AnnulusEq.lean), [a curve in the integer grid](code/lean/Gap/GridJ214.lean)</sub>
 
 </td>
 <td width="50%" valign="top">
@@ -121,6 +121,26 @@ An arc in a horizontal strip of height H runs to the right, turns, comes back, t
 
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="papers/foldedspirals/foldedspirals.pdf"><img src="papers/foldedspirals/readme-figure.svg" alt="Left: an arc that winds outwards in a ring next to itself, with the strip between its two legs shaded. Right: such an arc with 28 turns and no inscribed square" width="100%"></a>
+
+**[Folded spirals without inscribed squares](papers/foldedspirals/foldedspirals.pdf)**<br>
+An arc winds around a thin ring, turns back and winds back next to itself. If it has no inscribed square, the strip between its two legs cannot become thin again once it is thick enough.
+
+*Before:* the area identity for moving squares is due to R. Karasev and T. Tao. The case of two facing folds in a straight strip, with a weaker bound, is in "Folded arcs in thin strips contain small squares".
+
+<details><summary>More about the theorem</summary>
+
+Take an arc in the ring 1 ≤ |z| ≤ 1 + w, w ≤ 1/200, that winds many times around the ring, turns back at a tip and winds back next to itself. In polar coordinates its two legs are graphs with Lipschitz constant 1/80. **Theorem.** Suppose that the arc contains no four corners of a square of side at most 2w. Suppose also that the strip between the legs, from the tip up to some angle b, has at least the area of the square of the distance between consecutive turns, for the distance at the tip and for that at b. Then this distance never grows by more than the factor 9/8 as one moves away from the tip, and beyond b the mean area of the strip per unit of angle is at least 4/5 of its mean up to b, apart from small explicit terms. So the area grows at least linearly with the number of turns. There are such arcs with 90 and 285 turns and no inscribed square, and one with 28 turns in a wider ring; in them the area grows almost quadratically. Whether linear growth is possible is open.
+
+</details>
+
+<sub>[PDF](papers/foldedspirals/foldedspirals.pdf) · doi: [10.5281/zenodo.25795810](https://doi.org/10.5281/zenodo.25795810) · [first](code/rust/src/bin/ribbon33.rs) and [second program](code/rust/src/bin/ribchk.rs) for the arcs with 28, 90 and 285 turns, [results](code/results/ribchk) · Lean: [the theorem in a straight strip](code/lean/Gap/ParW654.lean), [the main inequality in the ring](code/lean/Gap/ParW655.lean), [two facing folds in a straight strip](code/lean/Gap/ParW647.lean), [all files](code/lean/README.md#folded-spirals-without-inscribed-squares)</sub>
+
+</td>
+<td width="50%"></td>
+</tr>
 </table>
 
 ## Winding and spirals
@@ -158,7 +178,7 @@ Let a path wind infinitely often around a point p and end there. **Theorem.** Th
 
 </details>
 
-<sub>[PDF](papers/onearm/onearm.pdf) · doi: [10.5281/zenodo.25761222](https://doi.org/10.5281/zenodo.25761222) · no computation, no Lean</sub>
+<sub>[PDF](papers/onearm/onearm.pdf) · doi: [10.5281/zenodo.25761221](https://doi.org/10.5281/zenodo.25761221) · no computation, no Lean</sub>
 
 </td>
 </tr>

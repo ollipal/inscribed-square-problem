@@ -8,7 +8,7 @@ authors:
     given-names: "Olli"
 license: MIT
 repository-code: "https://github.com/ollipal/inscribed-square-problem"
-version: "3.2"
+version: "3.3"
 references:
   - type: article
     title: "Jordan curves of finite 2-variation are Liouville regular"
@@ -57,7 +57,7 @@ references:
         given-names: "Olli"
     year: 2026
     license: CC-BY-NC-4.0
-    doi: "10.5281/zenodo.25761222"
+    doi: "10.5281/zenodo.25761221"
   - type: article
     title: "Limit shapes of spirals without inscribed squares"
     authors:
@@ -162,6 +162,14 @@ references:
     year: 2026
     license: CC-BY-NC-4.0
     doi: "10.5281/zenodo.25757831"
+  - type: article
+    title: "Folded spirals without inscribed squares"
+    authors:
+      - family-names: "Paloviita"
+        given-names: "Olli"
+    year: 2026
+    license: CC-BY-NC-4.0
+    doi: "10.5281/zenodo.25795810"
   - type: article
     title: "The turning of a curve along a moving square"
     authors:

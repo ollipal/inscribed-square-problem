@@ -1,0 +1,52 @@
+VALIDATION
+  kernel: sin(pi/6), cos(pi/6), sin(pi), cos(pi) and Gauss' formula 48 atan(1/18) + 32 atan(1/57) - 20 atan(1/239) = pi: contained; width 6.2e-15
+  geometry: 8000 corners against plain coordinates, largest difference 7.3e-15
+  gate (a) one leg |z|^2 = 1 + Dt: known 0
+  D 0.02 phi 0e0 b0 0e0 b1 0e0 b2 0e0 T 6.5 legs 1 cap false
+    step 1: levels in [0.000000, 0.130000]; delta within 0.011075 of 0 or within 0.011075 of 1/4, all other delta excluded
+    diagonal lemma: |e/V| <= 0.14166, sum of angles 0.16841 < pi/2: no three corners of a small square on one strand
+    embedded: true; 0 squares (0 small, 0 large, 0 with a corner on the cap), 0 undecided; 535 triples of strands, 501 boxes
+  gate (a) one leg, longer: known 0
+  D 0.005 phi 0e0 b0 0e0 b1 0e0 b2 0e0 T 20.3 legs 1 cap false
+    step 1: levels in [0.000000, 0.101500]; delta within 0.008525 of 0 or within 0.008525 of 1/4, all other delta excluded
+    diagonal lemma: |e/V| <= 0.10854, sum of angles 0.12262 < pi/2: no three corners of a small square on one strand
+    embedded: true; 0 squares (0 small, 0 large, 0 with a corner on the cap), 0 undecided; 8571 triples of strands, 10727 boxes
+  gate (b) Fermat's double spiral, D = 1/64: known 0
+  D 0.015625 phi 0e0 b0 7.8125e-3 b1 0e0 b2 0e0 T 8.5 legs 2 cap false
+    step 1: levels in [-0.007813, 0.132813]; delta within 0.012150 of 0 or within 0.012150 of 1/4, all other delta excluded
+    diagonal lemma: |e/V| <= 0.15535, sum of angles 0.18669 < pi/2: no three corners of a small square on one strand
+    embedded: true; 0 squares (0 small, 0 large, 0 with a corner on the cap), 0 undecided; 7822 triples of strands, 15377 boxes
+  gate (c): a ribbon with squares, against a floating search with plain equations
+  D 0.01 phi 0e0 b0 1e-4 b1 0e0 b2 0e0 T 6 legs 2 cap true
+    step 1: levels in [-0.000100, 0.060000]; delta within 0.004950 of 0 or within 0.004950 of 1/4, all other delta excluded
+    diagonal lemma: |e/V| <= 0.06259, sum of angles 0.06837 < pi/2: no three corners of a small square on one strand
+    two corners on the cap: excluded
+    embedded: true; 54 squares (54 small, 0 large, 54 with a corner on the cap), 0 undecided; 3684 triples of strands, 6253 boxes
+    SQ small side 5.00012e-5 tmax 0.0000080 corners cap(0.0000) O0.00001 I0.00001 I0.00000
+    floating search: 24 squares; missing in the count: 0; not found by the search: 30; counted twice: 0
+  gate (c): a ribbon with squares, against a floating search with plain equations
+  D 0.03 phi 0e0 b0 4e-3 b1 8e-4 b2 0e0 T 4.3 legs 2 cap true
+    step 1: levels in [-0.004000, 0.129000]; delta within 0.011400 of 0 or within 0.011400 of 1/4, all other delta excluded
+    diagonal lemma: |e/V| <= 0.14572, sum of angles 0.17558 < pi/2: no three corners of a small square on one strand
+    two corners on the cap: excluded
+    embedded: true; 13 squares (13 small, 0 large, 13 with a corner on the cap), 0 undecided; 2374 triples of strands, 3243 boxes
+    SQ small side 1.45235e-2 tmax 1.0022942 corners cap(0.9998) I1.00001 I1.00229 I0.00232
+    floating search: 13 squares; missing in the count: 0; not found by the search: 0; counted twice: 0
+  gate (c): a ribbon with squares, against a floating search with plain equations
+  D 0.02 phi 5e-4 b0 3e-3 b1 3e-3 b2 -2e-4 T 5.5 legs 2 cap true
+    step 1: levels in [-0.003000, 0.102438]; delta within 0.008900 of 0 or within 0.008900 of 1/4, all other delta excluded
+    diagonal lemma: |e/V| <= 0.11330, sum of angles 0.13130 < pi/2: no three corners of a small square on one strand
+    two corners on the cap: excluded
+    embedded: true; 131 squares (57 small, 74 large, 40 with a corner on the cap), 0 undecided; 3492 triples of strands, 5690 boxes
+    SQ large side 1.41997e0 tmax 0.9106239 corners I0.91062 O0.16068 I0.41141 O0.66134
+    floating search: 131 squares; missing in the count: 0; not found by the search: 0; counted twice: 0
+VALIDATION PASSED
+
+  D 0.00001 phi 5e-12 b0 1e-10 b1 1.644e-8 b2 -5.6e-11 T 285 legs 2 cap true
+    step 1: levels in [-0.000000, 0.002850]; delta within 0.000250 of 0 or within 0.000250 of 1/4, all other delta excluded
+    diagonal lemma: |e/V| <= 0.00300, sum of angles 0.00301 < pi/2: no three corners of a small square on one strand
+    two corners on the cap: excluded
+    embedded: true; 0 squares (0 small, 0 large, 0 with a corner on the cap), 0 undecided; 127397502 triples of strands, 375304820 boxes
+time 878.7 s for the ribbon
+time 889.5 s
+exit 0; arguments: -d 1e-5 -phi 5e-12 -b0 1e-10 -b1 1.644e-8 -b2 -5.6e-11 -t 285

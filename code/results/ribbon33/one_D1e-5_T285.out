@@ -1,0 +1,26 @@
+VALIDATION
+  Machin's formula: I { lo: 0.7853981633974467, hi: 0.7853981633974503 } meets pi/4
+  (a) one leg r^2 = 1 + Dt, D = 0.02, 12.5 turns (known: 0, print): 0 squares (0 small, 0 large, 0 with a corner on the cap), 0 undecided; 484 choices of strands examined
+  (a) one leg r^2 = 1 + Dt, D = 0.005, 20.3 turns (known: 0, print): 0 squares (0 small, 0 large, 0 with a corner on the cap), 0 undecided; 1860 choices of strands examined
+  (b) Fermat's double spiral, both arms over 10.5 turns, D = 1/64 (known: 0, print): 0 squares (0 small, 0 large, 0 with a corner on the cap), 0 undecided; 9422 choices of strands examined
+  (c) linear ribbon D = 0.01, b = D^2, 6 turns (first order: >= 1 at the tip): 54 squares (54 small, 0 large, 54 with a corner on the cap), 0 undecided; 1457 choices of strands examined
+    first: small side 5.00012e-5 corners cap(0.0000) O0.00001 I0.00001 I0.00000  tmax 0.0000080
+  (d) circle arc and a strand crossing its circle 1 times (known: 1): 1 squares (0 small, 1 large, 0 with a corner on the cap), 0 undecided; 1 choices of strands examined
+  (d) circle arc and a strand crossing its circle 2 times (known: 2): 2 squares (0 small, 2 large, 0 with a corner on the cap), 0 undecided; 2 choices of strands examined
+  (d) circle arc and a strand crossing its circle 0 times (known: 0): 0 squares (0 small, 0 large, 0 with a corner on the cap), 0 undecided; 1 choices of strands examined
+  (d') ribbon D = 0.03, b = 0.004 + 0.0008 t, 4.3 turns: 13 squares (13 small, 0 large, 13 with a corner on the cap), 0 undecided; 277 choices of strands examined
+    independent Newton search: 13 squares; not in the census: 0; census squares not found by it: 0; census squares counted twice: 0; not squares: 0
+    of these, found again by Newton from a place 1e-5 away: 0
+  (d') ribbon D = 0.02, phi = 0.001, b = 0.011, 3.6 turns: 72 squares (31 small, 41 large, 72 with a corner on the cap), 0 undecided; 360 choices of strands examined
+    independent Newton search: 72 squares; not in the census: 0; census squares not found by it: 0; census squares counted twice: 0; not squares: 0
+    of these, found again by Newton from a place 1e-5 away: 0
+  (d') ribbon D = 0.03, phi = -0.002, b = 0.012 - 0.001 t, 3.2 turns, wide gaps E = 0.02, tau = 2: 33 squares (25 small, 8 large, 27 with a corner on the cap), 0 undecided; 337 choices of strands examined
+    independent Newton search: 32 squares; not in the census: 0; census squares not found by it: 1; census squares counted twice: 0; not squares: 0
+    only in the census: small side 1.42355e-2 corners I2.56557 O1.56559 O1.56340 I2.56341  tmax 2.5655701 defect 9.384715227156448e-13
+    of these, found again by Newton from a place 1e-5 away: 1
+  (e) wrong claim 'the ribbon of (c) has no square': rejected; wrong claim 'strands O2 O1 O0 O2 carry a square at gamma = 1/2': rejected
+VALIDATION PASSED
+
+  Curve { c1: 1e-5, c2: -5e-12, ee: 0.0, tau: 1.0, legs: [Leg { e: [0.0, 0.0, 0.0], lo: 0.0, hi: 285.0 }, Leg { e: [-1e-10, -1.644e-8, 5.6e-11], lo: 0.0, hi: 285.0 }], cap: 1, b0: 1e-10 }: 0 squares (0 small, 0 large, 0 with a corner on the cap), 0 undecided; 3963205 choices of strands examined
+  embedded: true; cap lemma (no two corners on the cap): true
+time 42.3 s

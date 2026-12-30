@@ -23,7 +23,7 @@ Time: under a minute. The second line of the output is `steps 4 vertices 1024 si
 
 ## Inscribed squares can be small
 
-**The computation behind Theorem 3 (a)** (Appendix C.1 of the paper). No other theorem of that paper needs a computation.
+**The computation behind Theorem 3 (a)** (Appendix C.1 of the paper). The only other statement of that paper that needs a computation is Proposition 23, see below.
 
     rust/target/release/ringnice exact results/ringnice/final_B.spec
 
@@ -41,8 +41,21 @@ Time: about 2 seconds. Expected output: [`results/ringnice/final_B.certificate.t
 Time: about 10 minutes. Expected output: [`results/ringnice/validation.txt`](results/ringnice/validation.txt); each of the six
 validations ends with `PASSED`. The last two lines of the stored file, `total time` and `exit`, come from the shell, not from the program.
 
+**The computation behind Proposition 23** (Appendix C.2 of the paper).
+
+    rust/target/release/wideannulus fam results/wideannulus/F17t.fam
+
+Time: about six minutes of processor time. Expected output: [`results/wideannulus/F17t.out`](results/wideannulus/F17t.out); the
+last line is `CERTIFIED`. The program first runs its tests, among them cases in which it must fail.
+
+**The single 21-gon** mentioned after Proposition 23.
+
+    rust/target/release/wideannulus poly results/wideannulus/R4s.poly
+
+Time: a few minutes of processor time. Expected output: [`results/wideannulus/R4s.out`](results/wideannulus/R4s.out).
+
 **Input data.** `results/ringnice/final_B.spec` describes the curve. `results/ringnice/nice9.spec` is a second curve, used in the
-tests. `results/tvcells/records/n214_i8.txt` lists the 100 lattice points of the grid curve of Proposition 25, which is checked in Lean.
+tests. `results/tvcells/records/n214_i8.txt` lists the 100 lattice points of the grid curve of Proposition 27, which is checked in Lean.
 
 **The figures.** The program computes the coordinates in the figures and prints them.
 
@@ -166,4 +179,27 @@ The first command tests polygons with a known answer (two triangles; a rectangle
 No result proved in this paper depends on a computation. The program of the pictures checks in integer arithmetic that the drawn polygons are simple and that the corners of the drawn squares lie on them:
 
     rustc -O -o figures ../papers/profile/figures.rs
+    mkdir pictures && ./figures pictures
+
+## Folded spirals without inscribed squares
+
+No theorem of this paper needs a computation. **The three arcs without squares in Section 7** are certified in interval arithmetic by two programs with different methods. `ribchk` works with intervals that contain the decimal numbers of the table; `ribbon33` works with the binary numbers next to them.
+
+    rust/target/release/ribchk -d 1e-3 -phi 5e-8 -b0 1e-7 -b1 1.65e-5 -b2 -5.5e-7 -t 28
+    rust/target/release/ribchk -d 1e-4 -phi 5e-10 -b0 1e-9 -b1 5.2e-7 -b2 -5.6e-9 -t 90
+    rust/target/release/ribchk -d 1e-5 -phi 5e-12 -b0 1e-10 -b1 1.644e-8 -b2 -5.6e-11 -t 285
+
+(`-d` is κ and `-b2` is −β in the paper.) Time in the stored runs: 7 seconds, 37 seconds and 15 minutes. Expected output: [`results/ribchk/D1e-3_T28.out`](results/ribchk/D1e-3_T28.out),
+[`D1e-4_T90.out`](results/ribchk/D1e-4_T90.out), [`D1e-5_T285.out`](results/ribchk/D1e-5_T285.out). Look at `embedded: true; 0 squares (...), 0 undecided`.
+
+The first program takes the same options after the word `one`, for example
+
+    rust/target/release/ribbon33 one -d 1e-3 -phi 5e-8 -b0 1e-7 -b1 1.65e-5 -b2 -5.5e-7 -t 28
+
+Expected output: [`results/ribbon33/one_D1e-3_T28.out`](results/ribbon33/one_D1e-3_T28.out), [`one_D1e-4_T90.out`](results/ribbon33/one_D1e-4_T90.out), [`one_D1e-5_T285.out`](results/ribbon33/one_D1e-5_T285.out). Look at `0 squares (...), 0 undecided` and at `embedded: true; cap lemma (...): true`.
+Both programs first run their tests. Only the measured times may differ from the stored files. The last line of the files of `ribchk`, `exit 0; arguments: ...`, was written by the shell, not by the program.
+
+The figures (floating point; they prove nothing):
+
+    rustc -O -o figures ../papers/foldedspirals/figures.rs
     mkdir pictures && ./figures pictures

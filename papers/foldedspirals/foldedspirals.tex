@@ -1,0 +1,1282 @@
+% Build: tectonic foldedspirals.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=2.4cm,vmargin=2.3cm]{geometry}
+\usepackage{enumitem}\setlist{topsep=3pt,itemsep=2pt,parsep=0pt}
+\usepackage{amsmath,amssymb,amsthm,tikz,microtype,placeins}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\definecolor{discC}{HTML}{2A7DE1}\definecolor{sqC}{HTML}{D1342F}\definecolor{famC}{HTML}{7A3DB8}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newcommand{\msckeywords}[3]{\par\medskip\noindent{\small\textbf{MSC 2020:} #1 (primary); #2
+  (secondary).\quad\textbf{Keywords:} #3.\par}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\file}[1]{\texttt{\small\hspace{0pt}#1}}
+\setlength{\emergencystretch}{1.5em}
+\AtBeginDocument{\abovedisplayskip=5pt plus 2pt minus 2pt \belowdisplayskip=5pt plus 2pt minus 2pt \abovedisplayshortskip=2pt plus 2pt \belowdisplayshortskip=4pt plus 2pt minus 1pt}
+\hypersetup{pdftitle={Folded spirals without inscribed squares},pdfauthor={Olli Paloviita}}
+\title{\vspace{-1.8cm}Folded spirals without inscribed squares}
+\author{Olli Paloviita}
+\newcommand{\docdoi}[1]{{\small\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}}
+\date{December 2026\\[2pt]\docdoi{25795810}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study arcs that wind around the centre of a thin round annulus, turn back, and wind back next to themselves, and we suppose that no four points of the arc are the vertices of a square. Let both legs of such a double spiral be graphs over the angle with a small Lipschitz constant. We show that the strip between the legs does not thin out: as soon as its area is at least the square of the distance between consecutive turns, its area per turn stays above $\frac45$ of the mean value reached so far, up to an explicit error, and so the area grows at least linearly with the number of turns. A second theorem concerns two hairpins that face each other in an annulus, with anything between them: in one of the two the area between the legs is at most $\frac35$ of the square of the local distance between the hairpins. The proofs use an exact formula for the area below a moving square. In our examples of double spirals without squares the area grows almost quadratically. We do not know whether linear growth is possible.
+\msckeywords{51M04}{54H25, 55M20}{inscribed square problem, square peg problem, spiral, double spiral, area, annulus}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Results}
+
+Toeplitz asked in 1911 whether every simple closed curve in the plane contains the four vertices of a square \cite{toeplitz}. This is known for many classes of curves \cite{matschke-survey} and open in general. A curve for which the known methods fail can wind very often near some of its points, and it may turn back while it winds. In \cite{p-folds} we studied arcs that fold back and forth in a thin straight strip. Here we study arcs that do this while they wind around in a thin annulus.
+
+Throughout let $0<w\le\frac1{200}$. We use polar coordinates $(\theta,r)$ in the annulus $1\le|z|\le1+w$, where $\theta$ is a real number, so that curves may wind around the centre several times. A \emph{spiral graph} is a function $c\colon J\to[1,1+w]$ on an interval $J$ with Lipschitz constant $\frac1{80}$; we use the same letter for the curve $r=c(\theta)$.
+
+Two continuous functions $c,c'$ on $[a,b]$ with values in $[1,1+w]$ are the \emph{legs of a hairpin} with the \emph{tip at $a$} if $c(a)=c'(a)$, or if their points over $a$ are joined by an \emph{end arc}: this is either the radial segment between them, or a simple arc in the annulus that lies over angles $\theta<a$, apart from its ends. A tip at $b$ is defined in the same way, with $\theta>b$. We say that curves \emph{contain a square} if the four vertices of the square lie on their union.
+
+A \emph{double spiral} is a simple arc in the annulus that consists of the legs of a hairpin with the tip at $0$,
+\[
+C_0,C\colon[0,T]\to[1,1+w],\qquad C_0<C\ \text{ on }(0,T],\qquad C(\theta)<C_0(\theta+2\pi)\ \text{ on }[0,T-2\pi],
+\]
+where $T>2\pi$ and both legs are spiral graphs, and of an end arc over angles greater than $2w-2\pi$, if $C_0(0)\ne C(0)$. So the legs wind outwards side by side. (For legs that wind inwards the same proofs work, with above and below exchanged.) We consider the area of the strip between the legs, and the distance of the outer leg from itself one turn later (Figure~\ref{fig:main}, left):
+\[
+V(\theta)=\frac12\int_0^\theta\bigl(C^2-C_0^2\bigr)\,d\theta,\qquad g(\theta)=C(\theta+2\pi)-C(\theta).
+\]
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[line join=round]
+\fill[discC!9,even odd rule] (0,0) circle (2.62) (0,0) circle (1.24);
+\draw[discC,line width=.4pt] (0,0) circle (2.62) (0,0) circle (1.24);
+\fill[sqC!28] (1.320,0.000)--(1.321,0.149)--(1.305,0.298)--(1.271,0.445)--(1.222,0.588)--(1.155,0.726)--(1.074,0.856)--(0.977,0.977)--(0.867,1.087)--
+(0.744,1.185)--(0.611,1.268)--(0.468,1.336)--(0.317,1.389)--(0.160,1.424)--(0.000,1.441)--(-0.162,1.440)--(-0.324,1.421)--(-0.484,1.383)--
+(-0.639,1.328)--(-0.788,1.255)--(-0.929,1.165)--(-1.059,1.059)--(-1.177,0.939)--(-1.282,0.805)--(-1.371,0.660)--(-1.444,0.505)--(-1.499,0.342)--
+(-1.536,0.173)--(-1.553,0.000)--(-1.511,0.000)--(-1.495,0.168)--(-1.461,0.333)--(-1.408,0.493)--(-1.338,0.644)--(-1.252,0.787)--(-1.151,0.918)--
+(-1.037,1.037)--(-0.910,1.141)--(-0.773,1.230)--(-0.628,1.303)--(-0.475,1.359)--(-0.319,1.397)--(-0.160,1.417)--(0.000,1.420)--(0.158,1.404)--
+(0.313,1.371)--(0.462,1.321)--(0.604,1.254)--(0.737,1.173)--(0.859,1.078)--(0.970,0.970)--(1.067,0.851)--(1.149,0.722)--(1.216,0.586)--
+(1.267,0.443)--(1.302,0.297)--(1.319,0.149)--(1.320,0.000)--cycle;
+\fill[sqC!28] (-1.553,0.000)--(-1.551,-0.175)--(-1.530,-0.349)--(-1.488,-0.521)--(-1.428,-0.688)--(-1.348,-0.847)--(-1.251,-0.998)--(-1.137,-1.137)--(-1.007,-1.263)--
+(-0.864,-1.375)--(-0.708,-1.470)--(-0.541,-1.547)--(-0.366,-1.605)--(-0.185,-1.644)--(-0.000,-1.662)--(0.187,-1.659)--(0.373,-1.635)--(0.556,-1.590)--
+(0.734,-1.525)--(0.904,-1.439)--(1.065,-1.335)--(1.213,-1.213)--(1.347,-1.074)--(1.465,-0.921)--(1.566,-0.754)--(1.648,-0.577)--(1.709,-0.390)--
+(1.750,-0.197)--(1.769,-0.000)--(1.684,-0.000)--(1.667,-0.188)--(1.629,-0.372)--(1.572,-0.550)--(1.495,-0.720)--(1.400,-0.880)--(1.288,-1.027)--
+(1.160,-1.160)--(1.019,-1.278)--(0.867,-1.379)--(0.704,-1.462)--(0.534,-1.526)--(0.358,-1.570)--(0.180,-1.594)--(-0.000,-1.598)--(-0.178,-1.582)--
+(-0.353,-1.546)--(-0.522,-1.491)--(-0.683,-1.418)--(-0.834,-1.327)--(-0.973,-1.220)--(-1.099,-1.099)--(-1.211,-0.965)--(-1.306,-0.821)--(-1.384,-0.666)--
+(-1.444,-0.505)--(-1.485,-0.339)--(-1.508,-0.170)--(-1.511,0.000)--cycle;
+\fill[sqC!28] (1.769,-0.000)--(1.765,0.199)--(1.739,0.397)--(1.691,0.592)--(1.621,0.780)--(1.529,0.961)--(1.418,1.131)--(1.288,1.288)--(1.140,1.430)--
+(0.977,1.555)--(0.800,1.661)--(0.612,1.748)--(0.414,1.813)--(0.209,1.855)--(0.000,1.874)--(-0.211,1.870)--(-0.420,1.842)--(-0.627,1.790)--
+(-0.826,1.716)--(-1.017,1.619)--(-1.197,1.501)--(-1.363,1.363)--(-1.512,1.206)--(-1.644,1.033)--(-1.757,0.846)--(-1.847,0.646)--(-1.915,0.437)--
+(-1.960,0.221)--(-1.980,0.000)--(-1.852,0.000)--(-1.835,0.207)--(-1.794,0.409)--(-1.731,0.606)--(-1.647,0.793)--(-1.543,0.969)--(-1.420,1.132)--
+(-1.280,1.280)--(-1.125,1.411)--(-0.957,1.523)--(-0.778,1.615)--(-0.590,1.686)--(-0.396,1.735)--(-0.199,1.763)--(0.000,1.768)--(0.197,1.751)--
+(0.391,1.712)--(0.578,1.652)--(0.757,1.571)--(0.925,1.472)--(1.080,1.354)--(1.220,1.220)--(1.345,1.072)--(1.451,0.912)--(1.539,0.741)--
+(1.606,0.562)--(1.653,0.377)--(1.679,0.189)--(1.684,-0.000)--cycle;
+\fill[sqC!28] (-1.980,0.000)--(-1.975,-0.222)--(-1.945,-0.444)--(-1.890,-0.661)--(-1.811,-0.872)--(-1.708,-1.073)--(-1.583,-1.262)--(-1.437,-1.437)--(-1.272,-1.595)--
+(-1.089,-1.733)--(-0.892,-1.851)--(-0.681,-1.947)--(-0.461,-2.018)--(-0.233,-2.064)--(-0.000,-2.085)--(0.234,-2.079)--(0.467,-2.047)--(0.696,-1.989)--
+(0.918,-1.905)--(1.129,-1.797)--(1.328,-1.665)--(1.511,-1.511)--(1.677,-1.337)--(1.822,-1.145)--(1.946,-0.937)--(2.046,-0.716)--(2.120,-0.484)--
+(2.169,-0.244)--(2.190,-0.000)--(2.020,-0.000)--(2.001,-0.225)--(1.958,-0.447)--(1.890,-0.661)--(1.798,-0.866)--(1.685,-1.059)--(1.551,-1.237)--
+(1.399,-1.399)--(1.230,-1.542)--(1.046,-1.665)--(0.850,-1.766)--(0.645,-1.844)--(0.433,-1.899)--(0.217,-1.930)--(-0.000,-1.936)--(-0.216,-1.918)--
+(-0.428,-1.876)--(-0.634,-1.810)--(-0.830,-1.723)--(-1.014,-1.614)--(-1.185,-1.486)--(-1.339,-1.339)--(-1.476,-1.177)--(-1.594,-1.001)--(-1.690,-0.814)--
+(-1.765,-0.618)--(-1.817,-0.415)--(-1.846,-0.208)--(-1.852,0.000)--cycle;
+\fill[sqC!28] (2.190,-0.000)--(2.184,0.246)--(2.150,0.491)--(2.088,0.731)--(2.000,0.963)--(1.886,1.185)--(1.747,1.393)--(1.586,1.586)--(1.403,1.759)--
+(1.201,1.911)--(0.983,2.041)--(0.751,2.145)--(0.507,2.223)--(0.256,2.273)--(0.000,2.295)--(-0.258,2.288)--(-0.514,2.252)--(-0.765,2.187)--
+(-1.009,2.095)--(-1.241,1.975)--(-1.459,1.829)--(-1.660,1.660)--(-1.841,1.468)--(-2.000,1.257)--(-2.135,1.028)--(-2.244,0.785)--(-2.325,0.531)--
+(-2.377,0.268)--(-2.400,0.000)--(-2.187,0.000)--(-2.168,0.244)--(-2.121,0.484)--(-2.048,0.717)--(-1.949,0.939)--(-1.827,1.148)--(-1.682,1.341)--
+(-1.517,1.517)--(-1.334,1.673)--(-1.135,1.807)--(-0.923,1.917)--(-0.701,2.003)--(-0.471,2.063)--(-0.236,2.096)--(0.000,2.104)--(0.235,2.085)--
+(0.465,2.039)--(0.689,1.969)--(0.902,1.874)--(1.103,1.756)--(1.289,1.617)--(1.458,1.458)--(1.607,1.282)--(1.736,1.091)--(1.841,0.887)--
+(1.924,0.673)--(1.981,0.452)--(2.013,0.227)--(2.020,-0.000)--cycle;
+\fill[sqC!28] (-2.400,0.000)--(-2.400,-0.135)--(-2.392,-0.270)--(-2.377,-0.404)--(-2.354,-0.537)--(-2.324,-0.670)--(-2.287,-0.800)--(-2.242,-0.928)--(-2.189,-1.054)--
+(-2.130,-1.177)--(-2.064,-1.297)--(-1.991,-1.413)--(-1.912,-1.524)--(-1.826,-1.632)--(-1.734,-1.734)--(-1.637,-1.831)--(-1.534,-1.923)--(-1.426,-2.009)--
+(-1.313,-2.089)--(-1.195,-2.163)--(-1.074,-2.230)--(-0.949,-2.290)--(-0.820,-2.343)--(-0.688,-2.389)--(-0.554,-2.428)--(-0.418,-2.459)--(-0.280,-2.482)--
+(-0.140,-2.497)--(-0.000,-2.505)--(-0.000,-2.271)--(-0.127,-2.265)--(-0.254,-2.251)--(-0.379,-2.230)--(-0.503,-2.203)--(-0.625,-2.168)--(-0.744,-2.127)--
+(-0.861,-2.079)--(-0.975,-2.025)--(-1.086,-1.964)--(-1.192,-1.898)--(-1.295,-1.826)--(-1.394,-1.748)--(-1.488,-1.665)--(-1.576,-1.576)--(-1.660,-1.484)--
+(-1.738,-1.386)--(-1.811,-1.285)--(-1.878,-1.180)--(-1.938,-1.071)--(-1.992,-0.959)--(-2.040,-0.845)--(-2.082,-0.728)--(-2.116,-0.610)--(-2.144,-0.489)--
+(-2.165,-0.368)--(-2.180,-0.246)--(-2.187,-0.123)--(-2.187,0.000)--cycle;
+\draw[line width=.7pt] (1.320,0.000)--(1.319,0.153)--(1.300,0.305)--(1.264,0.455)--(1.210,0.600)--(1.139,0.740)--(1.052,0.870)--(0.950,0.991)--(0.834,1.099)--
+(0.706,1.194)--(0.567,1.274)--(0.419,1.337)--(0.264,1.383)--(0.104,1.411)--(-0.060,1.421)--(-0.224,1.411)--(-0.386,1.383)--(-0.545,1.336)--
+(-0.698,1.270)--(-0.844,1.187)--(-0.979,1.087)--(-1.102,0.972)--(-1.212,0.842)--(-1.307,0.701)--(-1.385,0.548)--(-1.445,0.387)--(-1.486,0.219)--
+(-1.508,0.047)--(-1.510,-0.127)--(-1.492,-0.301)--(-1.454,-0.472)--(-1.396,-0.639)--(-1.318,-0.798)--(-1.223,-0.949)--(-1.110,-1.087)--(-0.982,-1.213)--
+(-0.840,-1.323)--(-0.685,-1.416)--(-0.520,-1.492)--(-0.346,-1.548)--(-0.166,-1.584)--(0.017,-1.599)--(0.201,-1.592)--(0.384,-1.565)--(0.564,-1.516)--
+(0.737,-1.447)--(0.902,-1.358)--(1.056,-1.250)--(1.197,-1.124)--(1.324,-0.983)--(1.433,-0.828)--(1.525,-0.660)--(1.596,-0.482)--(1.647,-0.296)--
+(1.677,-0.105)--(1.684,0.088)--(1.669,0.282)--(1.631,0.474)--(1.572,0.661)--(1.491,0.840)--(1.389,1.009)--(1.269,1.167)--(1.130,1.309)--
+(0.976,1.436)--(0.807,1.544)--(0.627,1.632)--(0.436,1.699)--(0.239,1.744)--(0.037,1.767)--(-0.167,1.765)--(-0.370,1.740)--(-0.569,1.692)--
+(-0.763,1.621)--(-0.947,1.528)--(-1.121,1.414)--(-1.280,1.280)--(-1.423,1.128)--(-1.549,0.960)--(-1.655,0.779)--(-1.739,0.585)--(-1.801,0.383)--
+(-1.839,0.174)--(-1.853,-0.039)--(-1.842,-0.252)--(-1.807,-0.464)--(-1.747,-0.671)--(-1.664,-0.870)--(-1.558,-1.059)--(-1.431,-1.235)--(-1.284,-1.396)--
+(-1.118,-1.539)--(-0.937,-1.663)--(-0.742,-1.765)--(-0.536,-1.845)--(-0.321,-1.900)--(-0.101,-1.931)--(0.122,-1.936)--(0.345,-1.915)--(0.564,-1.868)--
+(0.778,-1.797)--(0.982,-1.701)--(1.175,-1.582)--(1.353,-1.441)--(1.514,-1.280)--(1.656,-1.100)--(1.777,-0.906)--(1.875,-0.697)--(1.949,-0.479)--
+(1.997,-0.252)--(2.019,-0.021)--(2.014,0.212)--(1.983,0.443)--(1.924,0.670)--(1.840,0.890)--(1.731,1.098)--(1.598,1.294)--(1.443,1.474)--
+(1.268,1.634)--(1.075,1.775)--(0.866,1.892)--(0.645,1.985)--(0.414,2.052)--(0.176,2.092)--(-0.066,2.104)--(-0.308,2.089)--(-0.548,2.046)--
+(-0.782,1.975)--(-1.007,1.877)--(-1.219,1.754)--(-1.417,1.607)--(-1.597,1.438)--(-1.756,1.248)--(-1.893,1.041)--(-2.006,0.819)--(-2.093,0.584)--
+(-2.152,0.341)--(-2.183,0.092)--(-2.186,-0.160)--(-2.159,-0.412)--(-2.103,-0.659)--(-2.019,-0.899)--(-1.907,-1.128)--(-1.770,-1.343)--(-1.608,-1.542)--
+(-1.424,-1.722)--(-1.220,-1.879)--(-0.999,-2.012)--(-0.763,-2.120)--(-0.516,-2.199)--(-0.260,-2.250)--(-0.000,-2.271);
+\draw[line width=.7pt] (1.320,0.000)--(1.320,0.153)--(1.303,0.306)--(1.268,0.457)--(1.215,0.603)--(1.145,0.744)--(1.059,0.876)--(0.958,0.999)--(0.842,1.109)--
+(0.713,1.206)--(0.573,1.288)--(0.424,1.353)--(0.267,1.402)--(0.105,1.432)--(-0.060,1.443)--(-0.227,1.434)--(-0.393,1.407)--(-0.555,1.360)--
+(-0.712,1.295)--(-0.861,1.211)--(-1.000,1.110)--(-1.127,0.993)--(-1.240,0.862)--(-1.338,0.718)--(-1.420,0.562)--(-1.483,0.397)--(-1.526,0.225)--
+(-1.550,0.049)--(-1.554,-0.130)--(-1.536,-0.310)--(-1.498,-0.487)--(-1.440,-0.659)--(-1.361,-0.824)--(-1.264,-0.980)--(-1.148,-1.124)--(-1.016,-1.255)--
+(-0.870,-1.370)--(-0.710,-1.468)--(-0.539,-1.548)--(-0.359,-1.607)--(-0.173,-1.646)--(0.017,-1.662)--(0.209,-1.657)--(0.400,-1.630)--(0.588,-1.580)--
+(0.769,-1.509)--(0.942,-1.417)--(1.103,-1.306)--(1.252,-1.176)--(1.385,-1.029)--(1.501,-0.867)--(1.598,-0.691)--(1.674,-0.505)--(1.729,-0.311)--
+(1.761,-0.111)--(1.770,0.093)--(1.755,0.297)--(1.717,0.499)--(1.655,0.696)--(1.571,0.885)--(1.465,1.064)--(1.339,1.231)--(1.193,1.383)--
+(1.031,1.517)--(0.853,1.632)--(0.663,1.727)--(0.462,1.799)--(0.253,1.848)--(0.039,1.872)--(-0.177,1.872)--(-0.393,1.847)--(-0.605,1.797)--
+(-0.811,1.723)--(-1.007,1.625)--(-1.192,1.504)--(-1.363,1.363)--(-1.516,1.202)--(-1.651,1.024)--(-1.765,0.830)--(-1.856,0.624)--(-1.923,0.409)--
+(-1.965,0.186)--(-1.981,-0.041)--(-1.970,-0.270)--(-1.934,-0.497)--(-1.871,-0.718)--(-1.783,-0.932)--(-1.670,-1.135)--(-1.535,-1.325)--(-1.377,-1.498)--
+(-1.201,-1.653)--(-1.007,-1.786)--(-0.798,-1.897)--(-0.576,-1.984)--(-0.346,-2.045)--(-0.109,-2.078)--(0.131,-2.085)--(0.371,-2.064)--(0.608,-2.015)--
+(0.839,-1.938)--(1.060,-1.836)--(1.269,-1.708)--(1.462,-1.557)--(1.637,-1.383)--(1.791,-1.190)--(1.923,-0.980)--(2.030,-0.755)--(2.111,-0.519)--
+(2.164,-0.273)--(2.189,-0.023)--(2.185,0.230)--(2.152,0.481)--(2.089,0.728)--(1.999,0.966)--(1.881,1.194)--(1.737,1.407)--(1.569,1.603)--
+(1.380,1.779)--(1.170,1.932)--(0.943,2.061)--(0.703,2.163)--(0.451,2.237)--(0.192,2.281)--(-0.072,2.296)--(-0.337,2.280)--(-0.599,2.234)--
+(-0.854,2.157)--(-1.100,2.052)--(-1.333,1.918)--(-1.550,1.758)--(-1.747,1.573)--(-1.923,1.366)--(-2.074,1.140)--(-2.198,0.897)--(-2.294,0.641)--
+(-2.360,0.374)--(-2.395,0.100)--(-2.398,-0.176)--(-2.370,-0.452)--(-2.310,-0.724)--(-2.218,-0.988)--(-2.096,-1.240)--(-1.946,-1.477)--(-1.769,-1.697)--
+(-1.567,-1.895)--(-1.343,-2.069)--(-1.100,-2.216)--(-0.841,-2.335)--(-0.569,-2.424)--(-0.287,-2.481)--(-0.000,-2.505);
+\node at (0,0) {\small double spiral};
+\draw[<->,line width=.5pt] (0,1.858)--(0,2.272); \node[fill=white,inner sep=1pt] at (.22,2.06) {\footnotesize $g$};
+\begin{scope}[xshift=4.1cm,yshift=-1.55cm,xscale=1.12,yscale=1.12]
+\fill[sqC!28] (.6,.628) .. controls (1.1,.40) and (2,.30) .. (3.2,.36) .. controls (4.6,.42) and (5.6,.50) .. (6.9,.45)--(6.9,1.132)--cycle;
+\fill[sqC!28] (6.4,1.708) .. controls (6,2.05) and (5,2.42) .. (3.8,2.50) .. controls (2.4,2.58) and (1.2,2.72) .. (0,2.75)--(0,2.22)--cycle;
+\draw[line width=.7pt] (6.9,.45) .. controls (5.6,.50) and (4.6,.42) .. (3.2,.36) .. controls (2,.30) and (1.1,.40) .. (.6,.628)--(6.9,1.132);
+\draw[line width=.7pt] (0,2.75) .. controls (1.2,2.72) and (2.4,2.58) .. (3.8,2.50) .. controls (5,2.42) and (6,2.05) .. (6.4,1.708)--(0,2.22);
+\draw[famC,densely dashed,line width=.8pt] (3.3,1.956)--(4.405,2.044)--(4.493,.939)--(3.388,.851)--cycle;
+\draw[discC,line width=.9pt] (3.3,1.956)--(4.264,1.879)--(4.187,.915)--(3.223,.992)--cycle;
+\foreach \p in {(3.3,1.956),(4.264,1.879),(4.187,.915)} \fill[discC] \p circle (1.1pt);
+\draw[discC,fill=white] (3.223,.992) circle (1.3pt);
+\draw[famC,fill=white] (4.405,2.044) circle (1.3pt);
+\node at (6.55,1.28) {\small $u$}; \node at (6.55,.29) {\small $u'$}; \node at (.35,2.02) {\small $v$}; \node at (.35,2.90) {\small $v'$};
+\node at (.6,.40) {\small $a$}; \node at (6.42,1.93) {\small $b$};
+\node[left] at (3.36,1.76) {\small $A$}; \node[left] at (3.22,1.03) {\small $L$}; \node[right] at (4.40,2.13) {\small $D$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: a double spiral in an annulus (the width is exaggerated) and the strip between its legs. By Theorem~\ref{thm:main} the strip does not thin out if there is no square. Right: two facing hairpins, drawn in the coordinates $(\theta,r)$. By Theorem~\ref{thm:facing} one of the two shaded strips has a small area. The two squares have a common corner $A$. Each has three corners on $u$ and $v$ and a free one, which need not lie on a curve: $L$ for the solid square, $D$ for the dashed one. By Lemma~\ref{lem:two} $L$ is above $u$ if and only if $D$ is above $v$.}\label{fig:main}
+\end{figure}
+
+\begin{mainthm}[the strip does not thin out]\label{thm:main}
+Let a double spiral contain no square of side at most $2w$. Let $0<b\le\theta_0\le T-2\pi-2w$ be such that
+\begin{equation}\label{eq:hyp}
+V(b)\ge\bigl(C(2\pi)-C_0(0)\bigr)^2\qquad\text{and}\qquad V(b)\ge g(\theta_0)^2 .
+\end{equation}
+Then
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $g(\theta')\le\frac98\,g(\theta)$ for $0\le\theta\le\theta'\le T-2\pi-2w$;
+\item $\displaystyle V(c)-V(b)\ge\frac45\cdot\frac{c-b-\frac1{100}}{b+\frac1{100}}\cdot V(b)$ for $b\le c\le T-2\pi-2w$.
+\end{enumerate}
+\end{mainthm}
+
+If the two legs meet in a point over $\theta=0$, then the first condition in \eqref{eq:hyp} is $V(b)\ge g(0)^2$. For the second one we may take $\theta_0=b$. So the hypothesis says: \emph{up to the angle $b$ the area of the strip is at least the square of the distance between consecutive turns, at the tip and at $b$.} By (a) this distance then never grows much. By (b) the mean area of the strip per unit of angle, over any range $[b,c]$, is at least $\frac45$ of its mean over $[0,b]$, up to the small terms $\frac1{100}$. In particular $V$ grows at least linearly.
+
+On the other hand the area of the strip is less than that of the annulus, which is at most $\frac{63}{10}w$. So (b) bounds the number of turns: $c-b\le8\,(b+\frac1{100})\,\frac w{V(b)}+\frac1{100}$.
+
+The hypothesis on the area cannot be omitted. There are double spirals without squares and with arbitrarily many turns for which the distance $g$ is multiplied by a very large factor on every turn, so that (a) is false: the parts near the unit circle of the double spirals in \cite[Definition~2, Section~3]{p-nosquare}. There the strip is thin compared with $g^2$. Theorem~\ref{thm:main} is a special case of Theorem~\ref{thm:three} on a hairpin below a third spiral graph.
+
+The second theorem concerns two hairpins that face each other: one has its tip at the left end, the other one at the right end, and one leg of the first is opposite to one leg of the second (Figure~\ref{fig:main}, right).
+
+\begin{mainthm}[two facing hairpins]\label{thm:facing}
+Let $b-a\ge4w$, and let $u<v$ be spiral graphs on $[a,b]$. Let $u$ and $u'$ be the legs of a hairpin with the tip at $a$ and $v$ and $v'$ those of a hairpin with the tip at $b$, where $u'$ and $v'$ are continuous. Let $v$ go on to the left as a spiral graph beyond the first hairpin by $2w$, above its end arc, and $u$ to the right beyond the second one by $2w$, below its end arc. Suppose that all these curves together contain no square of side at most $2w$. Put $g=v-u$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $u'\le u$ and $v'\ge v$, then
+\[
+\frac12\int_a^x(u^2-u'^2)\,d\theta\le\frac35\,g(x)^2\ \text{ for all }x\in[a,b-2w]
+\]
+or
+\[
+\frac12\int_x^b(v'^2-v^2)\,d\theta\le\frac35\,g(x)^2\ \text{ for all }x\in[a+2w,b].
+\]
+\item If $u'\ge u$ and $v'\le v$, then
+\[
+\frac12\int_x^y(u'^2-u^2)\,d\theta\le\frac35\,g(x)^2\ \text{ for all }a\le x\le y\le b-2w,
+\]
+or
+\[
+\frac12\int_y^x(v^2-v'^2)\,d\theta\le\frac35\,g(x)^2\ \text{ for all }a+2w\le y\le x\le b .
+\]
+\end{enumerate}
+\end{mainthm}
+
+``Beyond the hairpin by $2w$'' means: $v$ is defined for all angles down to $\alpha-2w$, where $\alpha$ is the smallest angle of a point of the end arc, or $\alpha=a$; in the same way for $u$. Nothing is assumed about what else lies in the annulus, between the two hairpins or elsewhere. Only squares with two neighbouring vertices on each hairpin have to be excluded. The distance $b-a$ may be large, so that the hairpins wind around the annulus many times. It follows that in an arc that turns back several times between long legs there is a thin strip at one of the two tips of the shortest of its legs other than the first and the last (Corollary~\ref{cor:several}).
+
+\paragraph{The proof.} We take two corners of a square on $v$ and a third one on a leg below, and move the square along. The fourth corner cannot cross the hairpin, since there is no square. So it stays on one side, above both legs or below both of them. While the square moves, the area below it, up to the graph, changes exactly by the area between the leg and the path of the fourth corner (Lemma~\ref{lem:area}). So one of two things happens: the strip is thin, or the squares grow or shrink monotonically. For Theorem~\ref{thm:main} we use this for both legs. The difference of the two areas is the area of a piece of the strip (Figure~\ref{fig:S}), and it can only grow.
+
+\subsection{What was known and what is new}\label{ssec:known}
+
+\paragraph{Folded arcs in a straight strip.} Theorem~\ref{thm:facing} has a flat form; for part (a) it is Proposition~\ref{prop:flat}~(a). With the square of the height $H$ of the whole strip in place of $g(x)^2$, this is Corollary~20 (``Two U-shaped arcs'') of our paper \cite{p-folds}. There all branches may be arbitrary continuous functions; the constant is then $6$, and it is $1$ if all slopes are at most $\frac18$. The relative of Corollary~\ref{cor:several} there is Corollary~21. There the interval keeps the distance $5H$ from the turns. Here we gain the square of the \emph{local} distance $g(x)$, a bound for every $x$, an area that counts from the tip on, and the annulus; the legs $u'$ and $v'$ may still be arbitrary. We lose the generality of $u$ and $v$, which must have small slopes. We did not find a statement like Theorem~\ref{thm:main}, that a strip does not become thin, in the literature or in our earlier papers.
+
+\paragraph{The method.} The identity for the alternating sum of the areas below the four corners of a moving square was found by Karasev \cite{karasev} and Tao \cite[Lemma~3.5]{tao}. In polar coordinates it is a relative of the British flag theorem $r_R^2-r_D^2+r_A^2-r_L^2=0$, which was used for squares on spirals by Fabian \cite{fabian}: if $z_k$ and $w_k$ are the vertices of two squares with the same orientation, then $\sum_k(-1)^k\bar z_kw_k=0$; $w_k=z_k$ gives the British flag theorem, and the imaginary part for $w_k=dz_k$ gives \eqref{eq:flag}. Tao's proof for two Lipschitz graphs \cite[Theorem~5.7]{tao} also moves three corners along curves and watches the side on which the fourth one stays; for closed curves there is no tip and no error term.
+
+\paragraph{Arcs that turn back.} Several results concern arcs that wind and turn back in other settings. If the argument is a function of the distance from the centre and turns back once, then there is a square if the arc makes many turns in an annulus at a fixed distance from the turning circle \cite[Theorem~C]{p-limits}. In thin annuli this fails: an arc found by Z.~Yu \cite{yu-annulus} winds as often as one likes, turns back and contains no square; see \cite[Proposition~6]{p-winding}. It is a hairpin whose distances grow very fast away from the tip. For arcs that run into the centre and may reverse their direction, Davis \cite[\file{hairpin.md}, \file{return.md}]{davis} gives an upper bound for the growth of the argument if there is no square, and Jandhyala \cite[Theorem~1.13]{jandhyala} finds rectangles under a power bound. Lin \cite{lin} finds squares on paths that cross thin annuli, if the angle nearly follows a monotone function of the radius. In these last three results the arc has to leave the thin annulus. The double spirals around a point on which $r$ is a linear function of the angle contain a rectangle of any given shape, if they have enough turns \cite[Lemma~25]{p-singular}. The notes of zzstoatzz \cite{zz-phase} argue that dense nests of smooth hairpins that all turn in the same direction contain squares of the size of their ends, and support this by numerical experiments.
+
+\section{Small squares below a spiral graph}\label{sec:sq}
+
+\paragraph{Frames.} Let $\theta_*$ be an angle. The \emph{frame} at $\theta_*$ consists of the Cartesian coordinates $(x,y)$ with origin $0$ whose $y$-axis is the ray $\theta=\theta_*$ and for which $x$ increases with $\theta$ near this ray. The direction of a spiral graph differs from that of the circles around $0$ by at most $\arctan\frac1{80}$, and over the angles with $|\theta-\theta_*|\le2w$ the circles have slopes of at most $\tan2w$. As $\frac1{80}+2w\le\frac9{400}$, \emph{over these angles a spiral graph is in the frame the graph of a function with Lipschitz constant $\frac1{40}$}. All squares below have their corners in such a small part of a frame. ``Right'' means larger $\theta$, and ``above'' means larger $r$; for two points on one ray this is the same in the frame at this ray. For a point $P$ we write $\theta_P,r_P$ for its polar coordinates.
+
+The corners of our squares are named $R,D,A,L$: lower right, upper right, upper left, lower left. In a frame there are numbers $p,q$ with
+\begin{equation}\label{eq:pq}
+D=R+(p,q),\qquad A=R+(p-q,\,p+q),\qquad L=R+(-q,p),
+\end{equation}
+and $\rho=\sqrt{p^2+q^2}$ is the side.
+
+\begin{lemma}\label{lem:one}
+Let $v$ be a spiral graph and $R$ a point below $v$ with $0<h\le\frac{11}{10}w$, $h=v(\theta_R)-r_R$, and let $v$ be defined on $[\theta_R-\frac32w,\theta_R+\frac1{10}w]$. There is exactly one square $R,D,A,L$ with $A$ and $D$ on this part of $v$. It depends continuously on $R$. In the frame at $\theta_R$ we have $|p|\le\frac q{40}$ and
+\begin{equation}\label{eq:sizes}
+0.999\,h\le q\le\rho\le1.002\,h,\qquad 0.994\,h\le\theta_R-\theta_L\le1.001\,h .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $\delta=\frac1{40}$. Let $D=R+(p,q)$ be a point of $v$. Then $A$ is the image of $D$ under the rotation about $R$ by $45^\circ$, followed by a stretching with the factor $\sqrt2$. If $D$ moves to the right on $v$, its chords have slopes between $-\delta$ and $\delta$. So the chords of $A$ have directions between $43^\circ$ and $47^\circ$, and $A$ meets $v$ at most once. This proves uniqueness. For existence let $|p|\le\frac h{30}$. Then $|q-h|\le\delta|p|$, and $A$ has the height $q$ over $R$ plus $p$, while the height of $v$ at the place of $A$ differs from $q$ by at most $\delta q<\frac h{30}$. So $A$ is above $v$ for $p=\frac h{30}$ and below $v$ for $p=-\frac h{30}$, and for some $p$ between it is on $v$.
+
+For the square, $|p|\le\delta q$, since $A$ and $D$ lie on $v$. With $|q-h|\le\delta|p|\le\delta^2q$ this gives $h/(1+\delta^2)\le q\le h/(1-\delta^2)$ and the bounds for $\rho$. Finally $\tan(\theta_R-\theta_L)=q/(r_R+p)$, where $r_R+p$ lies between $0.9998$ and $1.0052$ for all points $R$ that occur below. The continuity follows from the uniqueness, since limits of such squares are such squares.
+\end{proof}
+
+A square as in the lemma is called a square \emph{of the first kind}; its \emph{free corner} is $L$. A square \emph{of the second kind} has the corners $L$ and $R$ on a spiral graph $u$ and the corner $A$ above $u$; its free corner is $D$. After a half turn of the frame the lemma holds for squares of the second kind, where $A$ is given, $h=r_A-u(\theta_A)$, and $D$ lies to the right of $A$.
+
+\begin{lemma}\label{lem:move}
+Let $R$ move to the right on a spiral graph $c$ below $v$. Then the free corner $L$ moves to the right, too: $\theta_L$ is a strictly increasing function of $\theta_R$, and all corners are Lipschitz functions of $\theta_L$. The same holds for the second kind, if $A$ moves to the right on a spiral graph above $u$; then $\theta_D$ increases.
+\end{lemma}
+
+\begin{proof}
+We compare two positions in one frame and write $\Delta$ for the differences. Let $\varepsilon=\Delta x_R>0$ and $\delta=\frac1{40}$. From \eqref{eq:pq}, $q=y_D-y_R$ and $p=y_A-y_D$, where $A,D\in v$. So $|\Delta q|\le\delta(\varepsilon+|\Delta p|)+\delta\varepsilon$ and $|\Delta p|\le\delta(\varepsilon+|\Delta p|)+\delta(\varepsilon+|\Delta p|+|\Delta q|)$. This gives $|\Delta p|\le0.06\,\varepsilon$ and $|\Delta q|\le0.06\,\varepsilon$. As $L=R+(-q,p)$, we get $\Delta x_L\ge0.94\,\varepsilon$ and $|\Delta y_L|\le0.09\,\varepsilon$. The ray through $L$ differs from the $y$-axis by an angle of less than $\frac1{100}$, so $\theta_L$ increases, at a rate bounded from below.
+\end{proof}
+
+\begin{lemma}[two squares in one gap]\label{lem:two}
+Let $u<v$ be spiral graphs with $v-u\le w$, and let $A$ be a point of $v$ such that both are defined on $[\theta_A-w,\theta_A+2w]$. There is exactly one square of the first kind with the upper left corner $A$, with $R\in u$ and $D\in v$, and one square of the second kind with the upper left corner $A$, with $L,R\in u$. The free corner $L$ of the first one is above $u$ if and only if the free corner $D$ of the second one is above $v$; $L$ is on $u$ if and only if $D$ is on $v$.
+\end{lemma}
+
+\begin{proof}
+In the frame at $\theta_A$ let $h=v(\theta_A)-u(\theta_A)$. Let $R$ move on $u$ from the point below $A$ to the right, up to the distance $\frac65h$. The points $D$ and $L$ that complete the square with the diagonal $AR$ arise from $R$ by rotations about $A$ by $45^\circ$ and $-45^\circ$, and a stretching with the factor $\frac1{\sqrt2}$. The chords of $u$ have directions between $-2^\circ$ and $2^\circ$. So the chords of $D$ have directions between $43^\circ$ and $47^\circ$, and \emph{the height of $D$ over $v$ increases strictly}. The chords of $L$ have directions between $-47^\circ$ and $-43^\circ$, and \emph{the height of $L$ over $u$ decreases strictly}. At the beginning $D-A=(\frac h2,-\frac h2)$ and $L-A=(-\frac h2,-\frac h2)$, so $D$ is below $v$ and $L$ is above $u$. At the end $R-A=(\frac65h,-kh)$ with $|k-1|\le\frac3{100}$. Then $D-A=\frac12(\frac65+k,\frac65-k)h$ is above $v$ and $L-A=\frac12(\frac65-k,-\frac65-k)h$ is below $u$. So there is exactly one position $R_1$ of $R$ with $D\in v$, and exactly one position $R_2$ with $L\in u$. (In every square of the two kinds with the upper left corner $A$ the corner $R$ lies to the right of $A$ at a distance of less than $\frac65h$, by \eqref{eq:sizes}.) The point $L$ for $R_1$ is above $u$ if and only if $R_1$ is to the left of $R_2$, and this is the case if and only if the point $D$ for $R_2$ is above $v$.
+\end{proof}
+
+\paragraph{Area.} For a square of the first kind with $R$ on a spiral graph $c$ below $v$, or of the second kind with $c$ below and $A$ on $v$, let
+\begin{equation}\label{eq:Q}
+\mathcal Q=\frac12\int_{\theta_A}^{\theta_D}v^2\,d\theta-\frac12\int_{\theta_L}^{\theta_R}c^2\,d\theta .
+\end{equation}
+
+\begin{lemma}\label{lem:area}
+\textup{(a)} $0.4685\,\rho^2\le\mathcal Q\le0.5315\,\rho^2$.
+
+\textup{(b)} If a square of the first kind moves as in Lemma~\textup{\ref{lem:move}}, then $d\mathcal Q=-\frac12\bigl(r_L^2-c(\theta_L)^2\bigr)\,d\theta_L$. If a square of the second kind moves, then $d\mathcal Q=-\frac12\bigl(r_D^2-v(\theta_D)^2\bigr)\,d\theta_D$.
+
+\textup{(c)} Let $c$ be also defined at the angle $\theta_L$ of a square of the first kind, and let $g=v-c$ at this angle. Then $0.974\,g\le\rho\le1.028\,g$ and $0.969\,g\le\theta_R-\theta_L\le1.027\,g$. The same holds for the second kind, with $v-c$ at the angle $\theta_D$.
+\end{lemma}
+
+\begin{proof}
+Let $\alpha=\frac12r^2d\theta$. In a frame $\alpha=\frac12(y\,dx-x\,dy)$.
+
+(a) Consider the first kind. Let $L'$ be the point of $c$ at the angle $\theta_L$, and let $K$ be the closed curve that goes from $A$ to $D$ on $v$, along the side to $R$, on $c$ to $L'$, along the ray to $L$, and along the side to $A$. On the ray $\alpha=0$. For the two sides we find with \eqref{eq:pq}
+\[
+\int_{DR}\alpha+\int_{LA}\alpha=\tfrac12(qx_D-py_D)+\tfrac12(py_L-qx_L)=\tfrac12(p^2+q^2)=\tfrac12\rho^2,
+\]
+since $D-L=(p+q,q-p)$. So $\mathcal Q=\int_K\alpha-\frac12\rho^2$, and $\int_K\alpha$ is the area enclosed by $K$. It differs from the area $\rho^2$ of the square by the areas between the sides $AD$, $LR$ and the graphs. With $\delta=\frac1{40}$ the first one is at most $\frac\delta4\rho^2$, because a function with Lipschitz constant $\delta$ differs from its chord over a length $q$ by at most $\frac\delta2q$, with a triangle as the extreme case. The second one is at most $\int_0^q2\delta t\,dt\le\delta\rho^2$, because $c$ passes through $R$ and the side $LR$ has a slope of at most $\delta$. The triangle between the ray and the vertical line through $L$ adds less than $\rho^2/10^4$. As $\frac54\delta=\frac1{32}$, the claim follows. For the second kind the argument is the same after a half turn of the frame; the ray then goes through $D$.
+
+(b) The corners of a moving square are $m\pm d$, $m\pm id$ in complex notation, and $\alpha=-\frac12\im(\bar z\,dz)$ in the frame. Hence, with alternating signs around the square,
+\begin{equation}\label{eq:flag}
+\alpha_R-\alpha_D+\alpha_A-\alpha_L=0,
+\end{equation}
+where $\alpha_R=\frac12r_R^2d\theta_R$, and so on. For the first kind $d\bigl(\frac12\int_{\theta_A}^{\theta_D}v^2\bigr)=\alpha_D-\alpha_A=\alpha_R-\alpha_L$ and $d\bigl(\frac12\int_{\theta_L}^{\theta_R}c^2\bigr)=\alpha_R-\frac12c(\theta_L)^2d\theta_L$. The difference is the claim. For the second kind $d\mathcal Q=\frac12v(\theta_D)^2d\theta_D-\alpha_A-\alpha_R+\alpha_L=\frac12v(\theta_D)^2d\theta_D-\alpha_D$. All functions are Lipschitz functions of the angle of the free corner by Lemma~\ref{lem:move}, so these formulas may be integrated.
+
+(c) The function $v-c$ has the Lipschitz constant $\frac1{40}$ in $\theta$, and $\theta_R-\theta_L\le1.001\,h$. So $|h-g|\le0.0251\,h$, and \eqref{eq:sizes} gives the claim.
+\end{proof}
+
+Part (b) is an exact law: $\mathcal Q$ changes by the area between the graph and the path of the free corner. The identity \eqref{eq:flag} is well known; see Section~\ref{ssec:known}.
+
+\section{One hairpin}\label{sec:hair}
+
+Let $c$ be a spiral graph on $[a,b]$, let $c'\colon[a,b]\to[1,1+w]$ be continuous, and let $c$ and $c'$ be the legs of a hairpin with the tip at $a$, with an end arc $E$ if $c(a)\ne c'(a)$. Let $v$ be a spiral graph that passes over the end of this hairpin: it is defined on $[a^-,b]$, where $a^-\le a-2w$, and $a^-$ is smaller by at least $2w$ than the angles of all points of $E$; $E$ lies below $v$, and $c<v$ on $[a,b]$. Let $b-a\ge2w$, and put
+\[
+X=[a,b-\tfrac32w],\qquad g=v-c .
+\]
+By Lemmas~\ref{lem:one} and~\ref{lem:move} for each $x\in X$ there is exactly one square of the first kind with $A,D\in v$, $R\in c$ and $\theta_L=x$. Let $\lambda(x)=r_L$ be the height of its free corner, $\rho(x)$ its side and $\mathcal Q(x)$ the number \eqref{eq:Q}. These are continuous functions. For $x\le y$ let
+\[
+H[x,y]=\frac12\int_x^y|c^2-c'^2|\,d\theta
+\]
+be the area between the legs.
+
+\begin{proposition}[one hairpin]\label{prop:hair}
+Suppose that $v\cup c\cup c'\cup E$ does not contain the corners of a square of side at most $2w$. Then one of the following two statements is true.
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item[$(+)$] $\lambda>c$ and $\lambda>c'$ on $X$;\quad or\quad $(-)$\ \ $\lambda<c$ and $\lambda<c'$ on $X$.
+\end{enumerate}
+If $c'\le c$, then $(+)$ implies $g(y)\le\frac98g(x)$, and $(-)$ implies $H[a,x]\le\frac35g(x)^2$, for all $x\le y$ in $X$.
+
+If $c'\ge c$, then $(-)$ implies $g(x)\le\frac98g(y)$, and $(+)$ implies $H[x,y]\le\frac35g(x)^2$, for all $x\le y$ in $X$.
+\end{proposition}
+
+\begin{proof}
+If $\lambda(x)=c(x)$ or $\lambda(x)=c'(x)$ for some $x\in X$, then all corners of the square lie on the curves, and its side is at most $1.002\,w$. This is excluded. As $\lambda$, $c$ and $c'$ are continuous, it remains to show that $\lambda(a)$ does not lie between $c(a)$ and $c'(a)$. This is clear if $c(a)=c'(a)$, and also if $E$ is the radial segment, since then $L$ would be on $E$.
+
+Suppose that $E$ is an arc over the angles $\theta<a$ and that $\lambda(a)$ lies between $c(a)$ and $c'(a)$. Let $G$ be the region enclosed by $E$ and the radial segment between its ends; it lies in $\theta<a$. We start with the square at $x=a$ and move $R$ on $c$ to the left to the tip, and then on $E$ to a point of $E$ with the smallest angle. By Lemma~\ref{lem:one} the square moves continuously. At the start $L$ is an inner point of the segment. Then $\theta_L<a$ all the time, because $\theta_L$ decreases while $R$ is on $c$, and $\theta_L<\theta_R\le a$ while $R$ is on $E$. So $L$ is in $G$ right after the start. At the end $L$ has a smaller angle than all points of $E$ and is not in $G$. So $L$ meets $E$ at some moment. Then $A,D\in v$, $R\in c\cup E$ and $L\in E$ are the corners of a square, a contradiction.
+
+By Lemma~\ref{lem:area}~(b) $\mathcal Q(y)-\mathcal Q(x)=-\frac12\int_x^y(\lambda^2-c^2)\,d\theta$ for $x\le y$ in $X$. So $\mathcal Q$ falls in the case $(+)$ and grows in the case $(-)$. If $\mathcal Q(y)\le\mathcal Q(x)$, then by Lemma~\ref{lem:area}~(a), (c)
+\[
+g(y)\le\frac{\rho(y)}{0.974}\le\sqrt{\frac{0.5315}{0.4685}}\cdot\frac{\rho(x)}{0.974}\le\frac{1.0652\cdot1.028}{0.974}\,g(x)\le\frac98g(x),
+\]
+and the same with $x$ and $y$ exchanged if $\mathcal Q(y)\ge\mathcal Q(x)$. This proves the statements on $g$.
+
+Let $c'\le c$ and $(-)$. Then $\lambda<c'\le c$, and $\mathcal Q(x)\ge\mathcal Q(x)-\mathcal Q(a)=\frac12\int_a^x(c^2-\lambda^2)\,d\theta\ge H[a,x]$. Let $c'\ge c$ and $(+)$. Then $\lambda>c'\ge c$, and $\mathcal Q(x)\ge\mathcal Q(x)-\mathcal Q(y)=\frac12\int_x^y(\lambda^2-c^2)\,d\theta\ge H[x,y]$. In both cases $\mathcal Q(x)\le0.5315\cdot1.028^2\,g(x)^2\le\frac35g(x)^2$.
+\end{proof}
+
+In words: seen from the leg next to $v$, either the distance to $v$ does not grow away from the tip, or the strip between the legs is thin, from the tip up to $x$, compared with the square of this distance. For the other leg it is the other way round.
+
+\paragraph{The same from below.} Let now $c$ and $c'$ be the legs of a hairpin with the tip at $b$, and let $u<c$ be a spiral graph that passes \emph{under} its end: it is defined on $[a,b^+]$, where $b^+$ is larger by at least $2w$ than $b$ and all angles of $E$, and $E$ lies above $u$. We use the squares of the second kind with $L,R\in u$, $A\in c$ and $\theta_D=x\in[a+\frac32w,b]$, and write $\mu(x)=r_D$. The proof above works without change, with right and left and with above and below exchanged. In particular, $\mu>c,c'$ everywhere or $\mu<c,c'$ everywhere, and with $g=c-u$:
+\begin{equation}\label{eq:below}
+\begin{aligned}
+&\text{if }c'\ge c\text{ and }\mu>c':\quad H[x,b]\le\tfrac35g(x)^2;\\
+&\text{if }c'\le c\text{ and }\mu<c':\quad H[y,x]\le\tfrac35g(x)^2\quad(y\le x).
+\end{aligned}
+\end{equation}
+Indeed, by Lemma~\ref{lem:area}~(b) $\mathcal Q(x)-\mathcal Q(b)=\frac12\int_x^b(\mu^2-c^2)\,d\theta$ in the first case and $\mathcal Q(x)-\mathcal Q(y)=\frac12\int_y^x(c^2-\mu^2)\,d\theta$ in the second.
+
+\section{The strip does not thin out}\label{sec:strip}
+
+Theorem~\ref{thm:main} is a special case of a statement about one hairpin below a third graph.
+
+\begin{theorem}\label{thm:three}
+Let $C_0\le C$ be spiral graphs on $[0,e]$ which are the legs of a hairpin with the tip at $0$, with an end arc $E$ if $C_0(0)\ne C(0)$. Let $v>C$ be a spiral graph on $[a^-,e]$, where $a^-\le-2w$ and $a^-$ is smaller by at least $2w$ than all angles of $E$, and let $E$ lie below $v$. Suppose that these curves do not contain the corners of a square of side at most $2w$. Let
+\[
+g=v-C,\qquad V(\theta)=\frac12\int_0^\theta\bigl(C^2-C_0^2\bigr)\,d\theta,
+\]
+and let $0<b\le\theta_0\le e-2w$ be such that $V(b)\ge\bigl(v(0)-C_0(0)\bigr)^2$ and $V(b)\ge g(\theta_0)^2$. Then
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $g(\theta')\le\frac98\,g(\theta)$ for $0\le\theta\le\theta'\le e-2w$;
+\item $\displaystyle V(c)-V(b)\ge\frac45\cdot\frac{c-b-\frac1{100}}{b+\frac1{100}}\cdot V(b)$ for $b\le c\le e-2w$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the signs.} We apply Proposition~\ref{prop:hair} to both legs. For $c=C$, $c'=C_0$ the case $(-)$ would give $V(b)\le V(\theta_0)\le\frac35g(\theta_0)^2$, which is false. So $(+)$ holds, and this proves (a). For $c=C_0$, $c'=C$ the case $(+)$ would give $V(b)\le\frac35(v(0)-C_0(0))^2$, which is false. So $(-)$ holds.
+
+For $y\in X=[0,e-\frac32w]$ let $\mathcal Q^+(y)$ and $\mathcal Q^-(y)$ be the numbers \eqref{eq:Q} for the squares with $\theta_L=y$ and $R\in C$ or $R\in C_0$, and let $R^+$, $R^-$ be these corners and $\theta^+(y)$, $\theta^-(y)$ their angles. By Lemma~\ref{lem:area}~(b) $\mathcal Q^+$ falls and $\mathcal Q^-$ grows. So
+\begin{equation}\label{eq:Smono}
+S(y)=\mathcal Q^-(y)-\mathcal Q^+(y)\quad\text{does not fall when $y$ grows.}
+\end{equation}
+
+\emph{Step 2: $S$ is an area.} Fix $y$. The corner $L$ of the first square lies above $C$ on the ray $\theta=y$, and that of the second one below $C_0$ on the same ray. Let $L$ move down on this ray from the first position to the second. By the mirror image of Lemma~\ref{lem:one}, where now $L$ is given and $h=v(y)-r_L\le\frac{11}{10}w$, there is always exactly one square with the lower left corner $L$ and with $A,D\in v$. We follow its corner $R$, which moves from $R^+$ to $R^-$. In the frame at $y$ let $L$ go down by $\varepsilon$. As $A=L+(p,q)$ and $D=L+(p+q,q-p)$ lie on $v$, we have $|\Delta q-\varepsilon|\le\frac1{40}|\Delta p|$ and $|\Delta q-\Delta p-\varepsilon|\le\frac1{40}(|\Delta p|+|\Delta q|)$, hence $|\Delta p|\le0.027\,\varepsilon$ and $|\Delta q-\varepsilon|\le0.001\,\varepsilon$. So $R=L+(q,-p)$ moves to the right and down, with slopes between $-1.029$ and $-0.972$. By Lemma~\ref{lem:one} the angle between $R$ and the ray $\theta=y$ is at most $1.001\cdot\frac{11}{10}w\le0.00551$. So in polar coordinates the path of $R$ is the graph of a function $r_R(\theta)$ over $[\theta^+,\theta^-]$ with
+\begin{equation}\label{eq:steep}
+-1.05\le\frac{dr_R}{d\theta}\le-0.96 .
+\end{equation}
+It starts on $C$ and ends on $C_0$. By \eqref{eq:steep} it lies between $C_0$ and $C$.
+
+In \eqref{eq:flag} now $\alpha_L=0$, so $\alpha_D-\alpha_A=\alpha_R$, and $\frac12\int_{\theta_A}^{\theta_D}v^2$ grows by the integral of $\alpha=\frac12r^2d\theta$ over the path of $R$. Hence
+\begin{equation}\label{eq:S}
+S(y)=\frac12\int_y^{\theta^+}(C^2-C_0^2)\,d\theta+\frac12\int_{\theta^+}^{\theta^-}(r_R^2-C_0^2)\,d\theta .
+\end{equation}
+So \emph{$S(y)$ is the area of the part of the strip between the ray $\theta=y$ and the path of $R$} (Figure~\ref{fig:S}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.5]
+\fill[sqC!28] (1,1.1)--(1,1.7)--(2.128,1.7)--(2.970,.8045)--cycle;
+\draw[line width=.7pt] (4.6,1.7)--(1,1.7) .. controls (0,1.7) and (-.8,1.6) .. (-1.2,1.43)--(4.6,.56);
+\draw[line width=.7pt] (-1.2,3.032)--(4.6,2.684);
+\draw[gray,densely dotted] (1,.45)--(1,3.1);
+\draw[discC,line width=.8pt] (2.128,1.7)--(1,1.768)--(1.068,2.896)--(2.196,2.828)--cycle;
+\draw[discC,densely dashed,line width=.8pt] (2.970,.8045)--(1,.9227)--(1.118,2.893)--(3.088,2.775)--cycle;
+\draw[sqC,line width=1.1pt,->] (2.128,1.7)--(2.950,.826);
+\foreach \p in {(2.128,1.7),(2.970,.8045)} \fill \p circle (1pt);
+\foreach \p in {(1,1.768),(1,.9227)} \draw[fill=white] \p circle (1.2pt);
+\node[left] at (.98,1.86) {\small $L$}; \node[left] at (.98,.86) {\small $L$};
+\node[above right] at (2.12,1.66) {\small $R^+$}; \node[below] at (3.0,.78) {\small $R^-$};
+\node[right] at (4.6,1.7) {\small $C$}; \node[right] at (4.6,.56) {\small $C_0$}; \node[right] at (4.6,2.684) {\small $v$};
+\node[below] at (1,.47) {\small $\theta=y$}; \node at (1.55,1.38) {\small $S(y)$};
+\end{tikzpicture}
+\caption{Formula \eqref{eq:S}. The corner $L$ moves down on the ray $\theta=y$, from above the outer leg $C$ to below the inner leg $C_0$, while the two upper corners stay on $v$. The corner $R$ crosses the strip along the red path. The shaded area is $S(y)$, the difference of the numbers \eqref{eq:Q} for the dashed and the solid square. Drawn in the coordinates $(\theta,r)$; the slopes are exaggerated.}\label{fig:S}
+\end{figure}
+
+\emph{Step 3: two squares.} Let $0\le y\le z\le e-2w$. Put $s=\theta^+(y)-y$ and $t=\theta^-(z)-z$, and define $m$ by $V(y+s)-V(y)=ms$. We claim that
+\begin{equation}\label{eq:compare}
+V(z+t)-V(z)\ge\tfrac45\,m\,t .
+\end{equation}
+Let $f=C-C_0$; then $f\le\frac12(C^2-C_0^2)\le1.005f$, and $f$ has the Lipschitz constant $\frac1{40}$. Let $f_1=f(\theta^+(y))$. The mean value of $f$ over $[y,y+s]$ is at most $f_1+\frac s{80}$, so $f_1\ge0.995\,m-\frac s{80}$. On the path that belongs to $y$ the difference $r_R-C_0$ falls from $f_1$ to $0$, at a rate of at most $1.05+\frac1{80}$. So the second integral in \eqref{eq:S} is at least $0.47f_1^2$, and
+\[
+S(z)\ge S(y)\ge ms+0.47f_1^2 .
+\]
+On the path that belongs to $z$ the difference $C-r_R$ grows from $0$ at a rate of at least $0.96-\frac1{80}$. With $\zeta=\theta^-(z)-\theta^+(z)$ we get from \eqref{eq:S}
+\[
+V(z+t)-V(z)=S(z)+\frac12\int_{\theta^+(z)}^{\theta^-(z)}(C^2-r_R^2)\,d\theta\ge ms+0.47f_1^2+0.47\zeta^2 .
+\]
+On the other hand $t=(\theta^+(z)-z)+\zeta$. By Lemma~\ref{lem:area}~(c) and (a) $\theta^+(z)-z\le1.027\,g(z)\le1.027\cdot\frac98\,g(y)\le\frac65s$, so $\frac45mt\le\frac{24}{25}ms+\frac45m\zeta$. It remains to show that $\frac45m\zeta\le\frac1{25}ms+0.47f_1^2+0.47\zeta^2$. If $m\le\frac s9$, then $\frac45m\zeta\le0.47\zeta^2+0.341m^2\le0.47\zeta^2+\frac1{25}ms$. If $m\ge\frac s9$, then $f_1\ge(0.995-\frac9{80})m\ge0.88m$ and $0.47(f_1^2+\zeta^2)\ge0.94f_1\zeta\ge0.82m\zeta$.
+
+\emph{Step 4: covering.} By Lemma~\ref{lem:area}~(c) $s$ and $t$ are at most $1.03w<\frac1{100}$, and on compact intervals they have positive lower bounds. Starting from $y=0$ we cover $[0,b]$ by finitely many adjacent intervals $[y,y+s(y)]$ with $y<b$. The sum of their lengths is at most $b+\frac1{100}$. So for one of them the mean value $m$ is at least $V(b)/(b+\frac1{100})$. We fix this $y$. Starting from $z=b$ we put adjacent intervals $[z,z+t(z)]$ into $[b,c]$, as long as they fit. They cover at least the length $c-b-\frac1{100}$, and by \eqref{eq:compare} each one contributes at least $\frac45m\,t(z)$ to $V(c)-V(b)$. This proves (b).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:main}}]
+Let $e=T-2\pi$ and $v(\theta)=C(\theta+2\pi)$ on $[-2\pi,e]$. As $C(\theta)<C_0(\theta+2\pi)<C(\theta+2\pi)$, we have $v>C$ on $[0,e]$. The end arc $E$, if there is one, lies over angles in $(-2\pi+2w,0]$, it starts below $v$ and does not meet $v$, since the arc is simple. So it lies below $v$. In the plane all these curves are parts of the double spiral. Hence Theorem~\ref{thm:three} applies, with $v(0)-C_0(0)=C(2\pi)-C_0(0)$.
+\end{proof}
+
+\section{Two facing hairpins}\label{sec:two}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:facing}}]
+Let $A$ be the point of $v$ over the angle $\frac12(a+b)$. We take the two squares of Lemma~\ref{lem:two} with this corner. The first one has $A,D\in v$ and $R\in u$. By \eqref{eq:pq} $L=A-(p,q)$ with $|p|\le\frac q{40}$, so $\theta_L$ differs from $\theta_A$ by less than $\frac w{10}$. The second one has $L,R\in u$ and the free corner $D=A+(q,-p)$, so $\theta_A<\theta_D<\theta_A+\frac{11}{10}w$. As $b-a\ge4w$, we have $\theta_L\in[a,b-\frac32w]$ and $\theta_D\in[a+\frac32w,b]$. So Proposition~\ref{prop:hair} may be used for the hairpin $u,u'$ below $v$, and \eqref{eq:below} for the hairpin $v,v'$ above $u$, and in both cases the sign can be read off from these squares. \emph{By Lemma~\textup{\ref{lem:two}} the two signs agree:} $\lambda>u$ if and only if $\mu>v$.
+
+(a) Let $u'\le u$ and $v'\ge v$. If $\lambda<u$, then $(-)$ holds, and the area between $u'$ and $u$ from $a$ up to $x$ is at most $\frac35(v-u)(x)^2$. If $\lambda>u$, then $\mu>v$, hence $\mu>v'$, and the first line of \eqref{eq:below} gives the second alternative.
+
+(b) Let $u'\ge u$ and $v'\le v$. If $\lambda>u$, then $(+)$ holds and gives the first alternative. If $\lambda<u$, then $\mu<v$, hence $\mu<v'$, and the second line of \eqref{eq:below} gives the second one.
+\end{proof}
+
+\paragraph{Several legs.} Let a simple arc in the annulus consist of $n\ge3$ spiral graphs $C_1,\dots,C_n$, one after the other, where $C_i$ and $C_{i+1}$ have a common end point. We lift the arc to the coordinates $(\theta,r)$, so that $C_i$ is a function on an interval $J_i$, and we assume that $J_i$ and $J_{i+1}$ lie on the same side of the angle of their common end point. So $C_i$ and $C_{i+1}$ form a hairpin without an end arc whose legs may have different lengths.
+
+\begin{corollary}\label{cor:several}
+Suppose that the arc does not contain the corners of a square of side at most $2w$, that $J_1$ is at least as long as $J_2$, and $J_n$ at least as long as $J_{n-1}$. Let $J_k=[a,b]$ be a shortest one of the intervals $J_2,\dots,J_{n-1}$, and let $b-a\ge2\pi+4w$. Let $C_k(\theta+2\pi)>C_k(\theta)$ (the sign of the difference is constant, and it changes under a reflection), and put $G(x)=C_k(x+2\pi)-C_k(x)$. Then at least one of the following statements is true.
+\begin{itemize}
+\item For all $x\in[a,b-2\pi-2w]$ the area between $C_k$ and the other leg at the tip $a$, over $[a,x]$, is at most $\frac35G(x)^2$.
+\item For all $x\in[a+2w,b-2\pi]$ the area between $C_k$ and the other leg at the tip $b$, over $[x+2\pi,b]$, is at most $\frac35G(x)^2$.
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+Let $U$ be the other leg at the tip $a$ and $W$ the one at $b$. By the choice of $k$ and the assumptions on $J_1$ and $J_n$, $U$ is defined on an interval that contains $[a,b]$ and starts at $a$, and $W$ on one that contains $[a,b]$ and ends at $b$. If $U$ and $W$ were both above $C_k$, then $U<W$ at $a$ and $U>W$ at $b$, and they would meet. The same holds below. So one of them is above and the other one below $C_k$.
+
+Let $U<C_k<W$. We apply Theorem~\ref{thm:facing}~(a) over $[a,b-2\pi]$ to the graphs $u=C_k$, $v=C_k(\cdot+2\pi)$ and the other legs $u'=U$, $v'=W(\cdot+2\pi)$. The graph $v$ starts at $a-2\pi$, and $u$ goes on to $b$, so both pass over the tips. Here $v-u=G$.
+
+Let $W<C_k<U$. Now we take $u=U$, $v=W(\cdot+2\pi)$, $u'=C_k$, $v'=C_k(\cdot+2\pi)$. We have to show that $u<v$ on $[a,b-2\pi]$. The graph $v$ is defined on $[a-2\pi,b-2\pi]$ and does not meet $U$ and $C_k$, which have the common tip $a$. So it is above both of them or below both of them on $[a,b-2\pi]$. At $b-2\pi$ its value is $W(b)=C_k(b)>C_k(b-2\pi)$, so it is above. Theorem~\ref{thm:facing}~(a) applies, and $v-u=W(\cdot+2\pi)-U<G$.
+\end{proof}
+
+\section{The flat case}\label{sec:flat}
+
+All this has a form over a line, with $y\,dx$ in place of $\frac12r^2\,d\theta$. The curves are now graphs over intervals of the $x$-axis with Lipschitz constant $\frac1{80}$, and vertical lines take the place of rays. For simplicity we consider only hairpins without end arcs.
+
+\begin{proposition}\label{prop:flat}
+Let $\ell>0$.
+
+\textup{(a)} Let $u<v$ be such graphs over $[a,b]$ with $v-u\le\ell$ and $b-a\ge4\ell$. Let $u',v'$ be continuous functions on $[a,b]$ with $u'(a)=u(a)$ and $v'(b)=v(b)$. Let $v$ go on to the left as far as $a-2\ell$ and $u$ to the right as far as $b+2\ell$. If $u'\le u$ and $v'\ge v$ and the curves do not contain the corners of a square of side at most $2\ell$, then
+\[
+\int_a^x(u-u')\,dx\le\tfrac35\,(v-u)(x)^2\ \text{ on }[a,b-2\ell]\quad\text{or}\quad\int_x^b(v'-v)\,dx\le\tfrac35\,(v-u)(x)^2\ \text{ on }[a+2\ell,b].
+\]
+
+\textup{(b)} Let $C_0\le C<v$ be such graphs over $[0,e]$ with $C_0(0)=C(0)$ and $v-C_0\le\ell$, and let $v$ go on to $-2\ell$. Let $V(x)=\int_0^x(C-C_0)\,dx$, and let $0<b\le e-2\ell$ be such that $V(b)\ge(v-C)(0)^2$ and $V(b)\ge(v-C)(b)^2$. If the three graphs do not contain the corners of a square of side at most $2\ell$, then
+\[
+V(c)-V(b)\ge\frac45\cdot\frac{c-b-2\ell}{b+2\ell}\cdot V(b)\qquad(b\le c\le e-2\ell).
+\]
+\end{proposition}
+
+\begin{proof}
+The frame is now the plane itself, and the proofs of Lemmas~\ref{lem:one} to~\ref{lem:two} remain valid with $\ell$ in place of $w$. The identity \eqref{eq:flag} gets another right-hand side: for the corners \eqref{eq:pq} of a moving square and $\alpha=y\,dx$ we have
+\[
+\alpha_R-\alpha_D+\alpha_A-\alpha_L=-\tfrac12\,d(q^2-p^2).
+\]
+We therefore put
+\[
+\mathcal Q=\int_{x_A}^{x_D}v\,dx-\int_{x_L}^{x_R}c\,dx-\tfrac12(q^2-p^2).
+\]
+Then $d\mathcal Q=-(y_L-c(x_L))\,dx_L$ for the first kind and $d\mathcal Q=-(y_D-v(x_D))\,dx_D$ for the second, as in Lemma~\ref{lem:area}~(b). In the proof of part~(a) of that lemma the two sides contribute $-\frac p2(2y_R+q)+\frac p2(2y_R+2p+q)=p^2$ to $\int_K\alpha$. So $\mathcal Q=\int_K\alpha-p^2-\frac12(q^2-p^2)=\int_K\alpha-\frac12\rho^2$, as before, and the bounds in (a) and (c) follow. When $L$ moves on a vertical line, the additional terms cancel in $S=\mathcal Q^--\mathcal Q^+$, so \eqref{eq:S} holds in the form $S(y)=\int_y^{x^+}(C-C_0)\,dx+\int_{x^+}^{x^-}(y_R-C_0)\,dx$. The rest of the proofs of Theorems~\ref{thm:facing} and~\ref{thm:three} is unchanged; in the covering $s,t\le1.03\,\ell$.
+\end{proof}
+
+\section{Examples and a question}\label{sec:ex}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[line join=round]
+\begin{scope}[scale=.86]
+\draw[discC,line width=.4pt] (0,0) circle (3.6) (0,0) circle (1.25);
+\fill[sqC!45] (1.250,0.000)--(1.237,0.196)--(1.193,0.388)--(1.119,0.570)--(1.018,0.740)--(0.891,0.891)--(0.742,1.021)--(0.574,1.127)--(0.391,1.205)--
+(0.198,1.253)--(0.000,1.271)--(-0.199,1.257)--(-0.394,1.213)--(-0.580,1.138)--(-0.752,1.035)--(-0.906,0.906)--(-1.038,0.754)--(-1.146,0.584)--
+(-1.225,0.398)--(-1.274,0.202)--(-1.292,0.000)--(-1.291,0.000)--(-1.273,0.202)--(-1.224,0.398)--(-1.145,0.583)--(-1.038,0.754)--(-0.906,0.906)--
+(-0.752,1.035)--(-0.580,1.138)--(-0.394,1.212)--(-0.199,1.257)--(0.000,1.271)--(0.198,1.253)--(0.391,1.205)--(0.574,1.127)--(0.742,1.021)--
+(0.891,0.891)--(1.018,0.740)--(1.119,0.570)--(1.193,0.388)--(1.237,0.196)--(1.250,0.000)--cycle;
+\fill[sqC!45] (-1.292,0.000)--(-1.278,-0.202)--(-1.233,-0.401)--(-1.157,-0.589)--(-1.052,-0.764)--(-0.921,-0.921)--(-0.767,-1.055)--(-0.593,-1.164)--(-0.404,-1.245)--
+(-0.205,-1.295)--(-0.000,-1.313)--(0.206,-1.299)--(0.407,-1.253)--(0.599,-1.175)--(0.777,-1.069)--(0.936,-0.936)--(1.072,-0.779)--(1.183,-0.603)--
+(1.265,-0.411)--(1.315,-0.208)--(1.334,-0.000)--(1.333,-0.000)--(1.314,-0.208)--(1.263,-0.411)--(1.182,-0.602)--(1.071,-0.778)--(0.935,-0.935)--
+(0.776,-1.068)--(0.598,-1.174)--(0.407,-1.252)--(0.206,-1.298)--(-0.000,-1.312)--(-0.205,-1.294)--(-0.404,-1.244)--(-0.593,-1.163)--(-0.766,-1.055)--
+(-0.920,-0.920)--(-1.051,-0.764)--(-1.156,-0.589)--(-1.232,-0.400)--(-1.277,-0.202)--(-1.291,0.000)--cycle;
+\fill[sqC!45] (1.334,-0.000)--(1.320,0.209)--(1.273,0.414)--(1.194,0.608)--(1.086,0.789)--(0.951,0.951)--(0.792,1.089)--(0.612,1.202)--(0.417,1.285)--
+(0.212,1.336)--(0.000,1.355)--(-0.212,1.340)--(-0.420,1.293)--(-0.618,1.213)--(-0.801,1.103)--(-0.966,0.966)--(-1.106,0.804)--(-1.220,0.622)--
+(-1.305,0.424)--(-1.357,0.215)--(-1.376,0.000)--(-1.374,0.000)--(-1.355,0.215)--(-1.303,0.423)--(-1.219,0.621)--(-1.105,0.803)--(-0.964,0.964)--
+(-0.800,1.102)--(-0.617,1.211)--(-0.419,1.291)--(-0.212,1.339)--(0.000,1.353)--(0.211,1.335)--(0.417,1.283)--(0.612,1.200)--(0.791,1.088)--
+(0.950,0.950)--(1.085,0.788)--(1.193,0.608)--(1.271,0.413)--(1.318,0.209)--(1.333,-0.000)--cycle;
+\fill[sqC!45] (-1.376,0.000)--(-1.361,-0.216)--(-1.313,-0.426)--(-1.232,-0.628)--(-1.120,-0.814)--(-0.980,-0.980)--(-0.816,-1.123)--(-0.631,-1.239)--(-0.430,-1.325)--
+(-0.218,-1.378)--(-0.000,-1.397)--(0.219,-1.382)--(0.433,-1.333)--(0.637,-1.250)--(0.826,-1.137)--(0.995,-0.995)--(1.140,-0.829)--(1.258,-0.641)--
+(1.345,-0.437)--(1.398,-0.221)--(1.418,-0.000)--(1.415,-0.000)--(1.396,-0.221)--(1.342,-0.436)--(1.255,-0.640)--(1.138,-0.827)--(0.993,-0.993)--
+(0.825,-1.135)--(0.636,-1.248)--(0.432,-1.330)--(0.218,-1.379)--(-0.000,-1.395)--(-0.218,-1.375)--(-0.430,-1.322)--(-0.630,-1.237)--(-0.815,-1.122)--
+(-0.979,-0.979)--(-1.118,-0.812)--(-1.230,-0.627)--(-1.311,-0.426)--(-1.359,-0.215)--(-1.374,0.000)--cycle;
+\fill[sqC!45] (1.418,-0.000)--(1.403,0.222)--(1.353,0.439)--(1.269,0.647)--(1.154,0.838)--(1.010,1.010)--(0.841,1.157)--(0.650,1.277)--(0.443,1.365)--
+(0.225,1.419)--(0.000,1.439)--(-0.225,1.423)--(-0.446,1.373)--(-0.656,1.288)--(-0.851,1.171)--(-1.025,1.025)--(-1.174,0.853)--(-1.295,0.660)--
+(-1.385,0.450)--(-1.440,0.228)--(-1.460,0.000)--(-1.457,0.000)--(-1.437,0.228)--(-1.381,0.449)--(-1.292,0.658)--(-1.172,0.851)--(-1.023,1.023)--
+(-0.849,1.168)--(-0.655,1.285)--(-0.445,1.370)--(-0.225,1.420)--(0.000,1.436)--(0.224,1.416)--(0.442,1.362)--(0.649,1.274)--(0.839,1.155)--
+(1.008,1.008)--(1.152,0.837)--(1.267,0.645)--(1.350,0.439)--(1.400,0.222)--(1.415,-0.000)--cycle;
+\fill[sqC!45] (-1.460,0.000)--(-1.444,-0.229)--(-1.392,-0.452)--(-1.306,-0.666)--(-1.188,-0.863)--(-1.040,-1.040)--(-0.866,-1.191)--(-0.669,-1.314)--(-0.456,-1.404)--
+(-0.231,-1.461)--(-0.000,-1.481)--(0.232,-1.465)--(0.459,-1.412)--(0.675,-1.325)--(0.875,-1.205)--(1.055,-1.055)--(1.208,-0.878)--(1.333,-0.679)--
+(1.424,-0.463)--(1.481,-0.235)--(1.502,-0.000)--(1.498,-0.000)--(1.477,-0.234)--(1.421,-0.462)--(1.329,-0.677)--(1.205,-0.876)--(1.052,-1.052)--
+(0.873,-1.202)--(0.673,-1.322)--(0.458,-1.409)--(0.231,-1.461)--(-0.000,-1.477)--(-0.231,-1.457)--(-0.455,-1.401)--(-0.668,-1.311)--(-0.863,-1.188)--
+(-1.037,-1.037)--(-1.185,-0.861)--(-1.303,-0.664)--(-1.389,-0.451)--(-1.441,-0.228)--(-1.457,0.000)--cycle;
+\fill[sqC!45] (1.502,-0.000)--(1.486,0.235)--(1.432,0.465)--(1.344,0.685)--(1.222,0.888)--(1.069,1.069)--(0.890,1.225)--(0.689,1.351)--(0.469,1.444)--
+(0.238,1.502)--(-0.000,1.523)--(-0.239,1.506)--(-0.472,1.452)--(-0.694,1.363)--(-0.900,1.239)--(-1.084,1.084)--(-1.242,0.903)--(-1.370,0.698)--
+(-1.464,0.476)--(-1.523,0.241)--(-1.544,0.000)--(-1.539,0.000)--(-1.518,0.240)--(-1.460,0.474)--(-1.366,0.696)--(-1.239,0.900)--(-1.081,1.081)--
+(-0.898,1.235)--(-0.692,1.359)--(-0.471,1.448)--(-0.238,1.502)--(-0.000,1.519)--(0.237,1.498)--(0.468,1.440)--(0.687,1.348)--(0.888,1.222)--
+(1.067,1.067)--(1.219,0.885)--(1.340,0.683)--(1.429,0.464)--(1.482,0.235)--(1.498,-0.000)--cycle;
+\fill[sqC!45] (-1.544,0.000)--(-1.527,-0.242)--(-1.472,-0.478)--(-1.381,-0.704)--(-1.256,-0.912)--(-1.099,-1.099)--(-0.915,-1.259)--(-0.708,-1.389)--(-0.482,-1.484)--
+(-0.244,-1.544)--(-0.000,-1.565)--(0.245,-1.548)--(0.485,-1.492)--(0.713,-1.400)--(0.925,-1.273)--(1.114,-1.114)--(1.276,-0.927)--(1.407,-0.717)--
+(1.504,-0.489)--(1.564,-0.248)--(1.586,-0.000)--(1.581,-0.000)--(1.559,-0.247)--(1.499,-0.487)--(1.403,-0.715)--(1.272,-0.924)--(1.110,-1.110)--
+(0.922,-1.269)--(0.711,-1.396)--(0.483,-1.488)--(0.244,-1.543)--(-0.000,-1.560)--(-0.244,-1.539)--(-0.481,-1.480)--(-0.705,-1.384)--(-0.912,-1.255)--
+(-1.096,-1.096)--(-1.252,-0.910)--(-1.377,-0.702)--(-1.468,-0.477)--(-1.522,-0.241)--(-1.539,0.000)--cycle;
+\fill[sqC!45] (1.586,-0.000)--(1.568,0.248)--(1.512,0.491)--(1.419,0.723)--(1.290,0.937)--(1.129,1.129)--(0.940,1.293)--(0.727,1.426)--(0.495,1.524)--
+(0.251,1.585)--(-0.000,1.607)--(-0.252,1.589)--(-0.498,1.532)--(-0.732,1.437)--(-0.949,1.307)--(-1.144,1.144)--(-1.310,0.952)--(-1.445,0.736)--
+(-1.544,0.502)--(-1.606,0.254)--(-1.628,0.000)--(-1.622,0.000)--(-1.600,0.253)--(-1.539,0.500)--(-1.440,0.734)--(-1.306,0.949)--(-1.140,1.140)--
+(-0.946,1.302)--(-0.730,1.432)--(-0.496,1.527)--(-0.251,1.584)--(-0.000,1.601)--(0.250,1.580)--(0.494,1.519)--(0.724,1.421)--(0.936,1.289)--
+(1.125,1.125)--(1.286,0.934)--(1.414,0.720)--(1.507,0.490)--(1.563,0.248)--(1.581,-0.000)--cycle;
+\fill[sqC!45] (-1.628,0.000)--(-1.610,-0.255)--(-1.552,-0.504)--(-1.456,-0.742)--(-1.324,-0.962)--(-1.159,-1.159)--(-0.964,-1.327)--(-0.746,-1.464)--(-0.508,-1.564)--
+(-0.258,-1.627)--(-0.000,-1.649)--(0.258,-1.631)--(0.511,-1.572)--(0.751,-1.475)--(0.974,-1.341)--(1.173,-1.173)--(1.344,-0.977)--(1.482,-0.755)--
+(1.584,-0.515)--(1.647,-0.261)--(1.670,-0.000)--(1.664,-0.000)--(1.641,-0.260)--(1.578,-0.513)--(1.477,-0.752)--(1.339,-0.973)--(1.169,-1.169)--
+(0.970,-1.336)--(0.749,-1.469)--(0.509,-1.566)--(0.257,-1.625)--(-0.000,-1.643)--(-0.257,-1.621)--(-0.506,-1.558)--(-0.743,-1.458)--(-0.961,-1.322)--
+(-1.154,-1.154)--(-1.319,-0.958)--(-1.451,-0.739)--(-1.547,-0.503)--(-1.604,-0.254)--(-1.622,0.000)--cycle;
+\fill[sqC!45] (1.670,-0.000)--(1.651,0.262)--(1.592,0.517)--(1.493,0.761)--(1.358,0.986)--(1.188,1.188)--(0.989,1.361)--(0.765,1.501)--(0.521,1.604)--
+(0.264,1.668)--(-0.000,1.691)--(-0.265,1.672)--(-0.524,1.612)--(-0.771,1.512)--(-0.999,1.375)--(-1.203,1.203)--(-1.378,1.001)--(-1.520,0.774)--
+(-1.624,0.528)--(-1.689,0.267)--(-1.712,0.000)--(-1.705,0.000)--(-1.682,0.266)--(-1.618,0.526)--(-1.514,0.771)--(-1.373,0.997)--(-1.198,1.198)--
+(-0.995,1.369)--(-0.767,1.506)--(-0.522,1.606)--(-0.264,1.666)--(-0.000,1.684)--(0.263,1.661)--(0.519,1.598)--(0.762,1.495)--(0.985,1.356)--
+(1.184,1.184)--(1.353,0.983)--(1.488,0.758)--(1.586,0.515)--(1.645,0.261)--(1.664,-0.000)--cycle;
+\fill[sqC!45] (-1.712,0.000)--(-1.693,-0.268)--(-1.632,-0.530)--(-1.531,-0.780)--(-1.392,-1.011)--(-1.218,-1.218)--(-1.014,-1.395)--(-0.784,-1.538)--(-0.534,-1.644)--
+(-0.271,-1.709)--(-0.000,-1.733)--(0.271,-1.714)--(0.537,-1.652)--(0.790,-1.550)--(1.023,-1.409)--(1.233,-1.233)--(1.412,-1.026)--(1.557,-0.793)--
+(1.664,-0.541)--(1.730,-0.274)--(1.754,-0.000)--(1.746,-0.000)--(1.723,-0.273)--(1.657,-0.538)--(1.550,-0.790)--(1.406,-1.022)--(1.228,-1.228)--
+(1.019,-1.403)--(0.786,-1.543)--(0.535,-1.645)--(0.270,-1.706)--(-0.000,-1.726)--(-0.270,-1.702)--(-0.532,-1.637)--(-0.781,-1.532)--(-1.009,-1.389)--
+(-1.213,-1.213)--(-1.386,-1.007)--(-1.525,-0.777)--(-1.625,-0.528)--(-1.686,-0.267)--(-1.705,0.000)--cycle;
+\fill[sqC!45] (1.754,-0.000)--(1.734,0.275)--(1.672,0.543)--(1.568,0.799)--(1.426,1.036)--(1.248,1.248)--(1.038,1.429)--(0.803,1.576)--(0.547,1.684)--
+(0.277,1.751)--(-0.000,1.775)--(-0.278,1.755)--(-0.550,1.692)--(-0.809,1.587)--(-1.048,1.443)--(-1.262,1.262)--(-1.446,1.051)--(-1.594,0.812)--
+(-1.704,0.554)--(-1.772,0.281)--(-1.796,-0.000)--(-1.788,-0.000)--(-1.764,0.279)--(-1.696,0.551)--(-1.587,0.809)--(-1.440,1.046)--(-1.257,1.257)--
+(-1.044,1.436)--(-0.805,1.580)--(-0.547,1.685)--(-0.277,1.747)--(-0.000,1.767)--(0.276,1.743)--(0.545,1.677)--(0.799,1.569)--(1.034,1.423)--
+(1.242,1.242)--(1.420,1.031)--(1.562,0.796)--(1.665,0.541)--(1.727,0.274)--(1.746,-0.000)--cycle;
+\fill[sqC!45] (-1.796,-0.000)--(-1.776,-0.281)--(-1.712,-0.556)--(-1.606,-0.818)--(-1.460,-1.060)--(-1.277,-1.277)--(-1.063,-1.463)--(-0.822,-1.613)--(-0.560,-1.724)--
+(-0.284,-1.792)--(-0.000,-1.817)--(0.285,-1.797)--(0.563,-1.732)--(0.828,-1.624)--(1.073,-1.477)--(1.292,-1.292)--(1.480,-1.075)--(1.632,-0.831)--
+(1.744,-0.567)--(1.813,-0.287)--(1.838,-0.000)--(1.829,-0.000)--(1.805,-0.286)--(1.736,-0.564)--(1.624,-0.828)--(1.473,-1.070)--(1.286,-1.286)--
+(1.068,-1.470)--(0.824,-1.617)--(0.560,-1.724)--(0.283,-1.788)--(-0.000,-1.809)--(-0.283,-1.784)--(-0.558,-1.716)--(-0.818,-1.606)--(-1.058,-1.456)--
+(-1.271,-1.271)--(-1.453,-1.056)--(-1.598,-0.814)--(-1.704,-0.554)--(-1.768,-0.280)--(-1.788,-0.000)--cycle;
+\fill[sqC!45] (1.838,-0.000)--(1.817,0.288)--(1.752,0.569)--(1.643,0.837)--(1.494,1.085)--(1.307,1.307)--(1.088,1.497)--(0.841,1.651)--(0.573,1.764)--
+(0.290,1.834)--(-0.000,1.859)--(-0.291,1.838)--(-0.576,1.772)--(-0.847,1.662)--(-1.098,1.511)--(-1.322,1.322)--(-1.514,1.100)--(-1.669,0.851)--
+(-1.784,0.580)--(-1.855,0.294)--(-1.880,0.000)--(-1.871,0.000)--(-1.846,0.292)--(-1.775,0.577)--(-1.661,0.846)--(-1.507,1.095)--(-1.315,1.315)--
+(-1.092,1.503)--(-0.843,1.654)--(-0.573,1.763)--(-0.290,1.829)--(-0.000,1.850)--(0.289,1.825)--(0.570,1.755)--(0.837,1.643)--(1.083,1.490)--
+(1.301,1.301)--(1.487,1.080)--(1.635,0.833)--(1.744,0.567)--(1.809,0.286)--(1.829,-0.000)--cycle;
+\fill[sqC!45] (-1.880,0.000)--(-1.859,-0.294)--(-1.792,-0.582)--(-1.681,-0.856)--(-1.528,-1.110)--(-1.337,-1.337)--(-1.112,-1.531)--(-0.860,-1.688)--(-0.586,-1.804)--
+(-0.297,-1.875)--(-0.000,-1.901)--(0.298,-1.879)--(0.589,-1.812)--(0.866,-1.699)--(1.122,-1.545)--(1.351,-1.351)--(1.548,-1.125)--(1.707,-0.870)--
+(1.824,-0.593)--(1.896,-0.300)--(1.922,-0.000)--(1.912,-0.000)--(1.887,-0.299)--(1.815,-0.590)--(1.698,-0.865)--(1.540,-1.119)--(1.345,-1.345)--
+(1.117,-1.537)--(0.862,-1.691)--(0.586,-1.803)--(0.296,-1.870)--(-0.000,-1.891)--(-0.296,-1.866)--(-0.583,-1.795)--(-0.856,-1.680)--(-1.107,-1.523)--
+(-1.330,-1.330)--(-1.520,-1.104)--(-1.672,-0.852)--(-1.783,-0.579)--(-1.850,-0.293)--(-1.871,0.000)--cycle;
+\fill[sqC!45] (1.922,-0.000)--(1.900,0.301)--(1.832,0.595)--(1.718,0.875)--(1.562,1.135)--(1.366,1.366)--(1.137,1.565)--(0.879,1.725)--(0.599,1.844)--
+(0.304,1.917)--(0.000,1.943)--(-0.304,1.921)--(-0.602,1.852)--(-0.885,1.737)--(-1.147,1.579)--(-1.381,1.381)--(-1.582,1.149)--(-1.744,0.889)--
+(-1.864,0.606)--(-1.937,0.307)--(-1.964,-0.000)--(-1.954,-0.000)--(-1.928,0.305)--(-1.854,0.602)--(-1.735,0.884)--(-1.574,1.143)--(-1.374,1.374)--
+(-1.141,1.570)--(-0.880,1.728)--(-0.599,1.842)--(-0.303,1.911)--(0.000,1.933)--(0.302,1.907)--(0.596,1.834)--(0.875,1.717)--(1.131,1.557)--
+(1.359,1.359)--(1.554,1.129)--(1.709,0.871)--(1.823,0.592)--(1.891,0.299)--(1.912,-0.000)--cycle;
+\fill[sqC!45] (-1.964,-0.000)--(-1.942,-0.308)--(-1.872,-0.608)--(-1.755,-0.894)--(-1.595,-1.159)--(-1.396,-1.396)--(-1.162,-1.599)--(-0.898,-1.763)--(-0.612,-1.884)--
+(-0.310,-1.958)--(-0.000,-1.985)--(0.311,-1.962)--(0.615,-1.892)--(0.904,-1.774)--(1.172,-1.612)--(1.411,-1.411)--(1.616,-1.174)--(1.781,-0.908)--
+(1.904,-0.619)--(1.979,-0.313)--(2.006,-0.000)--(1.995,-0.000)--(1.968,-0.312)--(1.894,-0.615)--(1.772,-0.903)--(1.607,-1.168)--(1.403,-1.403)--
+(1.165,-1.604)--(0.899,-1.765)--(0.611,-1.882)--(0.309,-1.952)--(-0.000,-1.974)--(-0.309,-1.948)--(-0.609,-1.874)--(-0.894,-1.754)--(-1.156,-1.591)--
+(-1.389,-1.389)--(-1.587,-1.153)--(-1.746,-0.890)--(-1.862,-0.605)--(-1.932,-0.306)--(-1.954,-0.000)--cycle;
+\fill[sqC!45] (2.006,-0.000)--(1.983,0.314)--(1.912,0.621)--(1.793,0.913)--(1.629,1.184)--(1.426,1.426)--(1.186,1.633)--(0.917,1.800)--(0.625,1.924)--
+(0.317,2.000)--(0.000,2.027)--(-0.317,2.004)--(-0.628,1.932)--(-0.923,1.811)--(-1.196,1.646)--(-1.441,1.441)--(-1.650,1.199)--(-1.819,0.927)--
+(-1.943,0.631)--(-2.020,0.320)--(-2.048,0.000)--(-2.037,0.000)--(-2.009,0.318)--(-1.933,0.628)--(-1.809,0.922)--(-1.641,1.192)--(-1.433,1.433)--
+(-1.190,1.638)--(-0.918,1.802)--(-0.624,1.921)--(-0.316,1.993)--(0.000,2.016)--(0.315,1.989)--(0.622,1.913)--(0.912,1.791)--(1.180,1.624)--
+(1.418,1.418)--(1.621,1.178)--(1.783,0.909)--(1.901,0.618)--(1.973,0.312)--(1.995,-0.000)--cycle;
+\fill[sqC!45] (-2.048,0.000)--(-2.025,-0.321)--(-1.951,-0.634)--(-1.830,-0.932)--(-1.663,-1.209)--(-1.455,-1.455)--(-1.211,-1.667)--(-0.936,-1.838)--(-0.638,-1.963)--
+(-0.323,-2.041)--(-0.000,-2.069)--(0.324,-2.045)--(0.641,-1.971)--(0.942,-1.849)--(1.221,-1.680)--(1.470,-1.470)--(1.684,-1.223)--(1.856,-0.946)--
+(1.983,-0.644)--(2.062,-0.327)--(2.090,-0.000)--(2.078,-0.000)--(2.050,-0.325)--(1.972,-0.641)--(1.846,-0.941)--(1.675,-1.217)--(1.462,-1.462)--
+(1.214,-1.671)--(0.937,-1.839)--(0.637,-1.961)--(0.322,-2.034)--(-0.000,-2.057)--(-0.322,-2.030)--(-0.634,-1.953)--(-0.931,-1.828)--(-1.204,-1.658)--
+(-1.447,-1.447)--(-1.654,-1.202)--(-1.820,-0.927)--(-1.941,-0.631)--(-2.014,-0.319)--(-2.037,0.000)--cycle;
+\fill[sqC!45] (2.090,-0.000)--(2.066,0.327)--(1.991,0.647)--(1.868,0.952)--(1.697,1.233)--(1.485,1.485)--(1.236,1.701)--(0.955,1.875)--(0.651,2.003)--
+(0.330,2.083)--(0.000,2.111)--(-0.331,2.087)--(-0.654,2.011)--(-0.961,1.886)--(-1.246,1.714)--(-1.500,1.500)--(-1.718,1.248)--(-1.894,0.965)--
+(-2.023,0.657)--(-2.103,0.333)--(-2.132,-0.000)--(-2.120,-0.000)--(-2.091,0.331)--(-2.012,0.654)--(-1.883,0.959)--(-1.708,1.241)--(-1.491,1.491)--
+(-1.239,1.705)--(-0.956,1.876)--(-0.650,2.000)--(-0.329,2.075)--(0.000,2.099)--(0.328,2.071)--(0.647,1.992)--(0.950,1.865)--(1.229,1.691)--
+(1.477,1.477)--(1.688,1.226)--(1.857,0.946)--(1.980,0.643)--(2.055,0.325)--(2.078,-0.000)--cycle;
+\fill[sqC!45] (-2.132,-0.000)--(-2.107,-0.334)--(-2.031,-0.660)--(-1.905,-0.971)--(-1.731,-1.258)--(-1.515,-1.515)--(-1.260,-1.735)--(-0.974,-1.912)--(-0.664,-2.043)--
+(-0.336,-2.124)--(-0.000,-2.153)--(0.337,-2.128)--(0.666,-2.051)--(0.980,-1.924)--(1.270,-1.748)--(1.530,-1.530)--(1.752,-1.273)--(1.931,-0.984)--
+(2.063,-0.670)--(2.145,-0.340)--(2.174,-0.000)--(2.161,-0.000)--(2.132,-0.338)--(2.051,-0.667)--(1.920,-0.978)--(1.742,-1.265)--(1.521,-1.521)--
+(1.263,-1.738)--(0.975,-1.913)--(0.663,-2.040)--(0.335,-2.116)--(-0.000,-2.140)--(-0.335,-2.112)--(-0.660,-2.032)--(-0.969,-1.902)--(-1.253,-1.725)--
+(-1.506,-1.506)--(-1.722,-1.251)--(-1.894,-0.965)--(-2.020,-0.656)--(-2.096,-0.332)--(-2.120,-0.000)--cycle;
+\fill[sqC!45] (2.174,-0.000)--(2.149,0.340)--(2.071,0.673)--(1.942,0.990)--(1.765,1.283)--(1.544,1.544)--(1.285,1.769)--(0.993,1.950)--(0.677,2.083)--
+(0.343,2.166)--(0.000,2.195)--(-0.344,2.170)--(-0.679,2.091)--(-0.999,1.961)--(-1.295,1.782)--(-1.559,1.559)--(-1.786,1.297)--(-1.968,1.003)--
+(-2.103,0.683)--(-2.186,0.346)--(-2.216,0.000)--(-2.203,0.000)--(-2.174,0.344)--(-2.091,0.679)--(-1.957,0.997)--(-1.775,1.290)--(-1.550,1.550)--
+(-1.287,1.772)--(-0.993,1.950)--(-0.676,2.079)--(-0.342,2.157)--(0.000,2.182)--(0.341,2.153)--(0.673,2.071)--(0.988,1.939)--(1.278,1.758)--
+(1.536,1.536)--(1.755,1.275)--(1.931,0.984)--(2.059,0.669)--(2.137,0.338)--(2.161,-0.000)--cycle;
+\fill[sqC!45] (-2.216,0.000)--(-2.190,-0.347)--(-2.111,-0.686)--(-1.980,-1.009)--(-1.799,-1.307)--(-1.574,-1.574)--(-1.310,-1.803)--(-1.013,-1.987)--(-0.690,-2.123)--
+(-0.350,-2.207)--(0.000,-2.237)--(0.350,-2.211)--(0.692,-2.131)--(1.018,-1.998)--(1.320,-1.816)--(1.589,-1.589)--(1.820,-1.322)--(2.006,-1.022)--
+(2.143,-0.696)--(2.228,-0.353)--(2.258,-0.000)--(2.244,-0.000)--(2.215,-0.351)--(2.130,-0.692)--(1.994,-1.016)--(1.809,-1.314)--(1.580,-1.580)--
+(1.312,-1.806)--(1.012,-1.987)--(0.688,-2.119)--(0.348,-2.198)--(0.000,-2.223)--(-0.348,-2.194)--(-0.686,-2.111)--(-1.007,-1.976)--(-1.302,-1.792)--
+(-1.565,-1.565)--(-1.789,-1.300)--(-1.968,-1.003)--(-2.099,-0.682)--(-2.178,-0.345)--(-2.203,0.000)--cycle;
+\fill[sqC!45] (2.258,-0.000)--(2.232,0.353)--(2.151,0.699)--(2.017,1.028)--(1.833,1.332)--(1.604,1.604)--(1.334,1.837)--(1.032,2.025)--(0.703,2.163)--
+(0.356,2.248)--(0.000,2.279)--(-0.357,2.253)--(-0.705,2.171)--(-1.037,2.036)--(-1.344,1.850)--(-1.619,1.619)--(-1.854,1.347)--(-2.043,1.041)--
+(-2.183,0.709)--(-2.269,0.359)--(-2.300,-0.000)--(-2.286,-0.000)--(-2.256,0.357)--(-2.170,0.705)--(-2.031,1.035)--(-1.843,1.339)--(-1.609,1.609)--
+(-1.336,1.839)--(-1.031,2.024)--(-0.701,2.158)--(-0.355,2.239)--(0.000,2.265)--(0.354,2.235)--(0.699,2.150)--(1.025,2.013)--(1.326,1.826)--
+(1.594,1.594)--(1.822,1.324)--(2.005,1.022)--(2.138,0.695)--(2.219,0.351)--(2.244,-0.000)--cycle;
+\fill[sqC!45] (-2.300,-0.000)--(-2.273,-0.360)--(-2.191,-0.712)--(-2.054,-1.047)--(-1.867,-1.357)--(-1.633,-1.633)--(-1.359,-1.871)--(-1.051,-2.062)--(-0.716,-2.203)--
+(-0.363,-2.290)--(-0.000,-2.320)--(0.363,-2.294)--(0.718,-2.211)--(1.056,-2.073)--(1.369,-1.884)--(1.648,-1.648)--(1.888,-1.371)--(2.081,-1.060)--
+(2.223,-0.722)--(2.311,-0.366)--(2.341,0.000)--(2.327,0.000)--(2.297,-0.364)--(2.209,-0.718)--(2.068,-1.054)--(1.876,-1.363)--(1.638,-1.638)--
+(1.361,-1.873)--(1.050,-2.061)--(0.714,-2.198)--(0.361,-2.280)--(-0.000,-2.307)--(-0.361,-2.276)--(-0.711,-2.190)--(-1.044,-2.050)--(-1.351,-1.859)--
+(-1.624,-1.624)--(-1.856,-1.348)--(-2.042,-1.041)--(-2.178,-0.708)--(-2.260,-0.358)--(-2.286,-0.000)--cycle;
+\fill[sqC!45] (2.341,0.000)--(2.315,0.367)--(2.231,0.725)--(2.092,1.066)--(1.901,1.381)--(1.663,1.663)--(1.384,1.904)--(1.070,2.099)--(0.729,2.243)--
+(0.369,2.331)--(0.000,2.362)--(-0.370,2.335)--(-0.731,2.251)--(-1.075,2.111)--(-1.394,1.918)--(-1.678,1.678)--(-1.921,1.396)--(-2.118,1.079)--
+(-2.263,0.735)--(-2.352,0.373)--(-2.383,0.000)--(-2.369,0.000)--(-2.338,0.370)--(-2.249,0.731)--(-2.105,1.073)--(-1.910,1.388)--(-1.668,1.668)--
+(-1.385,1.906)--(-1.069,2.098)--(-0.727,2.237)--(-0.368,2.321)--(0.000,2.348)--(0.367,2.317)--(0.724,2.229)--(1.063,2.087)--(1.375,1.893)--
+(1.653,1.653)--(1.890,1.373)--(2.079,1.059)--(2.217,0.720)--(2.301,0.364)--(2.327,0.000)--cycle;
+\fill[sqC!45] (-2.383,0.000)--(-2.356,-0.373)--(-2.271,-0.738)--(-2.129,-1.085)--(-1.935,-1.406)--(-1.693,-1.693)--(-1.408,-1.938)--(-1.089,-2.137)--(-0.742,-2.283)--
+(-0.376,-2.373)--(0.000,-2.404)--(0.376,-2.377)--(0.744,-2.291)--(1.094,-2.148)--(1.418,-1.952)--(1.708,-1.708)--(1.955,-1.421)--(2.155,-1.098)--
+(2.303,-0.748)--(2.393,-0.379)--(2.425,-0.000)--(2.411,-0.000)--(2.379,-0.377)--(2.289,-0.744)--(2.142,-1.092)--(1.943,-1.412)--(1.697,-1.697)--
+(1.410,-1.940)--(1.088,-2.135)--(0.740,-2.277)--(0.374,-2.362)--(0.000,-2.390)--(-0.374,-2.358)--(-0.737,-2.269)--(-1.082,-2.124)--(-1.400,-1.927)--
+(-1.682,-1.682)--(-1.923,-1.397)--(-2.116,-1.078)--(-2.257,-0.733)--(-2.342,-0.371)--(-2.369,0.000)--cycle;
+\fill[sqC!45] (2.425,-0.000)--(2.398,0.380)--(2.311,0.751)--(2.167,1.104)--(1.969,1.431)--(1.722,1.722)--(1.433,1.972)--(1.108,2.174)--(0.755,2.323)--
+(0.382,2.414)--(0.000,2.446)--(-0.383,2.418)--(-0.757,2.331)--(-1.113,2.185)--(-1.443,1.986)--(-1.737,1.737)--(-1.989,1.445)--(-2.193,1.117)--
+(-2.343,0.761)--(-2.435,0.386)--(-2.467,-0.000)--(-2.452,-0.000)--(-2.420,0.383)--(-2.328,0.756)--(-2.179,1.110)--(-1.977,1.436)--(-1.727,1.727)--
+(-1.434,1.974)--(-1.107,2.172)--(-0.753,2.316)--(-0.381,2.403)--(0.000,2.431)--(0.380,2.399)--(0.750,2.308)--(1.101,2.161)--(1.424,1.960)--
+(1.712,1.712)--(1.957,1.422)--(2.153,1.097)--(2.297,0.746)--(2.383,0.377)--(2.411,-0.000)--cycle;
+\fill[sqC!45] (-2.467,-0.000)--(-2.439,-0.386)--(-2.351,-0.764)--(-2.204,-1.123)--(-2.003,-1.455)--(-1.752,-1.752)--(-1.458,-2.006)--(-1.127,-2.212)--(-0.768,-2.363)--
+(-0.389,-2.456)--(-0.000,-2.488)--(0.390,-2.460)--(0.770,-2.371)--(1.133,-2.223)--(1.468,-2.020)--(1.767,-1.767)--(2.023,-1.470)--(2.230,-1.136)--
+(2.383,-0.774)--(2.476,-0.392)--(2.509,-0.000)--(2.494,-0.000)--(2.461,-0.390)--(2.368,-0.769)--(2.216,-1.129)--(2.011,-1.461)--(1.756,-1.756)--
+(1.458,-2.007)--(1.126,-2.209)--(0.765,-2.356)--(0.387,-2.445)--(-0.000,-2.473)--(-0.387,-2.440)--(-0.763,-2.348)--(-1.120,-2.198)--(-1.449,-1.994)--
+(-1.741,-1.741)--(-1.991,-1.446)--(-2.190,-1.116)--(-2.336,-0.759)--(-2.424,-0.384)--(-2.452,-0.000)--cycle;
+\fill[sqC!45] (2.509,-0.000)--(2.481,0.393)--(2.391,0.777)--(2.241,1.142)--(2.037,1.480)--(1.782,1.782)--(1.482,2.040)--(1.146,2.249)--(0.781,2.402)--
+(0.396,2.497)--(0.000,2.530)--(-0.396,2.501)--(-0.783,2.410)--(-1.152,2.260)--(-1.492,2.054)--(-1.797,1.797)--(-2.057,1.495)--(-2.268,1.155)--
+(-2.422,0.787)--(-2.518,0.399)--(-2.551,0.000)--(-2.535,0.000)--(-2.502,0.396)--(-2.407,0.782)--(-2.253,1.148)--(-2.044,1.485)--(-1.785,1.785)--
+(-1.483,2.041)--(-1.144,2.246)--(-0.778,2.395)--(-0.394,2.486)--(0.000,2.515)--(0.393,2.482)--(0.776,2.388)--(1.139,2.235)--(1.473,2.028)--
+(1.771,1.771)--(2.024,1.471)--(2.228,1.135)--(2.376,0.772)--(2.465,0.390)--(2.494,-0.000)--cycle;
+\fill[sqC!45] (-2.551,0.000)--(-2.522,-0.399)--(-2.430,-0.790)--(-2.279,-1.161)--(-2.071,-1.505)--(-1.811,-1.811)--(-1.507,-2.074)--(-1.165,-2.286)--(-0.794,-2.442)--
+(-0.402,-2.539)--(0.000,-2.572)--(0.403,-2.543)--(0.796,-2.450)--(1.171,-2.298)--(1.517,-2.088)--(1.826,-1.826)--(2.091,-1.519)--(2.305,-1.174)--
+(2.462,-0.800)--(2.559,-0.405)--(2.593,-0.000)--(2.577,-0.000)--(2.543,-0.403)--(2.447,-0.795)--(2.291,-1.167)--(2.078,-1.510)--(1.815,-1.815)--
+(1.507,-2.075)--(1.163,-2.283)--(0.791,-2.435)--(0.400,-2.527)--(0.000,-2.556)--(-0.400,-2.523)--(-0.789,-2.427)--(-1.158,-2.272)--(-1.498,-2.061)--
+(-1.800,-1.800)--(-2.058,-1.495)--(-2.265,-1.154)--(-2.415,-0.785)--(-2.506,-0.397)--(-2.535,0.000)--cycle;
+\fill[sqC!45] (2.593,-0.000)--(2.563,0.406)--(2.470,0.803)--(2.316,1.180)--(2.105,1.529)--(1.841,1.841)--(1.532,2.108)--(1.184,2.324)--(0.807,2.482)--
+(0.409,2.580)--(0.000,2.614)--(-0.409,2.584)--(-0.809,2.490)--(-1.190,2.335)--(-1.542,2.122)--(-1.856,1.856)--(-2.125,1.544)--(-2.342,1.194)--
+(-2.502,0.813)--(-2.601,0.412)--(-2.635,0.000)--(-2.619,0.000)--(-2.584,0.409)--(-2.487,0.808)--(-2.328,1.186)--(-2.112,1.534)--(-1.844,1.844)--
+(-1.532,2.108)--(-1.182,2.320)--(-0.804,2.475)--(-0.407,2.568)--(0.000,2.598)--(0.406,2.564)--(0.801,2.467)--(1.177,2.309)--(1.522,2.095)--
+(1.830,1.830)--(2.092,1.520)--(2.302,1.173)--(2.455,0.798)--(2.547,0.403)--(2.577,-0.000)--cycle;
+\fill[sqC!45] (-2.635,0.000)--(-2.605,-0.413)--(-2.510,-0.816)--(-2.354,-1.199)--(-2.139,-1.554)--(-1.871,-1.871)--(-1.556,-2.142)--(-1.203,-2.361)--(-0.820,-2.522)--
+(-0.415,-2.621)--(-0.000,-2.656)--(0.416,-2.626)--(0.822,-2.530)--(1.209,-2.372)--(1.566,-2.156)--(1.886,-1.886)--(2.159,-1.569)--(2.380,-1.213)--
+(2.542,-0.826)--(2.642,-0.418)--(2.677,0.000)--(2.660,0.000)--(2.625,-0.416)--(2.526,-0.821)--(2.365,-1.205)--(2.145,-1.559)--(1.874,-1.874)--
+(1.556,-2.142)--(1.201,-2.357)--(0.817,-2.514)--(0.413,-2.609)--(-0.000,-2.639)--(-0.413,-2.605)--(-0.814,-2.506)--(-1.195,-2.346)--(-1.547,-2.129)--
+(-1.859,-1.859)--(-2.125,-1.544)--(-2.339,-1.192)--(-2.494,-0.810)--(-2.588,-0.410)--(-2.619,0.000)--cycle;
+\fill[sqC!45] (2.677,0.000)--(2.646,0.419)--(2.550,0.829)--(2.391,1.218)--(2.173,1.579)--(1.900,1.900)--(1.581,2.176)--(1.222,2.398)--(0.832,2.562)--
+(0.422,2.663)--(0.000,2.698)--(-0.422,2.667)--(-0.835,2.570)--(-1.228,2.410)--(-1.591,2.190)--(-1.915,1.915)--(-2.193,1.593)--(-2.417,1.232)--
+(-2.582,0.839)--(-2.684,0.425)--(-2.719,0.000)--(-2.702,0.000)--(-2.667,0.422)--(-2.566,0.834)--(-2.402,1.224)--(-2.179,1.583)--(-1.903,1.903)--
+(-1.581,2.176)--(-1.220,2.394)--(-0.830,2.554)--(-0.420,2.650)--(0.000,2.681)--(0.419,2.646)--(0.827,2.546)--(1.214,2.383)--(1.571,2.162)--
+(1.888,1.888)--(2.159,1.569)--(2.376,1.211)--(2.534,0.823)--(2.630,0.416)--(2.660,0.000)--cycle;
+\fill[sqC!45] (-2.719,0.000)--(-2.688,-0.426)--(-2.590,-0.842)--(-2.428,-1.237)--(-2.207,-1.603)--(-1.930,-1.930)--(-1.606,-2.210)--(-1.241,-2.436)--(-0.845,-2.602)--
+(-0.428,-2.704)--(0.000,-2.740)--(0.429,-2.708)--(0.848,-2.610)--(1.247,-2.447)--(1.616,-2.224)--(1.945,-1.945)--(2.227,-1.618)--(2.455,-1.251)--
+(2.622,-0.852)--(2.725,-0.432)--(2.761,-0.000)--(2.744,-0.000)--(2.708,-0.429)--(2.605,-0.847)--(2.439,-1.243)--(2.213,-1.608)--(1.933,-1.933)--
+(1.605,-2.210)--(1.239,-2.432)--(0.843,-2.593)--(0.426,-2.691)--(0.000,-2.723)--(-0.426,-2.687)--(-0.840,-2.586)--(-1.233,-2.420)--(-1.596,-2.196)--
+(-1.918,-1.918)--(-2.193,-1.593)--(-2.413,-1.229)--(-2.574,-0.836)--(-2.671,-0.423)--(-2.702,0.000)--cycle;
+\fill[sqC!45] (2.761,-0.000)--(2.729,0.432)--(2.630,0.855)--(2.466,1.256)--(2.241,1.628)--(1.960,1.960)--(1.630,2.244)--(1.260,2.473)--(0.858,2.642)--
+(0.435,2.746)--(0.000,2.782)--(-0.436,2.750)--(-0.861,2.650)--(-1.266,2.484)--(-1.640,2.258)--(-1.975,1.975)--(-2.261,1.643)--(-2.492,1.270)--
+(-2.662,0.865)--(-2.766,0.438)--(-2.803,0.000)--(-2.785,0.000)--(-2.749,0.435)--(-2.645,0.859)--(-2.476,1.262)--(-2.247,1.632)--(-1.962,1.962)--
+(-1.630,2.243)--(-1.258,2.469)--(-0.856,2.633)--(-0.433,2.732)--(0.000,2.764)--(0.432,2.728)--(0.853,2.625)--(1.252,2.458)--(1.620,2.230)--
+(1.947,1.947)--(2.226,1.618)--(2.450,1.248)--(2.613,0.849)--(2.712,0.430)--(2.744,-0.000)--cycle;
+\fill[sqC!45] (-2.803,0.000)--(-2.771,-0.439)--(-2.670,-0.867)--(-2.503,-1.275)--(-2.275,-1.653)--(-1.989,-1.989)--(-1.655,-2.278)--(-1.279,-2.511)--(-0.871,-2.682)--
+(-0.441,-2.787)--(-0.000,-2.824)--(0.442,-2.791)--(0.874,-2.690)--(1.285,-2.522)--(1.665,-2.291)--(2.004,-2.004)--(2.295,-1.667)--(2.529,-1.289)--
+(2.702,-0.878)--(2.808,-0.445)--(2.845,-0.000)--(2.827,-0.000)--(2.790,-0.442)--(2.685,-0.872)--(2.513,-1.281)--(2.280,-1.657)--(1.992,-1.992)--
+(1.654,-2.277)--(1.277,-2.506)--(0.868,-2.673)--(0.439,-2.774)--(-0.000,-2.806)--(-0.439,-2.770)--(-0.866,-2.665)--(-1.271,-2.495)--(-1.645,-2.263)--
+(-1.977,-1.977)--(-2.260,-1.642)--(-2.487,-1.267)--(-2.653,-0.862)--(-2.753,-0.436)--(-2.785,0.000)--cycle;
+\fill[sqC!45] (2.845,-0.000)--(2.812,0.445)--(2.710,0.880)--(2.541,1.294)--(2.308,1.677)--(2.019,2.019)--(1.680,2.312)--(1.298,2.548)--(0.884,2.722)--
+(0.448,2.829)--(0.000,2.866)--(-0.449,2.833)--(-0.887,2.730)--(-1.304,2.559)--(-1.690,2.325)--(-2.034,2.034)--(-2.329,1.692)--(-2.567,1.308)--
+(-2.742,0.891)--(-2.849,0.451)--(-2.887,0.000)--(-2.869,0.000)--(-2.831,0.448)--(-2.724,0.885)--(-2.550,1.300)--(-2.314,1.681)--(-2.021,2.021)--
+(-1.679,2.311)--(-1.296,2.543)--(-0.881,2.712)--(-0.446,2.815)--(0.000,2.848)--(0.445,2.811)--(0.879,2.705)--(1.290,2.532)--(1.669,2.297)--
+(2.006,2.006)--(2.294,1.667)--(2.524,1.286)--(2.693,0.875)--(2.794,0.443)--(2.827,-0.000)--cycle;
+\fill[sqC!45] (-2.887,0.000)--(-2.853,-0.452)--(-2.750,-0.893)--(-2.578,-1.314)--(-2.342,-1.702)--(-2.049,-2.049)--(-1.704,-2.346)--(-1.317,-2.585)--(-0.897,-2.762)--
+(-0.455,-2.870)--(0.000,-2.908)--(0.455,-2.874)--(0.900,-2.770)--(1.323,-2.597)--(1.714,-2.359)--(2.064,-2.064)--(2.363,-1.717)--(2.604,-1.327)--
+(2.782,-0.904)--(2.891,-0.458)--(2.929,-0.000)--(2.910,-0.000)--(2.873,-0.455)--(2.764,-0.898)--(2.588,-1.318)--(2.348,-1.706)--(2.051,-2.051)--
+(1.703,-2.344)--(1.315,-2.580)--(0.894,-2.752)--(0.452,-2.856)--(0.000,-2.890)--(-0.452,-2.852)--(-0.892,-2.744)--(-1.309,-2.569)--(-1.694,-2.331)--
+(-2.036,-2.036)--(-2.328,-1.691)--(-2.562,-1.305)--(-2.732,-0.888)--(-2.835,-0.449)--(-2.869,0.000)--cycle;
+\fill[sqC!45] (2.929,-0.000)--(2.895,0.459)--(2.790,0.906)--(2.615,1.333)--(2.376,1.727)--(2.078,2.078)--(1.729,2.380)--(1.336,2.623)--(0.910,2.802)--
+(0.461,2.911)--(0.000,2.950)--(-0.462,2.916)--(-0.913,2.809)--(-1.342,2.634)--(-1.739,2.393)--(-2.093,2.093)--(-2.397,1.741)--(-2.641,1.346)--
+(-2.821,0.917)--(-2.932,0.464)--(-2.971,0.000)--(-2.952,0.000)--(-2.914,0.461)--(-2.804,0.911)--(-2.625,1.337)--(-2.382,1.730)--(-2.080,2.080)--
+(-1.728,2.378)--(-1.334,2.617)--(-0.907,2.792)--(-0.459,2.897)--(0.000,2.931)--(0.458,2.893)--(0.905,2.784)--(1.328,2.606)--(1.718,2.365)--
+(2.065,2.065)--(2.361,1.716)--(2.599,1.324)--(2.772,0.901)--(2.877,0.456)--(2.910,-0.000)--cycle;
+\fill[sqC!45] (-2.971,0.000)--(-2.936,-0.465)--(-2.829,-0.919)--(-2.653,-1.352)--(-2.410,-1.751)--(-2.108,-2.108)--(-1.754,-2.414)--(-1.355,-2.660)--(-0.923,-2.841)--
+(-0.468,-2.953)--(0.000,-2.992)--(0.468,-2.957)--(0.926,-2.849)--(1.361,-2.671)--(1.763,-2.427)--(2.123,-2.123)--(2.431,-1.766)--(2.679,-1.365)--
+(2.861,-0.930)--(2.974,-0.471)--(3.013,0.000)--(2.994,0.000)--(2.955,-0.468)--(2.843,-0.924)--(2.662,-1.356)--(2.415,-1.755)--(2.110,-2.110)--
+(1.752,-2.412)--(1.353,-2.655)--(0.920,-2.831)--(0.465,-2.938)--(0.000,-2.973)--(-0.465,-2.934)--(-0.917,-2.824)--(-1.347,-2.643)--(-1.743,-2.398)--
+(-2.095,-2.095)--(-2.395,-1.740)--(-2.636,-1.343)--(-2.812,-0.914)--(-2.918,-0.462)--(-2.952,0.000)--cycle;
+\fill[sqC!45] (3.013,0.000)--(2.978,0.472)--(2.869,0.932)--(2.690,1.371)--(2.444,1.776)--(2.138,2.138)--(1.778,2.448)--(1.374,2.698)--(0.936,2.881)--
+(0.474,2.994)--(0.000,3.034)--(-0.475,2.999)--(-0.939,2.889)--(-1.380,2.709)--(-1.788,2.461)--(-2.153,2.153)--(-2.465,1.791)--(-2.716,1.384)--
+(-2.901,0.943)--(-3.015,0.478)--(-3.055,0.000)--(-3.036,0.000)--(-2.996,0.475)--(-2.883,0.937)--(-2.699,1.375)--(-2.449,1.779)--(-2.139,2.139)--
+(-1.777,2.446)--(-1.372,2.692)--(-0.933,2.871)--(-0.472,2.980)--(0.000,3.015)--(0.471,2.976)--(0.930,2.863)--(1.366,2.681)--(1.767,2.432)--
+(2.124,2.124)--(2.429,1.765)--(2.673,1.362)--(2.851,0.926)--(2.959,0.469)--(2.994,0.000)--cycle;
+\fill[sqC!45] (-3.055,0.000)--(-3.019,-0.478)--(-2.909,-0.945)--(-2.727,-1.390)--(-2.478,-1.800)--(-2.167,-2.167)--(-1.803,-2.482)--(-1.393,-2.735)--(-0.949,-2.921)--
+(-0.481,-3.036)--(-0.000,-3.076)--(0.481,-3.040)--(0.952,-2.929)--(1.399,-2.746)--(1.813,-2.495)--(2.182,-2.182)--(2.499,-1.815)--(2.754,-1.403)--
+(2.941,-0.956)--(3.057,-0.484)--(3.097,-0.000)--(3.077,-0.000)--(3.037,-0.481)--(2.923,-0.950)--(2.736,-1.394)--(2.483,-1.804)--(2.169,-2.169)--
+(1.801,-2.480)--(1.390,-2.729)--(0.946,-2.911)--(0.478,-3.021)--(-0.000,-3.057)--(-0.478,-3.017)--(-0.943,-2.903)--(-1.385,-2.718)--(-1.792,-2.466)--
+(-2.154,-2.154)--(-2.463,-1.789)--(-2.710,-1.381)--(-2.891,-0.939)--(-3.000,-0.475)--(-3.036,0.000)--cycle;
+\fill[sqC!45] (3.097,-0.000)--(3.061,0.485)--(2.949,0.958)--(2.765,1.409)--(2.512,1.825)--(2.197,2.197)--(1.828,2.515)--(1.413,2.772)--(0.962,2.961)--
+(0.487,3.077)--(-0.000,3.118)--(-0.488,3.081)--(-0.965,2.969)--(-1.418,2.783)--(-1.837,2.529)--(-2.212,2.212)--(-2.532,1.840)--(-2.791,1.422)--
+(-2.981,0.969)--(-3.098,0.491)--(-3.139,0.000)--(-3.119,0.000)--(-3.079,0.488)--(-2.963,0.963)--(-2.774,1.413)--(-2.517,1.828)--(-2.198,2.198)--
+(-1.826,2.513)--(-1.409,2.766)--(-0.959,2.951)--(-0.485,3.062)--(-0.000,3.098)--(0.484,3.058)--(0.956,2.943)--(1.404,2.755)--(1.816,2.500)--
+(2.183,2.183)--(2.496,1.814)--(2.748,1.400)--(2.931,0.952)--(3.042,0.482)--(3.077,-0.000)--cycle;
+\fill[sqC!45] (-3.139,0.000)--(-3.102,-0.491)--(-2.989,-0.971)--(-2.802,-1.428)--(-2.546,-1.850)--(-2.227,-2.227)--(-1.852,-2.549)--(-1.432,-2.810)--(-0.975,-3.001)--
+(-0.494,-3.119)--(-0.000,-3.160)--(0.495,-3.123)--(0.978,-3.009)--(1.437,-2.821)--(1.862,-2.563)--(2.242,-2.242)--(2.566,-1.865)--(2.828,-1.441)--
+(3.021,-0.982)--(3.139,-0.497)--(3.181,-0.000)--(3.161,-0.000)--(3.120,-0.494)--(3.002,-0.975)--(2.811,-1.432)--(2.550,-1.853)--(2.228,-2.228)--
+(1.851,-2.547)--(1.428,-2.803)--(0.972,-2.990)--(0.492,-3.103)--(-0.000,-3.140)--(-0.491,-3.099)--(-0.969,-2.982)--(-1.423,-2.792)--(-1.841,-2.534)--
+(-2.213,-2.213)--(-2.530,-1.838)--(-2.785,-1.419)--(-2.970,-0.965)--(-3.083,-0.488)--(-3.119,0.000)--cycle;
+\fill[sqC!45] (3.181,-0.000)--(3.144,0.498)--(3.029,0.984)--(2.840,1.447)--(2.580,1.874)--(2.256,2.256)--(1.877,2.583)--(1.451,2.847)--(0.988,3.041)--
+(0.501,3.160)--(0.000,3.202)--(-0.501,3.164)--(-0.991,3.049)--(-1.456,2.858)--(-1.887,2.597)--(-2.271,2.271)--(-2.600,1.889)--(-2.866,1.460)--
+(-3.061,0.995)--(-3.181,0.504)--(-3.223,-0.000)--(-3.203,-0.000)--(-3.161,0.501)--(-3.042,0.988)--(-2.848,1.451)--(-2.584,1.878)--(-2.257,2.257)--
+(-1.875,2.581)--(-1.447,2.841)--(-0.985,3.030)--(-0.498,3.145)--(0.000,3.182)--(0.497,3.141)--(0.982,3.022)--(1.442,2.829)--(1.865,2.567)--
+(2.243,2.243)--(2.564,1.863)--(2.822,1.438)--(3.010,0.978)--(3.124,0.495)--(3.161,-0.000)--cycle;
+\fill[sqC!45] (-3.223,-0.000)--(-3.185,-0.504)--(-3.069,-0.997)--(-2.877,-1.466)--(-2.614,-1.899)--(-2.286,-2.286)--(-1.902,-2.617)--(-1.470,-2.884)--(-1.001,-3.081)--
+(-0.507,-3.202)--(-0.000,-3.244)--(0.508,-3.206)--(1.004,-3.089)--(1.475,-2.896)--(1.911,-2.631)--(2.301,-2.301)--(2.634,-1.914)--(2.903,-1.479)--
+(3.101,-1.007)--(3.222,-0.510)--(3.264,-0.000)--(3.245,-0.000)--(3.203,-0.507)--(3.082,-1.001)--(2.885,-1.470)--(2.618,-1.902)--(2.287,-2.287)--
+(1.900,-2.615)--(1.466,-2.878)--(0.997,-3.070)--(0.505,-3.186)--(-0.000,-3.224)--(-0.504,-3.182)--(-0.995,-3.062)--(-1.461,-2.867)--(-1.890,-2.601)--
+(-2.272,-2.272)--(-2.598,-1.887)--(-2.859,-1.457)--(-3.050,-0.991)--(-3.165,-0.501)--(-3.203,-0.000)--cycle;
+\fill[sqC!45] (3.264,-0.000)--(3.226,0.511)--(3.109,1.010)--(2.914,1.485)--(2.648,1.924)--(2.316,2.316)--(1.926,2.651)--(1.489,2.922)--(1.014,3.121)--
+(0.514,3.243)--(0.000,3.285)--(-0.514,3.247)--(-1.017,3.129)--(-1.494,2.933)--(-1.936,2.665)--(-2.331,2.331)--(-2.668,1.939)--(-2.940,1.498)--
+(-3.141,1.020)--(-3.264,0.517)--(-3.306,0.000)--(-3.286,0.000)--(-3.244,0.514)--(-3.122,1.014)--(-2.923,1.489)--(-2.652,1.927)--(-2.316,2.316)--
+(-1.924,2.649)--(-1.485,2.915)--(-1.010,3.110)--(-0.511,3.227)--(0.000,3.265)--(0.510,3.223)--(1.008,3.102)--(1.480,2.904)--(1.914,2.635)--
+(2.302,2.302)--(2.632,1.912)--(2.896,1.476)--(3.090,1.004)--(3.207,0.508)--(3.245,-0.000)--cycle;
+\fill[sqC!45] (-3.306,0.000)--(-3.268,-0.518)--(-3.149,-1.023)--(-2.952,-1.504)--(-2.682,-1.948)--(-2.345,-2.345)--(-1.951,-2.685)--(-1.508,-2.959)--(-1.027,-3.161)--
+(-0.520,-3.284)--(0.000,-3.327)--(0.521,-3.289)--(1.030,-3.169)--(1.513,-2.970)--(1.961,-2.699)--(2.360,-2.360)--(2.702,-1.963)--(2.978,-1.517)--
+(3.181,-1.033)--(3.305,-0.523)--(3.348,0.000)--(3.328,0.000)--(3.285,-0.520)--(3.161,-1.027)--(2.960,-1.508)--(2.686,-1.951)--(2.346,-2.346)--
+(1.949,-2.682)--(1.504,-2.952)--(1.023,-3.149)--(0.518,-3.269)--(0.000,-3.307)--(-0.517,-3.264)--(-1.021,-3.141)--(-1.499,-2.941)--(-1.939,-2.669)--
+(-2.331,-2.331)--(-2.665,-1.937)--(-2.934,-1.495)--(-3.129,-1.017)--(-3.248,-0.514)--(-3.286,0.000)--cycle;
+\fill[sqC!45] (3.348,0.000)--(3.309,0.524)--(3.188,1.036)--(2.989,1.523)--(2.716,1.973)--(2.375,2.375)--(1.976,2.719)--(1.527,2.997)--(1.040,3.200)--
+(0.527,3.326)--(0.000,3.369)--(-0.527,3.330)--(-1.042,3.208)--(-1.533,3.008)--(-1.985,2.733)--(-2.390,2.390)--(-2.736,1.988)--(-3.015,1.536)--
+(-3.220,1.046)--(-3.347,0.530)--(-3.390,0.000)--(-3.370,0.000)--(-3.326,0.527)--(-3.201,1.040)--(-2.997,1.527)--(-2.720,1.976)--(-2.376,2.376)--
+(-1.973,2.716)--(-1.523,2.990)--(-1.036,3.189)--(-0.524,3.310)--(0.000,3.349)--(0.524,3.306)--(1.034,3.181)--(1.518,2.978)--(1.964,2.703)--
+(2.361,2.361)--(2.699,1.961)--(2.971,1.514)--(3.169,1.030)--(3.289,0.521)--(3.328,0.000)--cycle;
+\fill[sqC!45] (-3.390,0.000)--(-3.351,-0.531)--(-3.228,-1.049)--(-3.026,-1.542)--(-2.750,-1.998)--(-2.405,-2.405)--(-2.000,-2.753)--(-1.546,-3.034)--(-1.053,-3.240)--
+(-0.533,-3.367)--(-0.000,-3.411)--(0.534,-3.371)--(1.055,-3.248)--(1.552,-3.045)--(2.010,-2.767)--(2.420,-2.420)--(2.770,-2.012)--(3.053,-1.555)--
+(3.260,-1.059)--(3.388,-0.537)--(3.432,0.000)--(3.412,0.000)--(3.368,-0.533)--(3.241,-1.053)--(3.034,-1.546)--(2.753,-2.001)--(2.405,-2.405)--
+(1.998,-2.750)--(1.542,-3.027)--(1.049,-3.229)--(0.531,-3.351)--(-0.000,-3.391)--(-0.530,-3.347)--(-1.047,-3.221)--(-1.537,-3.016)--(-1.988,-2.737)--
+(-2.390,-2.390)--(-2.733,-1.986)--(-3.008,-1.533)--(-3.209,-1.043)--(-3.331,-0.528)--(-3.370,0.000)--cycle;
+\fill[sqC!45] (3.432,0.000)--(3.392,0.537)--(3.268,1.062)--(3.064,1.561)--(2.784,2.022)--(2.434,2.434)--(2.025,2.787)--(1.565,3.071)--(1.066,3.280)--
+(0.540,3.409)--(-0.000,3.453)--(-0.541,3.413)--(-1.068,3.288)--(-1.571,3.082)--(-2.035,2.801)--(-2.449,2.449)--(-2.804,2.037)--(-3.090,1.574)--
+(-3.300,1.072)--(-3.429,0.543)--(-3.474,0.000)--(-3.454,0.000)--(-3.409,0.540)--(-3.281,1.066)--(-3.072,1.565)--(-2.787,2.025)--(-2.435,2.435)--
+(-2.023,2.784)--(-1.561,3.064)--(-1.062,3.269)--(-0.537,3.393)--(-0.000,3.433)--(0.537,3.388)--(1.059,3.261)--(1.556,3.053)--(2.013,2.770)--
+(2.420,2.420)--(2.767,2.010)--(3.046,1.552)--(3.249,1.056)--(3.372,0.534)--(3.412,0.000)--cycle;
+\fill[sqC!45] (-3.474,0.000)--(-3.433,-0.544)--(-3.308,-1.075)--(-3.101,-1.580)--(-2.817,-2.047)--(-2.464,-2.464)--(-2.049,-2.821)--(-1.584,-3.109)--(-1.079,-3.320)--
+(-0.546,-3.450)--(-0.000,-3.495)--(0.547,-3.454)--(1.081,-3.328)--(1.590,-3.120)--(2.059,-2.834)--(2.479,-2.479)--(2.838,-2.062)--(3.127,-1.593)--
+(3.340,-1.085)--(3.471,-0.550)--(3.516,-0.000)--(3.496,-0.000)--(3.450,-0.546)--(3.320,-1.079)--(3.109,-1.584)--(2.821,-2.050)--(2.464,-2.464)--
+(2.047,-2.818)--(1.580,-3.101)--(1.075,-3.309)--(0.544,-3.434)--(-0.000,-3.475)--(-0.543,-3.430)--(-1.072,-3.301)--(-1.575,-3.090)--(-2.037,-2.804)--
+(-2.450,-2.450)--(-2.801,-2.035)--(-3.083,-1.571)--(-3.289,-1.069)--(-3.413,-0.541)--(-3.454,0.000)--cycle;
+\fill[sqC!45] (3.516,-0.000)--(3.475,0.550)--(3.348,1.088)--(3.138,1.599)--(2.851,2.072)--(2.494,2.494)--(2.074,2.855)--(1.603,3.146)--(1.092,3.360)--
+(0.553,3.491)--(0.000,3.537)--(-0.554,3.496)--(-1.094,3.368)--(-1.609,3.157)--(-2.084,2.868)--(-2.509,2.509)--(-2.872,2.086)--(-3.165,1.612)--
+(-3.380,1.098)--(-3.512,0.556)--(-3.558,-0.000)--(-3.537,-0.000)--(-3.492,0.553)--(-3.360,1.092)--(-3.146,1.603)--(-2.855,2.074)--(-2.494,2.494)--
+(-2.072,2.852)--(-1.599,3.139)--(-1.088,3.348)--(-0.550,3.475)--(0.000,3.516)--(0.550,3.471)--(1.085,3.340)--(1.594,3.128)--(2.062,2.838)--
+(2.479,2.479)--(2.835,2.060)--(3.120,1.590)--(3.328,1.081)--(3.455,0.547)--(3.496,-0.000)--cycle;
+\fill[sqC!45] (-3.558,-0.000)--(-3.516,-0.557)--(-3.388,-1.101)--(-3.176,-1.618)--(-2.885,-2.096)--(-2.523,-2.523)--(-2.099,-2.889)--(-1.622,-3.183)--(-1.105,-3.400)--
+(-0.560,-3.533)--(-0.000,-3.579)--(0.560,-3.537)--(1.107,-3.408)--(1.628,-3.195)--(2.109,-2.902)--(2.538,-2.538)--(2.906,-2.111)--(3.202,-1.632)--
+(3.420,-1.111)--(3.554,-0.563)--(3.600,-0.000)--(3.579,-0.000)--(3.533,-0.560)--(3.400,-1.105)--(3.184,-1.622)--(2.889,-2.099)--(2.524,-2.524)--
+(2.096,-2.886)--(1.618,-3.176)--(1.101,-3.388)--(0.557,-3.517)--(-0.000,-3.558)--(-0.556,-3.512)--(-1.098,-3.380)--(-1.613,-3.165)--(-2.087,-2.872)--
+(-2.509,-2.509)--(-2.869,-2.084)--(-3.157,-1.609)--(-3.368,-1.094)--(-3.496,-0.554)--(-3.537,-0.000)--cycle;
+\draw[line width=.22pt] (1.250,0.000)--(1.241,0.163)--(1.211,0.324)--(1.160,0.480)--(1.088,0.628)--(0.999,0.766)--(0.891,0.891)--(0.768,1.001)--(0.632,1.094)--
+(0.484,1.169)--(0.328,1.224)--(0.166,1.258)--(0.000,1.271)--(-0.166,1.261)--(-0.330,1.231)--(-0.488,1.179)--(-0.639,1.106)--(-0.779,1.015)--
+(-0.906,0.906)--(-1.018,0.781)--(-1.112,0.642)--(-1.188,0.492)--(-1.244,0.333)--(-1.279,0.168)--(-1.291,0.000)--(-1.282,-0.169)--(-1.251,-0.335)--
+(-1.198,-0.496)--(-1.124,-0.649)--(-1.031,-0.791)--(-0.920,-0.920)--(-0.793,-1.034)--(-0.653,-1.130)--(-0.500,-1.207)--(-0.339,-1.264)--(-0.171,-1.299)--
+(-0.000,-1.312)--(0.171,-1.302)--(0.340,-1.271)--(0.504,-1.217)--(0.659,-1.142)--(0.804,-1.048)--(0.935,-0.935)--(1.050,-0.806)--(1.148,-0.663)--
+(1.226,-0.508)--(1.284,-0.344)--(1.320,-0.174)--(1.333,-0.000)--(1.323,0.174)--(1.291,0.346)--(1.236,0.512)--(1.160,0.670)--(1.064,0.816)--
+(0.950,0.950)--(0.819,1.067)--(0.673,1.166)--(0.516,1.245)--(0.349,1.304)--(0.176,1.340)--(0.000,1.353)--(-0.177,1.343)--(-0.351,1.310)--
+(-0.520,1.255)--(-0.680,1.178)--(-0.829,1.080)--(-0.964,0.964)--(-1.083,0.831)--(-1.184,0.684)--(-1.265,0.524)--(-1.324,0.355)--(-1.360,0.179)--
+(-1.374,0.000)--(-1.364,-0.180)--(-1.330,-0.356)--(-1.274,-0.528)--(-1.196,-0.690)--(-1.097,-0.842)--(-0.979,-0.979)--(-0.844,-1.100)--(-0.694,-1.202)--
+(-0.532,-1.284)--(-0.360,-1.344)--(-0.182,-1.381)--(-0.000,-1.395)--(0.182,-1.384)--(0.362,-1.350)--(0.536,-1.293)--(0.701,-1.214)--(0.854,-1.113)--
+(0.993,-0.993)--(1.116,-0.856)--(1.220,-0.704)--(1.303,-0.540)--(1.364,-0.365)--(1.401,-0.185)--(1.415,-0.000)--(1.405,0.185)--(1.370,0.367)--
+(1.312,0.544)--(1.232,0.711)--(1.130,0.867)--(1.008,1.008)--(0.869,1.132)--(0.715,1.238)--(0.548,1.322)--(0.371,1.384)--(0.187,1.422)--
+(0.000,1.436)--(-0.188,1.425)--(-0.373,1.390)--(-0.551,1.331)--(-0.721,1.250)--(-0.879,1.146)--(-1.023,1.023)--(-1.149,0.881)--(-1.256,0.725)--
+(-1.341,0.555)--(-1.404,0.376)--(-1.442,0.190)--(-1.457,0.000)--(-1.446,-0.190)--(-1.410,-0.378)--(-1.351,-0.559)--(-1.267,-0.732)--(-1.162,-0.892)--
+(-1.037,-1.037)--(-0.894,-1.165)--(-0.735,-1.273)--(-0.563,-1.360)--(-0.381,-1.424)--(-0.193,-1.463)--(-0.000,-1.477)--(0.193,-1.466)--(0.383,-1.430)--
+(0.567,-1.370)--(0.742,-1.285)--(0.905,-1.179)--(1.052,-1.052)--(1.182,-0.907)--(1.291,-0.746)--(1.379,-0.571)--(1.444,-0.387)--(1.483,-0.195)--
+(1.498,-0.000)--(1.487,0.196)--(1.450,0.389)--(1.389,0.575)--(1.303,0.752)--(1.195,0.917)--(1.067,1.067)--(0.919,1.198)--(0.756,1.309)--
+(0.579,1.398)--(0.392,1.464)--(0.198,1.504)--(-0.000,1.519)--(-0.198,1.507)--(-0.394,1.470)--(-0.583,1.408)--(-0.763,1.321)--(-0.930,1.212)--
+(-1.081,1.081)--(-1.214,0.932)--(-1.327,0.766)--(-1.417,0.587)--(-1.484,0.398)--(-1.524,0.201)--(-1.539,0.000)--(-1.528,-0.201)--(-1.490,-0.399)--
+(-1.427,-0.591)--(-1.339,-0.773)--(-1.228,-0.942)--(-1.096,-1.096)--(-0.944,-1.231)--(-0.777,-1.345)--(-0.595,-1.437)--(-0.403,-1.504)--(-0.203,-1.545)--
+(-0.000,-1.560)--(0.204,-1.548)--(0.405,-1.510)--(0.599,-1.446)--(0.783,-1.357)--(0.955,-1.245)--(1.110,-1.110)--(1.247,-0.957)--(1.363,-0.787)--
+(1.456,-0.603)--(1.524,-0.408)--(1.566,-0.206)--(1.581,-0.000)--(1.569,0.207)--(1.530,0.410)--(1.465,0.607)--(1.375,0.794)--(1.261,0.968)--
+(1.125,1.125)--(0.970,1.264)--(0.797,1.381)--(0.611,1.475)--(0.414,1.544)--(0.209,1.586)--(-0.000,1.601)--(-0.209,1.589)--(-0.415,1.550)--
+(-0.615,1.484)--(-0.804,1.393)--(-0.980,1.277)--(-1.140,1.140)--(-1.280,0.982)--(-1.399,0.808)--(-1.494,0.619)--(-1.564,0.419)--(-1.607,0.212)--
+(-1.622,0.000)--(-1.610,-0.212)--(-1.570,-0.421)--(-1.503,-0.623)--(-1.411,-0.815)--(-1.294,-0.993)--(-1.154,-1.154)--(-0.995,-1.296)--(-0.818,-1.417)--
+(-0.627,-1.513)--(-0.424,-1.584)--(-0.214,-1.627)--(-0.000,-1.643)--(0.215,-1.630)--(0.426,-1.590)--(0.631,-1.523)--(0.825,-1.429)--(1.005,-1.310)--
+(1.169,-1.169)--(1.313,-1.007)--(1.435,-0.828)--(1.532,-0.635)--(1.604,-0.430)--(1.648,-0.217)--(1.664,-0.000)--(1.651,0.217)--(1.610,0.431)--
+(1.542,0.639)--(1.447,0.835)--(1.327,1.018)--(1.184,1.184)--(1.020,1.329)--(0.839,1.453)--(0.643,1.551)--(0.435,1.624)--(0.220,1.668)--
+(-0.000,1.684)--(-0.220,1.672)--(-0.437,1.630)--(-0.647,1.561)--(-0.846,1.465)--(-1.031,1.343)--(-1.198,1.198)--(-1.346,1.033)--(-1.471,0.849)--
+(-1.570,0.650)--(-1.644,0.440)--(-1.689,0.222)--(-1.705,0.000)--(-1.692,-0.223)--(-1.650,-0.442)--(-1.580,-0.654)--(-1.482,-0.856)--(-1.359,-1.043)--
+(-1.213,-1.213)--(-1.045,-1.362)--(-0.859,-1.488)--(-0.658,-1.590)--(-0.446,-1.664)--(-0.225,-1.709)--(-0.000,-1.726)--(0.225,-1.713)--(0.448,-1.670)--
+(0.662,-1.599)--(0.866,-1.500)--(1.056,-1.376)--(1.228,-1.228)--(1.379,-1.058)--(1.506,-0.870)--(1.609,-0.666)--(1.684,-0.451)--(1.730,-0.228)--
+(1.746,-0.000)--(1.733,0.228)--(1.690,0.453)--(1.618,0.670)--(1.518,0.877)--(1.392,1.068)--(1.242,1.242)--(1.070,1.395)--(0.880,1.524)--
+(0.674,1.628)--(0.456,1.704)--(0.230,1.750)--(-0.000,1.767)--(-0.231,1.754)--(-0.458,1.710)--(-0.678,1.637)--(-0.887,1.536)--(-1.081,1.409)--
+(-1.257,1.257)--(-1.411,1.083)--(-1.542,0.890)--(-1.647,0.682)--(-1.724,0.462)--(-1.771,0.233)--(-1.788,-0.000)--(-1.774,-0.234)--(-1.730,-0.464)--
+(-1.656,-0.686)--(-1.554,-0.897)--(-1.425,-1.094)--(-1.271,-1.271)--(-1.096,-1.428)--(-0.901,-1.560)--(-0.690,-1.666)--(-0.467,-1.744)--(-0.236,-1.791)--
+(-0.000,-1.809)--(0.236,-1.795)--(0.469,-1.750)--(0.694,-1.676)--(0.908,-1.572)--(1.106,-1.442)--(1.286,-1.286)--(1.444,-1.108)--(1.578,-0.911)--
+(1.685,-0.698)--(1.764,-0.473)--(1.812,-0.239)--(1.829,-0.000)--(1.815,0.239)--(1.770,0.474)--(1.695,0.702)--(1.590,0.918)--(1.458,1.119)--
+(1.301,1.301)--(1.121,1.461)--(0.922,1.596)--(0.706,1.704)--(0.478,1.784)--(0.241,1.832)--(-0.000,1.850)--(-0.242,1.836)--(-0.480,1.790)--
+(-0.710,1.714)--(-0.928,1.608)--(-1.131,1.475)--(-1.315,1.315)--(-1.477,1.134)--(-1.614,0.932)--(-1.723,0.714)--(-1.804,0.483)--(-1.853,0.244)--
+(-1.871,0.000)--(-1.856,-0.244)--(-1.810,-0.485)--(-1.733,-0.718)--(-1.626,-0.939)--(-1.491,-1.144)--(-1.330,-1.330)--(-1.146,-1.494)--(-0.942,-1.632)--
+(-0.722,-1.743)--(-0.489,-1.824)--(-0.247,-1.874)--(-0.000,-1.891)--(0.247,-1.877)--(0.490,-1.830)--(0.726,-1.752)--(0.949,-1.644)--(1.157,-1.507)--
+(1.345,-1.345)--(1.510,-1.159)--(1.650,-0.953)--(1.762,-0.730)--(1.844,-0.494)--(1.894,-0.249)--(1.912,-0.000)--(1.898,0.250)--(1.850,0.496)--
+(1.771,0.734)--(1.662,0.960)--(1.524,1.169)--(1.359,1.359)--(1.171,1.527)--(0.963,1.668)--(0.738,1.781)--(0.499,1.864)--(0.252,1.915)--
+(0.000,1.933)--(-0.253,1.918)--(-0.501,1.870)--(-0.742,1.791)--(-0.970,1.680)--(-1.182,1.540)--(-1.374,1.374)--(-1.543,1.184)--(-1.686,0.973)--
+(-1.800,0.746)--(-1.884,0.505)--(-1.935,0.255)--(-1.954,-0.000)--(-1.939,-0.255)--(-1.890,-0.507)--(-1.810,-0.750)--(-1.698,-0.980)--(-1.557,-1.195)--
+(-1.389,-1.389)--(-1.197,-1.560)--(-0.984,-1.704)--(-0.754,-1.819)--(-0.510,-1.904)--(-0.257,-1.956)--(-0.000,-1.974)--(0.258,-1.959)--(0.512,-1.910)--
+(0.758,-1.829)--(0.991,-1.716)--(1.207,-1.573)--(1.403,-1.403)--(1.576,-1.209)--(1.722,-0.994)--(1.838,-0.762)--(1.924,-0.515)--(1.976,-0.260)--
+(1.995,-0.000)--(1.980,0.261)--(1.930,0.517)--(1.848,0.765)--(1.734,1.001)--(1.590,1.220)--(1.418,1.418)--(1.222,1.592)--(1.004,1.740)--
+(0.769,1.858)--(0.521,1.944)--(0.263,1.997)--(0.000,2.016)--(-0.263,2.000)--(-0.523,1.951)--(-0.773,1.867)--(-1.011,1.752)--(-1.232,1.606)--
+(-1.433,1.433)--(-1.609,1.235)--(-1.758,1.015)--(-1.877,0.777)--(-1.964,0.526)--(-2.017,0.266)--(-2.037,0.000)--(-2.021,-0.266)--(-1.971,-0.528)--
+(-1.886,-0.781)--(-1.770,-1.022)--(-1.623,-1.245)--(-1.447,-1.447)--(-1.247,-1.625)--(-1.025,-1.776)--(-0.785,-1.896)--(-0.532,-1.984)--(-0.268,-2.038)--
+(-0.000,-2.057)--(0.269,-2.041)--(0.533,-1.991)--(0.789,-1.906)--(1.032,-1.788)--(1.258,-1.639)--(1.462,-1.462)--(1.642,-1.260)--(1.794,-1.036)--
+(1.915,-0.793)--(2.004,-0.537)--(2.059,-0.271)--(2.078,-0.000)--(2.062,0.271)--(2.011,0.539)--(1.925,0.797)--(1.806,1.043)--(1.656,1.270)--
+(1.477,1.477)--(1.272,1.658)--(1.046,1.812)--(0.801,1.934)--(0.542,2.024)--(0.274,2.079)--(0.000,2.099)--(-0.274,2.083)--(-0.544,2.031)--
+(-0.805,1.944)--(-1.053,1.824)--(-1.283,1.672)--(-1.491,1.491)--(-1.675,1.285)--(-1.830,1.056)--(-1.953,0.809)--(-2.044,0.548)--(-2.100,0.276)--
+(-2.120,-0.000)--(-2.103,-0.277)--(-2.051,-0.549)--(-1.963,-0.813)--(-1.842,-1.063)--(-1.688,-1.296)--(-1.506,-1.506)--(-1.298,-1.691)--(-1.067,-1.848)--
+(-0.817,-1.973)--(-0.553,-2.064)--(-0.279,-2.120)--(-0.000,-2.140)--(0.280,-2.124)--(0.555,-2.071)--(0.821,-1.982)--(1.074,-1.860)--(1.308,-1.705)--
+(1.521,-1.521)--(1.708,-1.310)--(1.866,-1.077)--(1.992,-0.825)--(2.084,-0.558)--(2.141,-0.282)--(2.161,-0.000)--(2.144,0.282)--(2.091,0.560)--
+(2.001,0.829)--(1.878,1.084)--(1.721,1.321)--(1.536,1.536)--(1.323,1.724)--(1.087,1.884)--(0.833,2.011)--(0.564,2.104)--(0.285,2.162)--
+(0.000,2.182)--(-0.285,2.165)--(-0.566,2.111)--(-0.837,2.021)--(-1.094,1.896)--(-1.334,1.738)--(-1.550,1.550)--(-1.741,1.336)--(-1.902,1.098)--
+(-2.030,0.841)--(-2.124,0.569)--(-2.182,0.287)--(-2.203,0.000)--(-2.186,-0.288)--(-2.131,-0.571)--(-2.040,-0.845)--(-1.914,-1.105)--(-1.754,-1.346)--
+(-1.565,-1.565)--(-1.348,-1.757)--(-1.108,-1.920)--(-0.849,-2.049)--(-0.575,-2.144)--(-0.290,-2.203)--(0.000,-2.223)--(0.290,-2.206)--(0.576,-2.151)--
+(0.853,-2.059)--(1.115,-1.932)--(1.359,-1.771)--(1.580,-1.580)--(1.774,-1.361)--(1.938,-1.119)--(2.069,-0.857)--(2.164,-0.580)--(2.223,-0.293)--
+(2.244,-0.000)--(2.227,0.293)--(2.171,0.582)--(2.078,0.861)--(1.950,1.126)--(1.787,1.371)--(1.594,1.594)--(1.374,1.790)--(1.129,1.956)--
+(0.865,2.088)--(0.585,2.184)--(0.295,2.244)--(0.000,2.265)--(-0.296,2.247)--(-0.587,2.191)--(-0.869,2.097)--(-1.136,1.968)--(-1.384,1.804)--
+(-1.609,1.609)--(-1.807,1.386)--(-1.974,1.139)--(-2.107,0.873)--(-2.205,0.591)--(-2.265,0.298)--(-2.286,-0.000)--(-2.268,-0.299)--(-2.211,-0.593)--
+(-2.117,-0.877)--(-1.986,-1.146)--(-1.820,-1.397)--(-1.624,-1.624)--(-1.399,-1.823)--(-1.150,-1.992)--(-0.881,-2.126)--(-0.596,-2.225)--(-0.301,-2.285)--
+(-0.000,-2.307)--(0.301,-2.289)--(0.598,-2.231)--(0.885,-2.136)--(1.157,-2.004)--(1.409,-1.837)--(1.638,-1.638)--(1.840,-1.412)--(2.010,-1.160)--
+(2.145,-0.889)--(2.245,-0.601)--(2.306,-0.304)--(2.327,0.000)--(2.309,0.304)--(2.251,0.603)--(2.155,0.893)--(2.022,1.167)--(1.853,1.422)--
+(1.653,1.653)--(1.424,1.856)--(1.171,2.028)--(0.897,2.165)--(0.607,2.265)--(0.306,2.326)--(0.000,2.348)--(-0.307,2.330)--(-0.609,2.271)--
+(-0.901,2.174)--(-1.178,2.040)--(-1.435,1.870)--(-1.668,1.668)--(-1.873,1.437)--(-2.046,1.181)--(-2.184,0.905)--(-2.285,0.612)--(-2.347,0.309)--
+(-2.369,0.000)--(-2.350,-0.309)--(-2.292,-0.614)--(-2.193,-0.909)--(-2.058,-1.188)--(-1.886,-1.447)--(-1.682,-1.682)--(-1.450,-1.889)--(-1.191,-2.064)--
+(-0.913,-2.203)--(-0.618,-2.305)--(-0.312,-2.368)--(0.000,-2.390)--(0.312,-2.371)--(0.619,-2.312)--(0.917,-2.213)--(1.198,-2.076)--(1.460,-1.903)--
+(1.697,-1.697)--(1.906,-1.462)--(2.082,-1.202)--(2.222,-0.920)--(2.325,-0.623)--(2.388,-0.314)--(2.411,-0.000)--(2.392,0.315)--(2.332,0.625)--
+(2.232,0.924)--(2.094,1.209)--(1.919,1.473)--(1.712,1.712)--(1.475,1.922)--(1.212,2.100)--(0.928,2.241)--(0.628,2.345)--(0.317,2.409)--
+(0.000,2.431)--(-0.318,2.412)--(-0.630,2.352)--(-0.932,2.251)--(-1.219,2.112)--(-1.485,1.936)--(-1.727,1.727)--(-1.939,1.487)--(-2.118,1.223)--
+(-2.261,0.936)--(-2.365,0.634)--(-2.429,0.320)--(-2.452,-0.000)--(-2.433,-0.320)--(-2.372,-0.636)--(-2.270,-0.940)--(-2.130,-1.230)--(-1.952,-1.498)--
+(-1.741,-1.741)--(-1.500,-1.955)--(-1.233,-2.136)--(-0.944,-2.280)--(-0.639,-2.385)--(-0.323,-2.450)--(-0.000,-2.473)--(0.323,-2.453)--(0.641,-2.392)--
+(0.948,-2.289)--(1.240,-2.148)--(1.511,-1.969)--(1.756,-1.756)--(1.972,-1.513)--(2.154,-1.243)--(2.299,-0.952)--(2.405,-0.645)--(2.471,-0.325)--
+(2.494,-0.000)--(2.474,0.326)--(2.412,0.646)--(2.309,0.956)--(2.166,1.250)--(1.985,1.523)--(1.771,1.771)--(1.525,1.988)--(1.254,2.172)--
+(0.960,2.318)--(0.650,2.426)--(0.328,2.491)--(0.000,2.515)--(-0.328,2.495)--(-0.652,2.432)--(-0.964,2.328)--(-1.261,2.184)--(-1.536,2.002)--
+(-1.785,1.785)--(-2.005,1.538)--(-2.190,1.264)--(-2.338,0.968)--(-2.446,0.655)--(-2.512,0.331)--(-2.535,0.000)--(-2.515,-0.331)--(-2.452,-0.657)--
+(-2.347,-0.972)--(-2.202,-1.271)--(-2.018,-1.549)--(-1.800,-1.800)--(-1.551,-2.021)--(-1.275,-2.208)--(-0.976,-2.357)--(-0.661,-2.466)--(-0.333,-2.533)--
+(0.000,-2.556)--(0.334,-2.536)--(0.662,-2.472)--(0.980,-2.366)--(1.282,-2.220)--(1.561,-2.035)--(1.815,-1.815)--(2.038,-1.563)--(2.226,-1.285)--
+(2.376,-0.984)--(2.486,-0.666)--(2.553,-0.336)--(2.577,-0.000)--(2.557,0.337)--(2.493,0.668)--(2.386,0.988)--(2.238,1.292)--(2.051,1.574)--
+(1.830,1.830)--(1.576,2.054)--(1.295,2.244)--(0.992,2.395)--(0.671,2.506)--(0.339,2.574)--(0.000,2.598)--(-0.339,2.577)--(-0.673,2.513)--
+(-0.996,2.405)--(-1.302,2.256)--(-1.587,2.068)--(-1.844,1.844)--(-2.071,1.589)--(-2.262,1.306)--(-2.414,1.000)--(-2.526,0.677)--(-2.595,0.342)--
+(-2.619,0.000)--(-2.598,-0.342)--(-2.533,-0.679)--(-2.424,-1.004)--(-2.274,-1.313)--(-2.084,-1.599)--(-1.859,-1.859)--(-1.602,-2.087)--(-1.316,-2.280)--
+(-1.008,-2.434)--(-0.682,-2.546)--(-0.344,-2.615)--(-0.000,-2.639)--(0.345,-2.619)--(0.684,-2.553)--(1.012,-2.443)--(1.323,-2.292)--(1.612,-2.101)--
+(1.874,-1.874)--(2.104,-1.614)--(2.298,-1.327)--(2.453,-1.016)--(2.566,-0.688)--(2.636,-0.347)--(2.660,0.000)--(2.639,0.347)--(2.573,0.689)--
+(2.463,1.020)--(2.310,1.334)--(2.117,1.625)--(1.888,1.888)--(1.627,2.120)--(1.337,2.316)--(1.024,2.472)--(0.693,2.586)--(0.350,2.656)--
+(0.000,2.681)--(-0.350,2.660)--(-0.695,2.593)--(-1.028,2.482)--(-1.344,2.328)--(-1.637,2.134)--(-1.903,1.903)--(-2.137,1.640)--(-2.334,1.348)--
+(-2.491,1.032)--(-2.607,0.698)--(-2.677,0.352)--(-2.702,0.000)--(-2.681,-0.353)--(-2.613,-0.700)--(-2.501,-1.036)--(-2.346,-1.354)--(-2.150,-1.650)--
+(-1.918,-1.918)--(-1.652,-2.153)--(-1.358,-2.352)--(-1.040,-2.511)--(-0.704,-2.627)--(-0.355,-2.698)--(0.000,-2.723)--(0.356,-2.701)--(0.706,-2.633)--
+(1.044,-2.520)--(1.365,-2.364)--(1.663,-2.167)--(1.933,-1.933)--(2.170,-1.665)--(2.370,-1.368)--(2.530,-1.048)--(2.647,-0.709)--(2.718,-0.358)--
+(2.744,-0.000)--(2.722,0.358)--(2.653,0.711)--(2.540,1.052)--(2.382,1.375)--(2.184,1.675)--(1.947,1.947)--(1.678,2.186)--(1.379,2.388)--
+(1.056,2.549)--(0.715,2.667)--(0.361,2.739)--(0.000,2.764)--(-0.361,2.743)--(-0.716,2.674)--(-1.060,2.559)--(-1.386,2.400)--(-1.688,2.200)--
+(-1.962,1.962)--(-2.203,1.690)--(-2.406,1.389)--(-2.568,1.064)--(-2.687,0.720)--(-2.760,0.363)--(-2.785,0.000)--(-2.763,-0.364)--(-2.694,-0.722)--
+(-2.578,-1.068)--(-2.418,-1.396)--(-2.217,-1.701)--(-1.977,-1.977)--(-1.703,-2.219)--(-1.400,-2.424)--(-1.072,-2.588)--(-0.725,-2.707)--(-0.366,-2.780)--
+(-0.000,-2.806)--(0.367,-2.784)--(0.727,-2.714)--(1.076,-2.597)--(1.407,-2.436)--(1.714,-2.233)--(1.992,-1.992)--(2.236,-1.716)--(2.442,-1.410)--
+(2.607,-1.080)--(2.727,-0.731)--(2.801,-0.369)--(2.827,-0.000)--(2.805,0.369)--(2.734,0.733)--(2.617,1.084)--(2.454,1.417)--(2.250,1.726)--
+(2.006,2.006)--(1.728,2.252)--(1.420,2.460)--(1.088,2.626)--(0.736,2.747)--(0.371,2.822)--(0.000,2.848)--(-0.372,2.825)--(-0.738,2.754)--
+(-1.092,2.636)--(-1.427,2.472)--(-1.739,2.266)--(-2.021,2.021)--(-2.269,1.741)--(-2.478,1.431)--(-2.646,1.096)--(-2.768,0.742)--(-2.842,0.374)--
+(-2.869,0.000)--(-2.846,-0.375)--(-2.774,-0.743)--(-2.655,-1.100)--(-2.490,-1.438)--(-2.283,-1.752)--(-2.036,-2.036)--(-1.754,-2.286)--(-1.441,-2.496)--
+(-1.104,-2.665)--(-0.747,-2.788)--(-0.377,-2.863)--(0.000,-2.890)--(0.377,-2.867)--(0.749,-2.794)--(1.108,-2.674)--(1.448,-2.508)--(1.764,-2.299)--
+(2.051,-2.051)--(2.302,-1.766)--(2.514,-1.452)--(2.684,-1.112)--(2.808,-0.752)--(2.884,-0.380)--(2.910,-0.000)--(2.887,0.380)--(2.815,0.754)--
+(2.694,1.116)--(2.527,1.459)--(2.316,1.777)--(2.065,2.065)--(1.779,2.319)--(1.462,2.533)--(1.120,2.703)--(0.758,2.828)--(0.382,2.904)--
+(0.000,2.931)--(-0.383,2.908)--(-0.760,2.835)--(-1.124,2.713)--(-1.469,2.545)--(-1.790,2.332)--(-2.080,2.080)--(-2.335,1.792)--(-2.551,1.473)--
+(-2.723,1.128)--(-2.848,0.763)--(-2.925,0.385)--(-2.952,0.000)--(-2.929,-0.386)--(-2.855,-0.765)--(-2.732,-1.132)--(-2.563,-1.480)--(-2.349,-1.802)--
+(-2.095,-2.095)--(-1.805,-2.352)--(-1.483,-2.569)--(-1.136,-2.742)--(-0.769,-2.868)--(-0.388,-2.946)--(0.000,-2.973)--(0.388,-2.949)--(0.770,-2.875)--
+(1.140,-2.752)--(1.490,-2.581)--(1.815,-2.366)--(2.110,-2.110)--(2.368,-1.817)--(2.587,-1.493)--(2.761,-1.144)--(2.889,-0.774)--(2.967,-0.391)--
+(2.994,0.000)--(2.970,0.391)--(2.895,0.776)--(2.771,1.148)--(2.599,1.500)--(2.382,1.828)--(2.124,2.124)--(1.830,2.385)--(1.504,2.605)--
+(1.152,2.780)--(0.779,2.909)--(0.393,2.987)--(0.000,3.015)--(-0.394,2.991)--(-0.781,2.915)--(-1.156,2.790)--(-1.511,2.617)--(-1.841,2.399)--
+(-2.139,2.139)--(-2.401,1.843)--(-2.623,1.514)--(-2.800,1.160)--(-2.929,0.785)--(-3.008,0.396)--(-3.036,0.000)--(-3.011,-0.396)--(-2.936,-0.787)--
+(-2.809,-1.164)--(-2.635,-1.521)--(-2.415,-1.853)--(-2.154,-2.154)--(-1.855,-2.418)--(-1.525,-2.641)--(-1.168,-2.819)--(-0.790,-2.949)--(-0.399,-3.029)--
+(-0.000,-3.057)--(0.399,-3.032)--(0.792,-2.956)--(1.172,-2.829)--(1.532,-2.653)--(1.866,-2.432)--(2.169,-2.169)--(2.435,-1.868)--(2.659,-1.535)--
+(2.838,-1.176)--(2.969,-0.796)--(3.049,-0.401)--(3.077,-0.000)--(3.053,0.402)--(2.976,0.797)--(2.848,1.180)--(2.671,1.542)--(2.448,1.879)--
+(2.183,2.183)--(1.881,2.451)--(1.546,2.677)--(1.184,2.858)--(0.801,2.989)--(0.404,3.070)--(-0.000,3.098)--(-0.405,3.073)--(-0.803,2.996)--
+(-1.188,2.867)--(-1.553,2.689)--(-1.891,2.465)--(-2.198,2.198)--(-2.468,1.894)--(-2.695,1.556)--(-2.877,1.192)--(-3.010,0.806)--(-3.091,0.407)--
+(-3.119,0.000)--(-3.094,-0.407)--(-3.016,-0.808)--(-2.887,-1.196)--(-2.707,-1.563)--(-2.481,-1.904)--(-2.213,-2.213)--(-1.906,-2.484)--(-1.567,-2.713)--
+(-1.200,-2.896)--(-0.812,-3.030)--(-0.410,-3.111)--(-0.000,-3.140)--(0.410,-3.115)--(0.814,-3.036)--(1.204,-2.906)--(1.574,-2.725)--(1.917,-2.498)--
+(2.228,-2.228)--(2.501,-1.919)--(2.731,-1.577)--(2.915,-1.208)--(3.050,-0.817)--(3.132,-0.412)--(3.161,-0.000)--(3.136,0.413)--(3.057,0.819)--
+(2.925,1.212)--(2.743,1.584)--(2.515,1.930)--(2.243,2.243)--(1.932,2.517)--(1.587,2.750)--(1.216,2.935)--(0.823,3.070)--(0.415,3.153)--
+(0.000,3.182)--(-0.416,3.156)--(-0.824,3.077)--(-1.220,2.944)--(-1.594,2.762)--(-1.942,2.531)--(-2.257,2.257)--(-2.534,1.944)--(-2.768,1.598)--
+(-2.954,1.224)--(-3.090,0.828)--(-3.174,0.418)--(-3.203,-0.000)--(-3.177,-0.418)--(-3.097,-0.830)--(-2.964,-1.228)--(-2.780,-1.605)--(-2.548,-1.955)--
+(-2.272,-2.272)--(-1.957,-2.551)--(-1.608,-2.786)--(-1.232,-2.973)--(-0.833,-3.110)--(-0.421,-3.194)--(-0.000,-3.224)--(0.421,-3.198)--(0.835,-3.117)--
+(1.236,-2.983)--(1.615,-2.798)--(1.968,-2.564)--(2.287,-2.287)--(2.567,-1.970)--(2.804,-1.619)--(2.993,-1.240)--(3.131,-0.839)--(3.215,-0.423)--
+(3.245,-0.000)--(3.218,0.424)--(3.137,0.841)--(3.002,1.244)--(2.816,1.626)--(2.581,1.980)--(2.302,2.302)--(1.983,2.584)--(1.629,2.822)--
+(1.248,3.012)--(0.844,3.151)--(0.426,3.236)--(0.000,3.265)--(-0.426,3.239)--(-0.846,3.158)--(-1.252,3.022)--(-1.636,2.834)--(-1.993,2.598)--
+(-2.316,2.316)--(-2.600,1.995)--(-2.840,1.640)--(-3.031,1.256)--(-3.171,0.850)--(-3.256,0.429)--(-3.286,0.000)--(-3.260,-0.429)--(-3.178,-0.851)--
+(-3.041,-1.260)--(-2.852,-1.647)--(-2.614,-2.006)--(-2.331,-2.331)--(-2.008,-2.617)--(-1.650,-2.858)--(-1.264,-3.051)--(-0.855,-3.191)--(-0.431,-3.277)--
+(0.000,-3.307)--(0.432,-3.281)--(0.857,-3.198)--(1.268,-3.060)--(1.657,-2.870)--(2.019,-2.631)--(2.346,-2.346)--(2.633,-2.021)--(2.876,-1.661)--
+(3.070,-1.272)--(3.211,-0.860)--(3.298,-0.434)--(3.328,0.000)--(3.301,0.435)--(3.218,0.862)--(3.080,1.276)--(2.888,1.668)--(2.647,2.031)--
+(2.361,2.361)--(2.033,2.650)--(1.671,2.894)--(1.280,3.089)--(0.866,3.232)--(0.437,3.319)--(0.000,3.349)--(-0.437,3.322)--(-0.868,3.238)--
+(-1.284,3.099)--(-1.678,2.906)--(-2.044,2.664)--(-2.376,2.376)--(-2.667,2.046)--(-2.912,1.682)--(-3.109,1.288)--(-3.252,0.871)--(-3.339,0.440)--
+(-3.370,0.000)--(-3.343,-0.440)--(-3.259,-0.873)--(-3.118,-1.292)--(-2.925,-1.688)--(-2.681,-2.057)--(-2.390,-2.390)--(-2.059,-2.683)--(-1.692,-2.931)--
+(-1.296,-3.128)--(-0.877,-3.272)--(-0.442,-3.360)--(-0.000,-3.391)--(0.443,-3.364)--(0.879,-3.279)--(1.300,-3.138)--(1.699,-2.943)--(2.070,-2.697)--
+(2.405,-2.405)--(2.700,-2.072)--(2.949,-1.702)--(3.147,-1.304)--(3.292,-0.882)--(3.381,-0.445)--(3.412,0.000)--(3.384,0.446)--(3.299,0.884)--
+(3.157,1.308)--(2.961,1.709)--(2.714,2.082)--(2.420,2.420)--(2.084,2.716)--(1.713,2.967)--(1.312,3.167)--(0.888,3.312)--(0.448,3.402)--
+(-0.000,3.433)--(-0.448,3.405)--(-0.889,3.319)--(-1.316,3.176)--(-1.720,2.979)--(-2.095,2.730)--(-2.435,2.435)--(-2.733,2.097)--(-2.985,1.723)--
+(-3.186,1.320)--(-3.333,0.893)--(-3.422,0.451)--(-3.454,0.000)--(-3.426,-0.451)--(-3.339,-0.895)--(-3.196,-1.324)--(-2.997,-1.730)--(-2.747,-2.108)--
+(-2.450,-2.450)--(-2.110,-2.750)--(-1.734,-3.003)--(-1.328,-3.205)--(-0.898,-3.353)--(-0.453,-3.443)--(-0.000,-3.475)--(0.454,-3.447)--(0.900,-3.360)--
+(1.332,-3.215)--(1.741,-3.015)--(2.121,-2.764)--(2.464,-2.464)--(2.766,-2.123)--(3.021,-1.744)--(3.225,-1.336)--(3.373,-0.904)--(3.464,-0.456)--
+(3.496,-0.000)--(3.467,0.456)--(3.380,0.906)--(3.234,1.340)--(3.033,1.751)--(2.780,2.133)--(2.479,2.479)--(2.135,2.783)--(1.755,3.039)--
+(1.344,3.244)--(0.909,3.393)--(0.459,3.485)--(0.000,3.516)--(-0.459,3.488)--(-0.911,3.400)--(-1.348,3.254)--(-1.762,3.051)--(-2.146,2.797)--
+(-2.494,2.494)--(-2.799,2.148)--(-3.057,1.765)--(-3.263,1.352)--(-3.414,0.915)--(-3.505,0.461)--(-3.537,-0.000)--(-3.509,-0.462)--(-3.420,-0.916)--
+(-3.273,-1.356)--(-3.070,-1.772)--(-2.813,-2.159)--(-2.509,-2.509)--(-2.161,-2.816)--(-1.776,-3.076)--(-1.360,-3.283)--(-0.920,-3.434)--(-0.464,-3.526)--
+(-0.000,-3.558)--(0.465,-3.530)--(0.922,-3.440)--(1.364,-3.292)--(1.783,-3.088)--(2.172,-2.830)--(2.524,-2.524)--(2.833,-2.174)--(3.094,-1.786)--
+(3.302,-1.368)--(3.454,-0.925)--(3.547,-0.467)--(3.579,-0.000);
+\draw[line width=.22pt] (1.250,0.000)--(1.241,0.163)--(1.211,0.324)--(1.160,0.480)--(1.089,0.628)--(0.999,0.766)--(0.891,0.891)--(0.768,1.001)--(0.632,1.095)--
+(0.484,1.169)--(0.328,1.224)--(0.166,1.258)--(0.000,1.271)--(-0.166,1.262)--(-0.330,1.231)--(-0.488,1.179)--(-0.639,1.107)--(-0.779,1.015)--
+(-0.906,0.906)--(-1.018,0.781)--(-1.113,0.642)--(-1.189,0.492)--(-1.245,0.333)--(-1.279,0.168)--(-1.292,0.000)--(-1.283,-0.169)--(-1.251,-0.335)--
+(-1.198,-0.496)--(-1.125,-0.649)--(-1.032,-0.792)--(-0.921,-0.921)--(-0.794,-1.035)--(-0.653,-1.131)--(-0.500,-1.208)--(-0.339,-1.265)--(-0.171,-1.300)--
+(-0.000,-1.313)--(0.172,-1.303)--(0.341,-1.272)--(0.504,-1.218)--(0.660,-1.143)--(0.805,-1.049)--(0.936,-0.936)--(1.051,-0.807)--(1.149,-0.663)--
+(1.228,-0.508)--(1.285,-0.344)--(1.321,-0.174)--(1.334,-0.000)--(1.324,0.174)--(1.292,0.346)--(1.237,0.513)--(1.161,0.670)--(1.065,0.817)--
+(0.951,0.951)--(0.820,1.068)--(0.674,1.167)--(0.517,1.247)--(0.350,1.305)--(0.177,1.342)--(0.000,1.355)--(-0.177,1.345)--(-0.352,1.312)--
+(-0.521,1.257)--(-0.681,1.180)--(-0.830,1.082)--(-0.966,0.966)--(-1.085,0.832)--(-1.186,0.684)--(-1.266,0.525)--(-1.326,0.355)--(-1.362,0.179)--
+(-1.376,0.000)--(-1.366,-0.180)--(-1.332,-0.357)--(-1.276,-0.529)--(-1.198,-0.691)--(-1.099,-0.843)--(-0.980,-0.980)--(-0.845,-1.101)--(-0.695,-1.204)--
+(-0.533,-1.286)--(-0.361,-1.346)--(-0.182,-1.383)--(-0.000,-1.397)--(0.183,-1.387)--(0.362,-1.353)--(0.537,-1.295)--(0.702,-1.216)--(0.856,-1.115)--
+(0.995,-0.995)--(1.118,-0.858)--(1.222,-0.705)--(1.305,-0.541)--(1.366,-0.366)--(1.404,-0.185)--(1.418,-0.000)--(1.408,0.185)--(1.373,0.368)--
+(1.315,0.545)--(1.234,0.712)--(1.132,0.869)--(1.010,1.010)--(0.871,1.135)--(0.716,1.240)--(0.549,1.325)--(0.372,1.387)--(0.188,1.425)--
+(0.000,1.439)--(-0.188,1.428)--(-0.373,1.393)--(-0.553,1.334)--(-0.723,1.252)--(-0.881,1.149)--(-1.025,1.025)--(-1.151,0.883)--(-1.258,0.726)--
+(-1.344,0.557)--(-1.407,0.377)--(-1.446,0.190)--(-1.460,0.000)--(-1.449,-0.191)--(-1.414,-0.379)--(-1.354,-0.561)--(-1.270,-0.733)--(-1.165,-0.894)--
+(-1.040,-1.040)--(-0.896,-1.168)--(-0.737,-1.276)--(-0.565,-1.363)--(-0.382,-1.427)--(-0.193,-1.467)--(-0.000,-1.481)--(0.194,-1.470)--(0.384,-1.434)--
+(0.569,-1.373)--(0.744,-1.289)--(0.907,-1.182)--(1.055,-1.055)--(1.185,-0.909)--(1.295,-0.747)--(1.383,-0.573)--(1.447,-0.388)--(1.487,-0.196)--
+(1.502,-0.000)--(1.491,0.196)--(1.454,0.390)--(1.392,0.577)--(1.307,0.754)--(1.199,0.920)--(1.069,1.069)--(0.922,1.201)--(0.758,1.313)--
+(0.581,1.402)--(0.393,1.468)--(0.199,1.508)--(-0.000,1.523)--(-0.199,1.512)--(-0.395,1.474)--(-0.585,1.412)--(-0.765,1.325)--(-0.932,1.215)--
+(-1.084,1.084)--(-1.218,0.935)--(-1.331,0.768)--(-1.422,0.589)--(-1.488,0.399)--(-1.529,0.201)--(-1.544,0.000)--(-1.532,-0.202)--(-1.495,-0.401)--
+(-1.431,-0.593)--(-1.343,-0.775)--(-1.232,-0.945)--(-1.099,-1.099)--(-0.947,-1.235)--(-0.779,-1.349)--(-0.597,-1.441)--(-0.404,-1.508)--(-0.204,-1.550)--
+(-0.000,-1.565)--(0.204,-1.553)--(0.406,-1.515)--(0.601,-1.451)--(0.786,-1.361)--(0.958,-1.248)--(1.114,-1.114)--(1.251,-0.960)--(1.367,-0.789)--
+(1.460,-0.605)--(1.528,-0.410)--(1.571,-0.207)--(1.586,-0.000)--(1.574,0.207)--(1.535,0.411)--(1.470,0.609)--(1.380,0.796)--(1.265,0.971)--
+(1.129,1.129)--(0.973,1.268)--(0.800,1.386)--(0.613,1.480)--(0.415,1.549)--(0.210,1.591)--(-0.000,1.607)--(-0.210,1.595)--(-0.417,1.556)--
+(-0.617,1.489)--(-0.807,1.398)--(-0.984,1.282)--(-1.144,1.144)--(-1.285,0.986)--(-1.404,0.810)--(-1.499,0.621)--(-1.569,0.420)--(-1.612,0.212)--
+(-1.628,0.000)--(-1.616,-0.213)--(-1.576,-0.422)--(-1.509,-0.625)--(-1.416,-0.817)--(-1.298,-0.996)--(-1.159,-1.159)--(-0.998,-1.301)--(-0.821,-1.422)--
+(-0.629,-1.519)--(-0.426,-1.589)--(-0.215,-1.633)--(-0.000,-1.649)--(0.215,-1.637)--(0.428,-1.596)--(0.633,-1.528)--(0.828,-1.434)--(1.009,-1.315)--
+(1.173,-1.173)--(1.318,-1.011)--(1.440,-0.831)--(1.538,-0.637)--(1.610,-0.431)--(1.654,-0.218)--(1.670,-0.000)--(1.657,0.218)--(1.616,0.433)--
+(1.548,0.641)--(1.452,0.838)--(1.332,1.022)--(1.188,1.188)--(1.024,1.335)--(0.842,1.458)--(0.645,1.557)--(0.437,1.630)--(0.220,1.675)--
+(-0.000,1.691)--(-0.221,1.678)--(-0.439,1.637)--(-0.649,1.567)--(-0.849,1.470)--(-1.035,1.348)--(-1.203,1.203)--(-1.351,1.037)--(-1.476,0.852)--
+(-1.577,0.653)--(-1.650,0.442)--(-1.695,0.223)--(-1.712,0.000)--(-1.699,-0.224)--(-1.657,-0.444)--(-1.586,-0.657)--(-1.489,-0.859)--(-1.365,-1.047)--
+(-1.218,-1.218)--(-1.050,-1.368)--(-0.863,-1.495)--(-0.661,-1.596)--(-0.448,-1.670)--(-0.226,-1.716)--(-0.000,-1.733)--(0.226,-1.720)--(0.449,-1.677)--
+(0.665,-1.606)--(0.870,-1.507)--(1.060,-1.382)--(1.233,-1.233)--(1.384,-1.062)--(1.513,-0.873)--(1.615,-0.669)--(1.691,-0.453)--(1.737,-0.229)--
+(1.754,-0.000)--(1.741,0.229)--(1.697,0.455)--(1.625,0.673)--(1.525,0.880)--(1.398,1.073)--(1.248,1.248)--(1.075,1.401)--(0.884,1.531)--
+(0.677,1.635)--(0.458,1.711)--(0.231,1.758)--(-0.000,1.775)--(-0.232,1.761)--(-0.460,1.718)--(-0.681,1.645)--(-0.891,1.543)--(-1.086,1.415)--
+(-1.262,1.262)--(-1.418,1.088)--(-1.549,0.894)--(-1.654,0.685)--(-1.731,0.464)--(-1.779,0.234)--(-1.796,-0.000)--(-1.782,-0.235)--(-1.738,-0.466)--
+(-1.664,-0.689)--(-1.561,-0.901)--(-1.432,-1.099)--(-1.277,-1.277)--(-1.101,-1.434)--(-0.905,-1.567)--(-0.693,-1.674)--(-0.469,-1.752)--(-0.237,-1.800)--
+(-0.000,-1.817)--(0.237,-1.803)--(0.471,-1.758)--(0.697,-1.683)--(0.912,-1.579)--(1.111,-1.448)--(1.292,-1.292)--(1.451,-1.113)--(1.586,-0.915)--
+(1.693,-0.701)--(1.772,-0.475)--(1.820,-0.240)--(1.838,-0.000)--(1.824,0.240)--(1.779,0.477)--(1.703,0.705)--(1.598,0.922)--(1.465,1.124)--
+(1.307,1.307)--(1.126,1.468)--(0.926,1.604)--(0.709,1.712)--(0.480,1.792)--(0.242,1.841)--(-0.000,1.859)--(-0.243,1.845)--(-0.482,1.799)--
+(-0.713,1.722)--(-0.933,1.616)--(-1.137,1.482)--(-1.322,1.322)--(-1.484,1.139)--(-1.622,0.936)--(-1.732,0.717)--(-1.812,0.486)--(-1.862,0.245)--
+(-1.880,0.000)--(-1.865,-0.246)--(-1.819,-0.487)--(-1.742,-0.721)--(-1.634,-0.943)--(-1.498,-1.150)--(-1.337,-1.337)--(-1.152,-1.501)--(-0.947,-1.640)--
+(-0.725,-1.751)--(-0.491,-1.833)--(-0.248,-1.883)--(-0.000,-1.901)--(0.248,-1.886)--(0.493,-1.839)--(0.729,-1.761)--(0.954,-1.652)--(1.162,-1.515)--
+(1.351,-1.351)--(1.518,-1.165)--(1.658,-0.957)--(1.771,-0.733)--(1.853,-0.496)--(1.904,-0.251)--(1.922,-0.000)--(1.907,0.251)--(1.860,0.498)--
+(1.780,0.737)--(1.670,0.964)--(1.532,1.175)--(1.366,1.366)--(1.177,1.534)--(0.968,1.676)--(0.741,1.790)--(0.502,1.873)--(0.253,1.924)--
+(0.000,1.943)--(-0.254,1.928)--(-0.504,1.880)--(-0.745,1.800)--(-0.975,1.689)--(-1.188,1.548)--(-1.381,1.381)--(-1.551,1.190)--(-1.695,0.978)--
+(-1.809,0.749)--(-1.893,0.507)--(-1.945,0.256)--(-1.964,-0.000)--(-1.949,-0.257)--(-1.900,-0.509)--(-1.819,-0.753)--(-1.707,-0.985)--(-1.565,-1.201)--
+(-1.396,-1.396)--(-1.203,-1.568)--(-0.989,-1.713)--(-0.758,-1.829)--(-0.513,-1.914)--(-0.259,-1.966)--(-0.000,-1.985)--(0.259,-1.969)--(0.515,-1.920)--
+(0.762,-1.838)--(0.996,-1.725)--(1.214,-1.582)--(1.411,-1.411)--(1.584,-1.216)--(1.731,-0.999)--(1.848,-0.766)--(1.934,-0.518)--(1.987,-0.262)--
+(2.006,-0.000)--(1.990,0.262)--(1.941,0.520)--(1.858,0.770)--(1.743,1.006)--(1.598,1.226)--(1.426,1.426)--(1.228,1.601)--(1.010,1.749)--
+(0.774,1.868)--(0.524,1.954)--(0.264,2.008)--(0.000,2.027)--(-0.265,2.011)--(-0.525,1.961)--(-0.778,1.877)--(-1.017,1.761)--(-1.239,1.615)--
+(-1.441,1.441)--(-1.618,1.241)--(-1.767,1.020)--(-1.887,0.782)--(-1.975,0.529)--(-2.028,0.267)--(-2.048,0.000)--(-2.032,-0.268)--(-1.981,-0.531)--
+(-1.897,-0.786)--(-1.779,-1.027)--(-1.631,-1.252)--(-1.455,-1.455)--(-1.254,-1.634)--(-1.031,-1.785)--(-0.790,-1.906)--(-0.535,-1.995)--(-0.270,-2.049)--
+(-0.000,-2.069)--(0.270,-2.053)--(0.536,-2.002)--(0.794,-1.916)--(1.038,-1.798)--(1.265,-1.648)--(1.470,-1.470)--(1.651,-1.267)--(1.804,-1.041)--
+(1.926,-0.798)--(2.015,-0.540)--(2.070,-0.273)--(2.090,-0.000)--(2.074,0.273)--(2.022,0.542)--(1.935,0.802)--(1.816,1.048)--(1.665,1.277)--
+(1.485,1.485)--(1.280,1.668)--(1.052,1.822)--(0.806,1.945)--(0.545,2.035)--(0.275,2.091)--(0.000,2.111)--(-0.276,2.094)--(-0.547,2.042)--
+(-0.810,1.955)--(-1.059,1.834)--(-1.290,1.681)--(-1.500,1.500)--(-1.684,1.292)--(-1.840,1.062)--(-1.965,0.814)--(-2.056,0.551)--(-2.112,0.278)--
+(-2.132,-0.000)--(-2.115,-0.278)--(-2.062,-0.553)--(-1.974,-0.818)--(-1.852,-1.069)--(-1.698,-1.303)--(-1.515,-1.515)--(-1.305,-1.701)--(-1.073,-1.858)--
+(-0.822,-1.984)--(-0.556,-2.076)--(-0.281,-2.132)--(-0.000,-2.153)--(0.281,-2.136)--(0.558,-2.083)--(0.826,-1.994)--(1.080,-1.870)--(1.316,-1.715)--
+(1.530,-1.530)--(1.718,-1.318)--(1.876,-1.083)--(2.003,-0.830)--(2.096,-0.562)--(2.153,-0.283)--(2.174,-0.000)--(2.157,0.284)--(2.103,0.563)--
+(2.013,0.834)--(1.888,1.090)--(1.731,1.329)--(1.544,1.544)--(1.331,1.734)--(1.094,1.895)--(0.838,2.023)--(0.567,2.116)--(0.286,2.174)--
+(0.000,2.195)--(-0.287,2.178)--(-0.569,2.123)--(-0.842,2.032)--(-1.101,1.907)--(-1.341,1.748)--(-1.559,1.559)--(-1.751,1.343)--(-1.913,1.104)--
+(-2.042,0.846)--(-2.137,0.573)--(-2.195,0.289)--(-2.216,0.000)--(-2.198,-0.289)--(-2.143,-0.574)--(-2.052,-0.850)--(-1.925,-1.111)--(-1.765,-1.354)--
+(-1.574,-1.574)--(-1.356,-1.767)--(-1.115,-1.931)--(-0.854,-2.061)--(-0.578,-2.157)--(-0.292,-2.216)--(0.000,-2.237)--(0.292,-2.219)--(0.580,-2.164)--
+(0.858,-2.071)--(1.122,-1.943)--(1.367,-1.781)--(1.589,-1.589)--(1.784,-1.369)--(1.949,-1.125)--(2.081,-0.862)--(2.177,-0.583)--(2.236,-0.294)--
+(2.258,-0.000)--(2.240,0.295)--(2.184,0.585)--(2.091,0.866)--(1.961,1.132)--(1.798,1.380)--(1.604,1.604)--(1.382,1.801)--(1.136,1.967)--
+(0.870,2.100)--(0.589,2.198)--(0.297,2.257)--(0.000,2.279)--(-0.298,2.261)--(-0.591,2.204)--(-0.874,2.110)--(-1.143,1.979)--(-1.392,1.815)--
+(-1.619,1.619)--(-1.817,1.395)--(-1.985,1.146)--(-2.120,0.878)--(-2.218,0.594)--(-2.278,0.300)--(-2.300,-0.000)--(-2.282,-0.300)--(-2.225,-0.596)--
+(-2.129,-0.882)--(-1.997,-1.153)--(-1.831,-1.405)--(-1.633,-1.633)--(-1.407,-1.834)--(-1.157,-2.004)--(-0.886,-2.139)--(-0.600,-2.238)--(-0.303,-2.299)--
+(-0.000,-2.320)--(0.303,-2.302)--(0.601,-2.245)--(0.890,-2.149)--(1.164,-2.016)--(1.418,-1.848)--(1.648,-1.648)--(1.851,-1.420)--(2.022,-1.167)--
+(2.158,-0.894)--(2.258,-0.605)--(2.320,-0.305)--(2.341,0.000)--(2.323,0.306)--(2.265,0.607)--(2.168,0.898)--(2.034,1.174)--(1.865,1.431)--
+(1.663,1.663)--(1.433,1.867)--(1.178,2.040)--(0.902,2.178)--(0.611,2.279)--(0.308,2.341)--(0.000,2.362)--(-0.309,2.344)--(-0.612,2.285)--
+(-0.906,2.187)--(-1.185,2.052)--(-1.443,1.881)--(-1.678,1.678)--(-1.884,1.446)--(-2.058,1.188)--(-2.197,0.910)--(-2.299,0.616)--(-2.361,0.311)--
+(-2.383,0.000)--(-2.365,-0.311)--(-2.306,-0.618)--(-2.207,-0.914)--(-2.070,-1.195)--(-1.898,-1.456)--(-1.693,-1.693)--(-1.458,-1.901)--(-1.199,-2.076)--
+(-0.918,-2.217)--(-0.621,-2.319)--(-0.314,-2.382)--(0.000,-2.404)--(0.314,-2.386)--(0.623,-2.326)--(0.922,-2.226)--(1.206,-2.088)--(1.469,-1.914)--
+(1.708,-1.708)--(1.917,-1.471)--(2.094,-1.209)--(2.236,-0.926)--(2.339,-0.627)--(2.403,-0.316)--(2.425,-0.000)--(2.406,0.317)--(2.346,0.629)--
+(2.246,0.930)--(2.107,1.216)--(1.931,1.482)--(1.722,1.722)--(1.484,1.934)--(1.220,2.113)--(0.934,2.255)--(0.632,2.360)--(0.319,2.424)--
+(0.000,2.446)--(-0.320,2.427)--(-0.634,2.366)--(-0.938,2.265)--(-1.227,2.125)--(-1.495,1.948)--(-1.737,1.737)--(-1.951,1.497)--(-2.131,1.230)--
+(-2.275,0.942)--(-2.380,0.638)--(-2.445,0.322)--(-2.467,-0.000)--(-2.448,-0.322)--(-2.387,-0.640)--(-2.284,-0.946)--(-2.143,-1.237)--(-1.964,-1.507)--
+(-1.752,-1.752)--(-1.509,-1.967)--(-1.241,-2.149)--(-0.950,-2.294)--(-0.643,-2.400)--(-0.325,-2.465)--(-0.000,-2.488)--(0.325,-2.469)--(0.645,-2.407)--
+(0.954,-2.304)--(1.248,-2.161)--(1.520,-1.981)--(1.767,-1.767)--(1.984,-1.522)--(2.167,-1.251)--(2.313,-0.958)--(2.420,-0.649)--(2.486,-0.327)--
+(2.509,-0.000)--(2.490,0.328)--(2.427,0.650)--(2.323,0.962)--(2.179,1.258)--(1.998,1.533)--(1.782,1.782)--(1.535,2.001)--(1.262,2.185)--
+(0.966,2.333)--(0.654,2.441)--(0.330,2.507)--(0.000,2.530)--(-0.331,2.510)--(-0.656,2.447)--(-0.970,2.343)--(-1.269,2.197)--(-1.546,2.014)--
+(-1.797,1.797)--(-2.017,1.548)--(-2.203,1.272)--(-2.352,0.974)--(-2.461,0.659)--(-2.528,0.333)--(-2.551,0.000)--(-2.531,-0.333)--(-2.468,-0.661)--
+(-2.362,-0.978)--(-2.216,-1.279)--(-2.031,-1.558)--(-1.811,-1.811)--(-1.561,-2.034)--(-1.283,-2.222)--(-0.982,-2.372)--(-0.665,-2.481)--(-0.336,-2.549)--
+(0.000,-2.572)--(0.336,-2.552)--(0.667,-2.488)--(0.986,-2.381)--(1.290,-2.234)--(1.571,-2.048)--(1.826,-1.826)--(2.050,-1.573)--(2.240,-1.293)--
+(2.391,-0.990)--(2.502,-0.670)--(2.569,-0.338)--(2.593,-0.000)--(2.573,0.339)--(2.508,0.672)--(2.401,0.994)--(2.252,1.300)--(2.064,1.584)--
+(1.841,1.841)--(1.586,2.067)--(1.304,2.258)--(0.998,2.410)--(0.676,2.522)--(0.341,2.590)--(0.000,2.614)--(-0.341,2.594)--(-0.678,2.529)--
+(-1.002,2.420)--(-1.311,2.270)--(-1.597,2.081)--(-1.856,1.856)--(-2.084,1.599)--(-2.276,1.314)--(-2.430,1.006)--(-2.542,0.681)--(-2.611,0.344)--
+(-2.635,0.000)--(-2.614,-0.344)--(-2.549,-0.683)--(-2.439,-1.010)--(-2.288,-1.321)--(-2.098,-1.610)--(-1.871,-1.871)--(-1.612,-2.100)--(-1.325,-2.294)--
+(-1.014,-2.449)--(-0.687,-2.562)--(-0.346,-2.632)--(-0.000,-2.656)--(0.347,-2.635)--(0.688,-2.569)--(1.018,-2.459)--(1.332,-2.306)--(1.622,-2.114)--
+(1.886,-1.886)--(2.117,-1.624)--(2.312,-1.335)--(2.469,-1.023)--(2.583,-0.692)--(2.653,-0.349)--(2.677,0.000)--(2.656,0.350)--(2.589,0.694)--
+(2.478,1.027)--(2.325,1.342)--(2.131,1.635)--(1.900,1.900)--(1.637,2.134)--(1.346,2.331)--(1.031,2.488)--(0.697,2.603)--(0.352,2.673)--
+(0.000,2.698)--(-0.352,2.677)--(-0.699,2.610)--(-1.035,2.498)--(-1.353,2.343)--(-1.648,2.148)--(-1.915,1.915)--(-2.150,1.650)--(-2.349,1.356)--
+(-2.507,1.039)--(-2.623,0.703)--(-2.694,0.355)--(-2.719,0.000)--(-2.698,-0.355)--(-2.630,-0.705)--(-2.517,-1.043)--(-2.361,-1.363)--(-2.164,-1.661)--
+(-1.930,-1.930)--(-1.663,-2.167)--(-1.367,-2.367)--(-1.047,-2.527)--(-0.708,-2.643)--(-0.357,-2.715)--(0.000,-2.740)--(0.358,-2.718)--(0.710,-2.650)--
+(1.051,-2.536)--(1.374,-2.379)--(1.673,-2.181)--(1.945,-1.945)--(2.184,-1.676)--(2.385,-1.377)--(2.546,-1.055)--(2.664,-0.714)--(2.736,-0.360)--
+(2.761,-0.000)--(2.739,0.361)--(2.670,0.716)--(2.556,1.059)--(2.397,1.384)--(2.197,1.686)--(1.960,1.960)--(1.688,2.200)--(1.388,2.403)--
+(1.063,2.565)--(0.719,2.684)--(0.363,2.757)--(0.000,2.782)--(-0.363,2.760)--(-0.721,2.691)--(-1.067,2.575)--(-1.395,2.415)--(-1.699,2.214)--
+(-1.975,1.975)--(-2.217,1.701)--(-2.421,1.398)--(-2.585,1.071)--(-2.704,0.725)--(-2.777,0.366)--(-2.803,0.000)--(-2.781,-0.366)--(-2.711,-0.726)--
+(-2.595,-1.075)--(-2.434,-1.405)--(-2.231,-1.712)--(-1.989,-1.989)--(-1.714,-2.234)--(-1.409,-2.440)--(-1.079,-2.604)--(-0.730,-2.724)--(-0.368,-2.798)--
+(-0.000,-2.824)--(0.369,-2.802)--(0.732,-2.731)--(1.083,-2.614)--(1.416,-2.452)--(1.724,-2.247)--(2.004,-2.004)--(2.250,-1.727)--(2.458,-1.419)--
+(2.624,-1.087)--(2.745,-0.735)--(2.819,-0.371)--(2.845,-0.000)--(2.822,0.372)--(2.751,0.737)--(2.633,1.091)--(2.470,1.426)--(2.264,1.737)--
+(2.019,2.019)--(1.739,2.267)--(1.429,2.476)--(1.095,2.643)--(0.741,2.765)--(0.374,2.840)--(0.000,2.866)--(-0.374,2.843)--(-0.743,2.772)--
+(-1.099,2.653)--(-1.436,2.488)--(-1.750,2.281)--(-2.034,2.034)--(-2.283,1.752)--(-2.494,1.440)--(-2.662,1.103)--(-2.785,0.746)--(-2.861,0.377)--
+(-2.887,0.000)--(-2.864,-0.377)--(-2.792,-0.748)--(-2.672,-1.107)--(-2.506,-1.447)--(-2.297,-1.763)--(-2.049,-2.049)--(-1.765,-2.300)--(-1.450,-2.512)--
+(-1.111,-2.682)--(-0.752,-2.805)--(-0.379,-2.881)--(0.000,-2.908)--(0.380,-2.885)--(0.754,-2.812)--(1.115,-2.691)--(1.457,-2.524)--(1.776,-2.314)--
+(2.064,-2.064)--(2.317,-1.778)--(2.530,-1.461)--(2.701,-1.119)--(2.826,-0.757)--(2.902,-0.382)--(2.929,-0.000)--(2.906,0.383)--(2.832,0.759)--
+(2.711,1.123)--(2.543,1.468)--(2.331,1.788)--(2.078,2.078)--(1.790,2.333)--(1.471,2.549)--(1.127,2.720)--(0.763,2.846)--(0.385,2.923)--
+(0.000,2.950)--(-0.385,2.926)--(-0.764,2.853)--(-1.131,2.730)--(-1.478,2.561)--(-1.801,2.347)--(-2.093,2.093)--(-2.350,1.803)--(-2.567,1.482)--
+(-2.740,1.135)--(-2.866,0.768)--(-2.944,0.388)--(-2.971,0.000)--(-2.947,-0.388)--(-2.873,-0.770)--(-2.750,-1.139)--(-2.579,-1.489)--(-2.364,-1.814)--
+(-2.108,-2.108)--(-1.816,-2.367)--(-1.492,-2.585)--(-1.143,-2.759)--(-0.773,-2.887)--(-0.390,-2.965)--(0.000,-2.992)--(0.391,-2.968)--(0.775,-2.893)--
+(1.147,-2.769)--(1.499,-2.597)--(1.827,-2.381)--(2.123,-2.123)--(2.383,-1.829)--(2.603,-1.503)--(2.779,-1.151)--(2.907,-0.779)--(2.985,-0.393)--
+(3.013,0.000)--(2.989,0.393)--(2.914,0.781)--(2.788,1.155)--(2.615,1.510)--(2.397,1.839)--(2.138,2.138)--(1.842,2.400)--(1.513,2.621)--
+(1.159,2.798)--(0.784,2.927)--(0.396,3.006)--(0.000,3.034)--(-0.396,3.010)--(-0.786,2.934)--(-1.163,2.808)--(-1.520,2.633)--(-1.852,2.414)--
+(-2.153,2.153)--(-2.417,1.854)--(-2.639,1.524)--(-2.817,1.167)--(-2.947,0.790)--(-3.027,0.398)--(-3.055,0.000)--(-3.030,-0.399)--(-2.954,-0.792)--
+(-2.827,-1.171)--(-2.652,-1.531)--(-2.430,-1.865)--(-2.167,-2.167)--(-1.867,-2.433)--(-1.534,-2.658)--(-1.175,-2.837)--(-0.795,-2.968)--(-0.401,-3.048)--
+(-0.000,-3.076)--(0.402,-3.051)--(0.797,-2.974)--(1.179,-2.846)--(1.541,-2.670)--(1.878,-2.447)--(2.182,-2.182)--(2.450,-1.880)--(2.676,-1.545)--
+(2.856,-1.183)--(2.988,-0.801)--(3.068,-0.404)--(3.097,-0.000)--(3.072,0.404)--(2.995,0.802)--(2.866,1.187)--(2.688,1.552)--(2.464,1.890)--
+(2.197,2.197)--(1.893,2.466)--(1.555,2.694)--(1.191,2.876)--(0.806,3.008)--(0.407,3.089)--(-0.000,3.118)--(-0.407,3.093)--(-0.808,3.015)--
+(-1.195,2.885)--(-1.562,2.706)--(-1.903,2.480)--(-2.212,2.212)--(-2.483,1.905)--(-2.712,1.566)--(-2.895,1.199)--(-3.028,0.811)--(-3.110,0.409)--
+(-3.139,0.000)--(-3.114,-0.410)--(-3.035,-0.813)--(-2.905,-1.203)--(-2.724,-1.573)--(-2.497,-1.916)--(-2.227,-2.227)--(-1.918,-2.500)--(-1.576,-2.730)--
+(-1.207,-2.914)--(-0.817,-3.049)--(-0.412,-3.131)--(-0.000,-3.160)--(0.413,-3.134)--(0.819,-3.055)--(1.211,-2.924)--(1.583,-2.742)--(1.929,-2.514)--
+(2.242,-2.242)--(2.516,-1.931)--(2.748,-1.587)--(2.934,-1.215)--(3.069,-0.822)--(3.152,-0.415)--(3.181,-0.000)--(3.155,0.415)--(3.076,0.824)--
+(2.943,1.219)--(2.761,1.594)--(2.530,1.942)--(2.256,2.256)--(1.944,2.533)--(1.597,2.767)--(1.223,2.953)--(0.828,3.089)--(0.418,3.172)--
+(0.000,3.202)--(-0.418,3.176)--(-0.830,3.096)--(-1.227,2.963)--(-1.604,2.779)--(-1.954,2.547)--(-2.271,2.271)--(-2.550,1.956)--(-2.785,1.608)--
+(-2.972,1.231)--(-3.109,0.833)--(-3.193,0.420)--(-3.223,-0.000)--(-3.197,-0.421)--(-3.116,-0.835)--(-2.982,-1.235)--(-2.797,-1.615)--(-2.564,-1.967)--
+(-2.286,-2.286)--(-1.969,-2.566)--(-1.618,-2.803)--(-1.239,-2.992)--(-0.839,-3.130)--(-0.423,-3.214)--(-0.000,-3.244)--(0.424,-3.217)--(0.840,-3.136)--
+(1.243,-3.001)--(1.625,-2.815)--(1.980,-2.580)--(2.301,-2.301)--(2.583,-1.982)--(2.821,-1.629)--(3.011,-1.247)--(3.150,-0.844)--(3.235,-0.426)--
+(3.264,-0.000)--(3.238,0.426)--(3.157,0.846)--(3.021,1.251)--(2.833,1.636)--(2.597,1.993)--(2.316,2.316)--(1.995,2.600)--(1.639,2.839)--
+(1.255,3.031)--(0.849,3.170)--(0.429,3.256)--(0.000,3.285)--(-0.429,3.259)--(-0.851,3.177)--(-1.259,3.040)--(-1.646,2.851)--(-2.005,2.613)--
+(-2.331,2.331)--(-2.616,2.008)--(-2.857,1.650)--(-3.050,1.263)--(-3.190,0.855)--(-3.276,0.431)--(-3.306,0.000)--(-3.280,-0.432)--(-3.197,-0.857)--
+(-3.060,-1.267)--(-2.870,-1.657)--(-2.630,-2.018)--(-2.345,-2.345)--(-2.020,-2.633)--(-1.660,-2.876)--(-1.271,-3.069)--(-0.860,-3.211)--(-0.434,-3.297)--
+(0.000,-3.327)--(0.435,-3.301)--(0.862,-3.217)--(1.275,-3.079)--(1.667,-2.888)--(2.031,-2.647)--(2.360,-2.360)--(2.650,-2.033)--(2.894,-1.671)--
+(3.089,-1.279)--(3.231,-0.866)--(3.318,-0.437)--(3.348,0.000)--(3.321,0.437)--(3.238,0.868)--(3.098,1.283)--(2.906,1.678)--(2.663,2.044)--
+(2.375,2.375)--(2.046,2.666)--(1.681,2.912)--(1.287,3.108)--(0.871,3.251)--(0.440,3.339)--(0.000,3.369)--(-0.440,3.342)--(-0.873,3.258)--
+(-1.291,3.118)--(-1.688,2.924)--(-2.056,2.680)--(-2.390,2.390)--(-2.683,2.059)--(-2.930,1.692)--(-3.127,1.295)--(-3.271,0.877)--(-3.360,0.442)--
+(-3.390,0.000)--(-3.363,-0.443)--(-3.278,-0.878)--(-3.137,-1.299)--(-2.942,-1.699)--(-2.697,-2.069)--(-2.405,-2.405)--(-2.071,-2.699)--(-1.702,-2.948)--
+(-1.303,-3.147)--(-0.882,-3.292)--(-0.445,-3.380)--(-0.000,-3.411)--(0.445,-3.384)--(0.884,-3.298)--(1.307,-3.156)--(1.709,-2.960)--(2.082,-2.713)--
+(2.420,-2.420)--(2.716,-2.084)--(2.966,-1.713)--(3.166,-1.311)--(3.312,-0.887)--(3.401,-0.448)--(3.432,0.000)--(3.405,0.448)--(3.319,0.889)--
+(3.176,1.315)--(2.978,1.720)--(2.730,2.095)--(2.434,2.434)--(2.097,2.733)--(1.723,2.985)--(1.319,3.186)--(0.893,3.332)--(0.451,3.422)--
+(-0.000,3.453)--(-0.451,3.425)--(-0.895,3.339)--(-1.323,3.195)--(-1.730,2.997)--(-2.108,2.747)--(-2.449,2.449)--(-2.749,2.110)--(-3.003,1.734)--
+(-3.205,1.328)--(-3.352,0.898)--(-3.443,0.453)--(-3.474,0.000)--(-3.446,-0.454)--(-3.359,-0.900)--(-3.215,-1.332)--(-3.015,-1.741)--(-2.763,-2.120)--
+(-2.464,-2.464)--(-2.122,-2.766)--(-1.744,-3.021)--(-1.336,-3.224)--(-0.904,-3.373)--(-0.456,-3.464)--(-0.000,-3.495)--(0.456,-3.467)--(0.906,-3.379)--
+(1.340,-3.234)--(1.751,-3.033)--(2.133,-2.780)--(2.479,-2.479)--(2.783,-2.135)--(3.039,-1.755)--(3.244,-1.344)--(3.393,-0.909)--(3.484,-0.459)--
+(3.516,-0.000)--(3.488,0.459)--(3.400,0.911)--(3.253,1.348)--(3.051,1.762)--(2.796,2.146)--(2.494,2.494)--(2.148,2.799)--(1.765,3.057)--
+(1.352,3.263)--(0.915,3.413)--(0.461,3.505)--(0.000,3.537)--(-0.462,3.509)--(-0.916,3.420)--(-1.356,3.273)--(-1.772,3.069)--(-2.159,2.813)--
+(-2.509,2.509)--(-2.816,2.161)--(-3.075,1.776)--(-3.282,1.360)--(-3.433,0.920)--(-3.526,0.464)--(-3.558,-0.000)--(-3.529,-0.465)--(-3.440,-0.922)--
+(-3.292,-1.364)--(-3.087,-1.783)--(-2.830,-2.171)--(-2.523,-2.523)--(-2.173,-2.833)--(-1.786,-3.093)--(-1.368,-3.302)--(-0.925,-3.454)--(-0.467,-3.547)--
+(-0.000,-3.579)--(0.467,-3.550)--(0.927,-3.460)--(1.372,-3.311)--(1.793,-3.106)--(2.184,-2.846)--(2.538,-2.538)--(2.849,-2.186)--(3.112,-1.797)--
+(3.321,-1.376)--(3.474,-0.931)--(3.567,-0.470)--(3.600,-0.000);
+\end{scope}
+\fill[sqC!45] (4.300,-2.750)--(4.490,-2.735)--(4.680,-2.719)--(4.870,-2.704)--(5.060,-2.688)--(5.250,-2.673)--(5.440,-2.657)--(5.630,-2.642)--(5.820,-2.626)--
+(6.010,-2.611)--(6.200,-2.595)--(6.390,-2.580)--(6.580,-2.564)--(6.770,-2.549)--(6.960,-2.533)--(7.150,-2.518)--(7.340,-2.502)--(7.530,-2.487)--
+(7.720,-2.471)--(7.910,-2.456)--(8.100,-2.440)--(8.290,-2.425)--(8.480,-2.409)--(8.670,-2.394)--(8.860,-2.378)--(9.050,-2.363)--(9.240,-2.347)--
+(9.430,-2.332)--(9.620,-2.316)--(9.810,-2.301)--(10.000,-2.285)--(10.190,-2.270)--(10.380,-2.254)--(10.570,-2.239)--(10.760,-2.223)--(10.950,-2.208)--
+(11.140,-2.192)--(11.330,-2.177)--(11.520,-2.161)--(11.710,-2.146)--(11.900,-2.130)--(11.900,-2.159)--(11.710,-2.175)--(11.520,-2.190)--(11.330,-2.205)--
+(11.140,-2.220)--(10.950,-2.236)--(10.760,-2.251)--(10.570,-2.266)--(10.380,-2.281)--(10.190,-2.297)--(10.000,-2.312)--(9.810,-2.327)--(9.620,-2.342)--
+(9.430,-2.358)--(9.240,-2.373)--(9.050,-2.388)--(8.860,-2.404)--(8.670,-2.419)--(8.480,-2.434)--(8.290,-2.449)--(8.100,-2.465)--(7.910,-2.480)--
+(7.720,-2.495)--(7.530,-2.510)--(7.340,-2.526)--(7.150,-2.541)--(6.960,-2.556)--(6.770,-2.571)--(6.580,-2.587)--(6.390,-2.602)--(6.200,-2.617)--
+(6.010,-2.632)--(5.820,-2.648)--(5.630,-2.663)--(5.440,-2.678)--(5.250,-2.694)--(5.060,-2.709)--(4.870,-2.724)--(4.680,-2.739)--(4.490,-2.755)--
+(4.300,-2.770)--cycle;
+\draw[line width=.5pt] (4.300,-2.750)--(4.490,-2.735)--(4.680,-2.719)--(4.870,-2.704)--(5.060,-2.688)--(5.250,-2.673)--(5.440,-2.657)--(5.630,-2.642)--(5.820,-2.626)--
+(6.010,-2.611)--(6.200,-2.595)--(6.390,-2.580)--(6.580,-2.564)--(6.770,-2.549)--(6.960,-2.533)--(7.150,-2.518)--(7.340,-2.502)--(7.530,-2.487)--
+(7.720,-2.471)--(7.910,-2.456)--(8.100,-2.440)--(8.290,-2.425)--(8.480,-2.409)--(8.670,-2.394)--(8.860,-2.378)--(9.050,-2.363)--(9.240,-2.347)--
+(9.430,-2.332)--(9.620,-2.316)--(9.810,-2.301)--(10.000,-2.285)--(10.190,-2.270)--(10.380,-2.254)--(10.570,-2.239)--(10.760,-2.223)--(10.950,-2.208)--
+(11.140,-2.192)--(11.330,-2.177)--(11.520,-2.161)--(11.710,-2.146)--(11.900,-2.130);
+\draw[line width=.5pt] (4.300,-2.770)--(4.490,-2.755)--(4.680,-2.739)--(4.870,-2.724)--(5.060,-2.709)--(5.250,-2.694)--(5.440,-2.678)--(5.630,-2.663)--(5.820,-2.648)--
+(6.010,-2.632)--(6.200,-2.617)--(6.390,-2.602)--(6.580,-2.587)--(6.770,-2.571)--(6.960,-2.556)--(7.150,-2.541)--(7.340,-2.526)--(7.530,-2.510)--
+(7.720,-2.495)--(7.910,-2.480)--(8.100,-2.465)--(8.290,-2.449)--(8.480,-2.434)--(8.670,-2.419)--(8.860,-2.404)--(9.050,-2.388)--(9.240,-2.373)--
+(9.430,-2.358)--(9.620,-2.342)--(9.810,-2.327)--(10.000,-2.312)--(10.190,-2.297)--(10.380,-2.281)--(10.570,-2.266)--(10.760,-2.251)--(10.950,-2.236)--
+(11.140,-2.220)--(11.330,-2.205)--(11.520,-2.190)--(11.710,-2.175)--(11.900,-2.159);
+\fill[sqC!45] (4.300,-2.130)--(4.490,-2.115)--(4.680,-2.099)--(4.870,-2.084)--(5.060,-2.068)--(5.250,-2.053)--(5.440,-2.037)--(5.630,-2.022)--(5.820,-2.006)--
+(6.010,-1.991)--(6.200,-1.975)--(6.390,-1.960)--(6.580,-1.944)--(6.770,-1.929)--(6.960,-1.913)--(7.150,-1.898)--(7.340,-1.882)--(7.530,-1.867)--
+(7.720,-1.851)--(7.910,-1.836)--(8.100,-1.820)--(8.290,-1.805)--(8.480,-1.789)--(8.670,-1.774)--(8.860,-1.758)--(9.050,-1.743)--(9.240,-1.727)--
+(9.430,-1.712)--(9.620,-1.696)--(9.810,-1.681)--(10.000,-1.665)--(10.190,-1.650)--(10.380,-1.634)--(10.570,-1.619)--(10.760,-1.603)--(10.950,-1.588)--
+(11.140,-1.572)--(11.330,-1.557)--(11.520,-1.541)--(11.710,-1.526)--(11.900,-1.510)--(11.900,-1.548)--(11.710,-1.564)--(11.520,-1.579)--(11.330,-1.594)--
+(11.140,-1.610)--(10.950,-1.625)--(10.760,-1.640)--(10.570,-1.655)--(10.380,-1.671)--(10.190,-1.686)--(10.000,-1.701)--(9.810,-1.716)--(9.620,-1.732)--
+(9.430,-1.747)--(9.240,-1.762)--(9.050,-1.778)--(8.860,-1.793)--(8.670,-1.808)--(8.480,-1.823)--(8.290,-1.839)--(8.100,-1.854)--(7.910,-1.869)--
+(7.720,-1.884)--(7.530,-1.900)--(7.340,-1.915)--(7.150,-1.930)--(6.960,-1.946)--(6.770,-1.961)--(6.580,-1.976)--(6.390,-1.991)--(6.200,-2.007)--
+(6.010,-2.022)--(5.820,-2.037)--(5.630,-2.052)--(5.440,-2.068)--(5.250,-2.083)--(5.060,-2.098)--(4.870,-2.113)--(4.680,-2.129)--(4.490,-2.144)--
+(4.300,-2.159)--cycle;
+\draw[line width=.5pt] (4.300,-2.130)--(4.490,-2.115)--(4.680,-2.099)--(4.870,-2.084)--(5.060,-2.068)--(5.250,-2.053)--(5.440,-2.037)--(5.630,-2.022)--(5.820,-2.006)--
+(6.010,-1.991)--(6.200,-1.975)--(6.390,-1.960)--(6.580,-1.944)--(6.770,-1.929)--(6.960,-1.913)--(7.150,-1.898)--(7.340,-1.882)--(7.530,-1.867)--
+(7.720,-1.851)--(7.910,-1.836)--(8.100,-1.820)--(8.290,-1.805)--(8.480,-1.789)--(8.670,-1.774)--(8.860,-1.758)--(9.050,-1.743)--(9.240,-1.727)--
+(9.430,-1.712)--(9.620,-1.696)--(9.810,-1.681)--(10.000,-1.665)--(10.190,-1.650)--(10.380,-1.634)--(10.570,-1.619)--(10.760,-1.603)--(10.950,-1.588)--
+(11.140,-1.572)--(11.330,-1.557)--(11.520,-1.541)--(11.710,-1.526)--(11.900,-1.510);
+\draw[line width=.5pt] (4.300,-2.159)--(4.490,-2.144)--(4.680,-2.129)--(4.870,-2.113)--(5.060,-2.098)--(5.250,-2.083)--(5.440,-2.068)--(5.630,-2.052)--(5.820,-2.037)--
+(6.010,-2.022)--(6.200,-2.007)--(6.390,-1.991)--(6.580,-1.976)--(6.770,-1.961)--(6.960,-1.946)--(7.150,-1.930)--(7.340,-1.915)--(7.530,-1.900)--
+(7.720,-1.884)--(7.910,-1.869)--(8.100,-1.854)--(8.290,-1.839)--(8.480,-1.823)--(8.670,-1.808)--(8.860,-1.793)--(9.050,-1.778)--(9.240,-1.762)--
+(9.430,-1.747)--(9.620,-1.732)--(9.810,-1.716)--(10.000,-1.701)--(10.190,-1.686)--(10.380,-1.671)--(10.570,-1.655)--(10.760,-1.640)--(10.950,-1.625)--
+(11.140,-1.610)--(11.330,-1.594)--(11.520,-1.579)--(11.710,-1.564)--(11.900,-1.548);
+\fill[sqC!45] (4.300,-1.510)--(4.490,-1.495)--(4.680,-1.479)--(4.870,-1.464)--(5.060,-1.448)--(5.250,-1.433)--(5.440,-1.417)--(5.630,-1.402)--(5.820,-1.386)--
+(6.010,-1.371)--(6.200,-1.355)--(6.390,-1.340)--(6.580,-1.324)--(6.770,-1.309)--(6.960,-1.293)--(7.150,-1.278)--(7.340,-1.262)--(7.530,-1.247)--
+(7.720,-1.231)--(7.910,-1.216)--(8.100,-1.200)--(8.290,-1.185)--(8.480,-1.169)--(8.670,-1.154)--(8.860,-1.138)--(9.050,-1.123)--(9.240,-1.107)--
+(9.430,-1.092)--(9.620,-1.076)--(9.810,-1.061)--(10.000,-1.045)--(10.190,-1.030)--(10.380,-1.014)--(10.570,-0.999)--(10.760,-0.983)--(10.950,-0.968)--
+(11.140,-0.952)--(11.330,-0.937)--(11.520,-0.921)--(11.710,-0.906)--(11.900,-0.890)--(11.900,-0.937)--(11.710,-0.953)--(11.520,-0.968)--(11.330,-0.983)--
+(11.140,-0.998)--(10.950,-1.014)--(10.760,-1.029)--(10.570,-1.044)--(10.380,-1.060)--(10.190,-1.075)--(10.000,-1.090)--(9.810,-1.105)--(9.620,-1.121)--
+(9.430,-1.136)--(9.240,-1.151)--(9.050,-1.166)--(8.860,-1.182)--(8.670,-1.197)--(8.480,-1.212)--(8.290,-1.228)--(8.100,-1.243)--(7.910,-1.258)--
+(7.720,-1.273)--(7.530,-1.289)--(7.340,-1.304)--(7.150,-1.319)--(6.960,-1.335)--(6.770,-1.350)--(6.580,-1.365)--(6.390,-1.380)--(6.200,-1.396)--
+(6.010,-1.411)--(5.820,-1.426)--(5.630,-1.442)--(5.440,-1.457)--(5.250,-1.472)--(5.060,-1.487)--(4.870,-1.503)--(4.680,-1.518)--(4.490,-1.533)--
+(4.300,-1.548)--cycle;
+\draw[line width=.5pt] (4.300,-1.510)--(4.490,-1.495)--(4.680,-1.479)--(4.870,-1.464)--(5.060,-1.448)--(5.250,-1.433)--(5.440,-1.417)--(5.630,-1.402)--(5.820,-1.386)--
+(6.010,-1.371)--(6.200,-1.355)--(6.390,-1.340)--(6.580,-1.324)--(6.770,-1.309)--(6.960,-1.293)--(7.150,-1.278)--(7.340,-1.262)--(7.530,-1.247)--
+(7.720,-1.231)--(7.910,-1.216)--(8.100,-1.200)--(8.290,-1.185)--(8.480,-1.169)--(8.670,-1.154)--(8.860,-1.138)--(9.050,-1.123)--(9.240,-1.107)--
+(9.430,-1.092)--(9.620,-1.076)--(9.810,-1.061)--(10.000,-1.045)--(10.190,-1.030)--(10.380,-1.014)--(10.570,-0.999)--(10.760,-0.983)--(10.950,-0.968)--
+(11.140,-0.952)--(11.330,-0.937)--(11.520,-0.921)--(11.710,-0.906)--(11.900,-0.890);
+\draw[line width=.5pt] (4.300,-1.548)--(4.490,-1.533)--(4.680,-1.518)--(4.870,-1.503)--(5.060,-1.487)--(5.250,-1.472)--(5.440,-1.457)--(5.630,-1.442)--(5.820,-1.426)--
+(6.010,-1.411)--(6.200,-1.396)--(6.390,-1.380)--(6.580,-1.365)--(6.770,-1.350)--(6.960,-1.335)--(7.150,-1.319)--(7.340,-1.304)--(7.530,-1.289)--
+(7.720,-1.273)--(7.910,-1.258)--(8.100,-1.243)--(8.290,-1.228)--(8.480,-1.212)--(8.670,-1.197)--(8.860,-1.182)--(9.050,-1.166)--(9.240,-1.151)--
+(9.430,-1.136)--(9.620,-1.121)--(9.810,-1.105)--(10.000,-1.090)--(10.190,-1.075)--(10.380,-1.060)--(10.570,-1.044)--(10.760,-1.029)--(10.950,-1.014)--
+(11.140,-0.998)--(11.330,-0.983)--(11.520,-0.968)--(11.710,-0.953)--(11.900,-0.937);
+\fill[sqC!45] (4.300,-0.890)--(4.490,-0.875)--(4.680,-0.859)--(4.870,-0.844)--(5.060,-0.828)--(5.250,-0.813)--(5.440,-0.797)--(5.630,-0.782)--(5.820,-0.766)--
+(6.010,-0.751)--(6.200,-0.735)--(6.390,-0.720)--(6.580,-0.704)--(6.770,-0.689)--(6.960,-0.673)--(7.150,-0.658)--(7.340,-0.642)--(7.530,-0.627)--
+(7.720,-0.611)--(7.910,-0.596)--(8.100,-0.580)--(8.290,-0.565)--(8.480,-0.549)--(8.670,-0.534)--(8.860,-0.518)--(9.050,-0.503)--(9.240,-0.487)--
+(9.430,-0.472)--(9.620,-0.456)--(9.810,-0.441)--(10.000,-0.425)--(10.190,-0.410)--(10.380,-0.394)--(10.570,-0.379)--(10.760,-0.363)--(10.950,-0.348)--
+(11.140,-0.332)--(11.330,-0.317)--(11.520,-0.301)--(11.710,-0.286)--(11.900,-0.270)--(11.900,-0.326)--(11.710,-0.341)--(11.520,-0.356)--(11.330,-0.372)--
+(11.140,-0.387)--(10.950,-0.402)--(10.760,-0.418)--(10.570,-0.433)--(10.380,-0.448)--(10.190,-0.463)--(10.000,-0.479)--(9.810,-0.494)--(9.620,-0.509)--
+(9.430,-0.525)--(9.240,-0.540)--(9.050,-0.555)--(8.860,-0.570)--(8.670,-0.586)--(8.480,-0.601)--(8.290,-0.616)--(8.100,-0.632)--(7.910,-0.647)--
+(7.720,-0.662)--(7.530,-0.677)--(7.340,-0.693)--(7.150,-0.708)--(6.960,-0.723)--(6.770,-0.739)--(6.580,-0.754)--(6.390,-0.769)--(6.200,-0.784)--
+(6.010,-0.800)--(5.820,-0.815)--(5.630,-0.830)--(5.440,-0.846)--(5.250,-0.861)--(5.060,-0.876)--(4.870,-0.891)--(4.680,-0.907)--(4.490,-0.922)--
+(4.300,-0.937)--cycle;
+\draw[line width=.5pt] (4.300,-0.890)--(4.490,-0.875)--(4.680,-0.859)--(4.870,-0.844)--(5.060,-0.828)--(5.250,-0.813)--(5.440,-0.797)--(5.630,-0.782)--(5.820,-0.766)--
+(6.010,-0.751)--(6.200,-0.735)--(6.390,-0.720)--(6.580,-0.704)--(6.770,-0.689)--(6.960,-0.673)--(7.150,-0.658)--(7.340,-0.642)--(7.530,-0.627)--
+(7.720,-0.611)--(7.910,-0.596)--(8.100,-0.580)--(8.290,-0.565)--(8.480,-0.549)--(8.670,-0.534)--(8.860,-0.518)--(9.050,-0.503)--(9.240,-0.487)--
+(9.430,-0.472)--(9.620,-0.456)--(9.810,-0.441)--(10.000,-0.425)--(10.190,-0.410)--(10.380,-0.394)--(10.570,-0.379)--(10.760,-0.363)--(10.950,-0.348)--
+(11.140,-0.332)--(11.330,-0.317)--(11.520,-0.301)--(11.710,-0.286)--(11.900,-0.270);
+\draw[line width=.5pt] (4.300,-0.937)--(4.490,-0.922)--(4.680,-0.907)--(4.870,-0.891)--(5.060,-0.876)--(5.250,-0.861)--(5.440,-0.846)--(5.630,-0.830)--(5.820,-0.815)--
+(6.010,-0.800)--(6.200,-0.784)--(6.390,-0.769)--(6.580,-0.754)--(6.770,-0.739)--(6.960,-0.723)--(7.150,-0.708)--(7.340,-0.693)--(7.530,-0.677)--
+(7.720,-0.662)--(7.910,-0.647)--(8.100,-0.632)--(8.290,-0.616)--(8.480,-0.601)--(8.670,-0.586)--(8.860,-0.570)--(9.050,-0.555)--(9.240,-0.540)--
+(9.430,-0.525)--(9.620,-0.509)--(9.810,-0.494)--(10.000,-0.479)--(10.190,-0.463)--(10.380,-0.448)--(10.570,-0.433)--(10.760,-0.418)--(10.950,-0.402)--
+(11.140,-0.387)--(11.330,-0.372)--(11.520,-0.356)--(11.710,-0.341)--(11.900,-0.326);
+\node[above right,inner sep=1pt] at (4.3,-0.63) {\footnotesize turns 3 to 6};
+\fill[sqC!45] (4.300,0.450)--(4.490,0.465)--(4.680,0.481)--(4.870,0.496)--(5.060,0.512)--(5.250,0.527)--(5.440,0.543)--(5.630,0.558)--(5.820,0.574)--
+(6.010,0.589)--(6.200,0.605)--(6.390,0.620)--(6.580,0.636)--(6.770,0.651)--(6.960,0.667)--(7.150,0.682)--(7.340,0.698)--(7.530,0.713)--
+(7.720,0.729)--(7.910,0.744)--(8.100,0.760)--(8.290,0.775)--(8.480,0.791)--(8.670,0.806)--(8.860,0.822)--(9.050,0.837)--(9.240,0.853)--
+(9.430,0.868)--(9.620,0.883)--(9.810,0.899)--(10.000,0.914)--(10.190,0.930)--(10.380,0.945)--(10.570,0.961)--(10.760,0.976)--(10.950,0.992)--
+(11.140,1.007)--(11.330,1.023)--(11.520,1.038)--(11.710,1.054)--(11.900,1.069)--(11.900,0.920)--(11.710,0.905)--(11.520,0.889)--(11.330,0.874)--
+(11.140,0.858)--(10.950,0.843)--(10.760,0.827)--(10.570,0.812)--(10.380,0.796)--(10.190,0.781)--(10.000,0.766)--(9.810,0.750)--(9.620,0.735)--
+(9.430,0.719)--(9.240,0.704)--(9.050,0.688)--(8.860,0.673)--(8.670,0.658)--(8.480,0.642)--(8.290,0.627)--(8.100,0.611)--(7.910,0.596)--
+(7.720,0.580)--(7.530,0.565)--(7.340,0.550)--(7.150,0.534)--(6.960,0.519)--(6.770,0.503)--(6.580,0.488)--(6.390,0.472)--(6.200,0.457)--
+(6.010,0.442)--(5.820,0.426)--(5.630,0.411)--(5.440,0.395)--(5.250,0.380)--(5.060,0.364)--(4.870,0.349)--(4.680,0.333)--(4.490,0.318)--
+(4.300,0.303)--cycle;
+\draw[line width=.5pt] (4.300,0.450)--(4.490,0.465)--(4.680,0.481)--(4.870,0.496)--(5.060,0.512)--(5.250,0.527)--(5.440,0.543)--(5.630,0.558)--(5.820,0.574)--
+(6.010,0.589)--(6.200,0.605)--(6.390,0.620)--(6.580,0.636)--(6.770,0.651)--(6.960,0.667)--(7.150,0.682)--(7.340,0.698)--(7.530,0.713)--
+(7.720,0.729)--(7.910,0.744)--(8.100,0.760)--(8.290,0.775)--(8.480,0.791)--(8.670,0.806)--(8.860,0.822)--(9.050,0.837)--(9.240,0.853)--
+(9.430,0.868)--(9.620,0.883)--(9.810,0.899)--(10.000,0.914)--(10.190,0.930)--(10.380,0.945)--(10.570,0.961)--(10.760,0.976)--(10.950,0.992)--
+(11.140,1.007)--(11.330,1.023)--(11.520,1.038)--(11.710,1.054)--(11.900,1.069);
+\draw[line width=.5pt] (4.300,0.303)--(4.490,0.318)--(4.680,0.333)--(4.870,0.349)--(5.060,0.364)--(5.250,0.380)--(5.440,0.395)--(5.630,0.411)--(5.820,0.426)--
+(6.010,0.442)--(6.200,0.457)--(6.390,0.472)--(6.580,0.488)--(6.770,0.503)--(6.960,0.519)--(7.150,0.534)--(7.340,0.550)--(7.530,0.565)--
+(7.720,0.580)--(7.910,0.596)--(8.100,0.611)--(8.290,0.627)--(8.480,0.642)--(8.670,0.658)--(8.860,0.673)--(9.050,0.688)--(9.240,0.704)--
+(9.430,0.719)--(9.620,0.735)--(9.810,0.750)--(10.000,0.766)--(10.190,0.781)--(10.380,0.796)--(10.570,0.812)--(10.760,0.827)--(10.950,0.843)--
+(11.140,0.858)--(11.330,0.874)--(11.520,0.889)--(11.710,0.905)--(11.900,0.920);
+\fill[sqC!45] (4.300,1.069)--(4.490,1.085)--(4.680,1.100)--(4.870,1.116)--(5.060,1.131)--(5.250,1.147)--(5.440,1.162)--(5.630,1.178)--(5.820,1.193)--
+(6.010,1.209)--(6.200,1.224)--(6.390,1.240)--(6.580,1.255)--(6.770,1.270)--(6.960,1.286)--(7.150,1.301)--(7.340,1.317)--(7.530,1.332)--
+(7.720,1.348)--(7.910,1.363)--(8.100,1.379)--(8.290,1.394)--(8.480,1.410)--(8.670,1.425)--(8.860,1.441)--(9.050,1.456)--(9.240,1.472)--
+(9.430,1.487)--(9.620,1.503)--(9.810,1.518)--(10.000,1.534)--(10.190,1.549)--(10.380,1.565)--(10.570,1.580)--(10.760,1.596)--(10.950,1.611)--
+(11.140,1.627)--(11.330,1.642)--(11.520,1.657)--(11.710,1.673)--(11.900,1.688)--(11.900,1.538)--(11.710,1.522)--(11.520,1.507)--(11.330,1.491)--
+(11.140,1.476)--(10.950,1.460)--(10.760,1.445)--(10.570,1.430)--(10.380,1.414)--(10.190,1.399)--(10.000,1.383)--(9.810,1.368)--(9.620,1.352)--
+(9.430,1.337)--(9.240,1.321)--(9.050,1.306)--(8.860,1.291)--(8.670,1.275)--(8.480,1.260)--(8.290,1.244)--(8.100,1.229)--(7.910,1.213)--
+(7.720,1.198)--(7.530,1.182)--(7.340,1.167)--(7.150,1.152)--(6.960,1.136)--(6.770,1.121)--(6.580,1.105)--(6.390,1.090)--(6.200,1.074)--
+(6.010,1.059)--(5.820,1.044)--(5.630,1.028)--(5.440,1.013)--(5.250,0.997)--(5.060,0.982)--(4.870,0.966)--(4.680,0.951)--(4.490,0.935)--
+(4.300,0.920)--cycle;
+\draw[line width=.5pt] (4.300,1.069)--(4.490,1.085)--(4.680,1.100)--(4.870,1.116)--(5.060,1.131)--(5.250,1.147)--(5.440,1.162)--(5.630,1.178)--(5.820,1.193)--
+(6.010,1.209)--(6.200,1.224)--(6.390,1.240)--(6.580,1.255)--(6.770,1.270)--(6.960,1.286)--(7.150,1.301)--(7.340,1.317)--(7.530,1.332)--
+(7.720,1.348)--(7.910,1.363)--(8.100,1.379)--(8.290,1.394)--(8.480,1.410)--(8.670,1.425)--(8.860,1.441)--(9.050,1.456)--(9.240,1.472)--
+(9.430,1.487)--(9.620,1.503)--(9.810,1.518)--(10.000,1.534)--(10.190,1.549)--(10.380,1.565)--(10.570,1.580)--(10.760,1.596)--(10.950,1.611)--
+(11.140,1.627)--(11.330,1.642)--(11.520,1.657)--(11.710,1.673)--(11.900,1.688);
+\draw[line width=.5pt] (4.300,0.920)--(4.490,0.935)--(4.680,0.951)--(4.870,0.966)--(5.060,0.982)--(5.250,0.997)--(5.440,1.013)--(5.630,1.028)--(5.820,1.044)--
+(6.010,1.059)--(6.200,1.074)--(6.390,1.090)--(6.580,1.105)--(6.770,1.121)--(6.960,1.136)--(7.150,1.152)--(7.340,1.167)--(7.530,1.182)--
+(7.720,1.198)--(7.910,1.213)--(8.100,1.229)--(8.290,1.244)--(8.480,1.260)--(8.670,1.275)--(8.860,1.291)--(9.050,1.306)--(9.240,1.321)--
+(9.430,1.337)--(9.620,1.352)--(9.810,1.368)--(10.000,1.383)--(10.190,1.399)--(10.380,1.414)--(10.570,1.430)--(10.760,1.445)--(10.950,1.460)--
+(11.140,1.476)--(11.330,1.491)--(11.520,1.507)--(11.710,1.522)--(11.900,1.538);
+\fill[sqC!45] (4.300,1.688)--(4.490,1.704)--(4.680,1.719)--(4.870,1.735)--(5.060,1.750)--(5.250,1.766)--(5.440,1.781)--(5.630,1.797)--(5.820,1.812)--
+(6.010,1.828)--(6.200,1.843)--(6.390,1.859)--(6.580,1.874)--(6.770,1.890)--(6.960,1.905)--(7.150,1.921)--(7.340,1.936)--(7.530,1.952)--
+(7.720,1.967)--(7.910,1.983)--(8.100,1.998)--(8.290,2.014)--(8.480,2.029)--(8.670,2.044)--(8.860,2.060)--(9.050,2.075)--(9.240,2.091)--
+(9.430,2.106)--(9.620,2.122)--(9.810,2.137)--(10.000,2.153)--(10.190,2.168)--(10.380,2.184)--(10.570,2.199)--(10.760,2.215)--(10.950,2.230)--
+(11.140,2.246)--(11.330,2.261)--(11.520,2.277)--(11.710,2.292)--(11.900,2.308)--(11.900,2.156)--(11.710,2.140)--(11.520,2.125)--(11.330,2.109)--
+(11.140,2.094)--(10.950,2.078)--(10.760,2.063)--(10.570,2.047)--(10.380,2.032)--(10.190,2.017)--(10.000,2.001)--(9.810,1.986)--(9.620,1.970)--
+(9.430,1.955)--(9.240,1.939)--(9.050,1.924)--(8.860,1.908)--(8.670,1.893)--(8.480,1.878)--(8.290,1.862)--(8.100,1.847)--(7.910,1.831)--
+(7.720,1.816)--(7.530,1.800)--(7.340,1.785)--(7.150,1.769)--(6.960,1.754)--(6.770,1.738)--(6.580,1.723)--(6.390,1.708)--(6.200,1.692)--
+(6.010,1.677)--(5.820,1.661)--(5.630,1.646)--(5.440,1.630)--(5.250,1.615)--(5.060,1.599)--(4.870,1.584)--(4.680,1.569)--(4.490,1.553)--
+(4.300,1.538)--cycle;
+\draw[line width=.5pt] (4.300,1.688)--(4.490,1.704)--(4.680,1.719)--(4.870,1.735)--(5.060,1.750)--(5.250,1.766)--(5.440,1.781)--(5.630,1.797)--(5.820,1.812)--
+(6.010,1.828)--(6.200,1.843)--(6.390,1.859)--(6.580,1.874)--(6.770,1.890)--(6.960,1.905)--(7.150,1.921)--(7.340,1.936)--(7.530,1.952)--
+(7.720,1.967)--(7.910,1.983)--(8.100,1.998)--(8.290,2.014)--(8.480,2.029)--(8.670,2.044)--(8.860,2.060)--(9.050,2.075)--(9.240,2.091)--
+(9.430,2.106)--(9.620,2.122)--(9.810,2.137)--(10.000,2.153)--(10.190,2.168)--(10.380,2.184)--(10.570,2.199)--(10.760,2.215)--(10.950,2.230)--
+(11.140,2.246)--(11.330,2.261)--(11.520,2.277)--(11.710,2.292)--(11.900,2.308);
+\draw[line width=.5pt] (4.300,1.538)--(4.490,1.553)--(4.680,1.569)--(4.870,1.584)--(5.060,1.599)--(5.250,1.615)--(5.440,1.630)--(5.630,1.646)--(5.820,1.661)--
+(6.010,1.677)--(6.200,1.692)--(6.390,1.708)--(6.580,1.723)--(6.770,1.738)--(6.960,1.754)--(7.150,1.769)--(7.340,1.785)--(7.530,1.800)--
+(7.720,1.816)--(7.910,1.831)--(8.100,1.847)--(8.290,1.862)--(8.480,1.878)--(8.670,1.893)--(8.860,1.908)--(9.050,1.924)--(9.240,1.939)--
+(9.430,1.955)--(9.620,1.970)--(9.810,1.986)--(10.000,2.001)--(10.190,2.017)--(10.380,2.032)--(10.570,2.047)--(10.760,2.063)--(10.950,2.078)--
+(11.140,2.094)--(11.330,2.109)--(11.520,2.125)--(11.710,2.140)--(11.900,2.156);
+\fill[sqC!45] (4.300,2.308)--(4.490,2.323)--(4.680,2.339)--(4.870,2.354)--(5.060,2.370)--(5.250,2.385)--(5.440,2.401)--(5.630,2.416)--(5.820,2.431)--
+(6.010,2.447)--(6.200,2.462)--(6.390,2.478)--(6.580,2.493)--(6.770,2.509)--(6.960,2.524)--(7.150,2.540)--(7.340,2.555)--(7.530,2.571)--
+(7.720,2.586)--(7.910,2.602)--(8.100,2.617)--(8.290,2.633)--(8.480,2.648)--(8.670,2.664)--(8.860,2.679)--(9.050,2.695)--(9.240,2.710)--
+(9.430,2.726)--(9.620,2.741)--(9.810,2.757)--(10.000,2.772)--(10.190,2.787)--(10.380,2.803)--(10.570,2.818)--(10.760,2.834)--(10.950,2.849)--
+(11.140,2.865)--(11.330,2.880)--(11.520,2.896)--(11.710,2.911)--(11.900,2.927)--(11.900,2.774)--(11.710,2.758)--(11.520,2.743)--(11.330,2.728)--
+(11.140,2.712)--(10.950,2.697)--(10.760,2.681)--(10.570,2.666)--(10.380,2.650)--(10.190,2.635)--(10.000,2.619)--(9.810,2.604)--(9.620,2.588)--
+(9.430,2.573)--(9.240,2.558)--(9.050,2.542)--(8.860,2.527)--(8.670,2.511)--(8.480,2.496)--(8.290,2.480)--(8.100,2.465)--(7.910,2.449)--
+(7.720,2.434)--(7.530,2.418)--(7.340,2.403)--(7.150,2.387)--(6.960,2.372)--(6.770,2.357)--(6.580,2.341)--(6.390,2.326)--(6.200,2.310)--
+(6.010,2.295)--(5.820,2.279)--(5.630,2.264)--(5.440,2.248)--(5.250,2.233)--(5.060,2.217)--(4.870,2.202)--(4.680,2.187)--(4.490,2.171)--
+(4.300,2.156)--cycle;
+\draw[line width=.5pt] (4.300,2.308)--(4.490,2.323)--(4.680,2.339)--(4.870,2.354)--(5.060,2.370)--(5.250,2.385)--(5.440,2.401)--(5.630,2.416)--(5.820,2.431)--
+(6.010,2.447)--(6.200,2.462)--(6.390,2.478)--(6.580,2.493)--(6.770,2.509)--(6.960,2.524)--(7.150,2.540)--(7.340,2.555)--(7.530,2.571)--
+(7.720,2.586)--(7.910,2.602)--(8.100,2.617)--(8.290,2.633)--(8.480,2.648)--(8.670,2.664)--(8.860,2.679)--(9.050,2.695)--(9.240,2.710)--
+(9.430,2.726)--(9.620,2.741)--(9.810,2.757)--(10.000,2.772)--(10.190,2.787)--(10.380,2.803)--(10.570,2.818)--(10.760,2.834)--(10.950,2.849)--
+(11.140,2.865)--(11.330,2.880)--(11.520,2.896)--(11.710,2.911)--(11.900,2.927);
+\draw[line width=.5pt] (4.300,2.156)--(4.490,2.171)--(4.680,2.187)--(4.870,2.202)--(5.060,2.217)--(5.250,2.233)--(5.440,2.248)--(5.630,2.264)--(5.820,2.279)--
+(6.010,2.295)--(6.200,2.310)--(6.390,2.326)--(6.580,2.341)--(6.770,2.357)--(6.960,2.372)--(7.150,2.387)--(7.340,2.403)--(7.530,2.418)--
+(7.720,2.434)--(7.910,2.449)--(8.100,2.465)--(8.290,2.480)--(8.480,2.496)--(8.670,2.511)--(8.860,2.527)--(9.050,2.542)--(9.240,2.558)--
+(9.430,2.573)--(9.620,2.588)--(9.810,2.604)--(10.000,2.619)--(10.190,2.635)--(10.380,2.650)--(10.570,2.666)--(10.760,2.681)--(10.950,2.697)--
+(11.140,2.712)--(11.330,2.728)--(11.520,2.743)--(11.710,2.758)--(11.900,2.774);
+\node[above right,inner sep=1pt] at (4.3,2.57) {\footnotesize turns 25 to 28};
+\end{tikzpicture}
+\caption{Left: the double spiral with $28$ turns from Section~\ref{sec:ex}. It contains no square. The width is exaggerated: the distance from the inner circle is drawn about $135$ times too large in comparison with the inner radius. The strip between the legs is shaded. Right: four turns near the tip and the last four turns, unrolled and enlarged, both with the same scale. The strip becomes thicker from turn to turn.}\label{fig:ex}
+\end{figure}
+
+\emph{Thick double spirals without squares.} Let $\kappa,\varphi,b_0,b_1,\beta$ be positive numbers and $N$ an integer. We consider the arc that consists of the two legs
+\[
+|z|^2=1+\kappa t-\tfrac12\varphi t^2\qquad\text{and}\qquad|z|^2=1+\kappa t-\tfrac12\varphi t^2-\bigl(b_0+b_1t-\tfrac12\beta t^2\bigr),
+\]
+where $\arg z=2\pi t$ and $0\le t\le N$, and of the radial segment between their first points. The following three arcs are double spirals after a change of the scale, and they contain no squares, of any size:
+\begin{center}\small
+\begin{tabular}{rlllllc}
+$N$&$\kappa$&$\varphi$&$b_0$&$b_1$&$\beta$&width of the annulus\\\hline\rule{0pt}{2.6ex}
+$28$&$10^{-3}$&$5\cdot10^{-8}$&$10^{-7}$&$1.65\cdot10^{-5}$&$5.5\cdot10^{-7}$&$0.0139$\\
+$90$&$10^{-4}$&$5\cdot10^{-10}$&$10^{-9}$&$5.2\cdot10^{-7}$&$5.6\cdot10^{-9}$&$0.0045$\\
+$285$&$10^{-5}$&$5\cdot10^{-12}$&$10^{-10}$&$1.644\cdot10^{-8}$&$5.6\cdot10^{-11}$&$0.0014$
+\end{tabular}
+\end{center}
+This was proved by computer in interval arithmetic, by two programs with different methods: one solves one equation for each choice of the turns and legs that carry the four vertices, the other covers all pairs of neighbouring vertices by boxes. The second program works with intervals that contain the decimal numbers of the table, the first one with the binary numbers next to them. The first arc is shown in Figure~\ref{fig:ex}; its annulus is wider than we allow in Theorem~\ref{thm:main}. The other two satisfy the hypotheses of the theorem for every $b=\theta_0$ from a tenth of a turn up to the last angle that the theorem allows. The area of the strip is
+\[
+V(2\pi t)=\pi\bigl(b_0t+\tfrac12b_1t^2-\tfrac16\beta t^3\bigr).
+\]
+From $t=\frac N{10}$ to $t=N$ it grows by a factor of about $70$ in the last two examples. So the area grows almost like the square of the number of turns, and not only linearly.
+
+\emph{Linear growth around a point.} Fermat's spiral $r^2=\theta$, together with its image under $z\mapsto-z$, contains no square \cite[Theorem~C(b)]{p-nosquare}. Its two arms are the legs of a hairpin in a wider sense, whose tip is the centre. The strip between them covers half of each disc about the centre. So the part of the strip in the disc $r^2\le\theta$ has the area $\frac\pi2\theta$: it grows exactly linearly.
+
+This does not answer the question below, because the tip is not in a thin annulus, and such legs cannot be closed by a tip there. Far from the centre, after a change of the scale and a rotation, the two arms are the spirals $C_0^2=1+\kappa\theta$ and $C^2=1+\kappa(\theta+\pi)$, with a small number $\kappa$. Let $v=C(\cdot+2\pi)$, and take a square of the first kind with $A,D\in v$ and $R\in C_0$. As $r_R^2-r_D^2+r_A^2-r_L^2=0$, we have
+\[
+r_L^2-C_0(\theta_L)^2=\kappa\bigl((\theta_R-\theta_L)-(\theta_D-\theta_A)\bigr).
+\]
+The bracket is positive: if the $x$-axis is parallel to $LR$, a side at the height $y$ is seen from the centre under the angle $\int\frac{y\,dx}{x^2+y^2}$, over the same interval for both sides, and this falls with $y$, since $|x|<y$. It is less than $\pi$. So $L$ always lies strictly between the two legs. Now let a double spiral in our annulus have legs that are parts of these two spirals, turned so that the tip is at $0$, and let $T\ge2\pi+2w$. Then $v$, over $[-2\pi,T-2\pi]$, is a part of its outer leg, and by Proposition~\ref{prop:hair} with $c=C_0$ and $c'=C$ it contains a square of side at most $2w$.
+
+\emph{Question.} Let a double spiral in the annulus contain no square, and let its strip satisfy \eqref{eq:hyp}. Can the area $V$ grow only linearly with the number of turns, or does it have to grow quadratically, as in the examples? In other words, can the factor $\frac45$ in Theorem~\ref{thm:main}~(b) be replaced by one that increases with $\frac cb$?
+
+\FloatBarrier
+\par\medskip\noindent\textbf{Formalisation.}
+Parts of this paper are formalised in Lean~4 \cite{lean4} with the library Mathlib \cite{mathlib}. The files are in the directory \file{code/lean/Gap/} of \url{https://github.com/ollipal/inscribed-square-problem}. In the flat case, \file{ParW654.lean} contains Proposition~\ref{prop:flat}~(b) as it is stated above and the flat form of Theorem~\ref{thm:three} for sharp tips; the comparison \eqref{eq:compare} is in \file{ParW653.lean}. \file{ParW647.lean} contains Proposition~\ref{prop:flat}~(a) and its analogue for Theorem~\ref{thm:facing}~(b) in a variant: for slopes up to $\frac18$, for curves without squares of any size, with margins $3\ell$ in place of $2\ell$, and with $\frac34$ times the square of the side of a certain square on the right-hand side. The flat form of Lemma~\ref{lem:two} is in \file{ParW644.lean}. For the annulus, \file{ParW646.lean} contains Lemma~\ref{lem:area}~(b), \file{ParW652.lean} the formula \eqref{eq:S} and the monotonicity \eqref{eq:Smono}, and \file{ParW655.lean} the comparison \eqref{eq:compare} and the covering, that is, Theorem~\ref{thm:three}~(b). In these three files it is assumed that the squares exist and move absolutely continuously, and in \file{ParW655.lean} also that they have the sizes of Lemma~\ref{lem:area}~(c) and the signs of Step~1, and that \eqref{eq:steep} and Theorem~\ref{thm:three}~(a) hold. These assumptions and the step from a double spiral to three graphs are \emph{not} formalised for the annulus. End arcs, Theorem~\ref{thm:facing} in the annulus and Corollary~\ref{cor:several} are not formalised either. The proofs in these files are complete and use only the standard axioms.
+
+\par\medskip\noindent\textbf{How this paper was produced.}
+This paper was written with AI assistance: its statements and proofs were developed with AI systems, and the proofs were checked by an AI referee. No theorem of this paper depends on a computation; the statements on the three arcs in Section~\ref{sec:ex} do, and the programs are published with the source. Corrections are welcome.\par
+
+{\footnotesize\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{davis} C.~Davis (with an AI system, named as first author there), \emph{Inscribed squares on arms and spirals}, software repository with notes, 27~December 2026,
+\url{https://github.com/1337isnot1337/solved-conjectures/tree/main/results/square-peg-arms}.
+\bibitem{fabian} K.~Fabian, answer to \emph{Is there a square with all corner points on the spiral $r=k\theta$, $0\le\theta\le\infty$?}, MathOverflow, 24 July 2021, \url{https://mathoverflow.net/a/398235}.
+\bibitem{jandhyala} V.~Jandhyala, \emph{Inscribed rectangles at the quadratic variation threshold and on distorted spirals}, preprint, Hexagon 2612.02851 (theorem numbers are those of version~3, 16~December 2026); version~2, 13~December 2026: \href{https://doi.org/10.5281/zenodo.25166552}{doi:10.5281/zenodo.25166552}.
+\bibitem{karasev} R.~N.~Karasev, A note on Makeev's conjectures, J.\ Math.\ Sci.\ (N.Y.) 212 (2016), no.~5, 521--526, \href{https://doi.org/10.1007/s10958-016-2679-3}{doi:10.1007/s10958-016-2679-3}.
+\bibitem{lean4} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in: Automated Deduction -- CADE 28,
+Lecture Notes in Comput.\ Sci.\ 12699, Springer, 2021, pp.~625--635, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{lin} C.~Lin, \emph{Inscribed squares from annular crossings with relative angular error}, preprint, version~2, 28 December 2026, \href{https://hexagonmath.org/2612.08629}{Hexagon:2612.08629}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020),
+ACM, 2020, \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\bibitem{matschke-survey} B.~Matschke, A survey on the square peg problem,
+Notices Amer.\ Math.\ Soc.\ 61 (2014), no.~4, 346--352,
+\href{https://doi.org/10.1090/noti1100}{doi:10.1090/noti1100}.
+\bibitem{p-folds} O.~Paloviita, \emph{Folded arcs in thin strips contain small squares}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25757831}{doi:10.5281/zenodo.25757831}.
+\bibitem{p-limits} O.~Paloviita, \emph{Limit shapes of spirals without inscribed squares}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25771765}{doi:10.5281/zenodo.25771765}.
+\bibitem{p-nosquare} O.~Paloviita, \emph{Arcs and spirals without inscribed squares}, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.24785004}{doi:10.5281/zenodo.24785004}.
+\bibitem{p-singular} O.~Paloviita, \emph{Inscribed squares on Jordan curves with singular points}, preprint, 2026, \href{https://doi.org/10.5281/zenodo.24785010}{doi:10.5281/zenodo.24785010}.
+\bibitem{p-winding} O.~Paloviita, \emph{How winding forces an inscribed square}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25757699}{doi:10.5281/zenodo.25757699}.
+\bibitem{tao} T.~Tao, An integration approach to the Toeplitz square peg problem, Forum Math.\ Sigma 5 (2017), e30, \href{https://arxiv.org/abs/1611.07441}{arXiv:1611.07441}.
+\bibitem{toeplitz} O.~Toeplitz, Ueber einige Aufgaben der Analysis situs, in:
+Verhandlungen der Schweizerischen Naturforschenden Gesellschaft,
+94.~Jahresversammlung vom 30.~Juli bis 2.~August 1911 in Solothurn, I.~Teil:
+Vortr\"age und Sitzungsprotokolle, H.~R.~Sauerl\"ander, Aarau, 1911, p.~197.
+\bibitem{yu-annulus} Z.~Yu, note \file{ALETHEIA\_V193\_ANNULUS.md} (in Chinese), 26--27 December 2026, in the repository
+\url{https://github.com/ergou-yu/inscribed-square-bounds}, commit \file{3ec5be55160f}.
+\bibitem{zz-phase} zzstoatzz, \emph{The phase-degree method}, research notes, 9~October 2026,
+\url{https://tangled.org/zzstoatzz.io/notes/blob/bd1daa7761bbe44c52cf2f8f7cc8791106227dbd/math/geometry/phase-degree-method.md}.
+\end{thebibliography}}
+\end{document}

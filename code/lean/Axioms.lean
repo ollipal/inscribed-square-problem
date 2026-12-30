@@ -126,6 +126,23 @@ end
 #print axioms Gap.ParW372.rough_three
 #print axioms Gap.ParW372.rough_linked
 
+-- "Folded spirals without inscribed squares"
+#print axioms Gap.ParW644.lemma4
+#print axioms Gap.ParW644.lemma4_full
+#print axioms Gap.ParW646.law_deriv
+#print axioms Gap.ParW646.law_integral
+#print axioms Gap.ParW647.outside
+#print axioms Gap.ParW647.inside
+#print axioms Gap.ParW651.P3_flat
+#print axioms Gap.ParW652.S_law
+#print axioms Gap.ParW652.S_mono
+#print axioms Gap.ParW653.ten
+#print axioms Gap.ParW653.ten_sharp
+#print axioms Gap.ParW654.theorem6
+#print axioms Gap.ParW654.prop8b
+#print axioms Gap.ParW655.ten
+#print axioms Gap.ParW655.theorem6b
+
 -- "The turning of a curve along a moving square"
 #print axioms Gap.ParW340.pair_key
 #print axioms Gap.ParW340.third
